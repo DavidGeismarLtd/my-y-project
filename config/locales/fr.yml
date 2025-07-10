@@ -3926,6 +3926,9 @@ fr:
         message: "Merci d'avoir accepté notre devis. Vous devez maintenant procéder au paiement de la facture."
         button_text: "Payer"
     organization:
+      organization_credit_created:
+        subject: "Vous avez reçu des places à utiliser sur notre plateforme de formation"
+        content_html: "Vous avez reçu %{organization_credit_count} places à utiliser sur notre plateforme de formation. Vous pouvez désormais les attribuer aux membres de votre équipe. Veuillez consulter votre <a href=\"%{organization_dashboard_url}\">Tableau de bord de l'organisation</a> pour vérifier cela."
       notify_organization_manager_revocation_done:
         subject: Nous avons révoqué des inscriptions lié à votre abonnement
         content_html: "Vous n'avez pas révoqué les inscriptions lié à l'abonnement %{subscription_name} à temps. Nous avons donc procéder au révocations nécéssaire pour vous. Voici les inscriptions ayant été révoqué :"

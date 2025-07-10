@@ -1031,7 +1031,7 @@ sl:
       last_name: Priimek
       access_control_list: Dovoljenja
     product:
-      show_learning_item_content: Show course content
+      show_learning_item_content: Pokaži vsebino tečaja
       position: Pozicija
       registration_form_url: URL obrazca za registracijo
       product_access_period_in_days: Obdobje dostopa v dneh
@@ -1835,7 +1835,7 @@ sl:
         last_name: Priimek
         access_control_list: Dovoljenja
       product:
-        show_learning_item_content: Show course content
+        show_learning_item_content: Pokaži vsebino tečaja
         position: Pozicija
         registration_form_url: URL obrazca za registracijo
         product_access_period_in_days: Obdobje dostopa v dneh
@@ -2645,7 +2645,7 @@ sl:
         last_name: Priimek
         access_control_list: Dovoljenja
       product:
-        show_learning_item_content: Show course content
+        show_learning_item_content: Pokaži vsebino tečaja
         position: Pozicija
         registration_form_url: URL obrazca za registracijo
         product_access_period_in_days: Obdobje dostopa v dneh
@@ -3787,7 +3787,7 @@ sl:
         last_name: Priimek
         access_control_list: Dovoljenja
       product:
-        show_learning_item_content: Show course content
+        show_learning_item_content: Pokaži vsebino tečaja
         position: Pozicija
         registration_form_url: URL obrazca za registracijo
         product_access_period_in_days: Obdobje dostopa v dneh
@@ -4042,6 +4042,9 @@ sl:
         message: "Hvala, ker ste sprejeli ponudbo. Prosimo, preglejte račun in ga plačajte, če želite nadaljevati."
         button_text: "Plačaj račun"
     organization:
+      organization_credit_created:
+        subject: "You were assigned some seats to use on our training platform"
+        content_html: "You have been assigned %{organization_credit_count} seats to use on our training platform. You can now assign them to your team members. Please visit your organization dashboard to check it out : <a href=\"%{organization_dashboard_url}\">Organization Dashboard</a>"
       notify_organization_manager_revocation_done:
         subject: Preklicali smo registracije, povezane z vašo naročnino
         content_html: "Registracij, povezanih z naročnino %{subscription_name}, niste pravočasno preklicali. Zato smo za vas izvedli potrebne preklice. Tukaj so registracije, ki so bile preklicane:"

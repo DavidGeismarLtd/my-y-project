@@ -1031,7 +1031,7 @@ th:
       last_name: นามสกุล
       access_control_list: สิทธิ์
     product:
-      show_learning_item_content: Show course content
+      show_learning_item_content: แสดงเนื้อหาหลักสูตร
       position: ตำแหน่ง
       registration_form_url: URL แบบฟอร์มการลงทะเบียน
       product_access_period_in_days: ช่วงระยะเวลาในการเข้าถึงเป็นวัน
@@ -1835,7 +1835,7 @@ th:
         last_name: นามสกุล
         access_control_list: สิทธิ์
       product:
-        show_learning_item_content: Show course content
+        show_learning_item_content: แสดงเนื้อหาหลักสูตร
         position: ตำแหน่ง
         registration_form_url: URL แบบฟอร์มการลงทะเบียน
         product_access_period_in_days: ช่วงระยะเวลาในการเข้าถึงเป็นวัน
@@ -2645,7 +2645,7 @@ th:
         last_name: นามสกุล
         access_control_list: สิทธิ์
       product:
-        show_learning_item_content: Show course content
+        show_learning_item_content: แสดงเนื้อหาหลักสูตร
         position: ตำแหน่ง
         registration_form_url: URL แบบฟอร์มการลงทะเบียน
         product_access_period_in_days: ช่วงระยะเวลาในการเข้าถึงเป็นวัน
@@ -3613,7 +3613,7 @@ th:
         last_name: นามสกุล
         access_control_list: สิทธิ์
       product:
-        show_learning_item_content: Show course content
+        show_learning_item_content: แสดงเนื้อหาหลักสูตร
         position: ตำแหน่ง
         registration_form_url: URL แบบฟอร์มการลงทะเบียน
         product_access_period_in_days: ช่วงระยะเวลาในการเข้าถึงเป็นวัน
@@ -3868,6 +3868,9 @@ th:
         message: "ขอบคุณสำหรับการยอมรับใบเสนอราคา โปรดตรวจสอบใบแจ้งหนี้และชำระเงิน หากคุณพร้อมที่จะดำเนินการต่อ"
         button_text: "ชำระเงินใบแจ้งหนี้"
     organization:
+      organization_credit_created:
+        subject: "You were assigned some seats to use on our training platform"
+        content_html: "You have been assigned %{organization_credit_count} seats to use on our training platform. You can now assign them to your team members. Please visit your organization dashboard to check it out : <a href=\"%{organization_dashboard_url}\">Organization Dashboard</a>"
       notify_organization_manager_revocation_done:
         subject: เราได้เพิกถอนการลงทะเบียนที่เชื่อมโยงกับการสมัครของคุณแล้ว
         content_html: "คุณไม่ได้เพิกถอนการลงทะเบียนที่เชื่อมโยงกับการสมัคร %{subscription_name} ในเวลาที่กำหนด ดังนั้นเราจึงดำเนินการเพิกถอนที่จำเป็นสำหรับคุณ นี่คือการลงทะเบียนที่ถูกเพิกถอน:"

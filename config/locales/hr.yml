@@ -1031,7 +1031,7 @@ hr:
       last_name: Prezime
       access_control_list: Dozvole
     product:
-      show_learning_item_content: Show course content
+      show_learning_item_content: Prikaži sadržaj tečaja
       position: Pozicija
       registration_form_url: URL obrasca za registraciju
       product_access_period_in_days: Razdoblje pristupa u danima
@@ -1835,7 +1835,7 @@ hr:
         last_name: Prezime
         access_control_list: Dozvole
       product:
-        show_learning_item_content: Show course content
+        show_learning_item_content: Prikaži sadržaj tečaja
         position: Pozicija
         registration_form_url: URL obrasca za registraciju
         product_access_period_in_days: Razdoblje pristupa u danima
@@ -2645,7 +2645,7 @@ hr:
         last_name: Prezime
         access_control_list: Dozvole
       product:
-        show_learning_item_content: Show course content
+        show_learning_item_content: Prikaži sadržaj tečaja
         position: Pozicija
         registration_form_url: URL obrasca za registraciju
         product_access_period_in_days: Razdoblje pristupa u danima
@@ -3729,7 +3729,7 @@ hr:
         last_name: Prezime
         access_control_list: Dozvole
       product:
-        show_learning_item_content: Show course content
+        show_learning_item_content: Prikaži sadržaj tečaja
         position: Pozicija
         registration_form_url: URL obrasca za registraciju
         product_access_period_in_days: Razdoblje pristupa u danima
@@ -3984,6 +3984,9 @@ hr:
         message: "Hvala vam što ste prihvatili ponudu. Pregledajte račun i platite ga ako ste spremni za nastavak."
         button_text: "Plati račun"
     organization:
+      organization_credit_created:
+        subject: "You were assigned some seats to use on our training platform"
+        content_html: "You have been assigned %{organization_credit_count} seats to use on our training platform. You can now assign them to your team members. Please visit your organization dashboard to check it out : <a href=\"%{organization_dashboard_url}\">Organization Dashboard</a>"
       notify_organization_manager_revocation_done:
         subject: Poništili smo registracije povezane s vašom pretplatom
         content_html: "Niste na vrijeme poništili registracije povezane s pretplatom %{subscription_name}. Stoga smo mi za vas izvršili potrebna poništavanja. Evo registracija koje su poništene:"

@@ -107,10 +107,13 @@ lt:
               primary_cta_link: "Pagrindinė CTA nuoroda"
               secondary_cta_link: "Antrinė CTA nuoroda"
               image: "Vaizdas"
+              image_contained: "Vaizdas yra viduje"
               title: "Pavadinimas"
               subtitle: "Antraštė"
+              body: "Tekstas"
               title_color: "Pavadinimo spalva"
               subtitle_color: "Antraštės spalva"
+              body_color: "Teksto spalva"
           author_simple:
             name: "Autoriai #1"
             settings:
@@ -161,6 +164,8 @@ lt:
           text_and_image:
             name: "Tekstas ir vaizdas"
             settings:
+              gradient_start: "Pereinamasis pradžios taškas"
+              gradient_end: "Pereinamasis pabaigos taškas"
               layout: "Išdėstymas"
               title: "Pavadinimas"
               subtitle: "Antraštė"
@@ -168,14 +173,23 @@ lt:
               image: "Vaizdas"
               show_primary_cta: "Rodyti pagrindinį CTA"
               primary_cta_link: "Pirminė CTA nuoroda"
+              title_color: "Pavadinimo spalva"
+              subtitle_color: "<keyword>Antraštės</keyword> spalva"
+              text_color: "Teksto spalva"
           title_and_paragraph:
             name: "Antraštė ir pastraipa"
             settings:
+              gradient_start: "Pereinamasis pradžios taškas"
+              gradient_end: "Pereinamasis pabaigos taškas"
               title: "Antraštė"
               text: "Tekstas"
+              title_color: "Pavadinimo spalva"
+              text_color: "Teksto spalva"
           full_width_image:
             name: "Viso pločio vaizdas"
             settings:
+              gradient_start: "Pereinamasis pradžios taškas"
+              gradient_end: "Pereinamasis pabaigos taškas"
               image: "Vaizdas"
           new_organization:
             name: "Nauja organizacija"
@@ -193,11 +207,16 @@ lt:
           contact_with_image:
             name: "Kontaktas su vaizdu"
             settings:
+              gradient_start: "Pereinamasis pradžios taškas"
+              gradient_end: "Pereinamasis pabaigos taškas"
               title: "Antraštė"
               subtitle: "Antraštė"
               layout: "Išdėstymas"
               image: "Vaizdas"
               button_text: "Mygtuko tekstas"
+              title_color: "Pavadinimo spalva"
+              subtitle_color: "<keyword>Antraštės</keyword> spalva"
+              text_color: "Teksto spalva"
             form:
               first_name: "Vardas"
               last_name: "Pavardė"

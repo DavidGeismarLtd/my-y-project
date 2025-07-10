@@ -1031,7 +1031,7 @@ sk:
       last_name: Priezvisko
       access_control_list: Oprávnenia
     product:
-      show_learning_item_content: Show course content
+      show_learning_item_content: Zobraziť obsah kurzu
       position: Pozícia
       registration_form_url: URL registračného formulára
       product_access_period_in_days: Prístupové obdobie v dňoch
@@ -1835,7 +1835,7 @@ sk:
         last_name: Priezvisko
         access_control_list: Oprávnenia
       product:
-        show_learning_item_content: Show course content
+        show_learning_item_content: Zobraziť obsah kurzu
         position: Pozícia
         registration_form_url: URL registračného formulára
         product_access_period_in_days: Prístupové obdobie v dňoch
@@ -2645,7 +2645,7 @@ sk:
         last_name: Priezvisko
         access_control_list: Oprávnenia
       product:
-        show_learning_item_content: Show course content
+        show_learning_item_content: Zobraziť obsah kurzu
         position: Pozícia
         registration_form_url: URL registračného formulára
         product_access_period_in_days: Prístupové obdobie v dňoch
@@ -3787,7 +3787,7 @@ sk:
         last_name: Priezvisko
         access_control_list: Oprávnenia
       product:
-        show_learning_item_content: Show course content
+        show_learning_item_content: Zobraziť obsah kurzu
         position: Pozícia
         registration_form_url: URL registračného formulára
         product_access_period_in_days: Prístupové obdobie v dňoch
@@ -4042,6 +4042,9 @@ sk:
         message: "Ďakujeme, že ste akceptovali cenovú ponuku. Prosím, skontrolujte faktúru a zaplaťte ju, ak chcete pokračovať."
         button_text: "Zaplatiť faktúru"
     organization:
+      organization_credit_created:
+        subject: "You were assigned some seats to use on our training platform"
+        content_html: "You have been assigned %{organization_credit_count} seats to use on our training platform. You can now assign them to your team members. Please visit your organization dashboard to check it out : <a href=\"%{organization_dashboard_url}\">Organization Dashboard</a>"
       notify_organization_manager_revocation_done:
         subject: Zrušili sme registrácie spojené s vaším predplatným
         content_html: "Registrácie spojené s predplatným %{subscription_name} ste včas nezrušili. Preto sme pre vás vykonali potrebné zrušenia. Tu sú registrácie, ktoré boli zrušené:"

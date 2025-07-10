@@ -1,0 +1,15 @@
+<p><%= I18n.t('mailers.hello', identifier: @organization_owner.user.email ) %></p>
+<%= raw I18n.t(
+    'mailers.organization.organization_credit_created.content_html', 
+    organization_credit_count: @organization_credit_count, 
+    organization_dashboard_url:  organization_url(
+      I18n.locale, 
+      @organization,
+      subdomain: account.subdomain,
+      host: account.domain,
+      protocol: Rails.env.production? ? 'https' : 'http',
+      port: Rails.env.production? ? nil : 3000
+    )
+) %>
+
+<%= render 'shared/mailers/account_signature', account: @organization.account %>

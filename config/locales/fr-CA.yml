@@ -1031,7 +1031,7 @@ fr-CA:
       last_name: Nom
       access_control_list: Permissions
     product:
-      show_learning_item_content: Show course content
+      show_learning_item_content: Afficher le contenu du cours
       position: Position
       registration_form_url: URL du formulaire d'inscription
       product_access_period_in_days: Période d'accès en jours
@@ -1835,7 +1835,7 @@ fr-CA:
         last_name: Nom
         access_control_list: Permissions
       product:
-        show_learning_item_content: Show course content
+        show_learning_item_content: Afficher le contenu du cours
         position: Position
         registration_form_url: URL du formulaire d'inscription
         product_access_period_in_days: Période d'accès en jours
@@ -2645,7 +2645,7 @@ fr-CA:
         last_name: Nom
         access_control_list: Permissions
       product:
-        show_learning_item_content: Show course content
+        show_learning_item_content: Afficher le contenu du cours
         position: Position
         registration_form_url: URL du formulaire d'inscription
         product_access_period_in_days: Période d'accès en jours
@@ -3671,7 +3671,7 @@ fr-CA:
         last_name: Nom
         access_control_list: Permissions
       product:
-        show_learning_item_content: Show course content
+        show_learning_item_content: Afficher le contenu du cours
         position: Position
         registration_form_url: URL du formulaire d'inscription
         product_access_period_in_days: Période d'accès en jours
@@ -3926,6 +3926,9 @@ fr-CA:
         message: "Merci d'avoir accepté notre devis. Vous devez maintenant procéder au paiement de la facture."
         button_text: "Payer"
     organization:
+      organization_credit_created:
+        subject: "You were assigned some seats to use on our training platform"
+        content_html: "You have been assigned %{organization_credit_count} seats to use on our training platform. You can now assign them to your team members. Please visit your organization dashboard to check it out : <a href=\"%{organization_dashboard_url}\">Organization Dashboard</a>"
       notify_organization_manager_revocation_done:
         subject: Nous avons révoqué des inscriptions lié à votre abonnement
         content_html: "Vous n'avez pas révoqué les inscriptions lié à l'abonnement %{subscription_name} à temps. Nous avons donc procéder au révocations nécéssaire pour vous. Voici les inscriptions ayant été révoqué :"

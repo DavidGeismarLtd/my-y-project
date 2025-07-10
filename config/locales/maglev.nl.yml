@@ -107,10 +107,13 @@ nl:
               primary_cta_link: "Primaire CTA-link"
               secondary_cta_link: "Secundaire CTA-link"
               image: "Afbeelding"
+              image_contained: "Afbeelding bevat"
               title: "Titel"
               subtitle: "Ondertitel"
+              body: "Hoofdtekst"
               title_color: "Titelkleur"
               subtitle_color: "Ondertitelkleur"
+              body_color: "Lichaamskleur"
           author_simple:
             name: "Auteurs #1"
             settings:
@@ -161,6 +164,8 @@ nl:
           text_and_image:
             name: "Tekst en afbeelding"
             settings:
+              gradient_start: "Verloop start"
+              gradient_end: "Verloop einde"
               layout: "Indeling"
               title: "Titel"
               subtitle: "Ondertitel"
@@ -168,14 +173,23 @@ nl:
               image: "Afbeelding"
               show_primary_cta: "Toon primaire CTA"
               primary_cta_link: "Primaire CTA-link"
+              title_color: "Titel kleur"
+              subtitle_color: "Ondertitel kleur"
+              text_color: "Tekstkleur"
           title_and_paragraph:
             name: "Titel en alinea"
             settings:
+              gradient_start: "Verloop start"
+              gradient_end: "Verloop einde"
               title: "Titel"
               text: "Tekst"
+              title_color: "Titel kleur"
+              text_color: "Tekstkleur"
           full_width_image:
             name: "Afbeelding volledige breedte"
             settings:
+              gradient_start: "Verloop start"
+              gradient_end: "Verloop einde"
               image: "Afbeelding"
           new_organization:
             name: "Nieuwe organisatie"
@@ -193,11 +207,16 @@ nl:
           contact_with_image:
             name: "Contact met afbeelding"
             settings:
+              gradient_start: "Start van het verloop"
+              gradient_end: "Einde van het verloop"
               title: "Titel"
               subtitle: "Ondertitel"
               layout: "Indeling"
               image: "Afbeelding"
               button_text: "Knoptekst"
+              title_color: "Titelkleur"
+              subtitle_color: "Ondertitelkleur"
+              text_color: "Tekstkleur"
             form:
               first_name: "Voornaam"
               last_name: "Achternaam"

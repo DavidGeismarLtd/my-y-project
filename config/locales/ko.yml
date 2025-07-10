@@ -1031,7 +1031,7 @@ ko:
       last_name: 성
       access_control_list: 권한
     product:
-      show_learning_item_content: Show course content
+      show_learning_item_content: 교육 콘텐츠 표시
       position: 위치
       registration_form_url: 등록 양식 URL
       product_access_period_in_days: 일 단위 액세스 기간
@@ -1835,7 +1835,7 @@ ko:
         last_name: 성
         access_control_list: 권한
       product:
-        show_learning_item_content: Show course content
+        show_learning_item_content: 교육 콘텐츠 표시
         position: 위치
         registration_form_url: 등록 양식 URL
         product_access_period_in_days: 일 단위 액세스 기간
@@ -2645,7 +2645,7 @@ ko:
         last_name: 성
         access_control_list: 권한
       product:
-        show_learning_item_content: Show course content
+        show_learning_item_content: 교육 콘텐츠 표시
         position: 위치
         registration_form_url: 등록 양식 URL
         product_access_period_in_days: 일 단위 액세스 기간
@@ -3613,7 +3613,7 @@ ko:
         last_name: 성
         access_control_list: 권한
       product:
-        show_learning_item_content: Show course content
+        show_learning_item_content: 교육 콘텐츠 표시
         position: 위치
         registration_form_url: 등록 양식 URL
         product_access_period_in_days: 일 단위 액세스 기간
@@ -3868,6 +3868,9 @@ ko:
         message: "견적서를 수락해 주셔서 감사합니다. 계속 진행할 준비가 되셨으면 인보이스를 검토하고 결제해 주세요."
         button_text: "인보이스 결제"
     organization:
+      organization_credit_created:
+        subject: "귀하는 교육 플랫폼에서 사용할 수 있는 몇 개의 시트를 할당받았습니다."
+        content_html: "귀하의 교육 플랫폼에서 사용할 수 있는 %{organization_credit_count} 시트가 할당되었습니다. 이제 팀원에게 할당할 수 있습니다. <a href=\"%{organization_dashboard_url}\">조직 대시보드</a>를 방문하여 확인하십시오."
       notify_organization_manager_revocation_done:
         subject: 구독과 연결된 등록이 취소되었습니다.
         content_html: "%{subscription_name} 구독과 연결된 등록을 제때 취소하지 않았습니다. 따라서 필요한 취소를 진행했습니다. 취소된 등록은 다음과 같습니다."

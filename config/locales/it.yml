@@ -3926,6 +3926,9 @@ it:
         message: "Grazie per aver accettato il preventivo. Rivedi la fattura e pagala per procedere."
         button_text: "Paga fattura"
     organization:
+      organization_credit_created:
+        subject: "Ti sono stati assegnati dei posti da utilizzare sulla nostra piattaforma di formazione"
+        content_html: "Ti sono stati assegnati %{organization_credit_count} posti da utilizzare sulla nostra piattaforma di formazione. Ora puoi assegnarli ai membri del tuo team. Visita il tuo pannello di controllo dell'organizzazione per verificarlo: <a href=\"%{organization_dashboard_url}\">Pannello di controllo dell'organizzazione</a>"
       notify_organization_manager_revocation_done:
         subject: Abbiamo revocato le registrazioni collegate al tuo abbonamento
         content_html: "Non hai revocato le registrazioni collegate all'abbonamento %{subscription_name} in tempo. Abbiamo quindi proceduto con le revoche necessarie per conto tuo. Ecco le registrazioni che sono state revocate:"

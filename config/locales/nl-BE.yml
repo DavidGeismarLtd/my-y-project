@@ -1031,7 +1031,7 @@ nl-BE:
       last_name: Achternaam
       access_control_list: Rechten
     product:
-      show_learning_item_content: Show course content
+      show_learning_item_content: Cursusinhoud weergeven
       position: Positie
       registration_form_url: URL van registratieformulier
       product_access_period_in_days: Toegangsperiode in dagen
@@ -1835,7 +1835,7 @@ nl-BE:
         last_name: Achternaam
         access_control_list: Rechten
       product:
-        show_learning_item_content: Show course content
+        show_learning_item_content: Cursusinhoud weergeven
         position: Positie
         registration_form_url: URL van registratieformulier
         product_access_period_in_days: Toegangsperiode in dagen
@@ -2645,7 +2645,7 @@ nl-BE:
         last_name: Achternaam
         access_control_list: Machtigingen
       product:
-        show_learning_item_content: Show course content
+        show_learning_item_content: Cursusinhoud weergeven
         position: Positie
         registration_form_url: URL van registratieformulier
         product_access_period_in_days: Toegangsperiode in dagen
@@ -3671,7 +3671,7 @@ nl-BE:
         last_name: Achternaam
         access_control_list: Machtigingen
       product:
-        show_learning_item_content: Show course content
+        show_learning_item_content: Cursusinhoud weergeven
         position: Positie
         registration_form_url: URL van registratieformulier
         product_access_period_in_days: Toegangsperiode in dagen
@@ -3926,6 +3926,9 @@ nl-BE:
         message: "Bedankt voor het accepteren van de offerte. Controleer de factuur en betaal deze als u verder wilt gaan."
         button_text: "Factuur betalen"
     organization:
+      organization_credit_created:
+        subject: "You were assigned some seats to use on our training platform"
+        content_html: "You have been assigned %{organization_credit_count} seats to use on our training platform. You can now assign them to your team members. Please visit your organization dashboard to check it out : <a href=\"%{organization_dashboard_url}\">Organization Dashboard</a>"
       notify_organization_manager_revocation_done:
         subject: We hebben aan uw abonnement gekoppelde registraties opgezegd
         content_html: "U heeft de registraties die zijn gekoppeld aan het abonnement %{subscription_name} niet tijdig opgezegd. We hebben daarom de noodzakelijke opzeggingen voor u verricht. Dit zijn de registraties die zijn opgezegd:"

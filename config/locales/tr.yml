@@ -1031,7 +1031,7 @@ tr:
       last_name: Soyadı
       access_control_list: İzinler
     product:
-      show_learning_item_content: Show course content
+      show_learning_item_content: Eğitim içeriğini göster
       position: Pozisyon
       registration_form_url: Kayıt formu url'si
       product_access_period_in_days: Gün cinsinden erişim süresi
@@ -1835,7 +1835,7 @@ tr:
         last_name: Soyadı
         access_control_list: İzinler
       product:
-        show_learning_item_content: Show course content
+        show_learning_item_content: Eğitim içeriğini göster
         position: Pozisyon
         registration_form_url: Kayıt formu url'si
         product_access_period_in_days: Gün cinsinden erişim süresi
@@ -2645,7 +2645,7 @@ tr:
         last_name: Soyadı
         access_control_list: İzinler
       product:
-        show_learning_item_content: Show course content
+        show_learning_item_content: Eğitim içeriğini göster
         position: Pozisyon
         registration_form_url: Kayıt formu url'si
         product_access_period_in_days: Gün cinsinden erişim süresi
@@ -3671,7 +3671,7 @@ tr:
         last_name: Soyadı
         access_control_list: İzinler
       product:
-        show_learning_item_content: Show course content
+        show_learning_item_content: Eğitim içeriğini göster
         position: Pozisyon
         registration_form_url: Kayıt formu url'si
         product_access_period_in_days: Gün cinsinden erişim süresi
@@ -3926,6 +3926,9 @@ tr:
         message: "Teklifi kabul ettiğiniz için teşekkür ederiz. Devam etmeye hazırsanız lütfen faturayı inceleyin ve ödeyin."
         button_text: "Faturayı Öde"
     organization:
+      organization_credit_created:
+        subject: "You were assigned some seats to use on our training platform"
+        content_html: "You have been assigned %{organization_credit_count} seats to use on our training platform. You can now assign them to your team members. Please visit your organization dashboard to check it out : <a href=\"%{organization_dashboard_url}\">Organization Dashboard</a>"
       notify_organization_manager_revocation_done:
         subject: Aboneliğinize bağlı kayıtları iptal ettik
         content_html: "%{subscription_name} aboneliğine bağlı kayıtları zamanında iptal etmediniz. Bu nedenle sizin için gerekli iptalleri gerçekleştirdik. İptal edilen kayıtlar şunlardır:"

@@ -107,10 +107,13 @@ ar:
               primary_cta_link: "رابط CTA الأساسي"
               secondary_cta_link: "رابط CTA الثانوي"
               image: "صورة"
+              image_contained: "الصورة مُحتواة"
               title: "العنوان"
               subtitle: "ترجمة الشاشة"
+              body: "النص الأساسي"
               title_color: "لون العنوان"
               subtitle_color: "لون ترجمة الشاشة"
+              body_color: "لون الخط"
           author_simple:
             name: "المؤلفون #1"
             settings:
@@ -161,6 +164,8 @@ ar:
           text_and_image:
             name: "النص والصورة"
             settings:
+              gradient_start: "بداية التدرج"
+              gradient_end: "نهاية التدرج"
               layout: "التخطيط"
               title: "العنوان"
               subtitle: "ترجمة الشاشة"
@@ -168,14 +173,23 @@ ar:
               image: "صورة"
               show_primary_cta: "إظهار CTA الأساسي"
               primary_cta_link: "رابط CTA الأساسي"
+              title_color: "لون العنوان"
+              subtitle_color: "لون ترجمة الشاشة"
+              text_color: "لون النص"
           title_and_paragraph:
             name: "العنوان والفقرة"
             settings:
+              gradient_start: "بداية التدرج"
+              gradient_end: "نهاية التدرج"
               title: "العنوان"
               text: "نص"
+              title_color: "لون العنوان"
+              text_color: "لون النص"
           full_width_image:
             name: "صورة بعرض كامل"
             settings:
+              gradient_start: "بداية التدرج"
+              gradient_end: "نهاية التدرج"
               image: "صورة"
           new_organization:
             name: "منظمة جديدة"
@@ -193,11 +207,16 @@ ar:
           contact_with_image:
             name: "جهة اتصال مع صورة"
             settings:
+              gradient_start: "بداية التدرج"
+              gradient_end: "نهاية التدرج"
               title: "العنوان"
               subtitle: "ترجمة الشاشة"
               layout: "التخطيط"
               image: "صورة"
               button_text: "نص الزر"
+              title_color: "لون العنوان"
+              subtitle_color: "لون ترجمة الشاشة"
+              text_color: "لون النص"
             form:
               first_name: "الاسم الأول"
               last_name: "الاسم الأخير"

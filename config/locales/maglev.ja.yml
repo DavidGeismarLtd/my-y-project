@@ -107,10 +107,13 @@ ja:
               primary_cta_link: "プライマリCTAリンク"
               secondary_cta_link: "セカンダリCTAリンク"
               image: "画像"
+              image_contained: "画像が含まれています"
               title: "タイトル"
               subtitle: "字幕"
+              body: "本文"
               title_color: "タイトルの色"
               subtitle_color: "字幕の色"
+              body_color: "本文の色"
           author_simple:
             name: "作成者 #1"
             settings:
@@ -161,6 +164,8 @@ ja:
           text_and_image:
             name: "テキストと画像"
             settings:
+              gradient_start: "グラデーションの開始"
+              gradient_end: "グラデーションの終了"
               layout: "レイアウト"
               title: "タイトル"
               subtitle: "字幕"
@@ -168,14 +173,23 @@ ja:
               image: "画像"
               show_primary_cta: "プライマリCTAを表示"
               primary_cta_link: "プライマリCTAリンク"
+              title_color: "タイトルの色"
+              subtitle_color: "字幕の色"
+              text_color: "テキストの色"
           title_and_paragraph:
             name: "タイトルと段落"
             settings:
+              gradient_start: "グラデーションの開始"
+              gradient_end: "グラデーションの終了"
               title: "タイトル"
               text: "テキスト"
+              title_color: "タイトルの色"
+              text_color: "テキストの色"
           full_width_image:
             name: "全幅画像"
             settings:
+              gradient_start: "グラデーションの開始"
+              gradient_end: "グラデーションの終了"
               image: "画像"
           new_organization:
             name: "新しい組織"
@@ -193,11 +207,16 @@ ja:
           contact_with_image:
             name: "画像付きの連絡先"
             settings:
+              gradient_start: "グラデーションの開始"
+              gradient_end: "グラデーションの終了"
               title: "タイトル"
               subtitle: "字幕"
               layout: "レイアウト"
               image: "画像"
               button_text: "ボタンのテキスト"
+              title_color: "タイトルの色"
+              subtitle_color: "字幕の色"
+              text_color: "テキストの色"
             form:
               first_name: "名"
               last_name: "姓"

@@ -107,10 +107,13 @@ bg:
               primary_cta_link: "Връзка за основния CTA"
               secondary_cta_link: "Връзка за вторичния CTA"
               image: "Изображение"
+              image_contained: "Изображението се съдържа"
               title: "Заглавие"
               subtitle: "Субтитри"
+              body: "Текст"
               title_color: "Цвят на заглавието"
               subtitle_color: "Цвят на субтитрите"
+              body_color: "Цвят на текста"
           author_simple:
             name: "Автори #1"
             settings:
@@ -161,6 +164,8 @@ bg:
           text_and_image:
             name: "Текст и изображение"
             settings:
+              gradient_start: "Начало на градиента"
+              gradient_end: "Край на градиента"
               layout: "Оформление"
               title: "Заглавие"
               subtitle: "Субтитри"
@@ -168,14 +173,23 @@ bg:
               image: "Изображение"
               show_primary_cta: "Показване на основния CTA"
               primary_cta_link: "Връзка за основния CTA"
+              title_color: "Цвят на заглавието"
+              subtitle_color: "Цвят на субтитрите"
+              text_color: "Цвят на текста"
           title_and_paragraph:
             name: "Заглавие и параграф"
             settings:
+              gradient_start: "Начало на градиента"
+              gradient_end: "Край на градиента"
               title: "Заглавие"
               text: "Текст"
+              title_color: "Цвят на заглавието"
+              text_color: "Цвят на текста"
           full_width_image:
             name: "Изображение с пълна ширина"
             settings:
+              gradient_start: "Начало на градиента"
+              gradient_end: "Край на градиента"
               image: "Изображение"
           new_organization:
             name: "Нова организация"
@@ -193,11 +207,16 @@ bg:
           contact_with_image:
             name: "Контакт с изображение"
             settings:
+              gradient_start: "Начало на градиента"
+              gradient_end: "Край на градиента"
               title: "Заглавие"
               subtitle: "Субтитри"
               layout: "Оформление"
               image: "Изображение"
               button_text: "Текст на бутона"
+              title_color: "Цвят на заглавието"
+              subtitle_color: "Цвят на субтитрите"
+              text_color: "Цвят на текста"
             form:
               first_name: "Собствено име"
               last_name: "Фамилия"

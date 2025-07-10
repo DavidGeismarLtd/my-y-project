@@ -1031,7 +1031,7 @@ ro:
       last_name: Nume
       access_control_list: Permisiuni
     product:
-      show_learning_item_content: Show course content
+      show_learning_item_content: Afișează conținutul cursului
       position: Poziție
       registration_form_url: URL formular de înregistrare
       product_access_period_in_days: Perioada de acces în zile
@@ -1835,7 +1835,7 @@ ro:
         last_name: Nume
         access_control_list: Permisiuni
       product:
-        show_learning_item_content: Show course content
+        show_learning_item_content: Afișează conținutul cursului
         position: Poziție
         registration_form_url: URL formular de înregistrare
         product_access_period_in_days: Perioada de acces în zile
@@ -2645,7 +2645,7 @@ ro:
         last_name: Nume
         access_control_list: Permisiuni
       product:
-        show_learning_item_content: Show course content
+        show_learning_item_content: Afișează conținutul cursului
         position: Poziție
         registration_form_url: URL formular de înregistrare
         product_access_period_in_days: Perioada de acces în zile
@@ -3729,7 +3729,7 @@ ro:
         last_name: Nume
         access_control_list: Permisiuni
       product:
-        show_learning_item_content: Show course content
+        show_learning_item_content: Afișează conținutul cursului
         position: Poziție
         registration_form_url: URL formular de înregistrare
         product_access_period_in_days: Perioada de acces în zile
@@ -3984,6 +3984,9 @@ ro:
         message: "Vă mulțumim că ați acceptat oferta. Vă rugăm să examinați factura și să o plătiți dacă sunteți gata să continuați."
         button_text: "Plătește factura"
     organization:
+      organization_credit_created:
+        subject: "Vi s-au alocat locuri pentru a le utiliza pe platforma noastră de instruire"
+        content_html: "V-au fost alocate %{organization_credit_count} locuri pentru a le utiliza pe platforma noastră de instruire. Acum le puteți aloca membrilor echipei dumneavoastră. Vă rugăm să vizitați <a href=\"%{organization_dashboard_url}\">Tabloul de bord al organizației</a> pentru a verifica."
       notify_organization_manager_revocation_done:
         subject: Am revocat înregistrările legate de abonamentul dumneavoastră
         content_html: "Nu ați revocat la timp înregistrările legate de abonamentul %{subscription_name}. Prin urmare, am procedat la revocările necesare pentru dumneavoastră. Iată înregistrările care au fost revocate:"

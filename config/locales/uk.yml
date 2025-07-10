@@ -1031,7 +1031,7 @@ uk:
       last_name: Прізвище
       access_control_list: Дозволи
     product:
-      show_learning_item_content: Show course content
+      show_learning_item_content: Показати вміст тренінгу
       position: Позиція
       registration_form_url: URL-адреса форми реєстрації
       product_access_period_in_days: Термін доступу в днях
@@ -1835,7 +1835,7 @@ uk:
         last_name: Прізвище
         access_control_list: Дозволи
       product:
-        show_learning_item_content: Show course content
+        show_learning_item_content: Показати вміст тренінгу
         position: Позиція
         registration_form_url: URL-адреса форми реєстрації
         product_access_period_in_days: Термін доступу в днях
@@ -2645,7 +2645,7 @@ uk:
         last_name: Прізвище
         access_control_list: Дозволи
       product:
-        show_learning_item_content: Show course content
+        show_learning_item_content: Показати вміст тренінгу
         position: Позиція
         registration_form_url: URL-адреса форми реєстрації
         product_access_period_in_days: Термін доступу в днях
@@ -3787,7 +3787,7 @@ uk:
         last_name: Прізвище
         access_control_list: Дозволи
       product:
-        show_learning_item_content: Show course content
+        show_learning_item_content: Показати вміст тренінгу
         position: Позиція
         registration_form_url: URL-адреса форми реєстрації
         product_access_period_in_days: Термін доступу в днях
@@ -4042,6 +4042,9 @@ uk:
         message: "Дякуємо, що прийняли пропозицію. Перегляньте рахунок і оплатіть його, якщо ви готові продовжити."
         button_text: "Оплатити рахунок"
     organization:
+      organization_credit_created:
+        subject: "You were assigned some seats to use on our training platform"
+        content_html: "You have been assigned %{organization_credit_count} seats to use on our training platform. You can now assign them to your team members. Please visit your organization dashboard to check it out : <a href=\"%{organization_dashboard_url}\">Organization Dashboard</a>"
       notify_organization_manager_revocation_done:
         subject: Ми анулювали реєстрації, пов'язані з вашою підпискою
         content_html: "Ви не анулювали вчасно реєстрації, пов'язані з підпискою %{subscription_name}. Тому ми зробили це за вас. Список анульованих реєстрацій:"

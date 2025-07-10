@@ -3926,6 +3926,9 @@ nl:
         message: "Bedankt voor het accepteren van de offerte. Controleer de factuur en betaal deze als u verder wilt gaan."
         button_text: "Factuur betalen"
     organization:
+      organization_credit_created:
+        subject: "U heeft enkele plaatsen toegewezen gekregen om te gebruiken op ons training platform"
+        content_html: "U heeft %{organization_credit_count} plaatsen toegewezen gekregen om te gebruiken op ons training platform. U kunt ze nu toewijzen aan uw teamleden. Bezoek uw organisatie-dashboard om dit te bekijken: <a href=\"%{organization_dashboard_url}\">Organisatie Dashboard</a>"
       notify_organization_manager_revocation_done:
         subject: We hebben aan uw abonnement gekoppelde registraties opgezegd
         content_html: "U heeft de registraties die zijn gekoppeld aan het abonnement %{subscription_name} niet tijdig opgezegd. We hebben daarom de noodzakelijke opzeggingen voor u verricht. Die zijn de registraties die zijn opgezegd:"

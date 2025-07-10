@@ -1031,7 +1031,7 @@ vi:
       last_name: Họ
       access_control_list: Quyền
     product:
-      show_learning_item_content: Show course content
+      show_learning_item_content: Hiển thị nội dung khoá học
       position: Vị trí
       registration_form_url: URL biểu mẫu đăng ký
       product_access_period_in_days: Thời gian truy cập tính bằng ngày
@@ -1835,7 +1835,7 @@ vi:
         last_name: Họ
         access_control_list: Quyền
       product:
-        show_learning_item_content: Show course content
+        show_learning_item_content: Hiển thị nội dung khoá học
         position: Vị trí
         registration_form_url: URL biểu mẫu đăng ký
         product_access_period_in_days: Thời gian truy cập tính bằng ngày
@@ -2645,7 +2645,7 @@ vi:
         last_name: Họ
         access_control_list: Quyền
       product:
-        show_learning_item_content: Show course content
+        show_learning_item_content: Hiển thị nội dung khoá học
         position: Vị trí
         registration_form_url: URL biểu mẫu đăng ký
         product_access_period_in_days: Khoảng thời gian truy cập tính theo ngày
@@ -3613,7 +3613,7 @@ vi:
         last_name: Họ
         access_control_list: Quyền
       product:
-        show_learning_item_content: Show course content
+        show_learning_item_content: Hiển thị nội dung khoá học
         position: Vị trí
         registration_form_url: URL biểu mẫu đăng ký
         product_access_period_in_days: Khoảng thời gian truy cập tính theo ngày
@@ -3868,6 +3868,9 @@ vi:
         message: "Cảm ơn bạn đã chấp nhận báo giá. Vui lòng xem xét lại hóa đơn và thanh toán nếu bạn sẵn sàng tiến hành."
         button_text: "Thanh toán Hóa đơn"
     organization:
+      organization_credit_created:
+        subject: "Bạn đã được phân bổ một số ghế để sử dụng trên nền tảng training của chúng tôi"
+        content_html: "Bạn đã được phân bổ %{organization_credit_count} ghế để sử dụng trên nền tảng training của chúng tôi. Bạn có thể phân chia chúng cho các thành viên trong nhóm của mình. Vui lòng truy cập <a href=\"%{organization_dashboard_url}\">Bảng điều khiển tổ chức</a> để kiểm tra."
       notify_organization_manager_revocation_done:
         subject: Chúng tôi đã hủy các đăng ký liên kết với đăng ký của bạn
         content_html: "Bạn đã không hủy các đăng ký liên kết với đăng ký %{subscription_name} kịp thời. Do đó, chúng tôi đã tiến hành các hủy bỏ cần thiết cho bạn. Đây là các đăng ký đã bị hủy bỏ:"

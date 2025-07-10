@@ -1031,7 +1031,7 @@ bg:
       last_name: Фамилия
       access_control_list: Разрешения
     product:
-      show_learning_item_content: Show course content
+      show_learning_item_content: Показване на съдържанието на обучението
       position: Позиция
       registration_form_url: URL адрес на формата за регистрация
       product_access_period_in_days: Период на достъп в дни
@@ -1835,7 +1835,7 @@ bg:
         last_name: Фамилия
         access_control_list: Разрешения
       product:
-        show_learning_item_content: Show course content
+        show_learning_item_content: Показване на съдържанието на обучението
         position: Позиция
         registration_form_url: URL адрес на формата за регистрация
         product_access_period_in_days: Период на достъп в дни
@@ -2645,7 +2645,7 @@ bg:
         last_name: Фамилия
         access_control_list: Разрешения
       product:
-        show_learning_item_content: Show course content
+        show_learning_item_content: Показване на съдържанието на обучението
         position: Позиция
         registration_form_url: URL адрес на формата за регистрация
         product_access_period_in_days: Период на достъп в дни
@@ -3671,7 +3671,7 @@ bg:
         last_name: Фамилия
         access_control_list: Разрешения
       product:
-        show_learning_item_content: Show course content
+        show_learning_item_content: Показване на съдържанието на обучението
         position: Позиция
         registration_form_url: URL адрес на формата за регистрация
         product_access_period_in_days: Период на достъп в дни
@@ -3926,6 +3926,9 @@ bg:
         message: "Благодарим ви, че приехте офертата. Моля, прегледайте фактурата и я платете, ако сте готови да продължите."
         button_text: "Платете фактурата"
     organization:
+      organization_credit_created:
+        subject: "Бяха ви назначени места за използване в нашата training платформа"
+        content_html: "Бяха ви назначени %{organization_credit_count} места за използване в нашата training платформа. Вече можете да ги възложите на членовете на вашия екип. Моля, посетете вашето организационно табло, за да го видите: <a href=\"%{organization_dashboard_url}\">Организационно табло</a>"
       notify_organization_manager_revocation_done:
         subject: Анулирахме регистрации, свързани с вашия абонамент
         content_html: "Не сте анулирали навреме регистрациите, свързани с абонамента %{subscription_name}. Затова  ние  пристъпихме към необходимите анулирания вместо вас. Ето регистрациите, които бяха анулирани:"

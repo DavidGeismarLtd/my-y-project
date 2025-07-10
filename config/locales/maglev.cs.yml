@@ -107,10 +107,13 @@ cs:
               primary_cta_link: "Primární odkaz CTA"
               secondary_cta_link: "Sekundární odkaz CTA"
               image: "Obrázek"
+              image_contained: "Obrázek obsažen"
               title: "Název"
               subtitle: "Podnadpis"
+              body: "Text"
               title_color: "Barva nadpisu"
               subtitle_color: "Barva podnadpisu"
+              body_color: "Barva textu"
           author_simple:
             name: "Autoři #1"
             settings:
@@ -161,6 +164,8 @@ cs:
           text_and_image:
             name: "Text a obrázek"
             settings:
+              gradient_start: "Začátek přechodu"
+              gradient_end: "Konec přechodu"
               layout: "Rozložení"
               title: "Název"
               subtitle: "Podnadpis"
@@ -168,14 +173,23 @@ cs:
               image: "Obrázek"
               show_primary_cta: "Zobrazit primární CTA"
               primary_cta_link: "Primární odkaz CTA"
+              title_color: "Barva nadpisu"
+              subtitle_color: "Barva titulků"
+              text_color: "Barva textu"
           title_and_paragraph:
             name: "Nadpis a odstavec"
             settings:
+              gradient_start: "Začátek přechodu"
+              gradient_end: "Konec přechodu"
               title: "Název"
               text: "Text"
+              title_color: "Barva nadpisu"
+              text_color: "Barva textu"
           full_width_image:
             name: "Obrázek přes celou šířku"
             settings:
+              gradient_start: "Začátek přechodu"
+              gradient_end: "Konec přechodu"
               image: "Obrázek"
           new_organization:
             name: "Nová organizace"
@@ -193,11 +207,16 @@ cs:
           contact_with_image:
             name: "Kontakt s obrázkem"
             settings:
+              gradient_start: "Začátek přechodu"
+              gradient_end: "Konec přechodu"
               title: "Název"
               subtitle: "Podnadpis"
               layout: "Rozložení"
               image: "Obrázek"
               button_text: "Text tlačítka"
+              title_color: "Barva nadpisu"
+              subtitle_color: "Barva titulků"
+              text_color: "Barva textu"
             form:
               first_name: "Jméno"
               last_name: "Příjmení"

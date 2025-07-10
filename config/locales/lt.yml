@@ -1031,7 +1031,7 @@ lt:
       last_name: Pavardė
       access_control_list: Leidimai
     product:
-      show_learning_item_content: Show course content
+      show_learning_item_content: Rodyti kurso turinį
       position: Pozicija
       registration_form_url: Registracijos formos URL
       product_access_period_in_days: Prieigos laikotarpis dienomis
@@ -1835,7 +1835,7 @@ lt:
         last_name: Pavardė
         access_control_list: Leidimai
       product:
-        show_learning_item_content: Show course content
+        show_learning_item_content: Rodyti kurso turinį
         position: Pozicija
         registration_form_url: Registracijos formos URL
         product_access_period_in_days: Prieigos laikotarpis dienomis
@@ -2645,7 +2645,7 @@ lt:
         last_name: Pavardė
         access_control_list: Leidimai
       product:
-        show_learning_item_content: Show course content
+        show_learning_item_content: Rodyti kurso turinį
         position: Pozicija
         registration_form_url: Registracijos formos URL
         product_access_period_in_days: Prieigos laikotarpis dienomis
@@ -3787,7 +3787,7 @@ lt:
         last_name: Pavardė
         access_control_list: Leidimai
       product:
-        show_learning_item_content: Show course content
+        show_learning_item_content: Rodyti kurso turinį
         position: Pozicija
         registration_form_url: Registracijos formos URL
         product_access_period_in_days: Prieigos laikotarpis dienomis
@@ -4042,6 +4042,9 @@ lt:
         message: "Dėkojame, kad patvirtinote kainos pasiūlymą. Peržiūrėkite sąskaitą faktūrą ir apmokėkite ją, jei esate pasiruošę tęsti."
         button_text: "Apmokėti sąskaitą faktūrą"
     organization:
+      organization_credit_created:
+        subject: "Jums buvo priskirtos kelios vietos, kurias galite naudoti mūsų mokymo platformoje"
+        content_html: "Jums buvo priskirta %{organization_credit_count} vietų, kurias galite naudoti mūsų mokymo platformoje. Dabar galite jas priskirti savo komandos nariams. Apsilankykite savo organizacijos prietaisų skyde, kad peržiūrėtumėte: <a href=\"%{organization_dashboard_url}\">Organizacijos prietaisų skydelis</a>"
       notify_organization_manager_revocation_done:
         subject: Atšaukėme registracijas, susietas su jūsų prenumerata
         content_html: "Laiku neatšaukėte registracijų, susietų su prenumerata %{subscription_name}. Todėl mes atlikome reikiamus atšaukimus už jus. Čia yra atšauktos registracijos:"

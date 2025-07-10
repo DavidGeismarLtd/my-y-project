@@ -1031,7 +1031,7 @@ el:
       last_name: Επώνυμο
       access_control_list: Άδειες
     product:
-      show_learning_item_content: Show course content
+      show_learning_item_content: Εμφάνιση περιεχομένου κατάρτισης
       position: Θέση
       registration_form_url: Διεύθυνση URL φόρμας εγγραφής
       product_access_period_in_days: Περίοδος πρόσβασης σε ημέρες
@@ -1835,7 +1835,7 @@ el:
         last_name: Επώνυμο
         access_control_list: Άδειες
       product:
-        show_learning_item_content: Show course content
+        show_learning_item_content: Εμφάνιση περιεχομένου κατάρτισης
         position: Θέση
         registration_form_url: Διεύθυνση URL φόρμας εγγραφής
         product_access_period_in_days: Περίοδος πρόσβασης σε ημέρες
@@ -2645,7 +2645,7 @@ el:
         last_name: Επώνυμο
         access_control_list: Άδειες
       product:
-        show_learning_item_content: Show course content
+        show_learning_item_content: Εμφάνιση περιεχομένου κατάρτισης
         position: Θέση
         registration_form_url: Διεύθυνση URL φόρμας εγγραφής
         product_access_period_in_days: Περίοδος πρόσβασης σε ημέρες
@@ -3671,7 +3671,7 @@ el:
         last_name: Επώνυμο
         access_control_list: Άδειες
       product:
-        show_learning_item_content: Show course content
+        show_learning_item_content: Εμφάνιση περιεχομένου κατάρτισης
         position: Θέση
         registration_form_url: Διεύθυνση URL φόρμας εγγραφής
         product_access_period_in_days: Περίοδος πρόσβασης σε ημέρες
@@ -3926,6 +3926,9 @@ el:
         message: "Σας ευχαριστούμε που αποδεχθήκατε την προσφορά. Παρακαλώ εξετάστε το τιμολόγιο και πληρώστε το αν είστε έτοιμοι να προχωρήσετε."
         button_text: "Πληρωμή τιμολογίου"
     organization:
+      organization_credit_created:
+        subject: "Σας έχουν αποδοθεί ορισμένες θέσεις για χρήση στην πλατφόρμα εκπαίδευσής μας"
+        content_html: "Σας έχουν αποδοθεί %{organization_credit_count} θέσεις για χρήση στην πλατφόρμα εκπαίδευσής μας. Τώρα μπορείτε να τις αναθέσετε στα μέλη της ομάδας σας. Παρακαλούμε επισκεφθείτε τον πίνακα επισκόπησης της οργάνωσής σας για να δείτε περισσότερα: <a href=\\\"%{organization_dashboard_url}\\\">Πίνακας Επισκόπησης Οργάνωσης</a>"
       notify_organization_manager_revocation_done:
         subject: Έχουμε ανακαλέσει εγγραφές που συνδέονται με τη συνδρομή σας
         content_html: "Δεν έχετε ανακαλέσει τις εγγραφές που συνδέονται με τη συνδρομή %{subscription_name} εγκαίρως. Έχουμε συνεπώς προχωρήσει στις απαραίτητες ανακλήσεις για σας. Ακολουθούν οι εγγραφές που έχουν ανακληθεί:"
