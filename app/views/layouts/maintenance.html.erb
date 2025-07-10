@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="fr" class='h-full'>
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+    <% if current_tenant.app_style.font_href.present? %>
+      <link href="<%= current_tenant.app_style.font_href %>" rel="stylesheet">
+    <% else %>
+      <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@200;300;400;500;700;800;900&display=swap" rel="stylesheet">
+    <% end %>
+    <% if current_tenant.app_style.app_favicon&.attached? %>
+      <link rel="shortcut icon" href="<%= cloudinary_url(current_tenant.app_style.app_favicon.key, secure: true) %>" />
+    <% else %>
+      <%= favicon_link_tag 'favicon.svg' %>
+    <% end %>
+    <%= stylesheet_pack_tag 'application' %>
+
+    <%= javascript_pack_tag 'application'%>
+    <%= yield :head %>
+    <script src="https://kit.fontawesome.com/d42c90e7ee.js" crossorigin="anonymous"></script>
+  </head>
+
+  <body class='h-full'>
+    <%= render 'layouts/style_config' %>
+    <div class='flex flex-col h-full'>
+      <%= yield %>
+    </div>
+  </body>
+</html>

@@ -703,7 +703,7 @@ de:
       show_filters_on_homepage: Filter auf der Startseite anzeigen
       support_email: Support-E-Mail
       support_phone_number: Support-Telefonnummer
-      email_recipients: Empfänger-E-Mails für Benachrichtigungen
+      email_recipient: Empfänger-E-Mail für Benachrichtigungen
       active_fundings_filter: Sichtbare Förderungsfilter
       active_checkout_types_filter: Sichtbare Geschäftsmodellfilter
       active_languages_filter: Sichtbare Sprachenfilter
@@ -1507,7 +1507,7 @@ de:
         show_filters_on_homepage: Filter auf der Startseite anzeigen
         support_email: Support-E-Mail
         support_phone_number: Support-Telefonnummer
-        email_recipients: Empfänger-E-Mails für Benachrichtigungen
+        email_recipient: Empfänger-E-Mail für Benachrichtigungen
         active_fundings_filter: Sichtbare Förderungsfilter
         active_checkout_types_filter: Sichtbare Geschäftsmodellfilter
         active_languages_filter: Sichtbare Sprachenfilter
@@ -2317,7 +2317,7 @@ de:
         show_filters_on_homepage: Filter auf der Startseite anzeigen
         support_email: Support-E-Mail
         support_phone_number: Support-Telefonnummer
-        email_recipients: Empfänger-E-Mails für Benachrichtigungen
+        email_recipient: E-Mail-Empfänger für Benachrichtigungen
         active_fundings_filter: Sichtbare Förderungsfilter
         active_checkout_types_filter: Sichtbare Geschäftsmodellfilter
         active_languages_filter: Sichtbare Sprachenfilter
@@ -3343,7 +3343,7 @@ de:
         show_filters_on_homepage: Filter auf der Startseite anzeigen
         support_email: Support-E-Mail
         support_phone_number: Support-Telefonnummer
-        email_recipients: Empfänger-E-Mails für Benachrichtigungen
+        email_recipient: E-Mail-Empfänger für Benachrichtigungen
         active_fundings_filter: Sichtbare Förderungsfilter
         active_checkout_types_filter: Sichtbare Geschäftsmodellfilter
         active_languages_filter: Sichtbare Sprachenfilter

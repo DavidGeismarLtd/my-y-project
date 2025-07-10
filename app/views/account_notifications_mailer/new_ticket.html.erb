@@ -1,0 +1,30 @@
+<div>
+  <p> <%= I18n.t("mailers.account_notifications_mailer.new_ticket") %><%= @account.human_name %></p>
+  <% if @ticket.product %>
+    <p>
+      Product : <%= @ticket.product.yunoo_title %>
+    </p>
+  <% end %>
+  <p>
+    From : <%= @ticket.full_name %>
+  </p>
+  <p>Request type : <%= @ticket.kind %></p>
+  <p>Email : <%= @ticket.email %></p>
+  <p>Phone number : <%= @ticket.phone_number %></p>
+  <p>Company : <%= @ticket.company_name %></p>
+  <p>Number of learners : <%= @ticket.learners_count %></p>
+  <p>Received : <%= @ticket.sent_at %></p>
+  <p>
+    Message : <%= @ticket.message %>
+  </p>
+  <p> <%= link_to(
+          "See this ticket on yunoo",
+          admin_ticket_url(
+            @ticket,
+            protocol: 'https',
+            host: @account.domain,
+            subdomain: @account.subdomain
+          )
+        )%></p>
+</div>
+<%= render 'shared/mailers/yunoo_signature' %>

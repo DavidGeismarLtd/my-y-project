@@ -1,0 +1,88 @@
+<div>
+  <dl class="grid grid-cols-1 divide-y divide-gray-200 overflow-hidden rounded-lg bg-white shadow md:divide-y-0 md:divide-x <%= @registration_stats['certifications'].present? ? 'md:grid-cols-3' : 'md:grid-cols-2' %>">
+    <div class="px-4 py-5 sm:p-6">
+      <dt class="text-base font-normal text-gray-900"><%= I18n.t("views.registration_details.progress") %></dt>
+      <dd class="mt-1 flex items-baseline justify-between md:block lg:flex">
+        <div class="flex items-baseline text-2xl font-semibold">
+          <%= @registration_stats[:progress] %>
+        </div>
+        <div class="inline-flex items-baseline px-2.5 py-0.5 rounded-full text-sm font-medium bg-green-100 text-green-800 md:mt-2 lg:mt-0">
+          <!-- Heroicon name: mini/arrow-up -->
+          <i class="fas fa-chart-line -ml-1 mr-0.5 h-5 w-5 flex-shrink-0 self-center text-green-500"></i>
+        </div>
+      </dd>
+    </div>
+
+    <div class="px-4 py-5 sm:p-6">
+      <dt class="text-base font-normal text-gray-900"><%= I18n.t("views.registration_details.global_time") %></dt>
+      <dd class="mt-1 flex items-baseline justify-between md:block lg:flex">
+        <div class="flex items-baseline text-2xl font-semibold">
+          <%= @registration_stats[:total_time] %>
+        </div>
+
+        <div class="inline-flex items-baseline px-2.5 py-0.5 rounded-full text-sm font-medium bg-green-100 text-green-800 md:mt-2 lg:mt-0">
+          <i class="fas fa-user-clock -ml-1 mr-0.5 h-5 w-5 flex-shrink-0 self-center text-green-500"></i>
+        </div>
+      </dd>
+    </div>
+    <% if @registration_stats[:status] %>%>
+      <div class="px-4 py-5 sm:p-6">
+        <dt class="text-base font-normal text-gray-900"><%= I18n.t("views.registration_details.status") %></dt>
+        <dd class="mt-1 flex items-baseline justify-between md:block lg:flex">
+          <div class="flex items-baseline text-2xl font-semibold">
+            <%= @registration_stats[:status] %>
+          </div>
+
+          <div class="inline-flex items-baseline px-2.5 py-0.5 rounded-full text-sm font-medium bg-green-100 text-green-800 md:mt-2 lg:mt-0">
+            <i class="fas fa-user-clock -ml-1 mr-0.5 h-5 w-5 flex-shrink-0 self-center text-green-500"></i>
+          </div>
+        </dd>
+      </div>
+    <% end %>
+    <% if @registration_stats[:result] %>%>
+      <div class="px-4 py-5 sm:p-6">
+        <dt class="text-base font-normal text-gray-900"><%= I18n.t("views.registration_details.result") %></dt>
+        <dd class="mt-1 flex items-baseline justify-between md:block lg:flex">
+          <div class="flex items-baseline text-2xl font-semibold">
+            <%= @registration_stats[:result] %>
+          </div>
+
+          <div class="inline-flex items-baseline px-2.5 py-0.5 rounded-full text-sm font-medium bg-green-100 text-green-800 md:mt-2 lg:mt-0">
+            <i class="fas fa-user-clock -ml-1 mr-0.5 h-5 w-5 flex-shrink-0 self-center text-green-500"></i>
+          </div>
+        </dd>
+      </div>
+    <% end %>
+    <% if @registration_stats[:completed_at] %>%>
+      <div class="px-4 py-5 sm:p-6">
+        <dt class="text-base font-normal text-gray-900"><%= I18n.t("views.registration_details.status") %></dt>
+        <dd class="mt-1 flex items-baseline justify-between md:block lg:flex">
+          <div class="flex items-baseline text-2xl font-semibold">
+            <%= @registration_stats[:completed_at] %>
+          </div>
+
+          <div class="inline-flex items-baseline px-2.5 py-0.5 rounded-full text-sm font-medium bg-green-100 text-green-800 md:mt-2 lg:mt-0">
+            <i class="fas fa-user-clock -ml-1 mr-0.5 h-5 w-5 flex-shrink-0 self-center text-green-500"></i>
+          </div>
+        </dd>
+      </div>
+    <% end %>
+    <% if @registration_stats[:certifications].present? %>
+      <div class="px-4 py-5 sm:p-6">
+        <dt class="text-base font-normal text-gray-900"><%= I18n.t("views.registration_details.certifications") %> </dt>
+        <dd class="mt-1 flex items-baseline justify-between md:block lg:flex">
+          <div class="flex items-baseline font-semibold text-base">
+            <ul>
+              <% @registration_stats[:certifications].each do |certification| %>
+                <li><%= certification["name"] %> : <%= certification["status"] %></li>
+              <% end %>
+            </ul>
+          </div>
+          <div class="inline-flex items-baseline px-2.5 py-0.5 rounded-full text-sm font-medium bg-green-100 text-green-800 md:mt-2 lg:mt-0">
+            <i class="fas fa-certificate -ml-1 mr-0.5 h-5 w-5 flex-shrink-0 self-center text-green-500"></i>
+          </div>
+        </dd>
+      </div>
+    <% end %>
+  </dl>
+</div>

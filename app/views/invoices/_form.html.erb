@@ -1,0 +1,290 @@
+<%= form_with(
+    model: invoice, 
+    url: main_app.invoices_path, 
+    method: :post, 
+    local: true,
+    data: {
+      turbo: false
+    }) do |form| %>
+
+  <% if invoice.errors.any? %>
+    <div id="error_explanation" class="py-2 bg-red-100 border border-red-400 text-red-700 px-4 my-3 rounded relative" role="alert">
+      <strong class="font-bold"><%= pluralize(invoice.errors.count, "error") %></strong> prohibited this invoice from being saved:
+      <ul>
+        <% invoice.errors.full_messages.each do |message| %>
+        <li class="flash flash-error">
+          <i class="<%= flash_icon(:error) %>"></i>
+          <div class="flash-message">
+            <%= message %>
+          </div>
+        </li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+  <%= form.hidden_field :product_id, value: @product.id %>
+  <div class="space-y-12 container" data-controller="billing-informations">
+    <div class="grid grid-cols-1 gap-x-8 gap-y-10 border-b border-gray-900/10 pb-12 md:grid-cols-3">
+      <div>
+        <h2 class="text-base font-semibold leading-7"><%= t 'views.invoices.new.company_or_individual.title' %></h2>
+        <p class="mt-1 text-sm leading-6 text-gray-600"></p>
+      </div>
+
+      <div class="grid max-w-2xl grid-cols-1 gap-x-6 gap-y-8 sm:grid-cols-6 md:col-span-2">
+        <div class="col-span-3 flex">
+          <div class="flex items-center mr-2">
+            <%= form.radio_button :billable_kind, 'individual', class: "block text-sm font-medium leading-6 text-gray-900", checked: invoice_individual_checked?(@invoice, billing_detail), data: {billing_informations_target: "billableKindIndividualCheckbox", action: "click->billing-informations#toggle" } %>
+            <%= form.label :billable_kind, I18n.t('activemodel.attributes.invoice.billable_kind.individual'), value: 'individual', class: "ml-2 text-sm font-medium leading-6 text-gray-900" %>
+          </div>
+          <div class="flex items-center">
+            <%= form.radio_button :billable_kind, 'company', class: "block text-sm font-medium leading-6 text-gray-900", checked: invoice_company_checked?(@invoice, billing_detail), data: {billing_informations_target: "billableKindCompanyCheckbox", action: "click->billing-informations#toggle" } %>
+            <%= form.label :billable_kind, I18n.t('activemodel.attributes.invoice.billable_kind.company'), value: 'company', class: "ml-2 text-sm font-medium leading-6 text-gray-900" %>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 gap-x-8 gap-y-10 border-b border-gray-900/10 pb-12 md:grid-cols-3" data-billing-informations-target="individualInfo" >
+      <div>
+        <h2 class="text-base font-semibold leading-7"><%= t 'views.invoices.new.personal_informations.title' %></h2>
+        <p class="mt-1 text-sm leading-6 text-gray-600"><%= t 'views.invoices.new.personal_informations.description' %></p>
+      </div>
+
+      <div class="grid max-w-2xl grid-cols-1 gap-x-6 gap-y-8 sm:grid-cols-6 md:col-span-2">
+        <div class="col-span-3">
+          <div class="field-unit">
+            <div class="field-unit__label">
+              <%= form.label :to_first_name %>
+            </div>
+            <div class="mt-1 field-unit__field">
+              <%= form.text_field :to_first_name, value: @invoice.to_first_name || billing_detail.first_name || current_user.first_name, class: "mt-2 block w-full py-1.5 sm:text-sm sm:leading-6" %>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-span-3">
+          <div class="field-unit">
+            <div class="field-unit__label">
+              <%= form.label :to_last_name %>
+            </div>
+            <div class="mt-1 field-unit__field">
+              <%= form.text_field :to_last_name, value: @invoice.to_last_name || billing_detail.last_name || current_user.last_name, class: "mt-2 block w-full py-1.5 sm:text-sm sm:leading-6" %>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-span-3">
+          <div class="field-unit">
+            <div class="field-unit__label">
+              <%= form.label :to_email %>
+            </div>
+            <div class="mt-1 field-unit__field">
+              <%= form.email_field :to_email, value: @invoice.to_email || billing_detail.email || current_user.email, class: "mt-2 block w-full py-1.5 sm:text-sm sm:leading-6" %>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-span-3">
+          <div class="field-unit">
+            <div class="field-unit__label">
+              <%= form.label :to_phone %>
+            </div>
+            <div class="mt-1 field-unit__field">
+              <%= form.telephone_field :to_phone, value: @invoice.to_phone || billing_detail.phone, class: "mt-2 block w-full py-1.5 sm:text-sm sm:leading-6" %>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 gap-x-8 gap-y-10 border-b border-gray-900/10 pb-12 md:grid-cols-3" data-billing-informations-target="companyInfo" >
+      <div>
+        <h2 class="text-base font-semibold leading-7"><%= t 'views.invoices.new.company_informations.title' %></h2>
+        <p class="mt-1 text-sm leading-6 text-gray-600"><%= t 'views.invoices.new.company_informations.description' %></p>
+      </div>
+
+      <div class="grid max-w-2xl grid-cols-1 gap-x-6 gap-y-8 sm:grid-cols-6 md:col-span-2">
+        <div class="col-span-3">
+          <div class="field-unit">
+            <div class="field-unit__label">
+              <%= form.label :to_contact_first_name %>
+            </div>
+            <div class="mt-1 field-unit__field">
+              <%= form.text_field :to_contact_first_name, value: @invoice.to_contact_first_name || billing_detail.contact_first_name || current_user.first_name, class: "mt-2 block w-full py-1.5 text-gray-900 sm:text-sm sm:leading-6" %>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-span-3">
+          <div class="field-unit">
+            <div class="field-unit__label">
+              <%= form.label :to_contact_last_name %>
+            </div>
+            <div class="mt-1 field-unit__field">
+              <%= form.text_field :to_contact_last_name, value: @invoice.to_contact_last_name ||  billing_detail.contact_first_name, class: "mt-2 block w-full py-1.5 text-gray-900 sm:text-sm sm:leading-6" %>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-span-3">
+          <div class="field-unit">
+            <div class="field-unit__label">
+              <%= form.label :to_contact_email %>
+            </div>
+            <div class="mt-1 field-unit__field">
+              <%= form.email_field :to_contact_email, value: @invoice.to_contact_email || billing_detail.contact_email, class: "mt-2 block w-full py-1.5 text-gray-900 sm:text-sm sm:leading-6" %>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-span-3">
+          <div class="field-unit">
+            <div class="field-unit__label">
+              <%= form.label :to_contact_phone %>
+            </div>
+            <div class="mt-1 field-unit__field">
+              <%= form.telephone_field :to_contact_phone,  value: @invoice.to_contact_phone || billing_detail.contact_phone, class: "mt-2 block w-full py-1.5 text-gray-900 sm:text-sm sm:leading-6" %>
+            </div>
+          </div>
+        </div>
+        <div class="col-span-3">
+          <div class="field-unit">
+            <div class="field-unit__label">
+              <%= form.label :to_company_name %>
+            </div>
+            <div class="mt-1 field-unit__field">
+              <%= form.text_field :to_company_name, value: @invoice.to_company_name  ||  billing_detail.company_name, class: "mt-2 block w-full py-1.5 text-gray-900 sm:text-sm sm:leading-6" %>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-span-3">
+          <div class="field-unit">
+            <div class="field-unit__label">
+              <%= form.label :to_tax_number %>
+            </div>
+            <div class="mt-1 field-unit__field">
+              <%= form.text_field :to_tax_number, class: "mt-2 block w-full py-1.5 sm:text-sm sm:leading-6" %>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="space-y-12 container">
+    <div class="grid grid-cols-1 gap-x-8 gap-y-10 border-b border-gray-900/10 pb-12 md:grid-cols-3 mt-12">
+      <div>
+        <h2 class="text-base font-semibold leading-7"><%= t 'views.invoices.new.address.title' %></h2>
+        <p class="mt-1 text-sm leading-6 text-gray-600"><%= t 'views.invoices.new.address.description' %></p>
+      </div>
+
+      <%# add google map autocomplete here %>
+      <div class="grid max-w-2xl grid-cols-1 gap-x-6 gap-y-8 sm:grid-cols-6 md:col-span-2" data-controller="autocomplete">
+        <div class="col-span-6">
+          <div class="field-unit">
+            <div class="field-unit__label">
+              <%= form.label :to_line_1 %>
+            </div>
+            <div class="mt-1 field-unit__field">
+              <%= form.text_field :to_line_1, value: invoice.to_line_1 || billing_detail.line_1, data: { autocomplete_target: "address" }, class: "mt-2 block w-full py-1.5 text-gray-900 sm:text-sm sm:leading-6" %>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-span-6">
+          <div class="field-unit">
+            <div class="field-unit__label">
+              <%= form.label :to_line_2 %>
+            </div>
+            <div class="mt-1 field-unit__field">
+              <%= form.text_field :to_line_2, value: invoice.to_line_2 || billing_detail.line_2, class: "mt-2 block w-full py-1.5 text-gray-900 sm:text-sm sm:leading-6" %>
+            </div>
+          </div>
+        </div>
+        <div class="col-span-6 md:col-span-3">
+          <div class="field-unit">
+            <div class="field-unit__label">
+              <%= form.label :to_city %>
+            </div>
+            <div class="mt-1 field-unit__field">
+              <%= form.text_field :to_city, value: invoice.to_city || billing_detail.city, data: { autocomplete_target: "city" }, class: "mt-2 block w-full py-1.5 text-gray-900 sm:text-sm sm:leading-6" %>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-span-6 md:col-span-3">
+          <div class="field-unit">
+            <div class="field-unit__label">
+              <%= form.label :to_country %>
+            </div>
+            <div class="mt-1 field-unit__field">
+              <%= form.country_select :to_country,
+                              { selected: billing_detail.country, value: invoice.to_country || billing_detail.country },
+                        { class: "mt-2 block w-full py-1.5 text-gray-900 sm:text-sm sm:leading-6",
+                          data: { autocomplete_target: "country" } } %>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-span-6 md:col-span-3">
+          <div class="field-unit">
+            <div class="field-unit__label">
+              <%= form.label :to_postal_code %>
+            </div>
+            <div class="mt-1 field-unit__field">
+              <%= form.text_field :to_postal_code, value: invoice.to_postal_code || billing_detail.postal_code, data: { autocomplete_target: "postalCode" }, class: "mt-2 block w-full py-1.5 text-gray-900 sm:text-sm sm:leading-6" %>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="grid grid-cols-1 gap-x-8 gap-y-10 border-b border-gray-900/10 pb-12 md:grid-cols-3">
+      <div>
+        <h2 class="text-base font-semibold leading-7"><%= t 'views.invoices.new.purchase_order.title' %></h2>
+        <p class="mt-1 text-sm leading-6 text-gray-600"><%= t 'views.invoices.new.purchase_order.description' %></p>
+      </div>
+      <div class="grid max-w-2xl grid-cols-1 gap-x-6 gap-y-8 sm:grid-cols-6 md:col-span-2">
+        <div class="col-span-6">
+          <div class="field-unit">
+            <div class="field-unit__label">
+              <%= form.label :purchase_order_number %>
+            </div>
+            <div class="mt-1 field-unit__field">
+              <%= form.text_field :purchase_order_number, value: invoice.purchase_order_number, class: "mt-2 block w-full py-1.5 text-gray-900 sm:text-sm sm:leading-6" %>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <%= content_tag(
+        :div,
+        class: "space-y-12 container"
+      ) do %>
+      <% if current_user.is_customer_or_owns_organization_with_buy_mode? %>
+        <div class="grid grid-cols-1 gap-x-8 gap-y-10 border-b border-gray-900/10 pb-12 md:grid-cols-3">
+          <div>
+            <h2 class="text-base font-semibold leading-7"><%= t 'views.invoices.new.choose_items.title' %></h2>
+            <p class="mt-1 text-sm leading-6 text-gray-600"><%= t 'views.invoices.new.choose_items.description' %></p>
+          </div>
+          <div class="grid grid-cols-1 gap-x-6 gap-y-8 sm:grid-cols-6 md:col-span-2">
+            <div class="col-span-6">
+              <%= form.fields_for :line_items, LineItem.new(quantity: 1) do |line_item_form| %>
+                <%= render partial: 'invoices/invoice_item_fields', locals: { form: line_item_form, product: @product } %>
+              <% end %>
+            </div>
+          </div>
+        </div>
+      <% end %>
+      <div class="grid grid-cols-1 gap-x-8 gap-y-10 border-b border-gray-900/10 pb-12 md:grid-cols-3">
+        <div>
+          <h2 class="text-base font-semibold leading-7"><%= t 'views.invoices.new.finalize_invoice.title' %></h2>
+          <p class="mt-1 text-sm leading-6 text-gray-600"><%= t 'views.invoices.new.finalize_invoice.description' %></p>
+        </div>
+        <div class="flex items-center justify-end gap-x-6">
+          <%= form.submit t('views.invoices.new.actions.create_invoice'), class: "btn btn-primary" %>
+        </div>
+      </div>
+    <% end %>
+  </div>
+<% end %>

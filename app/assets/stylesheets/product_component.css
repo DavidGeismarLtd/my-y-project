@@ -1,0 +1,15 @@
+/* used for lazy loading images */
+.fade-in-img {
+  opacity: 0
+}
+.fade-in-img:not([src]) {
+  visibility: hidden;
+}
+.fade-in-img:not(.initial) {
+  transition: opacity 1s;
+}
+.fade-in-img.initial,
+.fade-in-img.loaded,
+.fade-in-img.error {
+  opacity: 1;
+}

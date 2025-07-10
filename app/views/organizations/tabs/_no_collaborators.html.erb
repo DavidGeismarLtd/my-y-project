@@ -1,0 +1,13 @@
+<div class="w-full my-4" data-controller="modal">
+  <div class="block text-center p-6">
+    <h2 class="mt-2 text-dark-900 font-bold text-2xl">
+      <%= I18n.t('views.organizations.show.tab.collaborators.no_collaborator.title') %>
+    </h2>
+    <p class="mt-1 text-sm text-gray-500 pb-6">
+        <%= I18n.t('views.organizations.show.tab.collaborators.no_collaborator.subtitle') %>
+    </p>
+    <div class="flex justify-center">
+      <%= render 'organizations/add_collaborators' %>
+    </div>
+  </div>
+</div>

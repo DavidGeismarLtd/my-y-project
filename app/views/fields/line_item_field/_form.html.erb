@@ -1,0 +1,49 @@
+<div class="field-unit__label">
+  <%= f.label field.attribute %>
+
+</div>
+
+<div class="field-unit__field" data-controller="nested-form" data-nested-form-wrapper-selector-value='.nested-form-wrapper'>
+
+  <table id="custom-fields">
+
+    <thead>
+
+      <tr>
+
+        <th><%= I18n.t("activemodel.attributes.line_item_field.product") %></th>
+
+        <th><%= I18n.t("activemodel.attributes.line_item_field.quantity") %></th>
+
+        <th></th>
+
+      </tr>
+
+    </thead>
+
+      <%= f.fields_for field.name do |line_item_fields| %>
+        <%= render "fields/line_item_field/line_item_form", f: line_item_fields, field: field%>
+      <% end %>
+
+    <tr data-nested-form-target="target">
+
+      <!-- Inserted elements will be injected before that target. -->
+
+    </tr>
+
+    <template data-nested-form-target="template">
+
+      <%= f.fields_for field.name, LineItem.new, child_index: 'NEW_RECORD' do |line_item_fields| %>
+        <%= render "fields/line_item_field/line_item_form", f: line_item_fields, field: field %>
+      <% end %>
+
+    </template>
+
+
+
+
+  </table>
+
+  <%= link_to 'Add a Line item', '#', data: { action: "nested-form#add"} %>
+
+</div>

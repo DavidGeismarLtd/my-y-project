@@ -1,0 +1,49 @@
+<%= form_with local: true, model: organization_form, url: main_app.organizations_path do |f| %>
+  <div class="field-unit mb-4">
+    <div class="field-unit__label">
+      <%= f.label :name %>
+    </div>
+    <div class="mt-1 field-unit__field">
+      <%= f.text_field :name, class: "w-full", placeholder: I18n.t('common.organization_form.name'), required: true %>
+    </div>
+  </div>
+
+  <div class="field-unit mb-4">
+    <div class="field-unit__label">
+      <%= f.label :last_name %>
+    </div>
+    <div class="mt-1 field-unit__field">
+      <%= f.text_field :last_name, required: true, placeholder: I18n.t('common.organization_form.organization_owner_last_name'), class: "w-full" %>
+    </div>
+  </div>
+
+  <div class="field-unit mb-4">
+    <div class="field-unit__label">
+      <%= f.label :first_name %>
+    </div>
+    <div class="mt-1 field-unit__field">
+      <%= f.text_field :first_name, required: true, placeholder: I18n.t('common.organization_form.organization_owner_first_name'), class: "w-full" %>
+    </div>
+  </div>
+
+  <div class="field-unit mb-4">
+    <div class="field-unit__label">
+      <%= f.label :email %>
+    </div>
+    <div class="mt-1 field-unit__field">
+      <%= f.text_field :email, required: true, placeholder: I18n.t('common.organization_form.email'), class: "w-full" %>
+    </div>
+  </div>
+
+  <div class="field-unit mb-4">
+    <div class="field-unit__label">
+      <%= f.label :password %>
+    </div>
+    <div class="mt-1 field-unit__field">
+      <%= f.password_field :password, required: true, autocomplete: "new-password", class: "w-full", placeholder: I18n.t('views.devise.registrations.new.password') %>
+    </div>
+  </div>
+  
+    <%= f.submit I18n.t("views.organization_form.submit"), class: 'actions btn btn-primary inline-block mt-6 w-full', data: { turbo: false } %>
+
+<% end %>

@@ -1,0 +1,2 @@
+class CategoriesProductPolicy < AdministrationWithoutAclCheckPolicy
+end

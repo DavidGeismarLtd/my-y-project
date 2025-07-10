@@ -1,0 +1,30 @@
+<% if field.attribute.to_s == "publication_status"%>
+  <% puts "current_locale #{I18n.locale}" %>
+  <% puts "mobility_locale #{Mobility.locale}" %>
+  <% puts "------------------- field.data is -------------------------" %>
+  <% puts field.data %>
+  <% puts "-------------------field.data -------------------------" %>
+<% end %>
+<% if field.resource.class.respond_to?(:mobility_attributes) %>
+  <% if field.resource.class.mobility_attributes.include?(field.attribute.to_s) %>
+    <% puts "------------------- #{field.attribute}_#{Mobility.locale} is -------------------------" %>
+    <% puts field.resource.send("#{field.attribute}_#{Mobility.locale}")%>
+    <% puts "-------------------#{field.attribute}_#{Mobility.locale} -------------------------" %>
+    <% field.resource.reload %>
+    <% puts "------------------- after reload #{field.attribute}_#{Mobility.locale} is -------------------------" %>
+    <% puts field.resource.send("#{field.attribute}_#{Mobility.locale}")%>
+    <% puts "------------------- after reload #{field.attribute}_#{Mobility.locale} -------------------------" %>
+    <% resource = field.resource.class.find(field.resource.id) %>
+    <% puts "------------------- after fetching resource #{field.attribute}_#{Mobility.locale} is -------------------------" %>
+    <% puts resource.send("#{field.attribute}_#{Mobility.locale}")%>
+    <% puts "------------------- after fetching resource #{field.attribute}_#{Mobility.locale} -------------------------" %>
+    <% data = resource.send("#{field.attribute}_#{Mobility.locale}") %>
+  <% else %>
+    <% data = field.data %>
+  <%  end %>
+<% else %>
+  <% data = field.data %>
+<% end %>
+<% if data %>
+  <%= I18n.t("activerecord.attributes.#{field.resource.class.to_s.underscore}.#{field.attribute.to_s.pluralize}.#{data}") %>
+<% end %>

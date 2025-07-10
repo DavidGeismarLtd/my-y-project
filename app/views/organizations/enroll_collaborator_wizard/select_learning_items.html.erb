@@ -1,0 +1,49 @@
+<div data-controller='enroll-collaborators' class="relative bg-white rounded-lg">
+  <%= form_with(
+      local: false,
+      html: {
+        data: {
+          type: 'html',
+          target: 'enroll-collaborator.selectLearningItemsForm',
+          action: 'ajax:success->enroll-collaborator#resultSelectLearningItems ajax:error->enroll-collaborator#errorSelectLearningItems',
+        }
+      },
+      url: organization_enroll_collaborator_wizard_validate_assignations_path(organization),
+    ) do |form| %>
+      <%= form.hidden_field "collaborator_id", value: collaborator.id %>
+      <div>
+        <div class="w-full">
+          <div class="mt-4">
+            <%= render 'organizations/collaborators/details', collaborator: collaborator %>
+          </div>
+          <div class="mt-4">
+            <%= render(
+                layout: 'organizations/layouts/search_and_table',
+                locals: {
+                  form: form,
+                  title: I18n.t('views.organizations.enroll_collaborator_wizard.select_learning_items.title'),
+                  search_placeholder: I18n.t('views.search.products.placeholder') }
+              ) do %>
+                <%= render(
+                    partial: 'organizations/tabs/products_available_for_registrations',
+                    layout: 'organizations/layouts/table',
+                    locals: {
+                      products: products_available_for_registrations,
+                      collaborator: collaborator,
+                      show_enroll_button: false,
+                      show_buy_button: false,
+                      form: form
+                    }
+                  ) %>
+            <% end %>
+          </div>
+        </div>
+      </div>
+      <%= render(
+          'organizations/shared/modal_footer',
+          form: form,
+          show_submit_button: products_available_for_registrations.present?,
+          disabled: true
+        )%>
+    <% end %>
+</div>

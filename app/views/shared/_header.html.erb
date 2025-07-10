@@ -1,0 +1,85 @@
+<% if maglev_layout? %>
+  <%= render_maglev_section :navbar %>
+<% else %>
+  <div id="header" class="flex px-4 md:px-10 w-full py-4 lg:py-0 lg:min-h-[4.688rem] border-b border-riseup-inputs-border-default bg-white">
+    <div class="max-w-[94.5rem] flex items-center w-full ml-auto mr-auto">
+      <div class="flex items-center">
+        <div class="lg:hidden mr-2 md:mr-[30px] flex items-center">
+          <div data-controller='mobile-menu' data-action='click->mobile-menu#toggleMobileMenu' class="group lg:hidden cursor-pointer">
+            <i class="menu fa-fw fa-solid fa-bars text-[21px] icon-light-gray-color block group-[.open]:hidden"></i>
+            <i class="close fa-fw fa-solid fa-xmark text-[21px] icon-light-gray-color block group-[&:not(.open)]:hidden"></i>
+          </div>
+        </div>
+        <%= link_to current_tenant.root_redirect_url || root_path do %>
+          <div id='logo-header' class="lg:mr-2">
+            <%= logo(raw_transformation: 'h_66', class: 'hidden lg:block h-[44px] w-[100%] max-w-[120px] xl:max-w-[180px] object-contain') %>
+            <%= logo_mobile(raw_transformation: 'h_46', class: 'lg:hidden h-[44px] w-[100%] max-w-[180px] object-contain' ) %>
+          </div>
+        <% end %>
+      </div>
+      <div class="flex gap-8 flex-grow ml-[30px] h-full">
+        <%= link_to I18n.t('menu.categories'), categories_path, class: 'hidden inset-bottom hover:inset-bottom-primary text-sm lg:flex inline-flex items-center hover:bg-primary-as-text transition' if categories.present?  && current_tenant.active_categories_filter %>
+        <%= link_to I18n.t('menu.authors'), authors_path, class: 'hidden inset-bottom hover:inset-bottom-primary text-sm lg:flex inline-flex items-center hover:bg-primary-as-text transition' if current_tenant.activate_authors_module %>
+        <%= link_to I18n.t('menu.contact_us'), contact_path, class: 'contact-us-button hidden inset-bottom hover:inset-bottom-primary text-sm lg:flex inline-flex items-center hover:bg-primary-as-text transition' if current_tenant.enable_contact_page %>
+      </div>
+      <div class="flex items-center">
+        <div id="header-navigation" class="flex justify-around items-center">
+          <% if current_tenant.global_config.enable_search %>
+            <div data-controller='reveal'  data-reveal-hidden-class='hidden' class='flex items-center flex-grow duration-150 ease-in-out <%= search_icon_right_margin_classes %>' id="search-products-desktop">
+              <%= render 'shared/search_bar_mobile' %>
+            </div>
+          <% end %>
+          <% if current_tenant.multicurrency? && current_tenant.currencies.length > 1 %>
+            <% rounded_class = current_tenant.multilingual? && current_tenant.languages.length > 1 ? 'rounded-tl-md rounded-bl-md' : 'rounded-md' %>
+            <div class="shrink-0 <%= rounded_class %> border border-riseup-inputs-border-default hidden lg:flex self-stretch ">
+              <%= render "shared/currency_selector" %>
+            </div>
+          <% end %>
+          <% if current_tenant.multilingual? && current_tenant.languages.length > 1 %>
+            <% rounded_class = current_tenant.multicurrency? && current_tenant.currencies.length > 1 ? 'rounded-tr-md rounded-br-md border-l-0' : 'rounded-md' %>
+            <div class="<%= rounded_class %> shrink-0 border border-riseup-inputs-border-default hidden lg:flex self-stretch">
+                <%= render 'shared/lang_switch' %>
+            </div>
+          <% end %>
+          <% if current_tenant.should_display_cart? %>
+            <%= render 'shared/cart_icon' %>
+          <% end %>
+          <div class="w-[1px] bg-riseup-inputs-border-default ml-4 self-stretch hidden lg:flex"></div>
+          <% if current_user.present? %>
+            <div class="ml-4 relative cursor-pointer flex items-center gap-2 hidden lg:flex" data-controller="floating-menu" data-floating-menu-target="trigger" data-floating-menu-trigger="user-settings" data-action="click->floating-menu#toggle">
+              <div class="user-initials-icon shrink-0 grow-0 font-bold w-[44px] h-[44px] rounded-full bg-primary text-white text-sm flex items-center justify-center">
+                <%= current_user.initials %>
+              </div>
+              <div class="hidden user-info shrink-1 grow-1 overflow-hidden whitespace-nowrap flex direction-column">
+                <span class="user-name text-sm text-ellipsis overflow-hidden font-semibold" title="<%= current_user.full_name %>"><%= current_user.full_name %></span>
+              </div>
+              <div class="toogle-icon min-w-[1.5rem] min-h-[1.5rem] flex items-center justify-center relative rounded-full hover:bg-riseup-inputs-border-default transition">
+                <i class="fa-fw fa-solid fa-caret-down  text-center flex items-center justify-center text-sm"></i>
+              </div>
+              <%= render(
+                partial: 'shared/floating_menu_user',
+                locals: {
+                  partial_id: "account-items",
+                  classes: "absolute right-0 top-12 z-[100] min-w-[12.5rem]"
+                }) %>
+            </div>
+          <% end %>
+          <% unless current_user %>
+            <div class="hidden lg:flex">
+              <%= link_to(
+                  I18n.t('menu.sign_up'),
+                  sign_up_path,
+                  class: 'btn btn-secondary ml-4 md:!text-xs xl:!text-sm'
+                ) if @catalog.signup_enabled?%>
+              <%= link_to(
+                  I18n.t('menu.login'),
+                  new_user_session_path,
+                  class: 'btn btn-primary ml-4 md:!text-xs xl:!text-sm'
+                ) if @catalog.signin_enabled? %>
+            </div>
+          <% end %>
+        </div>
+      </div>
+    </div>
+  </div>
+<% end %>

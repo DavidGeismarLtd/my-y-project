@@ -1,0 +1,24 @@
+
+<nav aria-label="Progress" class="progress-indicator h-full">
+  <ol role="list" class="overflow-hidden flex flex-col h-full justify-evenly">
+    <% steps.each_with_index do |step_config, index| %>
+      <% step_config = step_config.with_indifferent_access %>
+      <li class="relative pb-10">
+        <div class="absolute left-4 top-4 -ml-px mt-0.5 h-full w-0.5 bg-primary" aria-hidden="true"></div>
+        <!-- Complete Step -->
+        <a href="#" class="group relative flex items-center step-indicator">
+          <span class="flex h-9 items-center">
+            <span class="relative z-10 flex h-8 w-8 items-center justify-center rounded-full bg-indigo-600 group-hover:bg-indigo-800">
+              <svg class="h-5 w-5 text-white" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                <path fill-rule="evenodd" d="M16.704 4.153a.75.75 0 01.143 1.052l-8 10.5a.75.75 0 01-1.127.075l-4.5-4.5a.75.75 0 011.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 011.05-.143z" clip-rule="evenodd" />
+              </svg>
+            </span>
+          </span>
+          <span class="ml-4 flex min-w-0 flex-col">
+            <span class="text-sm font-medium"><%= step_config[:name][I18n.locale.to_s] %></span>
+          </span>
+        </a>
+      </li>
+    <% end %>
+  </ol>
+</nav>

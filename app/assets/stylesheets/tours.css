@@ -1,0 +1,89 @@
+.shepherd-content {
+  /* Existing color variables */
+  --primary-base: #ff4e00;
+  --primary-light: #ffa27a;
+  --green-lighter: #eefdf6;
+  --green-base: #82c6a6;
+
+  /* Updated colors for 'done' button */
+  --done-base: #d9534f; /* Red color */
+  --done-light: #e67d73; /* Lighter red for hover */
+
+  /* Intensify hover colors */
+  --green-hover: #76b89c; /* Darker green for hover */
+  --primary-hover: #e65c00; /* Darker orange for hover */
+}
+
+.shepherd-header {
+  background: white!important;
+  padding: 16px!important;
+  padding-bottom: 8px!important;
+}
+
+.shepherd-header h3 {
+  font-weight: 700;
+  font-size: 20px;
+  line-height: 20px;
+  flex-shrink: 1;
+}
+
+.shepherd-header .shepherd-cancel-icon {
+  display: flex;
+  align-items: center;
+  opacity: 0.5;
+}
+
+.shepherd-header .shepherd-cancel-icon span {
+  font-size: 26px;
+  line-height: 26px;
+}
+
+.shepherd-text {
+  padding: 16px!important;
+  padding-top: 8px!important;
+  padding-bottom: 0px!important;
+  font-size: 14px;
+  line-height: 14px;
+}
+
+.shepherd-footer {
+  padding: 16px!important;
+  margin-top: 16px;
+  border-top: 1px solid var(--border-color);
+}
+
+/* Next button styles */
+.tour.tour-next {
+  background-color: var(--green-base);
+  border-color: var(--green-lighter);
+  color: #fff;
+}
+
+.tour.tour-next:not(:disabled):hover {
+  background-color: var(--green-hover);
+  border-color: var(--green-base);
+}
+
+/* Back button styles */
+.tour.tour-back {
+  background-color: var(--primary-base);
+  border-color: var(--primary-light);
+  color: #fff;
+}
+
+.tour.tour-back:not(:disabled):hover {
+  background-color: var(--primary-hover);
+  border-color: var(--primary-base);
+}
+
+/* Done button styles */
+.tour.tour-done {
+  background-color: var(--done-base);
+  border-color: var(--done-light);
+  color: #fff;
+}
+
+.tour.tour-done:not(:disabled):hover {
+  background-color: var(--done-light);
+  border-color: var(--done-base);
+}

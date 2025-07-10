@@ -1,0 +1,28 @@
+- name: "create_authors"
+  description: "create authors for trainings"
+  parameters:
+    type: "object"
+    properties:
+      authors:
+        type: "array"
+        description: "array of authors"
+        items:
+          type: "object"
+          properties:
+            bio_fr:
+              type: "string"
+              description: "bio of the author in french of a maximum of 200 characters"
+            bio_en:
+              type: "string"
+              description: "bio of the author in english of a maximum of 200 characters"
+            headline_fr:
+              type: "string"
+              description: "headline of the author in a maximum of 30 characters"
+            headline_en:
+              type: "string"
+              description: "headline of the author in a maximum of 30 characters"
+          required:
+            - bio_fr
+            - bio_en
+            - headline_fr
+            - headline_en

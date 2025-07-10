@@ -1,0 +1,11 @@
+<div class='h-full bg-gradient-to-t from-gradient-start to-gradient-end text-color-gradient-bg'>
+  <div class="container mx-auto px-4 h-full flex flex-col justify-center items-center">
+    <div class="w-80">
+      <%= logo_footer %>
+    </div>
+    <h1 class='text-3xl lg:text-6xl font-bold my-12 leading-none text-color-primary'><%= I18n.t('views.maintenances.show.title', account_name: current_tenant.name.capitalize ) %></h1>
+    <div class='text-color-primary richtext' data-controller='rich-text'>
+        <%= raw current_tenant.maintenance_message %>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,27 @@
+<% if current_user&.admin? %>
+  <div class="cursor-pointer border-b-4 border-black pb-8 flex justify-between">
+    <div>
+      <h2 class='mt-4 text-xl md:text-2xl'>
+        <%= maglev_section.setting_tag :"#{type}_account_title" %>
+      </h2>
+      <%= maglev_section.setting_tag :"#{type}_account_body", html_tag: :div, class: 'text-sm text-gray-500 mt-2' %>
+    </div>
+    <div class='text-xl md:text-2xl mt-4'>
+      <i class="fas fa-arrow-right"></i>
+    </div>
+  </div>
+<% else %>
+  <%= link_to(link, class: 'hover:bg-gray-100') do %>
+    <div class="cursor-pointer border-b-4 border-black pb-8 flex justify-between">
+      <div>
+        <h2 class='mt-4 text-xl md:text-2xl'>
+          <%= maglev_section.setting_tag :"#{type}_account_title" %>
+        </h2>
+        <%= maglev_section.setting_tag :"#{type}_account_body", html_tag: :div, class: 'text-sm text-gray-500 mt-2' %>
+      </div>
+      <div class='text-xl md:text-2xl mt-4'>
+        <i class="fas fa-arrow-right"></i>
+      </div>
+    </div>
+  <% end %>
+<% end %>

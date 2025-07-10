@@ -1,0 +1,9 @@
+<% if field.attached? %>
+  <%= render partial: 'fields/active_storage/index', locals: { field: field } %>
+<% elsif field.data.record.default_lms_image["url"].present? %>
+  <%= image_tag field.data.record.default_lms_image["url"], width: field.index_preview_size %>
+<% else %>
+  <div class="" style='height: <%= field.index_preview_size.first %>px'>
+
+  </div>
+<% end %>

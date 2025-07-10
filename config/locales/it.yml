@@ -703,7 +703,7 @@ it:
       show_filters_on_homepage: Mostra filtri su homepage
       support_email: E-mail assistenza
       support_phone_number: Numero di telefono assistenza
-      email_recipients: Email del destinatario per le notifiche
+      email_recipient: E-mail destinatario per notifiche
       active_fundings_filter: Filtri finanziamenti visibili
       active_checkout_types_filter: Filtri modelli di business visibili
       active_languages_filter: Filtri lingua visibili
@@ -1507,7 +1507,7 @@ it:
         show_filters_on_homepage: Mostra filtri su homepage
         support_email: E-mail assistenza
         support_phone_number: Numero di telefono assistenza
-        email_recipients: Email del destinatario per le notifiche
+        email_recipient: E-mail destinatario per notifiche
         active_fundings_filter: Filtri finanziamenti visibili
         active_checkout_types_filter: Filtri modelli di business visibili
         active_languages_filter: Filtri lingua visibili
@@ -2317,7 +2317,7 @@ it:
         show_filters_on_homepage: Mostra filtri su homepage
         support_email: E-mail assistenza
         support_phone_number: Numero di telefono assistenza
-        email_recipients: Email del destinatario per le notifiche
+        email_recipient: E-mail destinatario per notifiche
         active_fundings_filter: Filtri finanziamenti visibili
         active_checkout_types_filter: Filtri modelli di business visibili
         active_languages_filter: Filtri lingua visibili
@@ -3343,7 +3343,7 @@ it:
         show_filters_on_homepage: Mostra filtri su homepage
         support_email: E-mail assistenza
         support_phone_number: Numero di telefono assistenza
-        email_recipients: Email del destinatario per le notifiche
+        email_recipient: E-mail destinatario per notifiche
         active_fundings_filter: Filtri finanziamenti visibili
         active_checkout_types_filter: Filtri modelli di business visibili
         active_languages_filter: Filtri lingua visibili

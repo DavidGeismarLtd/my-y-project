@@ -1,0 +1,46 @@
+<% i18n_scope = %i[views organizations collaborators table header] %>
+<% with_actions = false if local_assigns[:with_actions].nil? %>
+<% with_details_modal = false if local_assigns[:with_details_modal].nil? %>
+<% form = false if local_assigns[:form].nil? %>
+
+<thead class="sticky bg-white top-0 z-10 box-shadow-border">
+  <tr>
+    <% if form %>
+      <th scope="col" width="18px" class="relative p-4 pr-0">
+        <div class="!inline-flex">
+          <%= check_box_tag(
+              nil,
+              nil,
+              false,
+              data: {
+                controller: "checkbox",
+                action: "click->checkbox#selectAll change->enroll-collaborators#validate",
+                target: 'checkbox.selectAllCheckbox',
+                checkbox_checkoxes_target_selector_value: '.collaborator-checkbox'
+              },
+            )
+          %>
+        </div>
+        </th>
+    <% end %>
+    <th scope="col"
+        class="p-4 text-left text-xs text-riseup-inputs-border-darker font-bold uppercase">
+        <%= I18n.t('collaborators', scope: i18n_scope) %></th>
+    <% if with_actions %>
+      <th scope="col"
+          class="p-4 text-right text-xs text-riseup-inputs-border-darker font-bold uppercase">
+          <%= I18n.t('actions', scope: i18n_scope) %></th>
+    <% end %>
+  </tr>
+</thead>
+<tbody class="w-full h-full divide-y divide-riseup-inputs-border-default !border-t-0">
+  <% collaborators.each do |collaborator| %>
+    <%= render(
+        'organizations/collaborators/row',
+        collaborator: collaborator,
+        with_actions: with_actions,
+        with_details_modal: with_details_modal,
+        form: form
+      ) %>
+  <% end %>
+</tbody>

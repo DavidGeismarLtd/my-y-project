@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title><%= t('mailers.registration_request_mailer.request_created_notify_admin.title') %></title>
+  </head>
+  <body>
+    <p><%= t('mailers.registration_request_mailer.request_created_notify_admin.greeting', admin_email: @account.email_delivery) %></p>
+    <p><%= t('mailers.registration_request_mailer.request_created_notify_admin.message', learning_items_titles: @registration_request.learning_items_titles.join(", ")) %></p>
+    <a href="<%= admin_registration_request_url(@registration_request, port: Rails.env.development? ? 3000 : nil, host: @account.domain, subdomain:  @account.subdomain) %>">
+      <%= t('mailers.registration_request_mailer.request_created_notify_admin.button_text') %>
+    </a>
+  </body>
+</html>

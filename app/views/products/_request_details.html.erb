@@ -1,0 +1,7 @@
+<%= component :modal, title: I18n.t('views.callback_modal.title'), subtitle:  I18n.t('views.callback_modal.subtitle') do |c| %>
+  <% c.with_button do %>
+    <%= link_to t('views.products.show.callback_cta'), '#', class: 'btn btn-secondary ghost', data: { action: 'click->modal#open' } %>
+  <% end %>
+
+  <%= render "components/callback_modal", ticket: Ticket.new, product_id: product.id%>
+<% end %>

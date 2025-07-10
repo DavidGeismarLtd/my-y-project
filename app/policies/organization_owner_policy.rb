@@ -1,0 +1,2 @@
+class OrganizationOwnerPolicy < EnterpriseFeaturesPolicy
+end

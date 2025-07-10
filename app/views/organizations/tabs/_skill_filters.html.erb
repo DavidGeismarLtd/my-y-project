@@ -1,0 +1,20 @@
+<%= content_tag(
+  :div,
+  class: 'w-3/5',
+  data: {
+    controller: 'filters',
+    filters_target_id_value: filters_target_id_value,
+  },
+) do %>
+  <% skills.each do |skill| %>
+    <% if skill.yunoo_name.present? %>
+      <div
+        data-action='click->filters#toggleActive click->filters#filter'
+        data-filters-target='filter'
+        class="cursor-pointer inline-flex items-center px-3 py-1 rounded-full text-xs font-medium text-gray-800 bg-gray-200"
+        >
+        <%= skill.yunoo_name.truncate(20) %>
+      </div>
+    <% end %>
+  <% end %>
+<% end %>

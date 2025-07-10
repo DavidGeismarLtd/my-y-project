@@ -1,0 +1,32 @@
+<div class="max-w-full overflow-x-auto border border-riseup-inputs-border-default rounded-lg">
+  <table class="table w-full min-w-[650px]">
+    <thead>
+      <tr class="text-left">
+        <th class="py-2 px-4 font-bold uppercase text-sm text-riseup-inputs-border-darker border-b border-riseup-inputs-border-default">
+          <%= I18n.t('views.users.show.opportunities.status') %>
+        </th>
+        <th class="py-2 px-4 font-bold uppercase text-sm text-riseup-inputs-border-darker border-b border-riseup-inputs-border-default">
+          <%= I18n.t('views.users.show.opportunities.created_at') %>
+        </th>
+        <th class="py-2 px-4 font-bold uppercase text-sm text-riseup-inputs-border-darker border-b border-riseup-inputs-border-default">
+          <%= I18n.t('views.users.show.opportunities..line_items') %>
+        </th>
+      </tr>
+    </thead>
+    <tbody>
+      <% current_user.opportunities.each do |opportunity| %>
+        <tr>
+          <td class="py-2 px-4 border-b border-riseup-inputs-border-default text-sm text-riseup-inputs-border-darker">
+            <%= I18n.t("activemodel.attributes.opportunity.statuses.#{opportunity.status}") if opportunity.status %>
+          </td>
+          <td class="py-2 px-4 border-b border-riseup-inputs-border-default text-sm text-riseup-inputs-border-darker">
+            <%= opportunity.created_at.strftime("%d/%m/%Y") %>
+          </td>
+          <td>
+            <%= opportunity.display_line_items %>
+          </td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+</div>

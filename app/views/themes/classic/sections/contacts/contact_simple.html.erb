@@ -1,0 +1,38 @@
+<%= maglev_section.wrapper_tag.div do %>
+  <section class="px-4 py-20 pb-44 overflow-hidden relative bg-riseup-light-hero-background">
+    <div class="container mx-auto px-4 sm:px-2 z-30 relative">
+      <div class="mx-auto max-w-[1000px] text-center">
+        <%= maglev_section.setting_tag :title, html_tag: 'h1', id: 'hero-title', class: "text-4xl font-semibold my-12 leading-none bg-primary-as-text mt-0 mb-4" %>
+        <%= maglev_section.setting_tag :form_title, html_tag: 'h2', class: "text-xl leading-xl font-bold mb-4" %>
+        <%= maglev_section.setting_tag :body, html_tag: 'div', class: "text-lg font-medium" %>
+
+        <% if current_tenant.support_phone_number.present? || current_tenant.support_email.present? %>
+          <div class="mt-8 flex gap-4 justify-center align-center">
+            <% if current_tenant.support_email.present? %>
+              <a class="py-2 px-3 rounded-md border border-riseup-inputs-border-default transition hover:border-riseup-inputs-border-darker" href="mailto:<%= current_tenant.support_email %>">
+                <i class="fa-fw fa-solid fa-envelope"></i> <%= current_tenant.support_email %>
+              </a>
+            <% end %>
+            <% if current_tenant.support_phone_number.present? %>
+              <a class="py-2 px-3 rounded-md border border-riseup-inputs-border-default transition hover:border-riseup-inputs-border-darker" href="tel:<%= current_tenant.support_phone_number %>">
+                <i class="fa-fw fa-solid fa-phone"></i> <%= current_tenant.support_phone_number %>
+              </a>
+            <% end %>
+          </div>
+        <% end %>
+      </div>
+    </div>
+  </section>
+
+  <div class='px-4 md:px-10 -mt-24 mb-12'>
+    <div class="max-w-7xl m-auto">
+      <div class="relative bg-white rounded-lg border border-riseup-inputs-border-default">
+        <div class="flex flex-col">
+          <div class="p-[24px]">
+            <div><%= render 'shared/contact_form', ticket: Ticket.new %></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+<% end %>

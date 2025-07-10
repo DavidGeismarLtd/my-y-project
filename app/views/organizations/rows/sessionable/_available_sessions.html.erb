@@ -1,0 +1,18 @@
+<% show_enroll_button = true if local_assigns[:show_enroll_button].nil? %>
+<% form = nil if local_assigns[:form].nil? %>
+
+<!--Open Content-->
+<div class="min-w-full">
+  <div class="relative rounded-md -space-y-px flex flex-col gap-2 px-4 mb-4">
+    <% product.available_sessions.each do |session| %>
+      <%= render(
+        'organizations/rows/session',
+        session: session,
+        product: product,
+        show_enroll_button: show_enroll_button,
+        button_type: button_type,
+        form: form
+        ) %>
+    <% end %>
+  </div>
+</div>

@@ -1,0 +1,9 @@
+<div class="space-x-1 space-y-1">
+  <% product.skills.first(2).each do |skill| %>
+    <% if skill.yunoo_name.present? %>
+      <span class="inline-flex space-x-2 space-y-2 border border-riseup-inputs-border-default rounded-md px-2.5 py-0.5 text-sm">
+        <%= skill.yunoo_name.truncate(20) %>
+      </span>
+    <% end %>
+  <% end %>
+</div>

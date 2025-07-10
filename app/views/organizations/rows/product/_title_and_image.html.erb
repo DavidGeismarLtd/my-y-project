@@ -1,0 +1,18 @@
+<div class="min-w-0 flex-1 flex items-center">
+  <div class="flex-shrink-0">
+    <%= image_tag(
+      product.image_cover_url_with_fallbacks(
+        quality: 'auto',
+        crop: 'scale'
+      ), class: "lazy h-12 w-12 rounded object-cover group-hover:opacity-75") %>
+  </div>
+  <div class="min-w-0 flex-1 flex items-center">
+    <div class="min-w-0 flex-1 px-4 md:grid md:grid-cols-1">
+      <p class="text-sm font-semibold truncate" title="<%= product.yunoo_title %>">
+        <%= product.yunoo_title %></p>
+      <p class="mt-1 flex items-center text-xs" title="<%= product.short_description %>">
+        <span class="truncate text-riseup-text-light-gray"><%= product.short_description %></span>
+      </p>
+    </div>
+  </div>
+</div>

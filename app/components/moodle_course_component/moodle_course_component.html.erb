@@ -1,0 +1,32 @@
+<%# cache([moodle_course.account, moodle_course, I18n.locale]) do %>
+  <%= link_to(
+      moodle_course_path(I18n.locale, moodle_course),
+      data: {
+        controller: 'datalayer',
+        action: 'click->datalayer#addEventToDatalayer',
+        datalayer_params_value: datalayer_params,
+        datalayer_target_url_value: moodle_course_path(I18n.locale, moodle_course)
+      },
+      class: 'h-full flex flex-col hover:border-riseup-inputs-border-darker border border-riseup-inputs-border-default rounded-lg w-full bg-white overflow-hidden z-30 relative small-card transition'
+    ) do %>
+      <div class="relative">
+        <div aria-hidden="true" class="overflow-hidden group-hover:opacity-75 grid h-[216px]">
+          <picture>
+            <img data-src="<%= moodle_course.image_cover_url_with_fallbacks(aspect_ratio: "2.5", crop: "fill") %>"  class="h-full w-full object-cover object-center lazy fade-in-img">
+          </picture>
+        </div>
+      </div>
+      <!--Skills-->
+      <div class='px-4 pt-4 pb-4 flex flex-col h-full'>
+        <!--TITLE-->
+        <h2 class="text-xl sm:text-lg xl:text-xl leading-tight sm:leading-tight font-bold line-clamp-2">
+          <%= moodle_course.displayname %>
+        </h2>
+
+        <!-- description -->
+        <div class="text-base sm:text-sm xl:text-base line-clamp-4">
+          <%= moodle_course.summary%>
+        </div>
+      </div>
+  <% end %>
+<%# end %>

@@ -1,0 +1,115 @@
+<% title @course.displayname %>
+<% description @course.summary%>
+<% og_title @course.displayname %>
+<% og_description @course.summary%>
+<% og_type 'article' %>
+<% lifecycle_product = Product.find_by(slug: 'abonnement-lifecycle')%>
+<div class="container md:mt-8">
+  <div class="lg:grid grid-cols-3 gap-4">
+   <!-- Contenu de la formation ---->
+   <div class="col-span-2">
+    <div class="md:mb-4">
+      <div aria-hidden="true" class="md:rounded-lg overflow-hidden relative lazy aspect-w-6 aspect-h-3 md:aspect-h-2">
+        <picture>
+          <img data-src="<%= @course.image_cover_url_with_fallbacks %>"  class="h-full w-full object-cover object-center lazy">
+        </picture>
+      </div>
+    </div>
+     <div class="md:mb-4">
+      <div class="p-4 md:p-0">
+        <div class='flex'>
+          <% @course.fetch_custom_field_value('thematiques')&.split(', ')&.first(2)&.each_with_index do |thematique, index| %>
+              <div class="<%= index > 0 ? 'ml-2' : ''%>">
+              <!-- This example requires Tailwind CSS v2.0+ -->
+                <span data-value='<%= thematique %>' class="filter-tag inline-flex rounded-full items-center py-1 font-medium btn-primary bg-white text-bluegray-900 px-3 active-tag text-sm">
+                <%= thematique.truncate(20) %>
+              </span>
+            </div>
+          <% end %>
+        </div>
+        <h1 class="text-3xl md:text-4xl font-bold mt-1 mb-4"><%= @course.displayname %></h1>
+      </div>      
+     </div>
+     <% if lifecycle_product %>
+      <div class="block lg:hidden">
+        <%= render 'products/cta_card', product: lifecycle_product, cart_has_product: false %>
+      </div>
+    <% end %>
+    <div class="md:mb-4">
+      <%= render(
+          TitleDescriptionComponent.new(
+            title: I18n.t("views.products.show.description"),
+            description: @course.summary
+          )
+        )%>
+    </div>
+
+  <div class="w-full p-4">
+    <h2 class="text-2xl lg:text-3xl font-bold leading-none mb-6"><%= I18n.t('views.products.show.course_modules') %> <span class="text-sm"><i class="far fa-clock"></i>  <%= raw @course.fetch_custom_field_value('duree') %></span></h2>
+    <div class="tracking-wide text-gray-700 font-bold text-sm"><%= @course.displayname %></div>
+      <%= content_tag(
+        :div,
+        data: {
+          controller: "read-more",
+          read_more_more_text_value: I18n.t('views.products.show.view_more_course_modules'),
+          read_more_less_text_value: I18n.t('views.products.show.view_less_course_modules'),
+        }
+      ) do %>
+        <div data-read-more-target="content">
+          <% partial_path = @course.visible_elements.first.to_partial_path%>
+          <%= render partial: partial_path, collection: @course.visible_elements.first(5), as: :item %>
+        </div>
+        <% if @course.visible_elements.count > 5 %>
+          <%= button_tag I18n.t('views.products.show.view_more_course_modules'), class: "w-full btn-secondary", data: { action: "click->read-more#toggle" } %>
+          <template data-read-more-target="full">
+          <%= render partial: partial_path, collection: @course.visible_elements, as: :item %>
+          </template>
+        <% end %>
+      <% end %>
+    </div>
+   </div>
+   <% if lifecycle_product %>
+      <!-- Arguments et prix de la formation ---->
+      <div class="relative hidden lg:block">
+        <div class="w-full lg:sticky top-2" style="z-index: 9998;">
+          <%= render 'cpf_info' if lifecycle_product.funding_cpf? %>
+          <div class="relative bg-gradient-to-b from-gradient-start to-gradient-end md:rounded-lg p-4 md:p-6">
+            <div class="flex items-center text-color-gradient-bg mb-3">
+              <%= render(
+                RankingStarsComponent.new(
+                  percentage: lifecycle_product.ranking_percentage
+                )
+              ) %>
+            </div>
+            <div class="text-color-gradient-bg text-4xl font-light mb-4 mt-4">
+              <%= render 'products/price_with_tax_details', product: lifecycle_product%>
+            </div>
+
+            <div>
+              <div class='mb-4 text-color-gradient-bg'>
+                <%= render partial: 'arguments/argument', collection: lifecycle_product.arguments %>
+              </div>
+              <% if current_user&.has_access_to_product?(lifecycle_product) %>
+                  <%= component(
+                    :button_primary,
+                    t('views.products.show.access_course.cta_text'),
+                    pedagogical_space_path(
+                      lms_learning_item_global_id: @course.to_global_id.to_s
+                    ),
+                    {
+                      data: {
+                        confirm: I18n.t('views.products.show.access_course.confirm_redirection')
+                      },
+                      target: '_blank'
+                    }
+                  ) %>
+              <% else %>
+                <%= render 'products/product_ctas', product: lifecycle_product, cart_has_product: false, mobile: false %>  
+              <% end %>
+            </div>
+          </div>
+        </div>
+      </div>
+   <% end %>
+ </div>
+</div>

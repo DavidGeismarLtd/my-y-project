@@ -1,0 +1,35 @@
+<% content_for(:title) {  I18n.t('menu.dashboard') } %>
+
+<header class="main-content__header" role="banner">
+  <h1 class="main-content__page-title">
+    <%= t('administrate.greetings', name: current_user.first_name) %> 👋
+  </h1>
+</header>
+
+<%= render "flashes" -%>
+
+<div class="px-0 max-w-[1400px] w-full">
+  <dl class="mt-5 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+    <% stats_data = [
+      { key: :customer_count, link: admin_customers_path },
+      { key: :payment_transaction_count, link: admin_payment_transactions_path },
+      { key: :total_turnover, format: ->(value) { Money.from_cents(value, current_tenant.default_currency.code).format }, link: admin_payment_transactions_path },
+      { key: :ticket_todo_count, link: admin_tickets_path },
+      { key: :ticket_done_count, link: admin_tickets_path },
+      { key: :registration_count, link: admin_registrations_path }
+    ] %>
+
+    <% stats_data.each do |stat| %>
+      <%= link_to stat[:link] do %>
+        <div class="overflow-hidden rounded-lg bg-white px-4 py-5 sm:p-6 border border-riseup-gray-medium">
+          <dt class="truncate text-sm font-medium text-riseup-gray-default">
+            <%= I18n.t("administrate.stats.#{stat[:key]}") %>
+          </dt>
+          <dd class="mt-1 text-3xl font-semibold tracking-tight">
+            <%= stat[:format] ? stat[:format].call(@stats[stat[:key]]) : @stats[stat[:key]] %>
+          </dd>
+        </div>
+      <% end %>
+    <% end %>
+  </dl>
+</div>

@@ -1,0 +1,16 @@
+<div class="field-unit__label">
+  <%= f.label field.attribute %>
+</div>
+<div class="field-unit__field">
+  <% ActsAsTenant.current_tenant.available_languages_codes.each do |lang_code| %>
+    <div class="flex items-center">
+      <div class="input">
+        <%= hidden_field_tag "product[publication_status][type]", "PublicationStatusField" %>
+        <%= hidden_field_tag "product[publication_status][#{lang_code}]", "0" %>
+        <%= check_box_tag "product[publication_status][#{lang_code}]", "1", field.data[lang_code.to_s] %>
+        <i class="fa-solid fa-check"></i>
+      </div>
+      <%= label_tag I18n.t("languages.#{lang_code}") %>
+    </div>
+  <% end %>
+</div>

@@ -1,0 +1,808 @@
+- acquisition_mode: payment
+  default_price_without_tax_cents: 15000
+  duration_in_minutes: 160
+  allow_online_payment: true
+  stripe_product_name: Advanced CSS Techniques
+  stripe_live_product_id: prod_OllVdWzHvZLktZ
+  stripe_live_price_id: price_1NyDyHAR2BXLFdw0jtmmppQr
+  stripe_test_product_id: prod_OllVNPwurSR7jQ
+  stripe_test_price_id: price_1NyDyHAR2BXLFdw0yfsGxOUz
+  stripe_product_description: Master the intricacies of CSS for modern web design.
+  paystack_product_name: Introduction to data science
+  paystack_product_description: Master the intricacies of CSS for modern web design.
+  paystack_live_product_id: 1717358
+  paystack_test_product_id: 1717359
+  image: https://images.pexels.com/photos/270404/pexels-photo-270404.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2
+  description_fr: <div>Maîtrisez les subtilités du CSS pour le design web moderne.</div>
+  description_en: <div>Master the intricacies of CSS for modern web design.</div>
+  short_description_fr: Devenez un maître du CSS.
+  short_description_en: Become a master of CSS.
+  goals_fr: <div>Objectifs de cette formation :<br>- Comprendre les techniques avancées de CSS<br>- Maîtriser les animations et transitions<br>- Créer des designs fluides.</div>
+  goals_en: <div>Objectives of this training:<br>- Understand advanced CSS techniques<br>- Master animations and transitions<br>- Build fluid designs.</div>
+  prerequisites_fr: <div>Prérequis :<br>- Connaissance intermédiaire du CSS.</div>
+  prerequisites_en: <div>Prerequisites:<br>- Intermediate knowledge of CSS.</div>
+  headline_fr: Explorez les techniques avancées de CSS.
+  headline_en: Explore advanced CSS techniques.
+  yunoo_title_fr: Techniques avancées de CSS
+  yunoo_title_en: Advanced CSS Techniques
+  main_video_fr: https://www.youtube.com/embed/ZxKM3DCV2kE?si=pQSlk3-tDzsvA8ht
+  main_video_en: https://www.youtube.com/embed/ZxKM3DCV2kE?si=pQSlk3-tDzsvA8ht
+  quote_request: true
+  invoice_request: true
+  publication_status:
+    en: true
+    fr: true
+  categories:
+    - identifier: "web_design"
+  skills:
+    - identifier: "web_development"
+  author:
+    email: "sophie.leroux@email.com"
+  testimonials:
+    - identifier: "ui_designer"
+    - identifier: "front_end_developer"
+  frequently_asked_questions:
+    - identifier: "real_projects"
+    - identifier: "updates"
+  arguments:
+    - identifier: "comprehensive_content"
+    - identifier: "expert_trainer"
+- acquisition_mode: payment
+  allow_registration_request: true
+  allow_online_payment: false
+  default_price_without_tax_cents: 17000
+  duration_in_minutes: 180
+  stripe_product_name: Techniques avancées de JavaScript
+  stripe_product_description: Plongez profondément dans le monde de JavaScript et explorez ses capacités avancées.
+  stripe_live_product_id: prod_OllVcn7iDm9o3G
+  stripe_live_price_id: price_1NyDyKAR2BXLFdw06X68TrOl
+  stripe_test_product_id: prod_OllVEpab9NmVcK
+  stripe_test_price_id: price_1NyDyKAR2BXLFdw0BiES0DGq
+  paystack_product_name: Introduction to data science
+  paystack_product_description: Master the intricacies of CSS for modern web design.
+  paystack_live_product_id: 1717358
+  paystack_test_product_id: 1717359
+  image: https://images.pexels.com/photos/5483071/pexels-photo-5483071.jpeg?auto=compress&cs=tinysrgb&w=1600
+  description_fr: <div>Dans ce cours, nous explorerons les aspects avancés de JavaScript, le langage de programmation le plus utilisé sur le web. Vous apprendrez des techniques avancées, des astuces et des meilleures pratiques pour écrire du code JavaScript propre, performant et maintenable. Nous couvrirons également les dernières fonctionnalités du langage et comment elles peuvent être utilisées pour améliorer vos projets web.</div>
+  description_en: <div>In this course, we'll delve deep into the world of JavaScript, the most used programming language on the web. You'll learn advanced techniques, tips, and best practices for writing clean, performant, and maintainable JavaScript code. We'll also cover the latest features of the language and how they can be used to enhance your web projects.</div>
+  short_description_fr: Explorez les techniques avancées de JavaScript.
+  short_description_en: Explore advanced JavaScript techniques.
+  goals_fr: <div>Objectifs de cette formation :<br>- Comprendre les concepts avancés de JavaScript<br>- Maîtriser les techniques d'optimisation de performance<br>- Apprendre à écrire du code maintenable et évolutif<br>- Découvrir les dernières fonctionnalités du langage et comment les utiliser.</div>
+  goals_en: <div>Objectives of this training:<br>- Understand advanced JavaScript concepts<br>- Master performance optimization techniques<br>- Learn to write maintainable and scalable code<br>- Discover the latest language features and how to use them.</div>
+  prerequisites_fr: <div>Prérequis :<br>- Connaissance intermédiaire de JavaScript.</div>
+  prerequisites_en: <div>Prerequisites:<br>- Intermediate knowledge of JavaScript.</div>
+  headline_fr: Devenez un expert en JavaScript avancé.
+  headline_en: Become an expert in advanced JavaScript.
+  yunoo_title_fr: Techniques avancées de JavaScript
+  yunoo_title_en: Advanced JavaScript Techniques
+  main_video_fr: https://www.youtube.com/embed/ZxKM3DCV2kE?si=pQSlk3-tDzsvA8ht
+  main_video_en: https://www.youtube.com/embed/ZxKM3DCV2kE?si=pQSlk3-tDzsvA8ht
+  publication_status:
+    en: true
+    fr: true
+  categories:
+    - identifier: "programming"
+  skills:
+    - identifier: "web_development"
+    - identifier: "optimization"
+  author:
+    email: "lucas.martin@email.com"
+  testimonials:
+    - identifier: software_engineer
+    - identifier: front_end_developer
+  frequently_asked_questions:
+    - identifier: "real_projects"
+    - identifier: "updates"
+  arguments:
+    - identifier: "advanced_concepts"
+    - identifier: "real_world_projects"
+- acquisition_mode: payment
+  default_price_without_tax_cents: 19000
+  duration_in_minutes: 200
+  stripe_product_name: Techniques de Machine Learning
+  stripe_product_description: Découvrez les techniques avancées du Machine Learning et comment les appliquer dans des scénarios réels.
+  stripe_live_product_id: prod_OllVG28GHMUbhQ
+  stripe_live_price_id: price_1NyDyNAR2BXLFdw02RKgDMdU
+  stripe_test_product_id: prod_OllVegMzqcs6Zu
+  stripe_test_price_id: price_1NyDyNAR2BXLFdw0yVJzUS0t
+  paystack_product_name: Introduction to data science
+  paystack_product_description: Master the intricacies of CSS for modern web design.
+  paystack_live_product_id: 1717358
+  paystack_test_product_id: 1717359
+  image: https://images.pexels.com/photos/5905709/pexels-photo-5905709.jpeg?auto=compress&cs=tinysrgb&w=1600
+  description_fr: <div>Dans ce cours, nous explorerons les techniques avancées du Machine Learning. Vous apprendrez comment entraîner, évaluer et déployer des modèles de Machine Learning pour résoudre des problèmes complexes. Nous couvrirons également les meilleures pratiques pour la gestion des données, la sélection des modèles et l'optimisation des performances.</div>
+  description_en: <div>In this course, we'll delve deep into advanced Machine Learning techniques. You'll learn how to train, evaluate, and deploy Machine Learning models to solve complex problems. We'll also cover best practices for data management, model selection, and performance optimization.</div>
+  short_description_fr: Maîtrisez les techniques avancées du Machine Learning.
+  short_description_en: Master advanced Machine Learning techniques.
+  goals_fr: <div>Objectifs de cette formation :<br>- Comprendre les techniques avancées du Machine Learning<br>- Apprendre à gérer et préparer les données<br>- Maîtriser l'évaluation et le déploiement des modèles.</div>
+  goals_en: <div>Objectives of this training:<br>- Understand advanced Machine Learning techniques<br>- Learn to manage and prepare data<br>- Master model evaluation and deployment.</div>
+  prerequisites_fr: <div>Prérequis :<br>- Connaissance de base du Machine Learning et des algorithmes associés.</div>
+  prerequisites_en: <div>Prerequisites:<br>- Basic knowledge of Machine Learning and associated algorithms.</div>
+  headline_fr: Plongez dans les techniques avancées du Machine Learning.
+  headline_en: Dive into advanced Machine Learning techniques.
+  yunoo_title_fr: Techniques avancées de Machine Learning
+  yunoo_title_en: Advanced Machine Learning Techniques
+  main_video_fr: https://www.youtube.com/embed/ZxKM3DCV2kE?si=pQSlk3-tDzsvA8ht
+  main_video_en: https://www.youtube.com/embed/ZxKM3DCV2kE?si=pQSlk3-tDzsvA8ht
+  publication_status:
+    en: true
+    fr: true
+  categories:
+    - identifier: "artificial_intelligence"
+  skills:
+    - identifier: "machine_learning"
+    - identifier: "optimization"
+  author:
+    email: "lucie.moreau@email.com"
+  testimonials:
+    - identifier: software_engineer
+    - identifier: front_end_developer
+  frequently_asked_questions:
+    - identifier: "real_projects"
+    - identifier: "updates"
+  arguments:
+    - identifier: "expert_trainer"
+    - identifier: "real_world_projects"
+- acquisition_mode: payment
+  allow_online_payment: true
+  default_price_without_tax_cents: 20000
+  duration_in_minutes: 210
+  stripe_product_name: Techniques de Deep Learning
+  stripe_live_product_id: prod_OllVTtTV5HpfhG
+  stripe_live_price_id: price_1NyDyPAR2BXLFdw0SZD0gc8S
+  stripe_test_product_id: prod_OllVEZ0EvUB405
+  stripe_test_price_id: price_1NyDyPAR2BXLFdw0bzCx8LAe
+  stripe_product_description: Découvrez les techniques avancées du Deep Learning et comment les appliquer dans des scénarios réels.
+  paystack_product_name: Introduction to data science
+  paystack_product_description: Master the intricacies of CSS for modern web design.
+  paystack_live_product_id: 1717358
+  paystack_test_product_id: 1717359
+  image: https://images.pexels.com/photos/4491461/pexels-photo-4491461.jpeg?auto=compress&cs=tinysrgb&w=1600
+  description_fr: <div>Dans ce cours, nous explorerons les techniques avancées du Deep Learning. Vous apprendrez comment construire, entraîner et déployer des réseaux de neurones profonds pour résoudre des problèmes complexes. Nous couvrirons également les meilleures pratiques pour la gestion des données, la sélection des modèles et l'optimisation des performances.</div>
+  description_en: <div>In this course, we'll delve deep into advanced Deep Learning techniques. You'll learn how to build, train, and deploy deep neural networks to solve complex problems. We'll also cover best practices for data management, model selection, and performance optimization.</div>
+  short_description_fr: Maîtrisez les techniques avancées du Deep Learning.
+  short_description_en: Master advanced Deep Learning techniques.
+  goals_fr: <div>Objectifs de cette formation :<br>- Comprendre les techniques avancées du Deep Learning<br>- Apprendre à construire des réseaux de neurones profonds<br>- Maîtriser l'évaluation et le déploiement des modèles.</div>
+  goals_en: <div>Objectives of this training:<br>- Understand advanced Deep Learning techniques<br>- Learn to build deep neural networks<br>- Master model evaluation and deployment.</div>
+  prerequisites_fr: <div>Prérequis :<br>- Connaissance de base du Deep Learning et des algorithmes associés.</div>
+  prerequisites_en: <div>Prerequisites:<br>- Basic knowledge of Deep Learning and associated algorithms.</div>
+  headline_fr: Plongez dans les techniques avancées du Deep Learning.
+  headline_en: Dive into advanced Deep Learning techniques.
+  yunoo_title_fr: Techniques avancées de Deep Learning
+  yunoo_title_en: Advanced Deep Learning Techniques
+  main_video_fr: https://www.youtube.com/embed/8-7mQxvbYS0?si=IWl6maieVL5Q1bzJ
+  main_video_en: https://www.youtube.com/embed/8-7mQxvbYS0?si=IWl6maieVL5Q1bzJ
+  publication_status:
+    en: true
+    fr: true
+  categories:
+    - identifier: "artificial_intelligence"
+  skills:
+    - identifier: "deep_learning"
+    - identifier: "optimization"
+  author:
+    email: "sophie.martin@email.com"
+  testimonials:
+    - identifier: software_engineer
+    - identifier: front_end_developer
+  frequently_asked_questions:
+    - identifier: "real_projects"
+    - identifier: "updates"
+  arguments:
+    - identifier: "comprehensive_content"
+    - identifier: "advanced_concepts"
+- acquisition_mode: payment
+  allow_online_payment: true
+  default_price_without_tax_cents: 23000
+  duration_in_minutes: 240
+  stripe_product_name: Introduction à la Data Science
+  stripe_product_description: Découvrez les fondamentaux de la Data Science.
+  stripe_live_product_id: prod_OllTrFtonbXPP3
+  stripe_live_price_id: price_1NyDwiAR2BXLFdw05Hn1G5h7
+  stripe_test_product_id: prod_OllVmNpP7IwYC0
+  stripe_test_price_id: price_1NyDyRAR2BXLFdw0BGyNzo1E
+  paystack_product_name: Introduction to data science
+  paystack_product_description: Master the intricacies of CSS for modern web design.
+  paystack_live_product_id: 1717358
+  paystack_test_product_id: 1717359
+  image: https://images.pexels.com/photos/414628/pexels-photo-414628.jpeg?auto=compress&cs=tinysrgb&w=1600
+  description_en:
+    <div>Data Science is a rapidly growing field that combines programming, statistics, and domain knowledge. This training provides you with a <strong>comprehensive introduction</strong> to Data Science.</div>
+    <div><strong>By taking this training, you will:</strong></div>
+    <ul>
+      <li>Understand the <strong>fundamental principles</strong> of Data Science.</li>
+      <li>Discover the tools and techniques used by professionals.</li>
+      <li>Learn to analyze and visualize data to extract useful information.</li>
+      <li>Master the basics of Machine Learning and prediction.</li>
+    </ul>
+    <div>Whether you're a professional looking to add Data Science to your skills or a curious student, this training is for you.</div>
+  description_fr: 
+    <div>La Data Science est un domaine en plein essor qui combine la programmation, les statistiques et la connaissance métier. Cette formation vous offre une <strong>introduction complète</strong> à la Data Science.</div>
+    <div><strong>En suivant cette formation, vous allez :</strong></div>
+    <ul>
+      <li>Comprendre les <strong>principes fondamentaux</strong> de la Data Science.</li>
+      <li>Découvrir les outils et les techniques utilisés par les professionnels.</li>
+      <li>Apprendre à analyser et à visualiser des données pour en extraire des informations utiles.</li>
+      <li>Maîtriser les bases du Machine Learning et de la prédiction.</li>
+    </ul>
+    <div>Que vous soyez un professionnel cherchant à ajouter la Data Science à vos compétences ou un étudiant curieux, cette formation est faite pour vous.</div>
+  short_description_fr: Découvrez les bases de la Data Science et lancez-vous dans ce domaine passionnant.
+  short_description_en: Discover the fundamentals of Data Science and dive into this exciting field.
+  goals_en:
+    <div><strong>Objectives of this training:</strong></div>
+    <ul>
+      <li>Acquire a solid understanding of Data Science concepts.</li>
+      <li>Learn to use tools such as Python, R, and SQL for data analysis.</li>
+      <li>Develop data visualization skills with tools like Matplotlib and Seaborn.</li>
+      <li>Understand the basics of Machine Learning algorithms and how to apply them.</li>
+    </ul>
+  goals_fr: 
+    <div><strong>Objectifs de cette formation :</strong></div>
+    <ul>
+      <li>Acquérir une compréhension solide des concepts de la Data Science.</li>
+      <li>Apprendre à utiliser des outils tels que Python, R et SQL pour l'analyse de données.</li>
+      <li>Développer des compétences en visualisation de données avec des outils comme Matplotlib et Seaborn.</li>
+      <li>Comprendre les bases des algorithmes de Machine Learning et comment les appliquer.</li>
+    </ul>
+  prerequisites_en:
+    <div><strong>Prerequisites:</strong></div>
+    <ul>
+      <li>Basic knowledge of mathematics.</li>
+      <li>Experience in programming, ideally in Python.</li>
+      <li>Curiosity and desire to learn.</li>
+    </ul>
+  prerequisites_fr: 
+    <div><strong>Prérequis :</strong></div>
+    <ul>
+      <li>Connaissances de base en mathématiques.</li>
+      <li>Expérience en programmation, idéalement en Python.</li>
+      <li>Curiosité et désir d'apprendre.</li>
+    </ul>
+  headline_en: Dive into the fascinating world of Data Science.
+  headline_fr: Plongez dans le monde fascinant de la Data Science.
+  yunoo_title_fr: Introduction à la Data Science
+  yunoo_title_en: Introduction to Data Science
+  main_video_fr: https://www.youtube.com/embed/N4gDikiec8E
+  publication_status:
+    en: false
+    fr: true
+  categories:
+    - identifier: "data_science"
+  skills:
+    - identifier: "deep_learning"
+    - identifier: "machine_learning"
+  author:
+    email: "lucas.martin@email.com"
+  testimonials:
+    - identifier: software_engineer
+    - identifier: ui_designer
+  frequently_asked_questions:
+    - identifier: "real_projects"
+    - identifier: "updates"
+  arguments:
+    - identifier: "advanced_concepts"
+    - identifier: "expert_trainer"
+- acquisition_mode: free
+  default_price_without_tax_cents: 25000
+  duration_in_minutes: 260
+  stripe_product_name: Techniques Avancées en Intelligence Artificielle
+  stripe_product_description: Explorez les frontières de l'IA.
+  stripe_live_product_id: prod_OllVjgMVvtR1Gd
+  stripe_live_price_id: price_1NyDyUAR2BXLFdw0ADM6ajlR
+  stripe_test_product_id: prod_OllTq1u5dpHsOO
+  stripe_test_price_id: price_1NyDwkAR2BXLFdw0Fctppzc4
+  paystack_product_name: Introduction to data science
+  paystack_product_description: Master the intricacies of CSS for modern web design.
+  paystack_live_product_id: 1717358
+  paystack_test_product_id: 1717359
+  image: https://images.pexels.com/photos/5905709/pexels-photo-5905709.jpeg?auto=compress&cs=tinysrgb&w=1600
+  description_en:
+    <div>Artificial Intelligence is at the heart of the current technological revolution. This training offers you an exploration of <strong>advanced techniques</strong> in AI.</div>
+    <div><strong>By taking this training, you will:</strong></div>
+    <ul>
+      <li>Discover cutting-edge <strong>algorithms</strong> in AI.</li>
+      <li>Understand the challenges and opportunities of AI in the real world.</li>
+      <li>Learn to develop intelligent systems capable of learning and acting autonomously.</li>
+      <li>Explore the ethical and societal implications of advanced AI.</li>
+    </ul>
+    <div>This training is designed for those who already have a foundation in AI and want to deepen their knowledge.</div>
+  description_fr: 
+    <div>L'intelligence artificielle est au cœur de la révolution technologique actuelle. Cette formation vous offre une exploration des <strong>techniques avancées</strong> en IA.</div>
+    <div><strong>En suivant cette formation, vous allez :</strong></div>
+    <ul>
+      <li>Découvrir les <strong>algorithmes de pointe</strong> en IA.</li>
+      <li>Comprendre les défis et les opportunités de l'IA dans le monde réel.</li>
+      <li>Apprendre à développer des systèmes intelligents capables d'apprendre et d'agir de manière autonome.</li>
+      <li>Explorer les implications éthiques et sociétales de l'IA avancée.</li>
+    </ul>
+    <div>Cette formation est conçue pour ceux qui ont déjà une base en IA et souhaitent approfondir leurs connaissances.</div>
+  short_description_fr: Plongez dans les techniques avancées de l'Intelligence Artificielle.
+  short_description_en: Dive into advanced Artificial Intelligence techniques.
+  goals_en:
+    <div><strong>Objectives of this training:</strong></div>
+    <ul>
+      <li>Master advanced techniques in artificial intelligence.</li>
+      <li>Understand the current and future challenges of AI.</li>
+      <li>Develop skills to create innovative AI solutions.</li>
+      <li>Evaluate the implications of AI on society and ethics.</li>
+    </ul>
+  goals_fr: 
+    <div><strong>Objectifs de cette formation :</strong></div>
+    <ul>
+      <li>Maîtriser les techniques avancées en intelligence artificielle.</li>
+      <li>Comprendre les enjeux actuels et futurs de l'IA.</li>
+      <li>Développer des compétences pour créer des solutions IA innovantes.</li>
+      <li>Évaluer les implications de l'IA sur la société et l'éthique.</li>
+    </ul>
+  prerequisites_en:
+    <div><strong>Prerequisites:</strong></div>
+    <ul>
+      <li>Basic knowledge of artificial intelligence concepts.</li>
+      <li>Experience in programming, ideally in Python or R.</li>
+      <li>Understanding of the mathematics related to AI.</li>
+    </ul>
+  prerequisites_fr: 
+    <div><strong>Prérequis :</strong></div>
+    <ul>
+      <li>Connaissance de base des concepts d'intelligence artificielle.</li>
+      <li>Expérience en programmation, idéalement en Python ou en R.</li>
+      <li>Compréhension des mathématiques liées à l'IA.</li>
+    </ul>
+  headline_fr: Découvrez les techniques avancées de l'Intelligence Artificielle.
+  headline_en: Explore advanced Artificial Intelligence techniques.
+  yunoo_title_fr: Techniques Avancées en Intelligence Artificielle
+  yunoo_title_en: Advanced Artificial Intelligence Techniques
+  main_video_fr: https://www.youtube.com/embed/9aCg7jH4S1w?si=G38sv1PJiNikWFTm
+  publication_status:
+    en: false
+    fr: true
+  categories:
+    - identifier: "artificial_intelligence"
+  skills:
+    - identifier: "deep_learning"
+    - identifier: "machine_learning"
+  author:
+    email: "emma.leroy@email.com"
+  testimonials:
+    - identifier: software_engineer
+    - identifier: front_end_developer
+  frequently_asked_questions:
+    - identifier: "knowledge_required"
+    - identifier: "updates"
+  arguments:
+    - identifier: "comprehensive_content"
+    - identifier: "expert_trainer"
+- acquisition_mode: subscription
+  allow_online_payment: true
+  price_recurring_interval: month
+  default_price_without_tax_cents: 2999  # Prix mensuel pour l'abonnement
+  duration_in_minutes: 0  # Non applicable pour un abonnement
+  stripe_product_name: Abonnement à la Plateforme de Formations en Marketing Digital
+  stripe_product_description: Accédez à tout un catalogue de formations en marketing digital.
+  stripe_product_description: Explorez les frontières de l'IA.
+  stripe_live_product_id: prod_OllVimuNKQS5rh
+  stripe_live_price_id: price_1NyDyXAR2BXLFdw0hU65EN5e
+  stripe_test_product_id: prod_OllVmLjpSnusTQ
+  stripe_test_price_id: price_1NyDyWAR2BXLFdw0dgiC8G2C
+  paystack_product_name: Introduction to data science
+  paystack_product_description: Master the intricacies of CSS for modern web design.
+  paystack_live_product_id: 1717358
+  paystack_test_product_id: 1717359
+  image: https://images.pexels.com/photos/414628/pexels-photo-414628.jpeg?auto=compress&cs=tinysrgb&w=1600
+  description_fr: 
+    <div>Rejoignez notre plateforme d'abonnement et accédez à une multitude de formations en <strong>marketing digital</strong>. Que vous soyez débutant ou expert, notre catalogue est constamment mis à jour pour vous offrir le meilleur du marketing digital.</div>
+    <div><strong>En vous abonnant, vous bénéficiez de :</strong></div>
+    <ul>
+      <li>Accès illimité à toutes nos formations en marketing digital.</li>
+      <li>Mises à jour régulières du contenu.</li>
+      <li>Support en ligne pour répondre à toutes vos questions.</li>
+      <li>Webinaires exclusifs avec des experts du domaine.</li>
+    </ul>
+    <div>Ne manquez pas cette opportunité de développer vos compétences en marketing digital à votre rythme.</div>
+  description_en:
+    <div>Join our subscription platform and access a wealth of <strong>digital marketing</strong> training. Whether you're a beginner or an expert, our catalog is constantly updated to offer you the best of digital marketing.</div>
+    <div><strong>By subscribing, you get:</strong></div>
+    <ul>
+      <li>Unlimited access to all our digital marketing training.</li>
+      <li>Regular content updates.</li>
+      <li>Online support to answer all your questions.</li>
+      <li>Exclusive webinars with industry experts.</li>
+    </ul>
+    <div>Don't miss this opportunity to develop your digital marketing skills at your own pace.</div>
+  short_description_fr: Abonnez-vous et accédez à un vaste catalogue de formations en marketing digital.
+  short_description_en: Subscribe and access a vast catalog of digital marketing training.
+  goals_fr: 
+    <div><strong>Objectifs de cet abonnement :</strong></div>
+    <ul>
+      <li>Se former continuellement aux nouvelles techniques de marketing digital.</li>
+      <li>Accéder à des ressources exclusives et à des experts du domaine.</li>
+      <li>Améliorer ses compétences et rester à jour dans un domaine en constante évolution.</li>
+    </ul>
+  goals_en:
+    <div><strong>Objectives of this subscription:</strong></div>
+    <ul>
+      <li>Continuously train on new digital marketing techniques.</li>
+      <li>Access exclusive resources and industry experts.</li>
+      <li>Improve skills and stay up-to-date in a constantly evolving field.</li>
+    </ul>
+  prerequisites_en:
+    <div><strong>Prerequisites:</strong></div>
+    <ul>
+      <li>An interest in digital marketing.</li>
+      <li>Access to a computer and a stable Internet connection.</li>
+    </ul>
+  prerequisites_fr: 
+    <div><strong>Prérequis :</strong></div>
+    <ul>
+      <li>Un intérêt pour le marketing digital.</li>
+      <li>Accès à un ordinateur et à une connexion Internet stable.</li>
+    </ul>
+  headline_en: Access a world of digital marketing knowledge.
+  headline_fr: Accédez à un monde de connaissances en marketing digital.
+  yunoo_title_fr: Abonnement Marketing Digital
+  yunoo_title_en: Digital Marketing Subscription
+  main_video_fr: https://www.youtube.com/embed/bixR-KIJKYM?si=3KLoYgPsD4bCQhs-
+  quote_request: true
+  invoice_request: false
+  publication_status:
+    en: false
+    fr: true
+  categories:
+    - identifier: "digital_marketing"
+  skills:
+    - identifier: "seo"
+    - identifier: "online_advertising"
+  author:
+    email: "sophie.martin@email.com"
+  testimonials:
+    - identifier: marketing_freelancer
+    - identifier: ui_designer
+  frequently_asked_questions:
+    - identifier: "cancellation"
+    - identifier: "discounts"
+  arguments:
+    - identifier: "expert_trainer"
+    - identifier: "comprehensive_content"
+- acquisition_mode: tiered
+  allow_online_payment: true
+  duration_in_minutes: 480
+  stripe_product_name: Formation en Gestion de Projet pour Entreprises
+  stripe_product_description: Formation destinée aux entreprises souhaitant former un grand nombre de salariés.
+  stripe_live_product_id: prod_OllVimuNKQS5rh
+  stripe_test_product_id: prod_OllXxzrwMqjyc1
+  paystack_product_name: Introduction to data science
+  paystack_product_description: Master the intricacies of CSS for modern web design.
+  paystack_live_product_id: 1717358
+  paystack_test_product_id: 1717359
+  image: https://images.pexels.com/photos/414628/pexels-photo-414628.jpeg?auto=compress&cs=tinysrgb&w=1600
+  description_en:
+    <div>Project management is essential for the success of modern businesses. This training is specially designed for companies looking to train a large number of employees or collaborators. The more employees you register, the lower the cost per employee, thanks to our <strong>volume-based pricing</strong>.</div>
+    <div>Whether you have a small team or hundreds of employees, this training offers a flexible and cost-effective solution to improve project management skills within your organization.</div>
+  description_fr: 
+    <div>La gestion de projet est essentielle pour la réussite des entreprises modernes. Cette formation est spécialement conçue pour les entreprises qui souhaitent former un grand nombre de salariés ou collaborateurs. Plus vous inscrivez de salariés, plus le coût par salarié diminue, grâce à notre <strong>tarification dégressive au volume</strong>.</div>
+    <div>Que vous ayez une petite équipe ou des centaines de salariés, cette formation offre une solution flexible et économique pour améliorer les compétences en gestion de projet au sein de votre organisation.</div>
+  short_description_fr: Formation en gestion de projet avec tarification dégressive pour les entreprises.
+  short_description_en: Project management training with tiered pricing for businesses.
+  goals_fr: 
+    <div><strong>Objectifs de cette formation :</strong></div>
+    <ul>
+      <li>Comprendre les principes fondamentaux de la gestion de projet.</li>
+      <li>Appliquer les meilleures pratiques pour gérer efficacement les projets.</li>
+      <li>Améliorer la collaboration et la communication au sein des équipes.</li>
+      <li>Optimiser les ressources et respecter les délais et budgets.</li>
+    </ul>
+  goals_en:
+    <div><strong>Objectives of this training:</strong></div>
+    <ul>
+      <li>Understand the fundamental principles of project management.</li>
+      <li>Apply best practices to effectively manage projects.</li>
+      <li>Improve collaboration and communication within teams.</li>
+      <li>Optimize resources and meet deadlines and budgets.</li>
+    </ul>
+  prerequisites_en:
+    <div><strong>Prerequisites:</strong></div>
+    <ul>
+      <li>No prior knowledge of project management is required.</li>
+      <li>Suitable for businesses of all sizes.</li>
+    </ul>
+  prerequisites_fr: 
+    <div><strong>Prérequis :</strong></div>
+    <ul>
+      <li>Aucune connaissance préalable en gestion de projet n'est nécessaire.</li>
+      <li>Convient aux entreprises de toutes tailles.</li>
+    </ul>
+  headline_fr: Formez vos salariés en gestion de projet avec une tarification avantageuse.
+  headline_en: Train your employees in project management with tiered pricing.
+  yunoo_title_fr: Formation en Gestion de Projet pour Entreprises
+  yunoo_title_en: Project Management Training for Enterprises
+  main_video_fr: https://www.youtube.com/embed/5qap5aO4i9A
+  publication_status:
+    en: false
+    fr: true
+  categories:
+    - identifier: "marketing"
+  skills:
+    - yunoo_name_fr: "Planification"
+      yunoo_name_en: "Planning"
+      identifier: "planning"
+    - yunoo_name_fr: "Communication"
+      yunoo_name_en: "Communication"
+      identifier: "communication"
+  author:
+    email: "lucas.martin@email.com"
+  frequently_asked_questions:
+    - identifier: "cancellation"
+    - identifier: "discounts"
+    - identifier: "discounts"
+  arguments:
+    - identifier: "comprehensive_content"
+    - identifier: "tiered_pricing"
+    - identifier: "expert_trainer"
+  testimonials:
+    - identifier: marketing_freelancer
+  price_tiers:
+    - min: 1
+      max: 20
+      price_without_tax_cents: 15000
+    - min: 21
+      max: 50
+      price_without_tax_cents: 14000
+    - min: 51
+      max: 100
+      price_without_tax_cents: 13000
+    - min: 101
+      price_without_tax_cents: 12000
+- acquisition_mode: free
+  default_price_without_tax_cents: 30000
+  duration_in_minutes: 180
+  stripe_product_name: Advanced Web Design Techniques
+  stripe_product_description: Dive deep into modern web design.
+  stripe_live_product_id: prod_OllVBD1hMWiQvS
+  stripe_live_price_id: price_1NyDycAR2BXLFdw0hwAbHWL3
+  stripe_test_product_id: prod_OllVd7lweXuiNY
+  stripe_test_price_id: price_1NyDybAR2BXLFdw0nHGqZP38
+  image: https://images.pexels.com/photos/414628/pexels-photo-414628.jpeg?auto=compress&cs=tinysrgb&w=1600
+  description_fr: 
+    <div>Le design web moderne est essentiel pour créer des sites web attrayants et fonctionnels. Cette formation vous offre une exploration approfondie des <strong>techniques avancées</strong> de design web.</div>
+    <div><strong>En suivant cette formation, vous allez :</strong></div>
+    <ul>
+      <li>Découvrir les <strong>tendances actuelles</strong> en matière de design web.</li>
+      <li>Apprendre à créer des interfaces utilisateur intuitives et réactives.</li>
+      <li>Explorer les outils et frameworks les plus populaires du moment.</li>
+      <li>Comprendre l'importance de l'expérience utilisateur dans le design web.</li>
+    </ul>
+    <div>Cette formation est conçue pour ceux qui ont déjà une base en design web et souhaitent approfondir leurs compétences.</div>
+  description_en: 
+    <div>Modern web design is crucial for creating attractive and functional websites. This training offers a deep dive into the <strong>advanced techniques</strong> of web design.</div>
+    <div><strong>By following this training, you will:</strong></div>
+    <ul>
+      <li>Discover the <strong>current trends</strong> in web design.</li>
+      <li>Learn to create intuitive and responsive user interfaces.</li>
+      <li>Explore the most popular tools and frameworks of the moment.</li>
+      <li>Understand the importance of user experience in web design.</li>
+    </ul>
+    <div>This training is designed for those who already have a foundation in web design and want to deepen their skills.</div>
+  short_description_fr: Plongez dans les techniques avancées du design web.
+  short_description_en: Dive deep into advanced web design techniques.
+  goals_fr: 
+    <div><strong>Objectifs de cette formation :</strong></div>
+    <ul>
+      <li>Maîtriser les techniques avancées du design web.</li>
+      <li>Comprendre les enjeux actuels du design web.</li>
+      <li>Développer des compétences pour créer des sites web modernes.</li>
+      <li>Évaluer l'impact du design sur l'expérience utilisateur.</li>
+    </ul>
+  goals_en: 
+    <div><strong>Goals of this training:</strong></div>
+    <ul>
+      <li>Master advanced web design techniques.</li>
+      <li>Understand the current challenges of web design.</li>
+      <li>Develop skills to create modern websites.</li>
+      <li>Evaluate the impact of design on user experience.</li>
+    </ul>
+  prerequisites_fr: 
+    <div><strong>Prérequis :</strong></div>
+    <ul>
+      <li>Connaissance de base des concepts de design web.</li>
+      <li>Expérience en création de sites web.</li>
+      <li>Compréhension des principes de l'UX/UI.</li>
+    </ul>
+  prerequisites_en: 
+    <div><strong>Prerequisites:</strong></div>
+    <ul>
+      <li>Basic knowledge of web design concepts.</li>
+      <li>Experience in website creation.</li>
+      <li>Understanding of UX/UI principles.</li>
+    </ul>
+  headline_fr: Techniques Avancées de Design Web
+  headline_en: Advanced Web Design Techniques
+  yunoo_title_fr: Techniques Avancées de Design Web
+  yunoo_title_en: Advanced Web Design Techniques
+  main_video_fr: https://www.youtube.com/embed/pqyMWSU7mv8?si=79_uy--cKYiImkSL
+  main_video_en: https://www.youtube.com/embed/pqyMWSU7mv8?si=79_uy--cKYiImkSL
+  publication_status:
+    en: true
+    fr: true
+  categories:
+    - identifier: "web_design"
+  skills:
+    - identifier: "responsive_design"
+  author:
+    email: "lucas.martin@email.com"
+  testimonials:
+    - identifier: ui_designer
+    - identifier: front_end_developer
+  frequently_asked_questions:
+    - identifier: "cancellation"
+    - identifier: "discounts"
+  arguments:
+    - identifier: "comprehensive_content"
+    - identifier: "expert_trainer"
+- acquisition_mode: subscription
+  allow_online_payment: true
+  duration_in_minutes: 300
+  price_recurring_interval: month
+  default_price_without_tax_cents: 30000
+  stripe_product_name: Formation Complète en Marketing Digital
+  stripe_product_description: Accédez à un catalogue complet de formations en marketing digital.
+  paystack_product_name: Introduction to data science
+  paystack_product_description: Master the intricacies of CSS for modern web design.
+  paystack_live_product_id: 1717358
+  paystack_test_product_id: 1717359
+  image: https://images.pexels.com/photos/414628/pexels-photo-414628.jpeg?auto=compress&cs=tinysrgb&w=1600
+  description_fr: 
+    "<div>Optez pour notre abonnement et accédez à une gamme complète de formations en marketing digital. Que vous soyez débutant ou expert, nos cours couvrent tous les niveaux et sujets.</div>
+    <div><strong>En vous abonnant, vous bénéficiez de :</strong></div>
+    <ul>
+      <li>Accès illimité à tous les cours.</li>
+      <li>Mises à jour régulières des contenus.</li>
+      <li>Support et accompagnement personnalisé.</li>
+      <li>Flexibilité : apprenez à votre rythme.</li>
+    </ul>
+    <div>Cet abonnement est idéal pour les entreprises souhaitant former un grand nombre de salariés.</div>"
+  description_en: 
+    "<div>Opt for our subscription and access a full range of digital marketing training. Whether you're a beginner or an expert, our courses cover all levels and topics.</div>
+    <div><strong>By subscribing, you benefit from:</strong></div>
+    <ul>
+      <li>Unlimited access to all courses.</li>
+      <li>Regular content updates.</li>
+      <li>Support and personalized accompaniment.</li>
+      <li>Flexibility: learn at your own pace.</li>
+    </ul>
+    <div>This subscription is ideal for companies looking to train a large number of employees.</div>"
+  short_description_fr: Abonnement complet pour formations en marketing digital.
+  short_description_en: Full subscription for digital marketing training.
+  goals_fr: 
+    <div><strong>Objectifs de cet abonnement :</strong></div>
+    <ul>
+      <li>Maîtriser les techniques de marketing digital.</li>
+      <li>Comprendre les tendances actuelles du marché.</li>
+      <li>Développer une stratégie marketing efficace.</li>
+      <li>Optimiser la présence en ligne de votre entreprise.</li>
+    </ul>
+  goals_en: 
+    <div><strong>Goals of this subscription:</strong></div>
+    <ul>
+      <li>Master digital marketing techniques.</li>
+      <li>Understand current market trends.</li>
+      <li>Develop an effective marketing strategy.</li>
+      <li>Optimize your company's online presence.</li>
+    </ul>
+  prerequisites_fr: 
+    <div><strong>Prérequis :</strong></div>
+    <ul>
+      <li>Intérêt pour le marketing digital.</li>
+      <li>Accès à un ordinateur et à Internet.</li>
+    </ul>
+  prerequisites_en: 
+    <div><strong>Prerequisites:</strong></div>
+    <ul>
+      <li>Interest in digital marketing.</li>
+      <li>Access to a computer and the Internet.</li>
+    </ul>
+  headline_fr: Accédez à tout le marketing digital.
+  headline_en: Access all of digital marketing.
+  yunoo_title_fr: Abonnement Marketing Digital
+  yunoo_title_en: Digital Marketing Subscription
+  main_video_fr: https://www.youtube.com/embed/hYG0tuYuzKU
+  main_video_en: https://www.youtube.com/embed/hYG0tuYuzKU
+  publication_status:
+    en: true
+    fr: true
+  categories:
+    - identifier: "digital_marketing"
+  skills:
+    - identifier: "seo"
+    - identifier: "online_advertising"
+  author:
+    email: "lucas.martin@email.com"
+  testimonials:
+    - identifier: marketing_freelancer
+  arguments:
+    - identifier: "real_world_projects"
+    - identifier: "comprehensive_content"
+  frequently_asked_questions:
+    - identifier: "cancellation"
+    - identifier: "discounts"
+- acquisition_mode: tiered
+  duration_in_minutes: 300
+  stripe_product_name: Formation en Gestion de Projet pour Entreprises
+  stripe_product_description: Formez vos équipes à la gestion de projet efficace.
+  stripe_test_product_id: prod_OllX9lOY4gfoE0
+  stripe_live_product_id: prod_OllXxzrwMqjyc1
+  image: https://images.pexels.com/photos/414628/pexels-photo-414628.jpeg?auto=compress&cs=tinysrgb&w=1600
+  description_en:
+    <div>Project management is essential for the success of any business. With our subscription offer, train your teams in effective project management. The more employees you have to train, the less you pay per employee.</div>
+    <div><strong>Key points of this offer:</strong></div>
+    <ul>
+      <li>Comprehensive project management training.</li>
+      <li>Volume-based pricing.</li>
+      <li>Ideal for companies with many employees.</li>
+    </ul>
+  description_fr: 
+    <div>La gestion de projet est essentielle pour le succès de toute entreprise. Avec notre offre d'abonnement, formez vos équipes à la gestion de projet efficace. Plus vous avez d'employés à former, moins vous payez par employé.</div>
+    <div><strong>Points forts de cette offre :</strong></div>
+    <ul>
+      <li>Formation complète en gestion de projet.</li>
+      <li>Tarification dégressive en fonction du volume.</li>
+      <li>Idéal pour les entreprises avec de nombreux salariés.</li>
+    </ul>
+  short_description_fr: Formation en gestion de projet avec tarification dégressive pour les entreprises.
+  short_description_en: Project management training with tiered pricing for businesses.
+  goals_fr: 
+    <div><strong>Objectifs de cette formation :</strong></div>
+    <ul>
+      <li>Comprendre les fondamentaux de la gestion de projet.</li>
+      <li>Appliquer les meilleures pratiques en entreprise.</li>
+      <li>Optimiser les ressources et le temps.</li>
+      <li>Améliorer la collaboration d'équipe.</li>
+    </ul>
+  goals_en:
+    <div><strong>Objectives of this training:</strong></div>
+    <ul>
+      <li>Understand the fundamentals of project management.</li>
+      <li>Apply best practices in business.</li>
+      <li>Optimize resources and time.</li>
+      <li>Improve team collaboration.</li>
+    </ul>
+  prerequisites_fr: 
+    <div><strong>Prérequis :</strong></div>
+    <ul>
+      <li>Aucune connaissance préalable en gestion de projet n'est nécessaire.</li>
+      <li>Être motivé pour améliorer ses compétences.</li>
+    </ul>
+  headline_fr: Formation Gestion de Projet
+  headline_en: Project Management Training
+  yunoo_title_fr: Gestion de Projet pour Entreprises
+  yunoo_title_en: Project Management for Businesses
+  main_video_fr: https://www.youtube.com/embed/3f4K17Ec37Q
+  publication_status:
+    en: false
+    fr: true
+  categories:
+    - identifier: "marketing"
+  skills:
+    - identifier: "online_advertising"
+    - identifier: "seo"
+  author:
+    email: "lucas.martin@email.com"
+  testimonials:
+    - identifier: ui_designer
+  arguments:
+    - identifier: "tiered_pricing"
+    - identifier: "advanced_concepts"
+  frequently_asked_questions:
+    - identifier: "cancellation"
+    - identifier: "discounts"
+  price_tiers:
+    - min: 1
+      max: 10
+      price_without_tax_cents: 50000
+    - min: 11
+      max: 50
+      price_without_tax_cents: 45000
+    - min: 51
+      max: 100
+      price_without_tax_cents: 40000
+    - min: 101
+      price_without_tax_cents: 35000

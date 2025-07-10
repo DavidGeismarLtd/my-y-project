@@ -1,0 +1,29 @@
+.trix-button-group--file-tools {
+  display: none;
+}
+.trix-button--icon-attach {
+  display: none !important;
+}
+.attribute-data--active-storage img {
+    max-height: 300px;
+}
+
+.field-unit--active-storage img {
+  max-height: 300px;
+}
+
+.field--boolean-false {
+  padding: 0.5em;
+  background: red;
+  text-align: center;
+  font-weight: bold;
+  color: white
+}
+
+.field--boolean-true {
+  padding: 0.5em;
+  text-align: center;
+  font-weight: bold;
+  background: green;
+  color: white
+}

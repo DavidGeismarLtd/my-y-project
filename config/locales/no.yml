@@ -703,7 +703,7 @@
       show_filters_on_homepage: Vis filtre på forsiden
       support_email: Support e-post
       support_phone_number: Støtt telefonnummer
-      email_recipients: Mottaker-e-poster for varsler
+      email_recipient: Mottakers e-post for varsler
       active_fundings_filter: Synlige referanser
       active_checkout_types_filter: Synlige forretningsmodeller filtre
       active_languages_filter: Synlige språkfiltre
@@ -1507,7 +1507,7 @@
         show_filters_on_homepage: Vis filtre på forsiden
         support_email: Support e-post
         support_phone_number: Støtt telefonnummer
-        email_recipients: Mottaker-e-poster for varsler
+        email_recipient: Mottakers e-post for varsler
         active_fundings_filter: Synlige referanser
         active_checkout_types_filter: Synlige forretningsmodeller filtre
         active_languages_filter: Synlige språkfiltre
@@ -2317,7 +2317,7 @@
         show_filters_on_homepage: Vis filtre på forsiden
         support_email: Support e-post
         support_phone_number: Støtt telefonnummer
-        email_recipients: E-postadresser for mottak av varsler
+        email_recipient: Mottakers e-post for varsler
         active_fundings_filter: Synlige referanser
         active_checkout_types_filter: Synlige forretningsmodeller filtre
         active_languages_filter: Synlige språkfiltre
@@ -3343,7 +3343,7 @@
         show_filters_on_homepage: Vis filtre på forsiden
         support_email: Support e-post
         support_phone_number: Støtt telefonnummer
-        email_recipients: E-postadresser for mottak av varsler
+        email_recipient: Mottakers e-post for varsler
         active_fundings_filter: Synlige referanser
         active_checkout_types_filter: Synlige forretningsmodeller filtre
         active_languages_filter: Synlige språkfiltre

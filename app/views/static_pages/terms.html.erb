@@ -1,0 +1,13 @@
+<%= render 'metas', page: page %>
+<section class="px-4 py-10 overflow-hidden relative border-b border-riseup-inputs-border-default bg-riseup-light-background">
+  <div class="container mx-auto px-4 sm:px-2 z-30 relative">
+    <div class="max-w-[94.5rem] m-auto text-center">
+        <h1 class="text-4xl font-bold mb-4"><%= I18n.t('views.terms_and_conditions') %></h1>
+    </div>
+  </div>
+</section>
+<div class="px-4 md:px-10 my-10 w-full">
+  <section class="max-w-[1160px] m-auto">
+    <div class="body"<%= data_editables editables['body'] %>><%= sanitize editables['body'].value %></div>
+  </section>
+</div>

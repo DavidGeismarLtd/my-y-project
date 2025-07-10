@@ -1,0 +1,111 @@
+<%#
+# Navigation
+
+This partial is used to display the navigation in Administrate.
+By default, the navigation contains navigation links
+for all resources in the admin dashboard,
+as defined by the routes in the `admin/` namespace
+%>
+
+<%#
+# Navigation
+
+This partial is used to display the navigation in Administrate.
+By default, the navigation contains navigation links
+for all resources in the admin dashboard,
+as defined by the routes in the `admin/` namespace
+%>
+
+
+<nav class="navigation" role="navigation">
+  <div class="navigation__header">
+    <div class="logo">
+      <%= image_tag "logos_monetisation/primary.svg" %>
+    </div>
+    <div class="navigation__header-back-button">
+       <%= link_to(
+          root_url,
+          class: "navigation__link navigation__header-back-button__link",
+          title: t('administrate.navigation.back_to_app'),
+          id: "nav-back-to-app",
+          target: "_blank"
+        ) do %>
+          <i style="margin-right: 14px;" class='fa-fw fa fa-shopping-basket'></i>
+            <span class="navigation__link__title"><%= t('administrate.navigation.back_to_app') %></span>
+            <i class="fa-solid fa-arrow-up-right-from-square navigation__header-back-button__icon"></i>
+      <% end %>
+    </div>
+  </div>
+  <div class="navigation__content">
+    <% resources = Administrate::Namespace.new(namespace).resources_with_index_route %>
+    <ul>
+      <% if !current_tenant.stripe_active && current_tenant.payment_processor_stripe? %>
+          <%= link_to(
+            generate_stripe_account_link_path(stripe_account_id: current_tenant.global_config.stripe_account['id']),
+            class: "navigation__link navigation__link--#{nav_link_state(generate_stripe_account_link_path(stripe_account_id: current_tenant.global_config.stripe_account['id']))}",
+            id: 'activate-stripe-account',
+            title: t('admin.activate_stripe'),
+            target: "_blank"
+          ) do %>
+            <i style="margin-right: 12px;" class="fa-fw fa-solid fa-circle-check"></i>
+            <span class="navigation__link__title"><%= t('admin.activate_stripe') %></span>
+          <% end %>
+      <% end %>
+      <% navigation_items.each do |navigation_item| %>
+        <li>
+          <% if navigation_item[:section].present? %>
+            <span><%= navigation_item[:section] %></span>
+          <% end %>
+          <% navigation_item[:items].each do |resource_name| %>
+            <% resource = resources.detect { |r| r.to_s == resource_name } %>
+            <% if resource && accessible_action?(model_from_resource(resource), :index) %>
+              <%= link_to(
+                navigation_item_route(resource),
+                class: "navigation__link navigation__link--#{nav_link_state(resource)}",
+                id: "nav-#{resource.to_s.dasherize}",
+                title: navigation_display_item_name(resource, resource_name)
+              ) do %>
+                <i style="margin-right: 12px;" class=" <%= admin_resource_icons(resource) %>"></i>
+                <span class="navigation__link__title"><%=  navigation_display_item_name(resource, resource_name) %></span>
+              <% end %>
+            <% end %>
+          <% end %>
+        </li>
+      <% end %>
+    </ul>
+  </div>
+  <div class="navigation__footer">
+    <div class="user-initials-icon">
+      <%= current_user.initials %>
+    </div>
+    <div class="user-info">
+      <span class="user-name" title="<%= current_user.full_name %>"><%= current_user.full_name %></span>
+      <span class="user-email" title="<%= current_user.email %>"><%= current_user.email %></span>
+    </div>
+    <div class="user-settings" data-controller="floating-menu" data-floating-menu-target="trigger"  data-floating-menu-trigger="user-settings" data-action="click->floating-menu#toggle">
+      <i class="fa-solid fa-ellipsis-vertical"></i>
+      <div class="floating-menu closed settings" data-floating-menu="user-settings" data-floating-menu-target="menu" data-floating-menu="user-settings">
+        <ul>
+          <li>
+            <%= link_to edit_admin_user_path(current_user), class: "navigation__link default" do %>
+              <i style="margin-right: 12px;" class="fas fa-user"></i>
+              <span class="navigation__link__title"><%= I18n.t("administrate.rise_up.header.my_account") %></span>
+            <% end %>
+          </li>
+          <li>
+            <%= link_to "https://helpdesk.riseup.ai/hc/fr", target: "_blank", class: "navigation__link default", title: "Helpdesk" do %>
+              <i style="margin-right: 12px;" class="fas fa-question-circle"></i>
+              <span class="navigation__link__title">Helpdesk</span>
+            <% end %>
+          </li>
+          <li class="separator">
+            <%= link_to(destroy_user_session_path, method: :delete, class: "navigation__link navigation__link--logout danger", id: "nav-logout", title: t('admin.logout')) do %>
+              <i style="margin-right: 12px;" class='fa-fw fa fa-sign-out'></i>
+              <span class="navigation__link__title"><%= t('admin.logout') %></span>
+            <% end %>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</nav>

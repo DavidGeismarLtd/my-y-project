@@ -1,0 +1,22 @@
+.btn {
+  @apply block text-center uppercase rounded-lg shadow-lg tracking-wide px-5 py-3 md:px-8 md:py-4 font-bold cursor-pointer;
+}
+
+.btn-sm {
+  @apply btn text-sm px-6 py-2;
+}
+
+.btn-disabled {
+ @apply bg-gray-300
+}
+
+.btn-active-primary {
+  @apply bg-primary cursor-pointer
+}
+
+/* .btn-tertiary {
+  @apply text-gray-200 bg-green-800 border-solid border-4 border-green-900;
+} */
+/* .btn-tertiary {
+  @apply bg-white border-solid border-4;
+} */

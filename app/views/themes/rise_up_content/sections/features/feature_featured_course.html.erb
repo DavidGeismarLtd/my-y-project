@@ -1,0 +1,66 @@
+<%= maglev_section.wrapper_tag.section class: "featured-course-description-section py-[64px] lg:py-[64px] px-4 md:px-10 overflow-hidden" do %>
+  <div class="max-w-[94.5rem] mx-auto relative">
+    <div class="flex flex-col lg:flex-row items-center relative z-10 justify-center">
+      <div class="product-container w-full max-w-[476px] min-h-[476px] py-14 px-0 sm:py-14 sm:px-8 relative lg:mr-6">
+      <svg class="absolute z-0 top-0 left-[50%] translate-x-[-50%] pointer-events-none" width="478" height="478" viewBox="0 0 478 478" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="238.907" cy="239" r="238.29" fill="url(#paint0_linear_4731_11892)"/>
+        <defs>
+        <linearGradient id="paint0_linear_4731_11892" x1="238.907" y1="-190.977" x2="238.907" y2="477.29" gradientUnits="userSpaceOnUse">
+        <stop stop-color="#F18E54"/>
+        <stop offset="0.9" stop-color="#FC8D61" stop-opacity="0"/>
+        </linearGradient>
+        </defs>
+      </svg>
+
+        <%= maglev_section.wrapper_tag.div class: "max-w-[412px] mx-auto" do %>
+          <%= render ProductComponent.new(product: maglev_section.settings.product.item) %>
+        <% end %>
+      </div>
+
+      <div class="w-full max-w-[592px] content-container text-center lg:text-left">
+        <%= maglev_section.setting_tag :title, html_tag: "h2", class: "text-[32px] leading-[38px] font-bold mb-2" %>
+        <%= maglev_section.setting_tag :description, html_tag: "p", class: "text-sm" %>
+        
+        <div class="flex items-center mt-4 justify-center lg:justify-start">
+            <div class="w-[32px] h-[32px] mr-2 flex-shrink-0">
+              <%= maglev_section.setting_tag :logo, class: "w-full h-full object-contain" %>
+            </div>
+          <%= maglev_section.setting_tag :company_name, html_tag: "p", class: "text-sm font-semibold" %>
+        </div>
+
+          <div class="mt-6 flex justify-center lg:justify-start">
+            <%= maglev_section.setting_tag :cta, html_tag: "a", class: "btn btn-primary !inline-flex", data: { turbo: false } %>
+          </div>
+      </div>
+    </div>
+  </div>
+  <style>
+    .maglev-riseup-content-theme {
+        .featured-course-description-section {
+            h2 {
+                b, strong {
+                    color: #F26A5B;
+                }
+            }
+            .product-container {
+                          svg, > div > a {
+              transition: 0.5s ease;
+              transform-origin: center;
+            }
+              > div > a {
+                box-shadow: 0px 1px 8px 0px rgba(71, 71, 109, 0.08);
+              }
+              &:has(a:hover) {
+                svg {
+                  opacity: 0.5;
+                  transform: translateY(10px) translateX(-50%);
+                }
+                > div > a {
+                  transform: translateY(-5px);
+                }
+              }
+            }
+        }
+    }
+  </style>
+<% end %>

@@ -1,0 +1,60 @@
+@import "tailwindcss/base";
+
+@import "./components/btn.css";
+
+@import "tailwindcss/components";
+@import "tailwindcss/utilities";
+
+/* CUSTOM STYLES */
+
+@import "./variables.css";
+@import "./medium_editor.css";
+@import "./typo.css";
+
+@import "./utils/trunc.css";
+
+@import './mobile-menu';
+@import './product_component.css';
+@import './blockquote.css';
+@import './tours.css';
+@import './nouislider_overrides.css';
+
+ol > li {
+  list-style-type: decimal;
+}
+
+/* used to target a in i18n in thank-you page */
+.support-details > a {
+  @apply font-bold hover:underline;
+}
+
+.swiper-slide {
+  height: auto!important;
+}
+
+/* .swiper-slide .small-card {
+  margin: auto;
+} */
+
+.tag {
+  @apply text-sm font-bold inline-block rounded-default px-2 my-1 whitespace-nowrap;
+}
+
+.upcoming-tag {
+  @apply text-2xl mb-4 font-bold inline-block rounded-default px-2 my-1
+}
+
+.large-tag {
+  @apply text-2xl mb-4 font-bold inline-block rounded-default px-2 my-1
+}
+
+
+/*
+
+@layer components {
+  .btn-primary {
+    @apply py-2 px-4 bg-blue-200;
+  }
+}
+
+*/

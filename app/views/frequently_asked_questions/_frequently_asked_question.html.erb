@@ -1,0 +1,19 @@
+<% cache([frequently_asked_question, I18n.locale]) do %>
+  <div data-controller="accordion" aria-expanded="false" class="mb-2 pb-3 last:mb-0 border border-riseup-inputs-border-default rounded-md">
+    <dt class="text-lg pt-3 px-4">
+      <button data-action="click->accordion#toggle" type="button" class="text-left w-full flex justify-between items-center">
+        <span class="text-sm font-semibold"><%= frequently_asked_question.yunoo_title %></span>
+        <i data-accordion-target="icon" data-transform="rotate(-180deg)" class="ml-3 fa-solid fa-chevron-down text-sm text-black transition transition-all ease-in-out duration-500"></i>
+      </button>
+    </dt>
+    <% if frequently_asked_question.content.present? %>
+      <dd class=""
+        data-accordion-target="expandable"
+      >
+        <p data-accordion-target="subitem" class="text-sm px-4 pt-3">
+          <%= raw frequently_asked_question.content %>
+        </p>
+      </dd>
+    <% end %>
+  </div>
+<% end %>

@@ -1,0 +1,14 @@
+const cart = document.getElementById('cart')
+const itemTemplate = `
+  <div id='cart-items-count' class= 'absolute bg-primary btn-text-primary rounded-full outline outline-solid outline-white' style='top: -4px; right: -4px; width: 20px; text-align: center'><%= @items_count %></div>
+`
+const cartItemsTag = document.getElementById('cart-items-count')
+
+if (cartItemsTag) {
+  cartItemsTag.innerHTML = '<%= @items_count %>'
+} else {
+  cart.insertAdjacentHTML(
+    'afterbegin',
+    itemTemplate
+  )
+}

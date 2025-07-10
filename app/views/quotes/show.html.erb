@@ -1,0 +1,27 @@
+<%= turbo_stream_from "quote_#{@quote.id}" %>
+
+<div class="max-w-[1100px] mx-auto py-4 px-4 h-full flex-grow flex flex-col justify-center">
+  <section class="flex flex-col items-center justify-center">
+    <%= turbo_frame_tag "quote_details_#{@quote.id}" do %>
+      <%= render partial: "quotes/details", locals: { quote: @quote, account: current_tenant} %>
+    <% end %>
+  </section>
+
+  <div class="p-6 bg-white border border-riseup-inputs-border-default rounded-lg mb-2 mt-6">
+    <div class="flex flex-col sm:flex-row items-baseline sm:items-center">
+      <div class="flex flex-col mr-4">
+        <div class="text-left text-2xl font-semibold mb-2"><%= I18n.t('views.thank_you.support') %></div>
+          <div class="text-sm">
+                <%= raw I18n.t('views.quotes.show.support_details', contact_page_path: contact_path) %>
+          </div>
+      </div>
+      <div class="flex-shrink-0 mt-4 sm:ml-auto sm:mt-0">
+          <%= link_to(
+            I18n.t('views.thank_you.contect_page'),
+            contact_path,
+            class: "btn btn-secondary"
+          )%>
+      </div>
+    </div>
+  </div>
+</div>

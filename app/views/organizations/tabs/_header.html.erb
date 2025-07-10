@@ -1,0 +1,16 @@
+  <div class="block">
+    <div class="border-b bg-white border-riseup-inputs-border-default">
+      <nav class="relative flex max-w-[94.5rem] m-auto px-4" data-tabs-toggle="#tabContents" role="tablist">
+        <% {
+          products: products_available_for_registrations.count,
+          collaborators: organization.users.count
+        }.each do |resource, count| %>
+        <div id="<%= resource == :products ? "" : "add-collaborators" %>" class="flex items-center">
+          <a href="#1" data-tabs-target="tab" data-action="click->tabs#change"
+          class="border-transparent text-riseup-text-light-gray overflow-hidden focus:z-10 p-4 text-center border-b-2 text-base transition-all"
+          role="tab" aria-controls="sessions"> <%= I18n.t("views.organizations.show.tab.#{resource}.title") %></a>
+        </div>
+        <% end %>
+      </nav>
+    </div>
+  </div>

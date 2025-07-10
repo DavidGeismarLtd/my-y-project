@@ -1,0 +1,103 @@
+<li  data-cart-item-product-id="<%= product.id %>" class="flex flex-col p-4 rounded-md border border-riseup-inputs-border-default bg-white [&:not(:first-child)]:mt-2 relative">
+  
+  <%= link_to(
+      remove_from_cart_path(
+        product_id: product.id
+      )) do %>
+    <div class="absolute top-4 right-4">
+        <button type="button" class="inline-flex">
+          <span class="sr-only"><%= t('screen_reader.cart.remove_item') %></span>
+          <i class="fa-fw fa-regular fa-xmark text-sm icon-light-gray-color"></i>
+        </button>
+    </div>
+  <% end %>
+
+  <div class="flex flex-wrap md:flex-nowrap">
+    <div class="flex-grow flex">
+      <div class="flex-shrink-0">
+        <%= image_tag(
+          product.image_cover_url_with_fallbacks(
+            quality: 'auto',
+            crop: 'scale'
+          ), class: "size-14 rounded-md object-center object-cover") %>
+      </div>
+      <div class="ml-4 flex-grow">
+        <h3 class="text-base font-bold line-clamp-3 pr-8 md:pr-0">
+          <%= product.yunoo_title %>
+        </h3>
+      </div>
+    </div>
+    <div class="mt-4 w-full md:w-auto md:mt-0 md:ml-[24px] flex flex-shrink-0 md:pr-8">
+        <div class="text-xs flex flex-col min-w-[100px] mr-4">
+          <div class="text-riseup-light-gray mb-1">
+            <%= I18n.t('common.payment_transaction.unit_price') %>
+          </div>
+          <div class="font-semibold">
+            <span data-cart-item-target='unitPrice'>
+              <%= format_price(product, product.price_in_currency(current_currency.code)) %>
+            </span>
+          </div>
+        </div>
+        <div class="text-xs flex flex-col min-w-[100px]">
+          <div class="text-riseup-light-gray mb-1">
+            <%= I18n.t('common.payment_transaction.price') %>
+          </div>
+          <div class="font-semibold">
+            <span data-cart-item-target='totalPrice'><%= format_price(
+                product,
+                product.price_in_currency(current_currency.code) * quantity.to_f 
+              ) %>
+            </span> 
+          </div>
+        </div>
+    </div>
+  </div>
+
+  <% if product.arguments.present? %>
+    <div class="mt-4">
+      <%= render partial: 'arguments/argument', collection: product.arguments %>
+    </div>
+  <% end %>
+
+  <% if product.author&.full_name.present? %>
+  <div class="flex mt-[24px] items-center">
+      <%= image_tag avatar_url(product.author), class: "size-8 rounded-full mr-2" %>
+      <div class="flex flex-col">
+        <p class="text-sm font-semibold"><%= product.author.full_name %></p>
+        <p class="text-xs"><%= product.author.headline %></p>
+      </div>
+  </div>
+  <% end %>
+
+
+  <div class="hidden mt-4 flex-1 flex flex-col justify-between">
+    <div class="relative pr-9 sm:grid sm:grid-cols-2 sm:gap-x-6 sm:pr-0">
+      <div class="mt-4 sm:mt-0 sm:pr-9">
+        <%= form.fields_for :cart_items, cart_item do |cart_item_form| %>
+          <%= cart_item_form.hidden_field "learning_item_global_id", value: cart_item.learning_item_global_id if current_user&.customer? || current_user.nil? %>
+          <%= cart_item_form.hidden_field "product_id", value: product.id %>
+          <% if current_user&.organization_manager? %>
+          <div class="flex">
+            <div class="bg-primary rounded-md flex items-center px-1 mr-2">
+              <svg class="h-4 w-4 " xmlns="http://www.w3.org/2000/svg" fill="none"
+                  viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                  <path
+                      d="M12 4.35418C12.7329 3.52375 13.8053 3 15 3C17.2091 3 19 4.79086 19 7C19 9.20914 17.2091 11 15 11C13.8053 11 12.7329 10.4762 12 9.64582M15 21H3V20C3 16.6863 5.68629 14 9 14C12.3137 14 15 16.6863 15 20V21ZM15 21H21V20C21 16.6863 18.3137 14 15 14C13.9071 14 12.8825 14.2922 12 14.8027M13 7C13 9.20914 11.2091 11 9 11C6.79086 11 5 9.20914 5 7C5 4.79086 6.79086 3 9 3C11.2091 3 13 4.79086 13 7Z"
+                      stroke="white" stroke-width="2" stroke-linecap="round"
+                      stroke-linejoin="round" />
+              </svg>
+            </div>
+            <%= cart_item_form.number_field(
+                "quantity",
+                value: quantity,
+                in: 1...100,
+                class: "max-w-full rounded-md border border-gray-300 py-1 text-base leading-5 font-medium text-gray-700 text-left shadow-sm focus:outline-none focus:ring-1 focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm",
+                data: { action: "change->cart#update", 'cart-item-target':'quantity' }
+              ) %>
+            </div>
+          <% end %>
+        <% end %>
+      </div>
+    </div>
+  </div>
+</li>

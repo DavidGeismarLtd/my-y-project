@@ -703,7 +703,7 @@ ko:
       show_filters_on_homepage: 홈페이지에 필터 표시
       support_email: 지원 이메일
       support_phone_number: 지원 전화번호
-      email_recipients: 알림 수신인 이메일
+      email_recipient: 알림 수신 이메일
       active_fundings_filter: 표시 가능한 기금 필터
       active_checkout_types_filter: 표시 가능한 비즈니스 모델 필터
       active_languages_filter: 표시 가능한 언어 필터
@@ -1507,7 +1507,7 @@ ko:
         show_filters_on_homepage: 홈페이지에 필터 표시
         support_email: 지원 이메일
         support_phone_number: 지원 전화번호
-        email_recipients: 알림 수신인 이메일
+        email_recipient: 알림 수신 이메일
         active_fundings_filter: 보이는 기금 필터
         active_checkout_types_filter: 보이는 비즈니스 모델 필터
         active_languages_filter: 보이는 언어 필터
@@ -2317,7 +2317,7 @@ ko:
         show_filters_on_homepage: 홈페이지에 필터 표시
         support_email: 지원 이메일
         support_phone_number: 지원 전화번호
-        email_recipients: 알림 수신인 이메일
+        email_recipient: 알림 수신 이메일
         active_fundings_filter: 표시 가능한 기금 필터
         active_checkout_types_filter: 표시 가능한 비즈니스 모델 필터
         active_languages_filter: 표시 가능한 언어 필터
@@ -3285,7 +3285,7 @@ ko:
         show_filters_on_homepage: 홈페이지에 필터 표시
         support_email: 지원 이메일
         support_phone_number: 지원 전화번호
-        email_recipients: 알림 수신인 이메일
+        email_recipient: 알림 수신 이메일
         active_fundings_filter: 표시 가능한 기금 필터
         active_checkout_types_filter: 표시 가능한 비즈니스 모델 필터
         active_languages_filter: 표시 가능한 언어 필터

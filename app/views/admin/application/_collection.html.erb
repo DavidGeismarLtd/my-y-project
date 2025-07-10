@@ -1,0 +1,87 @@
+<table aria-labelledby="<%= table_title %>" class="table-fixed w-full text-left border-collapse bg-white">
+  <thead class="border-gray-300 rounded-lg">
+    <tr>
+      <% collection_presenter.attribute_types.each do |attr_name, attr_type| %>
+       <th class="px-4 py-4 align-middle border-none
+          text-sm font-bold	uppercase rounded-tl-md cursor-pointer"
+              aria-sort="<%= sort_order(collection_presenter.ordered_html_class(attr_name)) %>">
+            <%= link_to(sanitized_order_params(page, collection_field_name).merge(
+              collection_presenter.order_params_for(attr_name, key: collection_field_name)
+            )) do %>
+              <div class="flex items-center">
+                <span class="whitespace-nowrap overflow-hidden text-ellipsis text-riseup-light-gray ">
+                  <%= t(
+                    "helpers.label.#{collection_presenter.resource_name}.#{attr_name}",
+                    default: resource_class.human_attribute_name(attr_name).titleize,
+                  ) %>
+                </span>
+                <div class="th-content-sort ml-2">
+                  <%= sort_icon_status(collection_presenter, attr_name, params) %>
+                </div>
+              </div>
+            <% end %>
+          </th>
+      <% end %>
+      <%= render(
+        "collection_header_actions",
+        collection_presenter: collection_presenter,
+        page: page,
+        resources: resources,
+        table_title: "page-title"
+      ) %>
+    </tr>
+  </thead>
+  <% if resources.empty? %>
+    <tbody>
+      <tr>
+        <td class="px-4 py-4 align-middle border-none text-center w-full" colspan="<%= collection_presenter.attribute_types.size + 1 %>">
+          <div class="flex flex-col items-center">
+            <%= svg_icon(name: "empty") %>
+            <div class="mt-4 text-sm text-[#8898AA]"><%= t("administrate.rise_up.no_results") %></div>
+          </div>
+        </td>
+      </tr>
+    </tbody>
+  <% else %>
+    <tbody class="divide-y">
+      <% resources.each_with_index do |resource, index| %>
+        <tr class="<%= accessible_action?(resource, :show) ? 'cursor-pointer' : '' %>"
+            <% if accessible_action?(resource, :show) %>
+              tabindex="0" role="link" data-url="<%= polymorphic_path([namespace, resource]) %>"
+            <% end %>>
+          <% collection_presenter.attributes_for(resource).each do |attribute| %>
+            <% if should_display_attribute?(attribute, resource) %>
+              <td class="px-4 py-4 align-middle border-none">
+                <div class="min-w-4 flex items-center">
+                  <div class="flex flex-col overflow-hidden flex-grow  font-normal text-sm">
+                    <div class="whitespace-nowrap overflow-hidden text-ellipsis text-left text-riseup-contrast-grayLight font-extralight">
+                      <% if accessible_action?(resource, :show) -%>
+                        <a href="<%= polymorphic_path([namespace, resource]) -%>"
+                          tabindex="-1">
+                          <%= attribute.data.blank? ? "—" : render_field(attribute) %>
+                        </a>
+                      <% else %>
+                        <%= attribute.data.blank? ? "—" : render_field(attribute) %>
+                      <% end -%>
+                    </div>
+                  </div>
+                </div>
+              </td>
+            <% end %>
+          <% end %>
+
+          <%= render(
+            "collection_item_actions",
+            collection_presenter: collection_presenter,
+            collection_field_name: collection_field_name,
+            page: page,
+            namespace: namespace,
+            resource: resource,
+            table_title: "page-title"
+          ) %>
+        </tr>
+      <% end %>
+    </tbody>
+  <% end %>
+</table>
+

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8">
+    <title><%= yield(:title).present? ?  yield(:title) : default_title %></title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+
+    <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@200;300;400;500;700;800;900&display=swap" rel="stylesheet">
+    <%= favicon_link_tag 'favicon.svg' %>
+    <%= stylesheet_pack_tag 'application' %>
+
+    <%= javascript_pack_tag 'application' %>
+    <%= javascript_pack_tag 'flash'%>
+    <%= yield :head %>
+    <script src="https://kit.fontawesome.com/d42c90e7ee.js" crossorigin="anonymous"></script>
+  </head>
+
+  <body>
+    <% if flash[:success] %>
+      <div id="flash" class="bg-green-500 text-gray-200 p-8 w-full"><%= flash[:success] %></div>
+    <% end %>
+    <% if flash[:error] %>
+      <div id="flash" class="bg-red-500 text-gray-200 p-8 w-full"><%= flash[:error] %></div>
+    <% end %>
+    <% if flash[:notice] %>
+      <div id="flash" class="bg-blue-500 text-gray-200 p-8 w-full"><%= flash[:notice] %></div>
+    <% end %>
+    <% if flash[:alert] %>
+      <div id="flash" class="bg-red-500 text-gray-200 p-8 w-full"><%= flash[:alert] %></div>
+    <% end %>
+    <%= render 'shared/cookie_banner' unless cookies[:'_yunoo-cookie-preferences'] %>
+    <% title 'Créer un compte' %>
+    <div class="h-full ml-0">
+      <div class='grid grid-cols-3'>
+        <div class="col-span-3 md:col-span-2 p-8">
+          <div class='header w-full h-20'>
+            <a href="#" class='flex items-center'>
+              <%= svg_icon(
+                    name: "platform_logo_with_brand_name",
+                    classes: "h-8 w-auto sm:h-10 inline",
+                    width: nil,
+                    height: nil,
+                    fill: "#4f46e5") %>
+            </a>
+          </div>
+          <div class="mx-auto flex flex-col max-w-2xl">
+            <%= yield %>
+          </div>
+        </div>
+        <div class="col-span-0 md:col-span-1 hidden lg:block min-h-screen">
+          <svg id="visual" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1"><rect x="0" y="0" width="100%" height="100%" fill="#050f36"></rect><g fill="#4338C9"><circle r="113" cx="302" cy="247"></circle><circle r="64" cx="90" cy="150"></circle><circle r="96" cx="399" cy="787"></circle><circle r="104" cx="163" cy="725"></circle></g></svg>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

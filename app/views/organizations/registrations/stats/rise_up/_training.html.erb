@@ -1,0 +1,15 @@
+<% stats_config = {
+  progress: "fas fa-chart-line",
+  total_time: "fas fa-user-clock",
+  score: "fas fa-star-half-halt"
+ } %>
+ 
+<div>
+  <dl class="mt-2 flex justify-between divide-y divide-riseup-inputs-border-default overflow-hidden rounded-md bg-white md:divide-y-0 md:divide-x md:grid-cols-6' %>">
+    <% stats_config.each do |key_stat, icon| %>
+      <%= render "organizations/registrations/stats/stat", icon:, title: I18n.t("views.registration_details.#{key_stat}") do %>
+        <%=  @registration_stats[key_stat] %>
+      <% end %>
+    <% end %>
+  </dl>
+</div>

@@ -1,0 +1,12 @@
+<%= form.check_box(
+  :learning_item_global_product_ids,
+  {
+    data: {
+      action: "change->enroll-collaborator#validate"
+    },
+    multiple: true,
+    class: "h-4 w-4 bg-primary-as-text border-gray-300 focus:ring-indigo-500"
+  },
+  program_row_presenter.check_box_value,
+  nil
+) %>

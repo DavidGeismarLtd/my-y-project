@@ -709,7 +709,7 @@ en:
       show_filters_on_homepage: Show filters on homepage
       support_email: Support email
       support_phone_number: Support phone number
-      email_recipients: Recipient emails for notifications
+      email_recipient: Recipient email for notifications
       active_fundings_filter: Visible fundings filters
       active_checkout_types_filter: Visible business models filters
       active_languages_filter: Visible language filters

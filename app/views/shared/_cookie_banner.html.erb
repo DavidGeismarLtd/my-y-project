@@ -1,0 +1,33 @@
+<div data-controller='cookie-banner' data-target='cookie-banner.banner' class='text-gray-900 bg-white border border-riseup-inputs-border-default fixed p-4 md:rounded z-50 w-full transition duration-500 md:max-w-lg md:items-center opacity-100 sm:bottom-0 sm:left-0 md:left-16 md:bottom-16'>
+  <div data-target='cookie-banner.baseCookieChoice'>
+    <div class="flex items-center justify-center flex-row ">
+      <div class= "flex flex-col text-sm w-full">
+        <div class="text-base font-bold mb-2">
+         <i class="fa-solid fa-cookie-bite"></i> <%= I18n.t('cookie_banner.cookies') %>
+        </div>
+        <div class="text-sm">
+          <%= I18n.t('cookie_banner.accept_general') %>
+        </div>
+        <div class="relative pt-4 mt-4" data-controller="accordion" aria-expanded="false">
+          <div class="top-0 left-[-16px] h-px w-[calc(100%+32px)] bg-riseup-inputs-border-default absolute"></div>
+            <button data-action="click->accordion#toggle" type="button" class="flex w-full items-center justify-between text-sm" aria-controls="filter-section-0">
+              <span class="text-sm font-semibold"><%= I18n.t('cookie_banner.authorizations') %></span>
+              <span class="ml-6 flex items-center">
+                <i class="text-[16px] fa-solid fa-chevron-up"></i>
+              </span>
+            </button>
+            <div data-accordion-target="expandable">
+              <div class="mt-4">
+                <%= render 'shared/select_cookies' %>
+              </div>
+            </div>
+        </div>
+        <div class="flex justify-end relative pt-4 mt-4 w-full">
+          <div class="top-0 left-[-16px] h-px w-[calc(100%+32px)] bg-riseup-inputs-border-default absolute"></div>
+          <button type="button" class="btn btn-secondary ghost" name="button" data-action='click->cookie-banner#refuseAll'><%= I18n.t('cookie_banner.no_thanks') %></button>
+          <button class="btn btn-primary" data-action='click->cookie-banner#acceptAll'><%= I18n.t('cookie_banner.accept') %></button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

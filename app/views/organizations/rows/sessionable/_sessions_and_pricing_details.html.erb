@@ -1,0 +1,9 @@
+<td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">
+  <% unless product.acquisition_mode_free? %>
+    <%= render 'organizations/rows/program/pricing' %>
+  <% end %>
+  <%= render 'organizations/rows/program/sessions_count', product: product %>
+  <% if credit_count || free %>
+    <%= render 'organizations/rows/program/credit_count', credit_count: credit_count, free: free %>
+  <% end %>
+</td

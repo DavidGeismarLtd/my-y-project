@@ -1,0 +1,23 @@
+<div id='devise-links' class="text-sm">
+  <%- if controller_name != 'sessions' %>
+    <span class="mr-2"><%= I18n.t('views.devise.shared.links.already_client') %></span>
+    <%= link_to I18n.t('views.devise.shared.links.login'), new_session_path(resource_name, checkout_type: params[:checkout_type], checkout: params[:checkout]&.to_unsafe_h), class: "!text-sm inline-block bg-primary-as-text link mt-4" %><br />
+  <% end %>
+
+  <%- if devise_mapping.registerable? && controller_name != 'registrations' && @catalog.signup_enabled? %>
+    <span class="mr-2"><%= I18n.t('views.devise.shared.links.not_client_yet') %></span>
+    <%= link_to I18n.t('views.devise.shared.links.create_account'), new_registration_path(resource_name, checkout_type: params[:checkout_type], checkout: params[:checkout]&.to_unsafe_h), class: "!text-sm inline-block bg-primary-as-text link mt-4" %><br />
+  <% end %>
+
+  <%- if devise_mapping.recoverable? && controller_name != 'passwords' && controller_name != 'registrations' %>
+    <%= link_to I18n.t('views.devise.shared.links.forgot_password'), new_password_path(resource_name), class: "!text-sm link bg-primary-as-text" %><br />
+  <% end %>
+
+  <%- if devise_mapping.confirmable? && controller_name != 'confirmations' && current_tenant.send_customer_confirmation_email %>
+    <%= link_to I18n.t('views.devise.shared.links.not_received_confirmation_email'), new_confirmation_path(resource_name), class: "!text-sm link bg-primary-as-text" %><br />
+  <% end %>
+
+  <%- if devise_mapping.lockable? && resource_class.unlock_strategy_enabled?(:email) && controller_name != 'unlocks' %>
+    <%= link_to "Didn't receive unlock instructions?", new_unlock_path(resource_name), class: "text-sm link bg-primary-as-text" %><br />
+  <% end %>
+</div>

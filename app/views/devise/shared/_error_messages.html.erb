@@ -1,0 +1,20 @@
+<% if resource.errors.any? %>
+  <div id="error_explanation" class='text-error'>
+    <h2 class='text-error'>
+      <%= I18n.t("errors.messages.not_saved",
+                 count: resource.errors.count,
+                 resource: resource.class.model_name.human.downcase)
+       %>
+    </h2>
+    <ul>
+      <% resource.errors.full_messages.each do |message| %>
+        <li class="flash flash-error">
+          <i class="<%= flash_icon(:error) %>"></i>
+          <div class="flash-message">
+            <%= message %>
+          </div>
+        </li>
+      <% end %>
+    </ul>
+  </div>
+<% end %>

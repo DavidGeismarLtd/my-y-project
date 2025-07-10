@@ -19,7 +19,6 @@
 #  lms_type                                                 :string
 #  moodle_competencies_activated                            :boolean          default(TRUE)
 #  name                                                     :string
-#  only_b2b                                                 :boolean          default(FALSE), not null
 #  payment_mode                                             :string           default("test"), not null
 #  payment_processor                                        :string           default("stripe"), not null
 #  rise_up_session_groups_enabled                           :boolean          default(FALSE)

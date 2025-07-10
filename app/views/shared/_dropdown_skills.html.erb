@@ -1,0 +1,11 @@
+<div id="categories-dropdown" class="p-4 bg-white z-20 absolute rounded-lg shadow-xl hidden right-0">
+  <% @featured_skills.each do |skill| %>
+    <% if skill.yunoo_name.present? %>
+      <%= link_to(
+            skill.yunoo_name.truncate(20),
+            programs_path(skill: skill.id),
+            class: "block tracking-wide p-2 hover:bg-gray-200"
+          ) %>
+    <% end %>
+  <% end %>
+</div>

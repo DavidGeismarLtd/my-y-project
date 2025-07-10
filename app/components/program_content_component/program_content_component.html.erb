@@ -1,0 +1,26 @@
+<div class="w-full p-4">
+  <h2 class="text-2xl lg:text-3xl font-bold leading-none mb-6"><%= t('.section_title') %> <%=  present_duration(product) %></h2>
+  <div class="tracking-wide text-gray-700 font-bold text-sm"><%= title %></div>
+  <%= content_tag(
+    :div,
+    data: {
+      controller: "read-more",
+      read_more_more_text_value: t('.view_more_course_modules'),
+      read_more_less_text_value: t('.view_less_course_modules'),
+    }
+  ) do %>
+    <div data-read-more-target="content">
+      <% ordered_courses.first(5).each do |course_program| %>
+        <%= render 'course_program', course: course_program.course if course_program.course && course_program.visible %>
+      <% end %>
+    </div>
+    <% if ordered_courses.count > 5 %>
+      <%= button_tag t('.view_more_course_modules'), class: "w-full btn-secondary", data: { action: "click->read-more#toggle" } %>
+      <template data-read-more-target="full">
+        <% ordered_courses.each do |course_program| %>
+          <%= render 'course_program', course: course_program.course if course_program.course && course_program.visible %>
+        <% end %>
+      </template>
+    <% end %>
+  <% end %>
+</div>

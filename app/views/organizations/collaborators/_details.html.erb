@@ -1,0 +1,28 @@
+<div class="bg-white rounded-lg border border-riseup-inputs-border-default mt-4">
+  <div class="p-4">
+    <div>
+      <div class="md:flex sm:items-center sm:justify-between items-center">
+        <div class="flex text-left items-center">
+          <div class="hidden flex-shrink-0">
+            <%= avatar(collaborator, "h-12 w-12 rounded-full group-hover:opacity-75") %>
+          </div>
+          <div class="flex-shrink-0 h-10 w-10">
+            <div class="user-initials-icon shrink-0 grow-0 font-bold w-full h-full rounded-full bg-primary text-white text-sm  flex items-center justify-center">
+              <%= collaborator.initials %>
+            </div>
+          </div>
+          <div class="min-w-0 ml-4">
+            <div class="min-w-0 ">
+              <p class="text-sm font-medium truncate mb-1">
+                <%= collaborator.full_name %>
+              </p>
+              <p class="flex items-center text-xs">
+                <span class="truncate text-xs text-riseup-text-light-gray"><%= collaborator.email %></span>
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

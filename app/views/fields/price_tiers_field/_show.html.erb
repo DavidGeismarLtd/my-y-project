@@ -1,0 +1,35 @@
+<table id="price-tiers">
+
+    <thead>
+
+      <tr>
+        <th><%= I18n.t("activemodel.attributes.product.price_tiers_attributes.min") %></th>
+
+        <th><%= I18n.t("activemodel.attributes.product.price_tiers_attributes.max") %></th>
+
+        <th><%= I18n.t("activemodel.attributes.product.price_tiers_attributes.price_without_tax_cents") %></th>
+
+        <th><%= I18n.t("activemodel.attributes.product.price_tiers_attributes.price_with_tax_cents") %></th>
+
+        <th></th>
+
+      </tr>
+
+    </thead>
+
+    <tbody data-price-tiers-target="tableBody">
+
+      <% field.data.each do |tier| %>
+        <tr> 
+          <td> <%= tier.min%></td>
+
+          <td> <%= tier.max %></td>
+
+          <td> <%= Money.from_cents(tier.price_without_tax_cents, ActsAsTenant.current_tenant.default_currency_code).format %></td>
+
+          <td> <%= Money.from_cents(tier.price_with_tax_cents, ActsAsTenant.current_tenant.default_currency_code).format  %></td>
+        </tr>
+      <% end %>
+    </tbody>
+
+  </table>

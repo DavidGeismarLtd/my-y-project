@@ -703,7 +703,7 @@ ar:
       show_filters_on_homepage: إظهار عوامل التصفية على الصفحة الرئيسية
       support_email: بريد إلكتروني للدعم
       support_phone_number: رقم هاتف الدعم
-      email_recipients: رسائل البريد الإلكتروني للمستلمين للإشعارات
+      email_recipient: بريد إلكتروني للمستلم للإشعارات
       active_fundings_filter: مرشحات التمويل المرئية
       active_checkout_types_filter: مرشحات نماذج الأعمال المرئية
       active_languages_filter: مرشحات اللغات المرئية
@@ -1507,7 +1507,7 @@ ar:
         show_filters_on_homepage: إظهار عوامل التصفية على الصفحة الرئيسية
         support_email: بريد إلكتروني للدعم
         support_phone_number: رقم هاتف الدعم
-        email_recipients: رسائل البريد الإلكتروني للمستلمين للإشعارات
+        email_recipient: بريد إلكتروني للمستلم للإشعارات
         active_fundings_filter: مرشحات التمويل المرئية
         active_checkout_types_filter: مرشحات نماذج الأعمال المرئية
         active_languages_filter: مرشحات اللغة المرئية
@@ -2317,7 +2317,7 @@ ar:
         show_filters_on_homepage: إظهار عوامل التصفية على الصفحة الرئيسية
         support_email: بريد إلكتروني للدعم
         support_phone_number: رقم الهاتف دعم
-        email_recipients: رسائل البريد الإلكتروني للمستلمين للإشعارات
+        email_recipient: بريد إلكتروني للمستلم للإشعارات
         active_fundings_filter: مرشحات التمويل المرئية
         active_checkout_types_filter: مرشحات نماذج الأعمال المرئية
         active_languages_filter: مرشحات اللغة المرئية
@@ -3575,7 +3575,7 @@ ar:
         show_filters_on_homepage: إظهار عوامل التصفية على الصفحة الرئيسية
         support_email: بريد إلكتروني للدعم
         support_phone_number: رقم هاتف الدعم
-        email_recipients: رسائل البريد الإلكتروني للمستلمين للإشعارات
+        email_recipient: البريد الإلكتروني للمستلم للإشعارات
         active_fundings_filter: مرشحات التمويل المرئية
         active_checkout_types_filter: مرشحات نماذج الأعمال المرئية
         active_languages_filter: مرشحات اللغة المرئية

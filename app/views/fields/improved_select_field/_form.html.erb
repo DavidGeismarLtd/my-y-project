@@ -1,0 +1,64 @@
+<%#
+  refacto proposition by ben
+  class FieldPresenter
+  def initialize(field)
+  end
+  def get_type
+     type = :array if field.selectable_options.first&.is_a?(Array)
+     type = :translator if blablaba
+     #FIXME
+    end
+
+    def type
+      @type ||= get_type
+    end
+
+    def last
+       case type
+       when :array
+         :last
+       when :translator
+         :to_key
+       end
+  end     %>
+<% Mobility.with_locale(@translation_locale) do %>
+  <div class="field-unit__label">
+    <%= f.label field.attribute %>
+  </div>
+  <div class="field-unit__field">
+    <% if field.selectable_options.first&.is_a?(Array) %>
+      <%= f.select(
+        field.attribute,
+        options_from_collection_for_select(
+          field.selectable_options,
+          :last,
+          :first,
+          field.data,
+        ),
+        include_blank: field.include_blank_option
+      ) %>
+    <% elsif field.selectable_options.first&.is_a?(Translator) %>
+        <%= f.select(
+          field.attribute,
+          options_from_collection_for_select(
+            field.selectable_options,
+            :to_key,
+            :to_value,
+            field.data,
+          ),
+          include_blank: field.include_blank_option
+        ) %>
+    <% else %>
+      <%= f.select(
+        field.attribute,
+        options_from_collection_for_select(
+          field.selectable_options,
+          :to_s,
+          :to_s,
+          field.data,
+        ),
+        include_blank: field.include_blank_option
+      ) %>
+    <% end %>
+  </div>
+<% end %>

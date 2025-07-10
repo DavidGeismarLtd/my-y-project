@@ -1,0 +1,6 @@
+<% account = nil if local_assigns[:account].nil? %>
+<% if account %>
+  <%= render 'shared/mailers/signatures/account_signature', account: account%>
+<% else %>
+  <%= render 'shared/mailers/signatures/yunoo_signature' %>
+<% end %>

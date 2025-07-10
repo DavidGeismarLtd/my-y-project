@@ -1,0 +1,18 @@
+<% if registration&.learning_item %>
+    <%= link_to(
+          I18n.t('views.thank_you.cta'),
+          pedagogical_space_path(
+            lms_learning_item_global_id: registration.learning_item.to_global_id.to_s
+          ),
+          data: {
+            confirm: I18n.t("views.products.show.access_course.confirm_redirection")
+          },
+          class: "btn btn-primary",
+          target: '_blank'
+      )%>
+<% else %>
+   <div class="btn btn-primary loading">
+      <span><%= I18n.t('views.thank_you.cta') %></span>
+      <%= svg_icon(name: 'spiner') %>
+   </div>
+<% end %>

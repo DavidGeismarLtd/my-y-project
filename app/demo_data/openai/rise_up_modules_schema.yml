@@ -1,0 +1,20 @@
+- name: "create_rise_up_modules"
+  description: "create Modules for trainings"
+  parameters:
+    type: "object"
+    properties:
+      rise_up_modules:
+        type: "array"
+        description: "array of modules"
+        items:
+          type: "object"
+          properties:
+            title:
+              type: "string"
+              description: "Le titre d'un module pour une formation/cours."
+            description:
+              type: "string"
+              description: "A description of the module."
+          required:
+            - title
+            - description

@@ -1,0 +1,29 @@
+.small {
+  @apply font-medium text-sm
+}
+
+.link {
+  @apply underline text-base font-bold;
+}
+
+.text-color-gradient-bg .prose a {
+  color: var(--text-color-on-gradient);
+}
+.richtext a {
+  @apply underline font-bold;
+  color: #0000EE;
+}
+
+.richtext a:visited {
+  color: #551A8B;
+}
+
+
+.richtext ul {
+  list-style: disc;
+  margin-left: 2rem;
+}
+
+.richtext h1 {
+  @apply text-xl;
+}

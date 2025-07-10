@@ -1,0 +1,26 @@
+<%= maglev_section.wrapper_tag.div do %>
+  <section class="px-4 py-20 pb-40 overflow-hidden relative bg-riseup-light-hero-background" style="background-image: linear-gradient(to right, <%= section.settings.gradient_start %>, <%= section.settings.gradient_end %>);">
+    <div class="container mx-auto px-4 sm:px-2 z-30 relative">
+      <div class="mx-auto text-center">
+        <%= maglev_section.setting_tag :title, html_tag: 'h1', class: "text-4xl font-semibold my-12 leading-none bg-primary-as-text mt-0 mb-4", style: "color: #{section.settings.title_color};" %>
+        <%= maglev_section.setting_tag :subtitle, html_tag: 'div', class: "text-xl leading-xl font-bold", style: "color: #{section.settings.subtitle_color};" %>
+      </div>
+    </div>
+  </section>
+
+  <div class="bg-white pb-12">
+    <div class="max-w-[94.5rem] mx-auto px-12">
+      <ul role="list" class="flex flex-wrap justify-center gap-y-20 text-center -mx-2 -mt-8 relative z-1">
+        <% Author.find_each do |author|  %>
+          <%= link_to main_app.author_path(author.slug, locale: Maglev::I18n.current_locale), class: "basis-[calc((100%)-(0.5rem*2))] sm:basis-[calc((100%/2)-(0.5rem*2))] md:basis-[calc((100%/3)-(0.5rem*2))] lg:basis-[calc((100%/4)-(0.5rem*2))] xl:basis-[calc((100%/5)-(0.5rem*2))] mx-2 bg-white rounded-lg border border-riseup-inputs-border-default group transition hover:border-riseup-inputs-border-darker" do %>
+            <li class="px-6">
+              <%= image_tag avatar_url(author), class: "mx-auto h-[7.5rem] w-[7.5rem] rounded-full -mt-[calc(7.5rem/2)] border border-riseup-inputs-border-default transition group-hover:border-riseup-inputs-border-darker" %>
+              <h3 class="mt-8 text-xl font-bold tracking-tight"><%= author.full_name %></h3>
+              <p class="text-sm mb-8 mt-2"><%= author.headline %></p>
+            </li>
+          <% end %>
+        <% end %>
+      </ul>
+    </div>
+  </div>
+<% end %>

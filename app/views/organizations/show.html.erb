@@ -1,0 +1,87 @@
+<% title I18n.t('common.organization.organization_title') %>
+<% og_title I18n.t('common.organization.organization_title') %>
+
+<div class="flex-grow h-full flex min-h-[742px]" id="organization-wrapper" data-organization-id="<%= organization.id %>" id='welcome'>
+  <div class="flex w-full flex-col lg:flex-row">
+    <div class="lg:min-w-[374px] lg:w-[374px] border-r border-riseup-inputs-border-default p-8">
+      <div class="mb-8">
+        <div class="text-2xl font-bold mb-4"><%= current_user.full_name %></div>
+        <div class="text-base"><%= organization.name %></div>
+      </div>
+      <div class="flex flex-col gap-4 mb-8 pb-8 relative">
+        <% {
+          products: products_available_for_registrations.count,
+          collaborators: organization.users.count
+        }.each do |resource, count| %>
+          <div class="flex items-center">
+            <div class="text-sm w-8 h-8 mr-4 border border-riseup-inputs-border-default rounded-lg flex items-center justify-center bg-riseup-dark-blue-background text-white">
+              <%= resource == :products ? raw('<i class="fa-fw fa-solid fa-book"></i>') : raw('<i class="fa-fw fa-solid fa-users"></i>') %>
+            </div>
+            <div>
+              <div class="text-sm leading-[20px]"><%= I18n.t("views.organizations.show.tab.#{resource}.title") %></div>
+              <div class="text-base leading-[20px] font-semibold"><%= count %></div>
+            </div>
+          </div>
+        <% end %>
+        <% if organization.organization_credits.status_valid.kind_universal.count.positive? %>
+          <div class="flex items-center">
+            <div class="text-sm w-8 h-8 mr-4 border border-riseup-inputs-border-default rounded-lg flex items-center justify-center bg-riseup-dark-blue-background text-white">
+              <i class="fa-solid fa-ticket"></i>
+            </div>
+            <div>
+              <div class="text-sm leading-[20px]"><%= I18n.t('views.organizations.show.universal_credits.title') %></div>
+              <div class="text-base leading-[20px] font-semibold"><%= organization.organization_credits.status_valid.kind_universal.count %></div>
+            </div>
+          </div>
+        <% end %>
+        <% if organization.management_mode_budget? %>
+          <div class="flex items-center">
+            <div class="text-sm w-8 h-8 mr-4 border border-riseup-inputs-border-default rounded-lg flex items-center justify-center bg-riseup-dark-blue-background text-white">
+              <i class="fa-solid fa-wallet"></i>
+            </div>
+            <div>
+              <div class="text-sm leading-[20px]"><%= I18n.t('views.organizations.show.budget.available_budget') %></div>
+              <div class="text-base leading-[20px] font-semibold"><%= Money.from_cents(organization.training_budget_total_cents, current_currency.code).format %></div>
+              <% if organization.allow_buy_budget %>
+                <div>
+                  <%= render 'organizations/modals/add_budget', organization: organization %>
+                </div>
+              <% end %>
+            </div>
+          </div>
+        <% end %>
+        <div class="bottom-0 left-[-32px] h-px w-[calc(100%+64px)] bg-riseup-inputs-border-default absolute"></div>
+      </div>
+      <div class="p-4 border border-riseup-inputs-border-default rounded-lg bg-riseup-subtle-background">
+        <div class="text-base font-semibold mb-4"><%= I18n.t('views.organizations.show.hero_banner.title') %></div>
+        <div class="text-sm"><%= I18n.t('views.organizations.show.hero_banner.subtitle') %></div>
+        <iframe class="rounded-lg mt-4 w-full" src="https://www.loom.com/embed/334d9b28e5f947f0ad11ae50ea28a454?sid=fb1bb9dc-962a-4830-abc1-19bfc262ed65" frameborder="0" webkitallowfullscreen mozallowfullscreen allowfullscreen style="aspect-ratio: 16/9;">
+        </iframe>
+      </div>
+    </div>
+    <div class="bg-riseup-light-hero-background flex-grow min-w-[1px]" data-controller="tabs">
+      <%= render "organizations/tabs/header" %>
+      <div class="max-w-[94.5rem] m-auto px-4 py-6 pt-4">
+        <div class="h-full w-full flex flex-col lg:flex-row gap-4">
+            <section class="dash-data w-full">
+              <div class="col-span-1">
+                <div class="flex flex-col mx-auto gap-1" id="tabContents">
+                  <% %w[products collaborators].each do |resource| %>
+                    <%= render(
+                      partial: "organizations/tabs/#{resource}",
+                      layout: 'organizations/tabs/layout',
+                      locals: {
+                        title: I18n.t("views.organizations.show.tab.#{resource}.title"),
+                        search_placeholder: I18n.t("views.search.#{resource}.placeholder"),
+                        current_resource: resource
+                      }) %>
+                  <% end %>
+                </div>
+              </div>
+            </section>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<%= render_tour('onboarding_organization_owner') if should_render_onboarding_organization_owner_tour? %>

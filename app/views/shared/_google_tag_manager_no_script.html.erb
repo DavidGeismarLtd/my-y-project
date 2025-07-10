@@ -1,0 +1,14 @@
+<% if should_render_yunoo_gtm_script %>
+  <!-- Yunoo Google Tag Manager (noscript) -->
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=<%= current_tenant.yunoo_google_tag_manager_container_id %>"
+  height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  <!-- End Yunoo Google Tag Manager (noscript) -->
+<% end %>
+
+<% if should_render_tenant_gtm_script %>
+
+  <!-- tenant Google Tag Manager (noscript) -->
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=<%= current_tenant.google_tag_manager_container_id %>"
+  height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  <!-- End tanant Google Tag Manager (noscript) -->
+<% end %>

@@ -1,0 +1,28 @@
+
+<%= turbo_stream_from "invoice_#{@invoice.id}" %>
+
+<div class="max-w-[840px] mx-auto py-4 px-4 h-full flex-grow flex flex-col justify-center">
+
+    <%= turbo_frame_tag "invoice_details_#{@invoice.id}" do %>
+      <%= render partial: "invoices/details", locals: { invoice: @invoice, account: current_tenant} %>
+    <% end %>
+
+
+  <div class="p-6 bg-white border border-riseup-inputs-border-default rounded-lg mt-4">
+    <div class="flex flex-col sm:flex-row items-baseline sm:items-center">
+      <div class="flex flex-col mr-4">
+        <div class="text-left text-2xl font-semibold mb-2"><%= I18n.t('views.thank_you.support') %></div>
+          <div class="text-sm">
+                <%= raw I18n.t('views.invoices.show.support_details', contact_page_path: contact_path) %>
+          </div>
+      </div>
+      <div class="flex-shrink-0 mt-4 sm:ml-auto sm:mt-0">
+          <%= link_to(
+            I18n.t('views.thank_you.contect_page'),
+            contact_path,
+            class: "btn btn-secondary"
+          )%>
+      </div>
+    </div>
+  </div>
+</div>

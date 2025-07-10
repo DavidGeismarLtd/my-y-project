@@ -1,0 +1,4 @@
+<%= link_to(direct_checkouts_path(checkout: { product_id: product.id, learning_item_global_id: product.learning_item_global_id}), data: { turbo: false }, class: "btn btn-secondary icon-left mt-2") do %>
+  <i class="fa-solid fa-cart-shopping-fast"></i>
+  <%= t('views.products.show.buy_now_cta') %>
+<% end %>

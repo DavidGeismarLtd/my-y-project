@@ -1,0 +1,20 @@
+<%= I18n.with_locale @account.default_language_code do %>
+  <p><%= I18n.t('mailers.hello', identifier: @account.email_delivery) %></p>
+  <ul>
+    <% @products.each do |product|  %>
+      <li>
+      <%= raw I18n.t(
+          "mailers.products.alert_products_published_in_test_mode.content_html", 
+          product_slug: product.slug,
+          product_url: edit_admin_product_url(
+              product.id,
+              port: Rails.env.development? ? 3000 : nil,
+              host: @account.domain,
+              subdomain: @account.subdomain,
+            ) 
+          ) %>
+        </li>
+  <% end %>
+  </ul>
+  <%= render 'shared/mailers/account_signature' %>
+<% end %>

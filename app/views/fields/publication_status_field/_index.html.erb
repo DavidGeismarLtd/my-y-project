@@ -1,0 +1,9 @@
+<%if field.data.values.uniq.count == 1 && field.data.values.uniq.first == false %>
+  <p>
+    <%= I18n.t('admin.draft') %>
+  </p>
+<% else %>
+  <p>
+    <%= I18n.t('admin.published_in') %> <%= field.data.map {|locale, published| I18n.t("languages.#{locale}") if published }.compact.join(', ') %>
+  </p>
+<% end %>

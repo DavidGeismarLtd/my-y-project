@@ -1,0 +1,58 @@
+<%= maglev_section.wrapper_tag.section class: "feature-process-list-section py-[64px] lg:py-[100px] px-4 md:px-10 overflow-hidden bg-riseup-emphasis-color-light" do %>
+  <div class="max-w-[94.5rem] mx-auto relative">
+
+    <svg class="circle-left absolute left-[-450px] top-[10px]" width="646" height="512" viewBox="0 0 646 512" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <g filter="url(#filter0_f_4774_968)">
+        <circle cx="323" cy="256" r="163" fill="#FABEB7" fill-opacity="0.4"/>
+        </g>
+        <defs>
+        <filter id="filter0_f_4774_968" x="0" y="-67" width="646" height="646" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+        <feFlood flood-opacity="0" result="BackgroundImageFix"/>
+        <feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+        <feGaussianBlur stdDeviation="80" result="effect1_foregroundBlur_4774_968"/>
+        </filter>
+        </defs>
+    </svg>
+
+
+    <svg class="circle-top-right absolute right-[-200px] xl:right-[-200px] top-[-350px] pointer-events-none z-0" width="646" height="512" viewBox="0 0 646 512" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <g filter="url(#filter0_f_4774_966)">
+        <circle cx="323" cy="243" r="163" fill="#FABEB7" fill-opacity="0.4"/>
+        </g>
+        <defs>
+        <filter id="filter0_f_4774_966" x="0" y="-80" width="646" height="646" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+        <feFlood flood-opacity="0" result="BackgroundImageFix"/>
+        <feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+        <feGaussianBlur stdDeviation="80" result="effect1_foregroundBlur_4774_966"/>
+        </filter>
+        </defs>
+    </svg>
+
+
+    <div class="text-center mb-12 relative z-10">
+      <%= maglev_section.setting_tag :title, html_tag: "h2", class: "text-[16px] leading-[16px] text-riseup-emphasis-color font-bold uppercase" %>
+      <%= maglev_section.setting_tag :subtitle, html_tag: "p", class: "text-[32px] leading-[32px] font-bold mt-4" %>
+    </div>
+
+    <div class="relative mb-10 hidden lg:flex justify-center">
+      <div class="h-[2px] bg-gradient-to-r from-transparent via-riseup-emphasis-color to-transparent w-[100vw] absolute top-0 left-[50%] translate-x-[-50%]"></div>
+    </div>
+    
+    <div class="flex flex-wrap justify-center relative z-10 gap-6 max-w-[1120px] mx-auto">
+      <% maglev_section.blocks.first(4).each_with_index do |maglev_block, index| %>
+        <%= maglev_block.wrapper_tag.div class: "process-item flex flex-col items-center text-center w-full md:w-[calc(50%-12px)] lg:w-[calc(25%-18px)] relative" do %>
+          <div class="circle hidden lg:block w-6 h-6 border-2 border-riseup-emphasis-color rounded-full absolute top-[-51px] left-[50%] translate-x-[-50%]">
+            <div class="inside-circle w-[14px] h-[14px] rounded-full bg-riseup-emphasis-color absolute left-[50%] top-[50%] translate-x-[-50%] translate-y-[-50%]"></div>
+          </div>
+          <div class="w-20 h-20 bg-white rounded-full border border-riseup-inputs-default mb-4 flex justify-center content-center items-center">
+            <%= maglev_block.setting_tag :icon, html_tag: "div", class: "text-[42px]" %>
+          </div>
+          <div class="text-[16px] leading-[16px] font-semibold mb-2">
+            <%= index + 1 %>. <%= maglev_block.setting_tag :title, html_tag: "h3 inline" %>
+          </div>
+          <%= maglev_block.setting_tag :description, html_tag: "p", class: "text-sm" %>
+        <% end %>
+      <% end %>
+    </div>
+  </div>
+<% end %>

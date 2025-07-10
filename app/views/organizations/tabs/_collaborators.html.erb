@@ -1,0 +1,13 @@
+<% if organization.users.present? %>
+  <%= render(
+    partial: 'organizations/collaborators/table',
+    layout: 'organizations/layouts/table',
+    locals: {
+      with_details_modal: true,
+      with_actions: true,
+      collaborators: organization.users
+    }
+  ) %>
+<% else %>
+  <%= render 'organizations/tabs/no_collaborators' %>
+<% end %>

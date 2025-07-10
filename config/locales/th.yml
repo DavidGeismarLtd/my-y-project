@@ -703,7 +703,7 @@ th:
       show_filters_on_homepage: แสดงตัวกรองบนหน้าแรก
       support_email: อีเมลสนับสนุน
       support_phone_number: หมายเลขโทรศัพท์สนับสนุน
-      email_recipients: อีเมลผู้รับสำหรับการแจ้งเตือน
+      email_recipient: อีเมลผู้รับสำหรับการแจ้งเตือน
       active_fundings_filter: ตัวกรองเงินทุนที่มองเห็นได้
       active_checkout_types_filter: ตัวกรองรูปแบบธุรกิจที่มองเห็นได้
       active_languages_filter: ตัวกรองภาษาที่มองเห็นได้
@@ -1507,7 +1507,7 @@ th:
         show_filters_on_homepage: แสดงตัวกรองบนหน้าแรก
         support_email: อีเมลสนับสนุน
         support_phone_number: หมายเลขโทรศัพท์สนับสนุน
-        email_recipients: อีเมลผู้รับสำหรับการแจ้งเตือน
+        email_recipient: อีเมลผู้รับสำหรับการแจ้งเตือน
         active_fundings_filter: ตัวกรองเงินทุนที่มองเห็นได้
         active_checkout_types_filter: ตัวกรองรูปแบบธุรกิจที่มองเห็นได้
         active_languages_filter: ตัวกรองภาษาที่มองเห็นได้
@@ -2317,7 +2317,7 @@ th:
         show_filters_on_homepage: แสดงตัวกรองในหน้าแรก
         support_email: อีเมลสนับสนุน
         support_phone_number: หมายเลขโทรศัพท์สนับสนุน
-        email_recipients: อีเมลผู้รับสำหรับการแจ้งเตือน
+        email_recipient: อีเมลผู้รับสำหรับการแจ้งเตือน
         active_fundings_filter: ตัวกรองเงินทุนที่มองเห็นได้
         active_checkout_types_filter: ตัวกรองรูปแบบธุรกิจที่มองเห็นได้
         active_languages_filter: ตัวกรองภาษาที่มองเห็นได้
@@ -3285,7 +3285,7 @@ th:
         show_filters_on_homepage: แสดงตัวกรองบนหน้าแรก
         support_email: อีเมลสนับสนุน
         support_phone_number: หมายเลขโทรศัพท์สนับสนุน
-        email_recipients: อีเมลผู้รับสำหรับการแจ้งเตือน
+        email_recipient: อีเมลผู้รับสำหรับการแจ้งเตือน
         active_fundings_filter: ตัวกรองเงินทุนที่มองเห็นได้
         active_checkout_types_filter: ตัวกรองรูปแบบธุรกิจที่มองเห็นได้
         active_languages_filter: ตัวกรองภาษาที่มองเห็นได้

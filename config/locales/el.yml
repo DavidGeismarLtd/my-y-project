@@ -703,7 +703,7 @@ el:
       show_filters_on_homepage: Εμφάνιση φίλτρων στην αρχική σελίδα
       support_email: Email υποστήριξης
       support_phone_number: Τηλέφωνο υποστήριξης
-      email_recipients: Διευθύνσεις email παραληπτών για ειδοποιήσεις
+      email_recipient: Email παραλήπτη για ειδοποιήσεις
       active_fundings_filter: Ορατά φίλτρα χρηματοδότησης
       active_checkout_types_filter: Ορατά φίλτρα επιχειρηματικών μοντέλων
       active_languages_filter: Ορατά φίλτρα γλώσσας
@@ -1507,7 +1507,7 @@ el:
         show_filters_on_homepage: Εμφάνιση φίλτρων στην αρχική σελίδα
         support_email: Υποστήριξη email
         support_phone_number: Αριθμός τηλεφώνου υποστήριξης
-        email_recipients: Διευθύνσεις email παραληπτών για ειδοποιήσεις
+        email_recipient: Email παραλήπτη για ειδοποιήσεις
         active_fundings_filter: Ορατά φίλτρα χρηματοδότησης
         active_checkout_types_filter: Ορατά φίλτρα επιχειρηματικών μοντέλων
         active_languages_filter: Ορατά φίλτρα γλώσσας
@@ -2317,7 +2317,7 @@ el:
         show_filters_on_homepage: Εμφάνιση φίλτρων στην αρχική σελίδα
         support_email: Email υποστήριξης
         support_phone_number: Αριθμός τηλεφώνου υποστήριξης
-        email_recipients: Διευθύνσεις email παραληπτών για ειδοποιήσεις
+        email_recipient: Email παραλήπτη για ειδοποιήσεις
         active_fundings_filter: Ορατά φίλτρα χρηματοδότησης
         active_checkout_types_filter: Ορατά φίλτρα επιχειρηματικών μοντέλων
         active_languages_filter: Ορατά φίλτρα γλώσσας
@@ -3343,7 +3343,7 @@ el:
         show_filters_on_homepage: Εμφάνιση φίλτρων στην αρχική σελίδα
         support_email: Email υποστήριξης
         support_phone_number: Αριθμός τηλεφώνου υποστήριξης
-        email_recipients: Διευθύνσεις email παραληπτών για ειδοποιήσεις
+        email_recipient: Email παραλήπτη για ειδοποιήσεις
         active_fundings_filter: Ορατά φίλτρα χρηματοδότησης
         active_checkout_types_filter: Ορατά φίλτρα επιχειρηματικών μοντέλων
         active_languages_filter: Ορατά γλωσσικά φίλτρα

@@ -1,0 +1,31 @@
+/* this is available in tailwind-3 I think */
+.trunc {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+}
+
+.trunc-1{
+  -webkit-line-clamp: 1;
+}
+
+.trunc-2{
+  -webkit-line-clamp: 2;
+}
+
+.trunc-3{
+  -webkit-line-clamp: 3;
+}
+
+.trunc-4{
+  -webkit-line-clamp: 4;
+}
+
+
+.trunc-5 {
+  -webkit-line-clamp: 5;
+}
+
+.trunc-10 {
+  -webkit-line-clamp: 10;
+}

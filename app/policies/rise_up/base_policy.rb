@@ -1,0 +1,18 @@
+# frozen_string_literal: true
+
+module RiseUp
+  class BasePolicy < AdministrationOnlyUpdatableWithoutAclCheckPolicy
+    %w[
+      new?
+      create?
+      edit?
+      update?
+      destroy?
+      index?
+    ].each do |method|
+      define_method(method) do
+        super() && ActsAsTenant.current_tenant.lms_type_rise_up?
+      end
+    end
+  end
+end

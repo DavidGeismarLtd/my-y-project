@@ -1,0 +1,27 @@
+  <div data-controller='mobile-search-bar'>
+      <div data-action="click->mobile-search-bar#show" class="btn btn-primary btn-icon">
+        <i class="fa-solid fa-magnifying-glass"></i>
+      </div>
+    <div 
+      data-target='mobile-search-bar.container'
+      data-transition-enter="transition-opacity ease-linear duration-100"
+      data-transition-enter-start="opacity-0"
+      data-transition-enter-end="opacity-100"
+      data-transition-leave="transition-opacity ease-linear duration-100"
+      data-transition-leave-start="opacity-100"
+      data-transition-leave-end="opacity-0"
+      class="opacity-0 fixed overflow-hidden hidden inset-0 z-50 flex items-start justify-center pt-16 sm:pt-24">
+      <div 
+        data-target='mobile-search-bar.backdrop' 
+        class="fixed inset-0 filter bg-slate-900/25 transition-opacity opacity-100"
+        style='background-color:  rgba(0, 0, 0, 0.4)'>
+      </div>
+      <div class="relative w-full transform px-4 transition-all opacity-100 scale-100">
+        <div class="overflow-hidden p-4">
+          <div class="relative">
+            <%= render 'shared/search_bar' %>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>

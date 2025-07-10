@@ -1,0 +1,13 @@
+  <div class="!inline-flex">
+    <%= form.check_box(
+    :learning_item_global_product_ids,
+    {
+      multiple: true,
+      class: "!inline-flex",
+      data: {
+        action: "change->enroll-collaborator#validate"
+      },
+    },
+    "#{learning_item.to_global_id}-#{product.id}",
+    nil) %>
+  </div>

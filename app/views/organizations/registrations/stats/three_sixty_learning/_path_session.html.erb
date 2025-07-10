@@ -1,0 +1,18 @@
+<% stats_config = {
+  progress: "fas fa-chart-line",
+  total_time: "fas fa-user-clock",
+  score: "fas fa-star",
+  status: "fas fa-check",
+  completed_at: "fas fa-calendar-check",
+  result: "fas fa-check",
+ } %>
+ 
+<div>
+  <dl class="flex justify-between divide-y divide-gray-200 overflow-hidden rounded-lg bg-white shadow md:divide-y-0 md:divide-x md:grid-cols-6' %>">
+    <% stats_config.each do |key_stat, icon| %>
+      <%= render "organizations/registrations/stats/stat", icon:, title: I18n.t("views.registration_details.#{key_stat}") do %>
+        <%=  @registration_stats[key_stat] %>
+      <% end %>
+    <% end %>
+  </dl>
+</div>

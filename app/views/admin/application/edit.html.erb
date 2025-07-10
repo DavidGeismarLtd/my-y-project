@@ -1,0 +1,41 @@
+<%#
+# Edit
+
+This view is the template for the edit page.
+
+It displays a header, and renders the `_form` partial to do the heavy lifting.
+
+## Local variables:
+
+- `page`:
+  An instance of [Administrate::Page::Form][1].
+  Contains helper methods to help display a form,
+  and knows which attributes should be displayed in the resource's form.
+
+[1]: http://www.rubydoc.info/gems/administrate/Administrate/Page/Form
+%>
+
+<% content_for(:title) { page.page_title } %>
+
+<header class="main-content__header">
+  <h1 class="main-content__page-title">
+    <%= page.page_title %>
+  </h1>
+ <% if should_display_back_to_list_button(page.resource.class)%> 
+    <div>
+      <%= link_to(
+        [namespace, page.resource.class],
+        class: "button icon-left secondary",
+      ) do %>
+        <i class="fa-solid fa-arrow-left"></i>
+        <%= t("administrate.actions.back_to_list") %>
+      <% end if accessible_action?(page.resource.class, :show) %>
+    </div>
+  <% end %>
+</header>
+
+<%= render "flashes" -%>
+
+<section class="main-content__body">
+  <%= render "form", page: page %>
+</section>

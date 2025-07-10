@@ -1,0 +1,22 @@
+<% confirm = nil if local_assigns[:confirm].nil? %>
+<% show_submit_button = true if local_assigns[:show_submit_button].nil? %>
+<% disabled = false if local_assigns[:disabled].nil? %>
+
+<div class="flex flex-row-reverse items-center pt-4 mt-4 relative">
+  <div class="top-0 left-[-24px] h-px w-[calc(100%+48px)] bg-riseup-inputs-border-default absolute"></div>
+  <%= form.submit(
+    I18n.t('views.modal.submit'),
+    data: {
+      confirm: confirm,
+      target: 'enroll-collaborators.submitButton enroll-collaborator.submitButton'
+    },
+    disabled: disabled,
+    class: "#{disabled ? 'disabled' : ''} btn btn-primary"
+  ) if show_submit_button %>
+  <button
+    type="button"
+    data-action="click->modal#close"
+    class="btn btn-secondary ghost cursor-pointer mr-2">
+      <%= I18n.t('views.modal.cancel') %>
+  </button>
+</div>

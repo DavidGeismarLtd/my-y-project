@@ -1,0 +1,13 @@
+<div class="field-unit__label field-unit__label--mobility">
+  <%= f.label field.attribute %>
+  <% ActsAsTenant.current_tenant.available_languages_codes.each do |lang_code| %>
+    <span data-translatable-fields-target="field" data-lang="<%= lang_code %>" class="badge-locale <%= lang_code.to_s == ActsAsTenant.current_tenant.default_language_code.downcase.to_s ? '' : 'hidden' %>"><%= lang_code %></span>
+  <% end %>
+</div>
+<div class="field-unit__field">
+  <% ActsAsTenant.current_tenant.available_languages_codes.each do |lang_code| %>
+    <div data-translatable-fields-target="field" data-lang="<%= lang_code %>" class="<%= lang_code.to_s == ActsAsTenant.current_tenant.default_language_code.downcase.to_s ? '' : 'hidden' %>">
+      <%= f.trix_editor "#{field.attribute}_#{lang_code}".downcase.underscore  %>
+    </div>
+  <% end %>
+</div>

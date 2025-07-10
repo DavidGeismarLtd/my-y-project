@@ -1,0 +1,296 @@
+<%# should eventually replace quote and invoice form in a unified system %>
+<%= form_with(
+    model: quote, 
+    url: main_app.quotes_path, 
+    method: :post, 
+    local: true,
+    data: {
+      turbo: false
+    }) do |form| %>
+  <% if quote.errors.any? %>
+    <div id="error_explanation" class="py-2 bg-red-100 border border-red-400 text-red-700 px-4 my-3 rounded relative" role="alert">
+      <strong class="font-bold"><%= pluralize(quote.errors.count, "error") %></strong> prohibited this quote from being saved:
+      <ul>
+        <% quote.errors.full_messages.each do |message| %>
+          <li class="flash flash-error">
+            <i class="<%= flash_icon(:error) %>"></i>
+            <div class="flash-message">
+              <%= message %>
+            </div>
+          </li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="space-y-12 container" data-controller="billing-informations">
+    <div class="grid grid-cols-1 gap-x-8 gap-y-10 border-b border-gray-900/10 pb-12 md:grid-cols-3">
+      <div>
+        <h2 class="text-base font-semibold leading-7"><%= t 'views.quotes.new.company_or_individual.title' %></h2>
+        <p class="mt-1 text-sm leading-6 text-gray-600"></p>
+      </div>
+
+      <div class="grid max-w-2xl grid-cols-1 gap-x-6 gap-y-8 sm:grid-cols-6 md:col-span-2">
+        <div class="col-span-3 flex">
+          <div class="flex items-center mr-2">
+            <%= form.radio_button :billable_kind, 'individual', class: "block text-sm font-medium leading-6 text-gray-900", checked: @quote.billable_kind_individual? || billing_detail.billable_kind_individual? || current_user.is_a?(Customer), data: { billing_informations_target: "billableKindIndividualCheckbox", action: "click->billing-informations#toggle" } %>
+            <%= form.label :billable_kind, I18n.t('activemodel.attributes.quote.billable_kinds.individual'), value: 'individual', class: "ml-2 text-sm font-medium leading-6 text-gray-900" %>
+          </div>
+          <div class="flex items-center">
+            <%= form.radio_button :billable_kind, 'company', class: "block text-sm font-medium leading-6 text-gray-900", checked: @quote.billable_kind_company? || billing_detail.billable_kind_company? || current_user.is_a?(OrganizationOwner), data: { billing_informations_target: "billableKindCompanyCheckbox", action: "click->billing-informations#toggle" } %>
+            <%= form.label :billable_kind, I18n.t('activemodel.attributes.quote.billable_kinds.company'), value: 'company', class: "ml-2 text-sm font-medium leading-6 text-gray-900" %>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 gap-x-8 gap-y-10 border-b border-gray-900/10 pb-12 md:grid-cols-3" data-billing-informations-target="individualInfo" >
+      <div>
+        <h2 class="text-base font-semibold leading-7"><%= t 'views.quotes.new.personal_informations.title' %></h2>
+        <p class="mt-1 text-sm leading-6 text-gray-600"><%= t 'views.quotes.new.personal_informations.description' %></p>
+      </div>
+
+      <div class="grid max-w-2xl grid-cols-1 gap-x-6 gap-y-8 sm:grid-cols-6 md:col-span-2">
+        <div class="col-span-3">
+          <div class="field-unit">
+            <div class="field-unit__label">
+              <%= form.label :to_first_name %>
+            </div>
+            <div class="mt-1 field-unit__field">
+              <%= form.text_field :to_first_name, value: @quote.to_first_name || billing_detail.first_name || current_user.first_name, class: "w-full" %>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-span-3">
+          <div class="field-unit">
+            <div class="field-unit__label">
+              <%= form.label :to_last_name %>
+            </div>
+            <div class="mt-1 field-unit__field">
+              <%= form.text_field :to_last_name, value: @quote.to_last_name || billing_detail.last_name || current_user.last_name, class: "w-full" %>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-span-3">
+          <div class="field-unit">
+            <div class="field-unit__label">
+              <%= form.label :to_email %>
+            </div>
+            <div class="mt-1 field-unit__field">
+              <%= form.email_field :to_email, value: @quote.to_email || billing_detail.email || current_user.email, class: "w-full" %>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-span-3">
+          <div class="field-unit">
+            <div class="field-unit__label">
+              <%= form.label :to_phone %>
+            </div>
+            <div class="mt-1 field-unit__field">
+              <%= form.telephone_field :to_phone, value: @quote.to_phone || billing_detail.phone, class: "w-full" %>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 gap-x-8 gap-y-10 border-b border-gray-900/10 pb-12 md:grid-cols-3" data-billing-informations-target="companyInfo" >
+      <div>
+        <h2 class="text-base font-semibold leading-7"><%= t 'views.quotes.new.company_informations.title' %></h2>
+        <p class="mt-1 text-sm leading-6 text-gray-600"><%= t 'views.quotes.new.company_informations.description' %></p>
+      </div>
+
+      <div class="grid max-w-2xl grid-cols-1 gap-x-6 gap-y-8 sm:grid-cols-6 md:col-span-2">
+        <div class="col-span-3">
+          <div class="field-unit">
+            <div class="field-unit__label">
+              <%= form.label :to_contact_first_name %>
+            </div>
+            <div class="mt-1 field-unit__field">
+              <%= form.text_field :to_contact_first_name, value: @quote.to_contact_first_name || billing_detail.contact_first_name || current_user.first_name, class: "w-full" %>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-span-3">
+          <div class="field-unit">
+            <div class="field-unit__label">
+              <%= form.label :to_contact_last_name %>
+            </div>
+            <div class="mt-1 field-unit__field">
+              <%= form.text_field :to_contact_last_name, value: @quote.to_contact_last_name ||  billing_detail.contact_first_name, class: "w-full" %>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-span-3">
+          <div class="field-unit">
+            <div class="field-unit__label">
+              <%= form.label :to_contact_email %>
+            </div>
+            <div class="mt-1 field-unit__field">
+              <%= form.email_field :to_contact_email, value: @quote.to_contact_email || billing_detail.contact_email, class: "w-full" %>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-span-3">
+          <div class="field-unit">
+            <div class="field-unit__label">
+              <%= form.label :to_contact_phone %>
+            </div>
+            <div class="mt-1 field-unit__field">
+              <%= form.telephone_field :to_contact_phone,  value: @quote.to_contact_phone || billing_detail.contact_phone, class: "w-full" %>
+            </div>
+          </div>
+        </div>
+        <div class="col-span-3">
+          <div class="field-unit">
+            <div class="field-unit__label">
+              <%= form.label :to_company_name %>
+            </div>
+            <div class="mt-1 field-unit__field">
+              <%= form.text_field :to_company_name, value: @quote.to_company_name  ||  billing_detail.company_name, class: "w-full" %>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-span-3">
+          <div class="field-unit">
+            <div class="field-unit__label">
+              <%= form.label :to_tax_number %>
+            </div>
+            <div class="mt-1 field-unit__field">
+              <%= form.text_field :to_tax_number, class: "w-full" %>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="space-y-12 container">
+    <div class="grid grid-cols-1 gap-x-8 gap-y-10 border-b border-gray-900/10 pb-12 md:grid-cols-3 mt-12">
+      <div>
+        <h2 class="text-base font-semibold leading-7"><%= t 'views.quotes.new.address.title' %></h2>
+        <p class="mt-1 text-sm leading-6 text-gray-600"><%= t 'views.quotes.new.address.description' %></p>
+      </div>
+
+      <%# add google map autocomplete here %>
+      <div class="grid max-w-2xl grid-cols-1 gap-x-6 gap-y-8 sm:grid-cols-6 md:col-span-2" data-controller="autocomplete">
+          <div class="col-span-6">
+            <div class="field-unit">
+              <div class="field-unit__label">
+                <%= form.label :to_line_1 %>
+              </div>
+              <div class="mt-1 field-unit__field">
+                <%= form.text_field :to_line_1, value: quote.to_line_1 || billing_detail.line_1, data: { autocomplete_target: "address" }, class: "w-full" %>
+              </div>
+            </div>
+          </div>
+
+        <div class="col-span-6">
+          <div class="field-unit">
+            <div class="field-unit__label">
+              <%= form.label :to_line_2 %>
+            </div>
+            <div class="mt-1 field-unit__field">
+              <%= form.text_field :to_line_2, value: quote.to_line_2 || billing_detail.line_2, class: "w-full" %>
+            </div>
+          </div>
+        </div>
+        <div class="col-span-6 md:col-span-3">
+          <div class="field-unit">
+            <div class="field-unit__label">
+              <%= form.label :to_city %>
+            </div>
+            <div class="mt-1 field-unit__field">
+              <%= form.text_field :to_city, value: quote.to_city || billing_detail.city, data: { autocomplete_target: "city" }, class: "w-full" %>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-span-6 md:col-span-3">
+          <div class="field-unit">
+            <div class="field-unit__label">
+              <%= form.label :to_country %>
+            </div>
+            <div class="mt-1 field-unit__field">
+              <%= form.country_select :to_country,
+                              { selected: billing_detail.country, value: quote.to_country || billing_detail.country },
+                        { data: { autocomplete_target: "country" } } %>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-span-6 md:col-span-3">
+          <div class="field-unit">
+            <div class="field-unit__label">
+              <%= form.label :to_postal_code %>
+            </div>
+            <div class="mt-1 field-unit__field">
+              <%= form.text_field :to_postal_code, value: quote.to_postal_code || billing_detail.postal_code, data: { autocomplete_target: "postalCode" }, class: "w-full" %>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <%= content_tag(
+        :div,
+        class: "space-y-12 container",
+        data: {
+          controller: "line-items",  
+          products: available_products_for_invoicing.to_json
+        }
+      ) do %>
+      <% if current_user.is_customer_or_owns_organization_with_buy_mode? %>
+        <div class="grid grid-cols-1 gap-x-8 gap-y-10 border-b border-gray-900/10 pb-12 md:grid-cols-3">
+          <div>
+            <h2 class="text-base font-semibold leading-7"><%= t 'views.quotes.new.choose_items.title' %></h2>
+            <p class="mt-1 text-sm leading-6 text-gray-600"><%= t 'views.quotes.new.choose_items.description' %></p>
+          </div>
+          <div class="grid grid-cols-1 gap-x-6 gap-y-8 sm:grid-cols-6 md:col-span-2" data-line-items-wrapper-selector-value='.nested-form-wrapper'>
+            
+            <div data-line-items-target="target" class="hidden">
+
+              <!-- Inserted elements will be injected before that target. -->
+
+            </div>
+            <template data-line-items-target="template" class="col-span-6 hidden">
+              <%= form.fields_for :line_items, LineItem.new(quantity: 1), child_index: "NEW_RECORD" do |line_item_form| %>
+                <%= render partial: 'quotes/line_item_fields', locals: { form: line_item_form } %>
+              <% end %>
+            </template>
+            <style>
+              .disabled {
+                  pointer-events: none;
+                  opacity: 0.5;
+                  cursor: not-allowed;
+                }
+            </style>
+            <% quote.line_items.each do |line_item| %>
+              <%= form.fields_for :line_items, line_item do |line_item_form| %>
+                <%= render partial: 'quotes/line_item_fields', locals: { form: line_item_form } %>
+              <% end %>
+            <% end %>
+            <%= link_to "", data: { action: "line-items#add", line_items_target: "addButton" },  class: "font-bold rounded-full focus:outline-none col-span-2" do %>
+              + <%= t('views.quotes.new.line_items.add_item')  %>
+            <% end %>
+          </div>
+        </div>
+      <% end %>
+      <div class="grid grid-cols-1 gap-x-8 gap-y-10 border-b border-gray-900/10 pb-12 md:grid-cols-3">
+        <div>
+          <h2 class="text-base font-semibold leading-7"><%= t 'views.quotes.new.finalize_quote.title' %></h2>
+          <p class="mt-1 text-sm leading-6 text-gray-600"><%= t 'views.quotes.new.finalize_quote.description' %></p>
+        </div>
+        <div class="mt-6 flex items-center justify-end gap-x-6">
+          <%= form.submit t('views.quotes.new.actions.create_quote'), class: "cursor-pointer rounded-md bg-primary px-6 py-3 text-sm font-semibold text-white shadow-sm focus:outline focus:ring-2 focus:ring-inset focus:ring-bg-primary", data: { line_items_target: "submitButton" } %>
+        </div>
+      </div>
+    <% end %>
+  </div>
+<% end %>

@@ -1,0 +1,38 @@
+<% page_resource = stimulus_controller_name(page.resource.class) %>
+<%= form_for([namespace, page.resource], html: { class: "form",data: { controller: page_resource } }) do |f| %>
+  <% if page.resource.errors.any? %>
+    <div id="error_explanation">
+      <h2>
+        <%= t(
+          "administrate.form.errors",
+          pluralized_errors: pluralize(page.resource.errors.count, t("administrate.form.error")),
+          resource_name: display_resource_name(page.resource_name, singular: true)
+        ) %>
+      </h2>
+
+      <ul>
+        <% page.resource.errors.full_messages.each do |message| %>
+          <%= render 'admin/application/flashes_error', message: message %>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+  <%# quantity input number %>
+  <fieldset>
+    <div class="field-unit field-unit--quantity field-unit--required">
+      <div class="field-unit__label">
+        <label class="field-unit__label" for="organization_credit_quantity">
+          <%= I18n.t("helpers.label.organization_credit.quantity")%>
+        </label>
+      </div>
+      <div class="field-unit__field">
+        <%= number_field_tag "organization_credit[quantity]", class: "form-control", min: 0, step: 1 %>
+      </div>
+    </div>
+  </fieldset>
+  <%= render "grouped_attributes_form", grouped_attributes: page.attributes, f:, page: %>
+
+  <fieldset class="form-actions field-unit--nested">
+    <%= f.submit page.resource.persisted? ? t('admin.form.submit') : t('admin.form.create') %>
+  </fieldset>
+<% end %>

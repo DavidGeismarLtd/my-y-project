@@ -1,0 +1,10 @@
+<div class='p-5 bg-gray-100 flex items-center'>
+  <%= svg_icon(
+      name: "cash",
+      classes: "flex-shrink-0 -mt-0.5 mr-2 h-6 w-6 text-blue-gray-200",
+    ) %>
+  <p>
+    <%= I18n.t(
+    'views.organizations.enroll_collaborators_wizard.expected_budget_expenditure',
+    expected_budget_expenditure: humanized_money_with_symbol(expected_budget_expenditure/100.0)) %></p>
+</div>

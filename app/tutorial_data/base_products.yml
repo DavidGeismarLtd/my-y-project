@@ -1,0 +1,284 @@
+- acquisition_mode: free
+  yunoo_title_fr: Création et Lancement de Produit de Formation sur Yunoo
+  yunoo_title_en: Creating and Launching Training Product on Yunoo
+  image: https://assets-global.website-files.com/655388d3ae9ff26904820370/6559258d038e8e69b72473e8_img-hero.png  # Image par défaut
+  description_fr: |
+    <div>
+      <h1>Créer et Lancer Votre Premier Produit de Formation sur Yunoo</h1>
+      <p>Bienvenue sur Yunoo ! Dans cet article, nous vous guidons à travers les étapes pour créer et lancer rapidement et facilement votre premier produit de formation.</p>
+      <h2>Étape 1 : Connexion et Navigation</h2>
+      <ul>
+        <li><strong>Connexion :</strong> Après avoir cliqué sur le lien de confirmation de votre compte, connectez-vous en tant qu'administrateur.</li>
+        <li><strong>Page de garde des formations :</strong> Initialement, cette page est vide. Vous pouvez commencer par personnaliser le titre, le sous-titre et le pied de page.</li>
+      </ul>
+      <h2>Étape 2 : Création de Votre Produit</h2>
+      <ul>
+        <li><strong>Accès à l'Espace Administrateur :</strong> Cliquez sur l'onglet 'Admin' puis sélectionnez 'Produits'.</li>
+        <li><strong>Création de Produit :</strong> Cliquez sur 'Création Produit' pour ouvrir le formulaire de création.</li>
+        <li><strong>Remplissage du Formulaire :</strong> Entrez les informations de base telles que le titre, l'accroche, une description détaillée, et les objectifs de la formation. Vous pouvez également ajouter une vidéo de YouTube ou Vimeo.</li>
+      </ul>
+      <h2>Étape 3 : Optimisation et Référencement</h2>
+      <ul>
+        <li><strong>SEO et Référencement :</strong> Remplissez les champs liés au référencement SEO pour une meilleure visibilité sur Google.</li>
+        <li><strong>Champs Additionnels :</strong> Renseignez les champs tels que l'auteur, les compétences, la langue, la catégorie, les arguments de vente, les témoignages et les questions fréquentes.</li>
+      </ul>
+      <h2>Étape 4 : Configuration Avancée</h2>
+      <ul>
+        <li><strong>Compétences et Catégories :</strong> Ajoutez de nouvelles compétences et catégories dans leurs onglets respectifs.</li>
+        <li><strong>Type de Financement :</strong> Si applicable, remplissez l'onglet 'Type de Financement', comme le CPF.</li>
+      </ul>
+      <h2>Étape 5 : Tarification et Publication</h2>
+      <ul>
+        <li><strong>Modèle Économique :</strong> Choisissez le modèle économique (ex: à la carte) et fixez les prix HT et TTC.</li>
+        <li><strong>Affichage du Prix :</strong> Déterminez si vous souhaitez afficher le prix HT ou TTC.</li>
+        <li><strong>Inscriptions et Paiements :</strong> Activez les demandes d'inscription et, si désiré, le paiement en ligne.</li>
+        <li><strong>Ajouts Finaux :</strong> Ajoutez une image de couverture, le programme de formation en PDF, et d'éventuelles recommandations.</li>
+        <li><strong>Publication :</strong> Une fois toutes les informations remplies, cliquez sur 'Publier' pour lancer votre produit de formation.</li>
+      </ul>
+      <h2>Conclusion</h2>
+      <p>Vérification et Inscription : Vérifiez que votre produit est correctement publié dans le catalogue. Les clients pourront voir les détails et s'
+        inscrire via un formulaire. Nous espérons que ce guide vous aidera à lancer efficacement votre premier produit de formation sur Yunoo. Pour toute question ou assistance supplémentaire, n'hésitez pas à contacter notre équipe de support.</p>
+      </div>
+  description_en: |
+    <div>
+      <h1>Create and Launch Your First Training Product on Yunoo</h1>
+      <p>Welcome to Yunoo! In this article, we guide you through the steps to quickly and easily create and launch your first training product.</p>
+      <h2>Step 1: Login and Navigation</h2>
+      <ul>
+        <li><strong>Login:</strong> After clicking on your account confirmation link, log in as an administrator.</li>
+        <li><strong>Training Homepage:</strong> Initially, this page is empty. You can start by customizing the title, subtitle, and footer.</li>
+      </ul>
+      <h2>Step 2: Creating Your Product</h2>
+      <ul>
+        <li><strong>Accessing the Admin Area:</strong> Click on the 'Admin' tab and then select 'Products'.</li>
+        <li><strong>Product Creation:</strong> Click on 'Create Product' to open the creation form.</li>
+        <li><strong>Filling the Form:</strong> Enter basic information such as the title, hook, a detailed description, and the training objectives. You can also add a YouTube or Vimeo video.</li>
+      </ul>
+      <h2>Step 3: Optimization and SEO</h2>
+      <ul>
+        <li><strong>SEO and Indexing:</strong> Fill in the SEO-related fields for better visibility on Google.</li>
+        <li><strong>Additional Fields:</strong> Fill in fields such as the author, skills, language, category, sales arguments, testimonials, and frequently asked questions.</li>
+      </ul>
+      <h2>Step 4: Advanced Configuration</h2>
+      <ul>
+        <li><strong>Skills and Categories:</strong> Add new skills and categories in their respective tabs.</li>
+        <li><strong>Type of Funding:</strong> If applicable, fill in the 'Type of Funding' tab, such as CPF.</li>
+      </ul>
+      <h2>Step 5: Pricing and Publishing</h2>
+      <ul>
+        <li><strong>Economic Model:</strong> Choose the economic model (e.g., à la carte) and set the before-tax and after-tax prices.</li>
+        <li><strong>Price Display:</strong> Determine whether you want to display the before-tax or after-tax price.</li>
+        <li><strong>Registrations and Payments:</strong> Enable registration requests and, if desired, online payment.</li>
+        <li><strong>Final Additions:</strong> Add a cover image, the training program in PDF format, and any recommendations.</li>
+        <li><strong>Publication:</strong> Once all the information is filled in, click on 'Publish' to launch your training product.</li>
+      </ul>
+      <h2>Conclusion</h2>
+      <p>Verification and Registration: Ensure that your product is correctly published in the catalogue. Customers will be able to view the details and sign up via a form. We hope this guide helps you to effectively launch your first training product on Yunoo. For any further questions or assistance, feel free to contact our support team.</p>
+    </div>
+  short_description_fr: "Créez et lancez facilement votre premier produit de formation sur Yunoo."
+  short_description_en: "Easily create and launch your first training product on Yunoo."
+  goals_fr: "<div>Objectifs de cette formation :<br>- Apprendre à créer un produit de formation.<br>- Comprendre la navigation et les fonctionnalités de Yunoo.</div>"
+  goals_en: "<div>Objectives of this training:<br>- Learn to create a training product.<br>- Understand the navigation and features of Yunoo.</div>"
+  prerequisites_fr: "<div>Prérequis :<br>- Aucune connaissance préalable requise.</div>"
+  prerequisites_en: "<div>Prerequisites:<br>- No prior knowledge required.</div>"
+  headline_fr: Lancez Votre Produit de Formation sur Yunoo.
+  headline_en: Launch Your Training Product on Yunoo.
+  main_video_fr: https://www.loom.com/embed/4a6ac4edd5f847c5aba01cb6cfbcdaee?sid=9f909f85-6c11-4088-91a3-9fe593527c14 # URL fictive
+  main_video_en: https://www.loom.com/embed/4a6ac4edd5f847c5aba01cb6cfbcdaee?sid=9f909f85-6c11-4088-91a3-9fe593527c14 # URL fictive
+  publication_status:
+    en: true
+    fr: true
+  categories:
+    - identifier: "products"
+  skills:
+  - identifier: "product_creation"
+  author:
+    email: "support@yunoo.io" # Email générique de support
+  testimonials:
+    - identifier: "testimonial_example"
+  frequently_asked_questions:
+    - identifier: "frequently_asked_question_example"
+  arguments:
+    - identifier: "argument_example"
+- acquisition_mode: free
+  image: https://assets-global.website-files.com/655388d3ae9ff26904820370/6559258d038e8e69b72473e8_img-hero.png  # Image générique
+  short_description_fr: "Synchronisez facilement votre compte Yunoo avec votre LMS en suivant ces étapes simples."
+  short_description_en: "Easily synchronize your Yunoo account with your LMS by following these simple steps."
+  goals_fr: "<div>Objectifs de cette guide :<br>- Apprendre à synchroniser Yunoo avec un LMS.<br>- Comprendre les étapes de configuration.</div>"
+  goals_en: "<div>Objectives of this guide:<br>- Learn how to synchronize Yunoo with an LMS.<br>- Understand the steps for configuration.</div>"
+  prerequisites_fr: "<div>Prérequis :<br>- Avoir un compte Yunoo et un LMS comme 360 Learning.</div>"
+  prerequisites_en: "<div>Prerequisites:<br>- Have an Yunoo account and an LMS like 360 Learning.</div>"
+  headline_fr: Synchronisez Yunoo avec Votre LMS
+  headline_en: Synchronize Yunoo with Your LMS
+  yunoo_title_fr: Synchronisation de Compte Yunoo avec LMS
+  yunoo_title_en: Yunoo Account Synchronization with LMS
+  main_video_fr: https://www.loom.com/embed/efe9d2758c0240648973c77a863cce65?sid=f5ee9856-a443-475e-a613-2e329c1d085c  # URL fictive
+  main_video_en: https://www.loom.com/embed/efe9d2758c0240648973c77a863cce65?sid=f5ee9856-a443-475e-a613-2e329c1d085c # URL fictive
+  publication_status:
+    en: true
+    fr: true
+  categories:
+    - identifier: "lms_configuration"
+  skills:
+    - identifier: "lms_integration"
+  author:
+    email: "support@yunoo.io"  # Email générique de support
+  testimonials:
+    - identifier: "testimonial_example"
+  frequently_asked_questions:
+    - identifier: "frequently_asked_question_example"
+  arguments:
+    - identifier: "argument_example"
+  description_fr: |
+    <div>
+      <h1>Synchroniser Votre Compte Uno avec Votre LMS en Quelques Étapes Simples</h1>
+      <p>Dans cet article, nous allons vous montrer comment synchroniser votre compte Uno avec votre système de gestion de l'apprentissage (LMS), tel que 360 Learning, en quelques étapes simples.</p>
+      <h2>Étape 1 : Accès et Préparation</h2>
+      <ul>
+        <li><strong>Connexion :</strong> Connectez-vous en tant qu'administrateur sur votre compte Uno.</li>
+        <li><strong>État du Compte :</strong> Vérifiez que vous n'avez pas encore de produit créé, étant donné que vous venez de vous connecter.</li>
+      </ul>
+      <h2>Étape 2 : Configuration de la Synchronisation</h2>
+      <ul>
+        <li><strong>Espace Administrateur :</strong> Allez dans 'Espace Animaux' puis dans 'Configuration Globale'.</li>
+        <li><strong>Modification des Paramètres :</strong> Cliquez sur 'Modifier' et rendez-vous dans les clés API 360 Learning.</li>
+        <li><strong>Clés API 360 Learning :</strong> Vous aurez besoin de quatre champs importants :</li>
+        <ul>
+          <li>La clé API 360 Learning, à récupérer auprès du support de 360 Learning.</li>
+          <li>Votre ID d'organisation 360 Learning, également fourni par le support de 360 Learning.</li>
+          <li>Votre SSO secret, fourni par le support de 360 Learning.</li>
+          <li>URL de 360 Learning : Renseignez l'URL de votre compte 360 Learning, en incluant 'https'.</li>
+        </ul>
+      </ul>
+      <h2>Étape 3 : Importation et Synchronisation</h2>
+      <ul>
+        <li><strong>Importation des Données :</strong> Cliquez sur le bouton 'Import 360 Learning'. Cette action importera les données de 360 Learning dans Yunoo, y compris les parcours, les sessions et les formations.</li>
+      </ul>
+      <h2>Étape 4 : Création de Produit avec Synchronisation LMS</h2>
+      <ul>
+        <li><strong>Sélection de l'Objet LMS :</strong> Lors de la création d'un nouveau produit, sélectionnez l'objet LMS-LIE (formation ou cours provenant de votre LMS).</li>
+        <li><strong>Pré-remplissage des Champs :</strong> Choisissez de pré-remplir les champs tels que le titre, la description et les compétences avec les données importées depuis le LMS.</li>
+        <li><strong>Automatisation des Inscriptions :</strong> Lorsqu'un client s'inscrit à une formation, il sera automatiquement inscrit sur le parcours correspondant dans le LMS.</li>
+      </ul>
+      <h2>Conclusion</h2>
+      <p>Voilà comment configurer la synchronisation entre votre compte Uno et votre LMS. Nous espérons que ces instructions sont claires. Pour toute question supplémentaire, n'hésitez pas à nous contacter dans la boîte d'aide.</p>
+    </div>
+  description_en: |
+    <div>
+      <h1>Sync Your Uno Account with Your LMS in a Few Simple Steps</h1>
+      <p>In this article, we will show you how to synchronize your Uno account with your Learning Management System (LMS), such as 360 Learning, in a few simple steps.</p>
+      <h2>Step 1: Access and Preparation</h2>
+      <ul>
+        <li><strong>Login:</strong> Log in as an administrator on your Uno account.</li>
+        <li><strong>Account Status:</strong> Ensure that you have not yet created a product, as you have just logged in.</li>
+      </ul>
+      <h2>Step 2: Synchronization Configuration</h2>
+      <ul>
+        <li><strong>Admin Area:</strong> Go to 'Animal Space' and then 'Global Configuration'.</li>
+        <li><strong>Modifying Settings:</strong> Click on 'Edit' and go to the 360 Learning API keys.</li>
+        <li><strong>360 Learning API Keys:</strong> You will need four important fields:</li>
+        <ul>
+          <li>The 360 Learning API key, to be obtained from 360 Learning support.</li>
+          <li>Your 360 Learning organization ID, also provided by 360 Learning support.</li>
+          <li>Your 360 Learning SSO secret, provided by 360 Learning support.</li>
+          <li>360 Learning URL: Enter the URL of your 360 Learning account, including 'https'.</li>
+        </ul>
+      </ul>
+      <h2>Step 3: Importation and Synchronization</h2>
+      <ul>
+        <li><strong>Importing Data:</strong> Click on the 'Import 360 Learning' button. This action will import data from 360 Learning into Yunoo, including pathways, sessions, and training.</li>
+      </ul>
+      <h2>Step 4: Creating Product with LMS Synchronization</h2>
+      <ul>
+        <li><strong>Selecting LMS Object:</strong> When creating a new product, select the LMS-LINKED object (training or course from your LMS).</li>
+        <li><strong>Pre-filling Fields:</strong> Choose to pre-fill fields such as the title, description, and skills with data imported from the LMS.</li>
+        <li><strong>Automating Registrations:</strong> When a customer signs up for a training, they will be automatically enrolled in the corresponding course in the LMS.</li>
+      </ul>
+      <h2>Conclusion</h2>
+      <p>This is how to set up synchronization between your Uno account and your LMS. We hope these instructions are clear. For any additional questions, please do not hesitate to contact us in the help box.</p>
+    </div>
+- acquisition_mode: free
+  image: https://assets-global.website-files.com/655388d3ae9ff26904820370/6559258d038e8e69b72473e8_img-hero.png  # Image générique
+  short_description_fr: "Apprenez à personnaliser les contenus éditoriaux et les styles de votre plateforme Yunoo."
+  short_description_en: "Learn how to customize the editorial content and styles of your Yunoo platform."
+  goals_fr: "<div>Objectifs de ce guide :<br>- Personnaliser les contenus éditoriaux et styles de Yunoo.<br>- Aligner la plateforme avec votre identité de marque.</div>"
+  goals_en: "<div>Objectives of this guide:<br>- Customize the editorial content and styles of Yunoo.<br>- Align the platform with your brand identity.</div>"
+  prerequisites_fr: "<div>Prérequis :<br>- Avoir un compte administrateur sur Yunoo.</div>"
+  prerequisites_en: "<div>Prerequisites:<br>- Have an administrator account on Yunoo.</div>"
+  headline_fr: Personnalisez Votre Plateforme Yunoo
+  headline_en: Customize Your Yunoo Platform
+  yunoo_title_fr: Personnalisation de Contenus et Styles sur Yunoo
+  yunoo_title_en: Customization of Contents and Styles on Yunoo
+  main_video_fr: https://www.loom.com/embed/0f2577e470444cad9df3ff65f64ae440?sid=cb7b169a-a527-4948-b95d-245c31c9f6ab  # URL fictive
+  main_video_en: https://www.loom.com/embed/0f2577e470444cad9df3ff65f64ae440?sid=cb7b169a-a527-4948-b95d-245c31c9f6ab  # URL fictive
+  publication_status:
+    en: true
+    fr: true
+  categories:
+    - identifier: "brand_customization"
+  skills:
+    - identifier: "brand_alignment"
+  author:
+    email: "support@yunoo.io"  # Email générique de support
+  testimonials:
+    - identifier: "testimonial_example"
+  frequently_asked_questions:
+    - identifier: "frequently_asked_question_example"
+  arguments:
+    - identifier: "argument_example"
+  description_fr: |
+    <div>
+      <h1>Modifier les Contenus Éditoriaux et les Styles de Votre Plateforme Yunoo pour Correspondre à Votre Identité de Marque</h1>
+      <p>Aujourd'hui, nous allons vous montrer comment modifier les contenus éditoriaux et les styles de votre plateforme Yunoo afin qu'ils correspondent à votre identité de marque.</p>
+      <h2>Étape 1 : Modification des Contenus</h2>
+      <ul>
+        <li><strong>Accès en tant qu'Admin :</strong> Connectez-vous en tant qu'administrateur pour effectuer des modifications.</li>
+        <li><strong>Pied de Page et Page de Contact :</strong> Modifiez le contenu du pied de page et de votre page de contact en survolant ces éléments.</li>
+      </ul>
+      <h2>Étape 2 : Changements de Marque</h2>
+      <ul>
+        <li><strong>Logo et Couleurs :</strong> Changez le logo de Yunoo et les couleurs pour refléter votre marque.</li>
+        <li><strong>Favicon :</strong> Mettez à jour le favicon de votre site.</li>
+        <li><strong>Couleurs du Site :</strong> Changez les couleurs du site, y compris le gradient sur la page d'accueil.</li>
+      </ul>
+      <h2>Étape 3 : Typographie</h2>
+      <ul>
+        <li><strong>Sélection de la Police :</strong> Choisissez une nouvelle typographie sur Google Fonts et appliquez-la à votre site.</li>
+      </ul>
+      <h2>Étape 4 : Mise à Jour du Style en Moins de 5 Minutes</h2>
+      <ul>
+        <li><strong>Couleurs des Boutons :</strong> Modifiez la couleur des boutons principaux et secondaires pour s'aligner avec votre marque.</li>
+        <li><strong>Aspect Final :</strong> Votre site sera mis à jour avec la nouvelle typographie et le style correspondant à votre marque.</li>
+      </ul>
+      <h2>Conclusion</h2>
+      <p>C’est ainsi que vous mettez à jour les styles de votre site en moins de 5 minutes. Si vous avez des questions, n'hésitez pas à nous les poser dans le centre d'aide.</p>
+      <p>Bonne journée !</p>
+    </div>
+  description_en: |
+    <div>
+      <h1>Modify Editorial Content and Styles of Your Yunoo Platform to Match Your Brand Identity</h1>
+      <p>Today, we will show you how to modify the editorial content and styles of your Yunoo platform to match your brand identity.</p>
+      <h2>Step 1: Editing Content</h2>
+      <ul>
+        <li><strong>Admin Access:</strong> Log in as an administrator to make edits.</li>
+        <li><strong>Footer and Contact Page:</strong> Modify the content of the footer and your contact page by hovering over these elements.</li>
+      </ul>
+      <h2>Step 2: Brand Changes</h2>
+      <ul>
+        <li><strong>Logo and Colors:</strong> Change the Yunoo logo and colors to reflect your brand.</li>
+        <li><strong>Favicon:</strong> Update your site's favicon.</li>
+        <li><strong>Site Colors:</strong> Change the colors of your site, including the homepage gradient.</li>
+      </ul>
+      <h2>Step 3: Typography</h2>
+      <ul>
+        <li><strong>Font Selection:</strong> Choose new typography from Google Fonts and apply it to your site.</li>
+      </ul>
+      <h2>Step 4: Updating Style in Less Than 5 Minutes</h2>
+      <ul>
+        <li><strong>Button Colors:</strong> Change the color of primary and secondary buttons to align with your brand.</li>
+        <li><strong>Final Look:</strong> Your site will be updated with the new typography and style to match your brand.</li>
+      </ul>
+      <h2>Conclusion</h2>
+      <p>This is how you update your site's styles in less than 5 minutes. If you have any questions, please do not hesitate to ask us in the help center.</p>
+      <p>Have a great day!</p>
+    </div>

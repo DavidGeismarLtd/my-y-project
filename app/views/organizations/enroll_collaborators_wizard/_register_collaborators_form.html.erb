@@ -1,0 +1,88 @@
+<!-- Modal form -->
+<%= form_with(
+  local: false,
+  html: {
+    data: {
+      type: "html",
+      target: 'enroll-collaborators.registerCollaboratorsForm',
+      action: "ajax:success->enroll-collaborators#resultSubmitRegistrations",
+    }
+  },
+   url: organization_enroll_collaborators_wizard_register_to_learning_item_path(
+     organization
+   )
+ )  do |form| %>
+    <div class="hidden">
+      <%= form.hidden_field(
+        "learning_item_global_id",
+        value: learning_item.to_global_id.to_s) %>
+      <%= form.hidden_field "product_id", value: product.id %>
+      <% collaborators_to_enroll.each do |collaborator| %>
+        <%= form.hidden_field :collaborator_ids, multiple: true, value: collaborator.id %>
+    </div>
+   <% end %>
+
+
+  <div>
+    <div class="text-sm text-riseup-inputs-border-darker font-bold uppercase mb-2"><%= I18n.t('views.organizations.enroll_collaborators_wizard.course') %></div>
+    <div class="rounded-lg border md:block p-4 bg-white border-riseup-inputs-border-default">
+      <div class="md:flex sm:items-center sm:justify-between items-center">
+        <div class="sm:flex sm:space-x-3 text-left items-center w-full">
+          <div class="flex-shrink-0 hidden md:flex">
+              <%= image_tag(
+              product.image_cover_url_with_fallbacks(
+                height: 256,
+                quality: 'auto',
+                crop: 'scale'
+              ), class: "h-12 w-12 rounded object-cover") %>
+          </div>
+          <div class="min-w-0">
+            <div class="min-w-0">
+              <p class="text-sm font-semibold">
+                <%= product.yunoo_title %>
+              </p>
+              <% if learning_item && learning_item.is_a?(ThreeSixtyLearning::Session) %>
+                <p class="flex items-center text-sm text-riseup-text-light-gray">
+                  <%= present_session_date_range(
+                        learning_item.start_date,
+                        learning_item.end_date
+                      ) %>
+                </p>
+              <% end %>
+              <p class="flex items-center text-xs text-riseup-text-light-gray">
+                <%= product.short_description %>
+              </p>
+            </div>
+          </div>
+          <% if product.acquisition_mode_free? %>
+          <div class="!ml-auto">
+            <span class="inline-flex space-x-2 space-y-2 border border-riseup-border-success text-riseup-text-success bg-riseup-bg-success rounded-md px-2.5 py-0.5 text-sm"><%= I18n.t('views.organizations.show.rows.free_of_charge') %></span>
+          </div>
+          <% end %>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="mt-4">
+    <div class="flex items-center mb-2">
+      <div class="text-sm text-riseup-inputs-border-darker font-bold uppercase"><%= I18n.t('views.organizations.enroll_collaborators_wizard.selected_collaborators', count: collaborators_to_enroll.count) %></div>
+      <div class="ml-2 flex items-center border px-2 py-1 border-riseup-inputs-border-default text-sm font-normal rounded-md">
+        <%= collaborators_to_enroll.count %>
+      </div>
+    </div>
+      <%= render(
+      partial: 'expected_assignations_rows',
+      layout: 'layouts/organizations/recap_table',
+      collaborators: collaborators_to_enroll,
+    )%>
+  </div>
+  <!-- Modal footer -->
+  <%= render(
+     'organizations/shared/modal_footer',
+      form: form,
+      confirm: I18n.t(
+       'views.partials.enroll_collaborators_modal.confirm'
+      )
+     ) %>
+<% end %>

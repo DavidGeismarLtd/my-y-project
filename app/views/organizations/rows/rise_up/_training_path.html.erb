@@ -1,0 +1,61 @@
+<% show_enroll_button = true if local_assigns[:show_enroll_button].nil? %>
+<% show_buy_button = true if local_assigns[:show_buy_button].nil? %>
+<% credit_count = nil if local_assigns[:credit_count].nil? %>
+<% sessionable_row_presenter = Organizations::Rows::SessionablePresenter.new(
+  sessionable: learning_item,
+  form: form,
+  organization: organization,
+  collaborator: collaborator,
+  product: product,
+  credit_count: credit_count,
+  show_enroll_button: show_enroll_button
+) %>
+
+  <%= content_tag(:tr, class: "#{sessionable_row_presenter.tr_class} first:border-t-0",  data: sessionable_row_presenter.tr_data_attributes) do %>
+    <% if form && organization.can_spend_on_product(product)%>
+      <td class="whitespace-nowrap px-3 py-4">
+        <%= render('organizations/rows/product/check_box_selector', product:, learning_item:, form:) %>
+      </td>
+    <% end %>
+    <td class="whitespace-nowrap px-3 py-4 text-sm font-medium text-gray-900">
+      <%= render(
+        'organizations/rows/product/title_and_image',
+        product: product) %>
+    </td>
+    <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">
+      <%= render('organizations/rows/product/pricing', product: product) %>
+      <div class="my-2">
+        <%= render 'organizations/rows/collaborators_enrolled', organization: organization, learning_item: learning_item %>
+      </div>
+      <%= render(
+        'organizations/rows/product/credit_count',
+        credit_count: credit_count,
+        free: product.acquisition_mode_free?
+      ) %>
+    </td>
+    <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">
+      <div class="flex-shrink-0">
+        <%= render 'organizations/rows/product/skills', product: product %>
+      </div>
+    </td>
+    <td>
+      <% if organization.can_spend_on_product(product) && show_enroll_button %>
+        <div class="ml-auto py-3.5 p-3 text-right">
+          <%= render(
+              'organizations/rows/product/enroll_collaborators_button',
+              product: product,
+              learning_item:,
+              organization_id: organization.id
+            ) %>
+        </div>
+      <% elsif show_buy_button%>
+        <div class="ml-auto py-3.5 p-3 text-right">
+          <%= render(
+              'organizations/rows/buy_product_button',
+              product: product,
+            ) %>
+        </div>
+      <% end %>
+    </td>
+  <% end %>
+

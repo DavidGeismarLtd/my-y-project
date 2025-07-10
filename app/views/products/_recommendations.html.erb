@@ -1,0 +1,12 @@
+<% trans_key = recommendations.count > 1 ? 'recommendations' : 'recommendation' %>
+
+<div class="w-full p-4">
+  <h3 class="text-[24px] leading-[24px] font-bold mb-4 flex items-center"><%= I18n.t("views.programs.show.#{trans_key}") %></h3>
+  <%= render SwiperComponent.new do |c| %>
+     <% recommendations.each do |recommendation| %>
+       <% c.with_slide do %>
+        <%= render ProductComponent.new(product: recommendation) %>
+      <% end %>
+    <% end %>
+  <% end %>
+</div>

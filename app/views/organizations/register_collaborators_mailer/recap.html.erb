@@ -1,0 +1,43 @@
+<% if @successes.present? %>
+  <div>
+    <p><%= I18n.t('register_collaborators_mailer.recap.successfully_created') %></p>
+    <table style='width: 100%; text-align: center; border: solid 1px black'>
+      <thead>
+        <th><%= I18n.t('register_collaborators_mailer.recap.registered_header.collaborator') %></th>
+        <th><%= I18n.t('register_collaborators_mailer.recap.registered_header.learning_item') %></th>
+      </thead>
+      <tbody>
+        <% @successes.each do |success| %>
+          <tr>
+            <td><%= success.collaborator&.full_name %> - <%= success.collaborator&.email %></td>
+            <td><%= success.learning_item.lms_name %></td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+<% end %>
+<% if @errors.present? %>
+  <div>
+    <p><%= I18n.t('register_collaborators_mailer.recap.not_created') %></p>
+    <table style='width: 100%; text-align: center; border: solid 1px black'>
+      <thead>
+        <th><%= I18n.t('register_collaborators_mailer.recap.not_registered_header.collaborator') %></th>
+        <th><%= I18n.t('register_collaborators_mailer.recap.not_registered_header.learning_item') %></th>
+        <th><%= I18n.t('register_collaborators_mailer.recap.not_registered_header.error') %></th>
+      </thead>
+      <tbody>
+
+        <% @errors.each do |error| %>
+          <tr>
+            <td><%= error.collaborator&.full_name %> - <%= error.collaborator&.email %></td>
+            <td><%= error.learning_item.lms_name %></td>
+            <td><%= error.message %></td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+<% end %>
+
+<%= render 'shared/mailers/account_signature', account: @organization_owner.account %>

@@ -1,0 +1,302 @@
+# TO DO
+# 1) Should we collect phone number here ?
+# https://stripe.com/docs/payments/checkout/phone-numbers
+# 2) Collect tax Ids
+# https://stripe.com/docs/tax/checkout/tax-ids
+# we are currently collecting but there is no way to make collection required yet :(
+# 3) Upsell subscriptions
+# https://stripe.com/docs/payments/checkout/upsells
+# Interesting but must be configured via the stripe dashboard for now
+# no way to do it programmatically
+# 4) Adjustable quantity
+# https://stripe.com/docs/payments/checkout/adjustable-quantity
+# interesting by just passing adjustable_quantity: {enabled: true, minimum: 1, maximum: 10},
+# to your line item you can let the user change the quantity on the stripe checkout page
+# in our case we could enable it for all enterprise checkout actually
+# however that would make the quantity param in metadata in the checkout session stale
+# and we would have to check for the stripe webhook for
+# line_items https://stripe.com/docs/api/checkout/sessions/line_items
+# This would become the source of truth for creating OrganizationCredits :
+# a) retrieve all line_items from the webhook payload
+# b) for each one of them find the local product using Product.find_by([live/test]_stripe_id: item['price']['product'])
+# c) create organization_credits in the following quantity item["quantity"]
+# 5) CrossSell
+# https://stripe.com/docs/payments/checkout/cross-sells
+# interesting but must be configured via the stripe dashboard for now
+# no way to do it programmatically
+# it means :
+# that we rely on the stripe admin to only configure upselling products that dont have a userLimit
+# (to be honest they can already do it and nothing will happen so let's handle it)
+# when receiving stripe webhook
+# create all registrations specified in the metadata hook
+# check line_items from the hook https://stripe.com/docs/api/checkout/sessions/line_items
+# if there's a diff between metadata_count and line_items_count it means we have cross_selled
+# for each extra item get the product using the  item['price']['product'] property
+# add the user to the next available session for this product and create the registration
+# 6) Panier abandonné
+# https://stripe.com/docs/payments/checkout/abandoned-carts
+# on s'en branle car on va le récupérer avant (au moment de la création de compte rajoutter une tickbox)
+# demander le consentement pour le contenu promotionnel
+#   consent_collection: {
+# promotions: 'auto',
+# },
+#
+#   after_expiration: {
+# recovery: {
+# enabled: true,
+# }
+# },
+#  this will activate the webhook for checkout.session.expired
+# with a property "url": "https://buy.stripe.com/r/live_asAb1724",
+# which is a copy of the old cart
+# we can then send an email to the customer so he can buy again
+# offrir un code promo dans le lien de cart abodonné
+
+# GOOD TO KNOW for customers
+# enable stripe checkout url on your own domain 10$ USD
+# https://stripe.com/docs/payments/checkout/custom-domains
+module Stripe
+  class CreateCheckoutSessionFromPaymentLinkService < ApplicationService
+    include StripeSupport
+    include Rails.application.routes.url_helpers
+    attr_accessor(
+      :payment_link,
+      :currency,
+      :account,
+      :payment_mode,
+      :shop
+    )
+
+    def initialize(
+      payment_link:,
+      payment_mode:
+    )
+      self.payment_link = payment_link
+      self.account = payment_link.account
+      self.shop = account.shop
+      self.currency = payment_link.account.default_currency.code
+      self.payment_mode = payment_mode
+      super()
+    end
+
+    def call
+      Stripe::Checkout::Session.create(
+        stripe_checkout_session_params,
+        stripe_headers(account:, requested_mode: payment_mode)
+      )
+    end
+
+    private
+
+    def stripe_checkout_session_params
+      params = base_stripe_params
+
+      params.merge!(subscription_params) if %w[subscription tiered_with_subscription].include?(acquisition_mode)
+
+      params.merge!(payment_params) if acquisition_mode == 'payment'
+
+      params.merge!(stripe_invoicing_params) if stripe_invoicing_enabled?
+
+      params.merge!(stripe_customer_params)
+
+      params
+    end
+
+    def base_stripe_params
+      {
+        billing_address_collection: 'required',
+        currency: checkout_currency,
+        line_items: stripe_line_items,
+        mode: acquisition_mode,
+        success_url: success_url_with_default,
+        cancel_url: cancel_url_with_default,
+        locale: I18n.locale.to_s,
+        metadata: stripe_metadata,
+        allow_promotion_codes: true,
+        tax_id_collection: {
+          enabled: true
+        },
+        automatic_tax: {
+          enabled: true
+        }
+      }
+    end
+
+    def currency_params; end
+
+    def checkout_currency
+      products_include_requested_checkout_currency? ? currency : account.default_currency.code
+    end
+
+    def products_include_requested_checkout_currency?
+      return true if currency == account.default_currency.code
+
+      products.each do |product|
+        next if product.price_cents_currencies.find do |price_currency|
+                  price_currency.currency == currency
+                end.price_without_tax_cents&.positive?
+
+        return false
+      end
+      true
+    end
+
+    def stripe_invoicing_enabled?
+      account.invoicing_service_stripe? && acquisition_mode == 'payment'
+    end
+
+    def stripe_invoicing_params
+      { invoice_creation: { enabled: true } }
+    end
+
+    def subscription_params
+      {
+        subscription_data: {
+          application_fee_percent: shop.payment_config['first_tier_percentage'],
+          metadata: stripe_metadata
+        }
+      }
+    end
+
+    def payment_params
+      {
+        submit_type: 'pay',
+        payment_intent_data: {
+          application_fee_amount:
+        }
+      }
+    end
+
+    def application_fee_amount
+      ApplicationFeeCalculator.call(
+        shop,
+        subtotal
+      )
+    end
+
+    def acquisition_mode
+      product_modes = products.pluck(:acquisition_mode)
+      @acquisition_mode ||= if product_modes.any? do |mode|
+                                 %w[subscription tiered_with_subscription].include?(mode)
+                               end
+                              'subscription'
+                            else
+                              'payment'
+                            end
+    end
+
+    def stripe_customer_params
+      {
+        customer: find_or_create_stripe_customer,
+        customer_update: {
+          name: 'auto',
+          address: 'auto'
+        }
+      }
+    end
+
+    def find_or_create_stripe_customer
+      Stripe::FindOrCreateCustomerService.call(
+        billable:,
+        stripe_mode: payment_mode
+      )
+    end
+
+    def billable
+      payment_link.organization || payment_link.user
+    end
+
+    def cart_items
+      @cart_items ||= payment_link.line_items.map { |item| build_cart_item(item) }
+    end
+
+    def build_cart_item(item)
+      {
+        product: item.product,
+        quantity: item.quantity || 1
+      }
+    end
+
+    def stripe_line_items
+      @stripe_line_items ||= if payment_link.remainder_to_pay_cents
+                               build_stripe_line_items_with_remainder
+                             else
+                               payment_link.line_items.map { |item| build_stripe_item(item) }
+                             end
+    end
+
+    def build_stripe_line_items_with_remainder
+      [{
+        price_data: {
+          currency: checkout_currency,
+          unit_amount: payment_link.remainder_to_pay_cents,
+          product_data: {
+            name: payment_link.name,
+            description: payment_link.description
+          }
+        }
+      }]
+    end
+
+    def build_stripe_item(item)
+      if item.product.acquisition_mode_tiered?
+        build_stripe_tiered_item(item)
+      else
+        build_stripe_default_item(item)
+      end
+    end
+
+    def build_stripe_tiered_item(item)
+      {
+        quantity: item[:quantity],
+        price_data: {
+          currency: checkout_currency,
+          product: item.product.send("stripe_#{payment_mode}_product_id"),
+          unit_amount: item.product.tier_for_quantity(item[:quantity]).price_without_tax_cents,
+          tax_behavior: 'exclusive'
+        }
+      }
+    end
+
+    def build_stripe_default_item(item)
+      {
+        price: item.product.send("stripe_#{payment_mode}_price_id"),
+        quantity: item.quantity
+      }
+    end
+
+    def stripe_metadata
+      @stripe_metadata ||= { payment_link_id: payment_link.id, account_id: account.id }
+    end
+
+    def products
+      @products ||= ::Product.where(id: product_ids)
+    end
+
+    def product_ids
+      @product_ids ||= payment_link.line_items.pluck(:product_id)
+    end
+
+    def success_url_with_default
+      return payment_link.success_url if payment_link.success_url.present?
+
+      "#{thank_you_url(locale: I18n.locale, host: account.app_host)}?checkout_session_id={CHECKOUT_SESSION_ID}"
+    end
+
+    def cancel_url_with_default
+      return payment_link.cancel_url if payment_link.cancel_url.present?
+
+      product_url(
+        products.first,
+        locale: I18n.locale,
+        host: account.app_host
+      )
+    end
+
+    def subtotal
+      cart_items.reduce(0) do |total, item|
+        total + (item[:product].default_price_without_tax_cents * item[:quantity].to_i)
+      end
+    end
+  end
+end

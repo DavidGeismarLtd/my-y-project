@@ -1,0 +1,19 @@
+  <div>
+    <p><%= I18n.t('import_collaborators_mailer.errors.not_created') %></p>
+    <table style='width: 100%; text-align: center; border: solid 1px black'>
+      <thead>
+        <th><%= I18n.t('import_collaborators_mailer.errors.not_registered_header.collaborator') %></th>
+      </thead>
+      <tbody>
+
+        <% @errors.each do |error| %>
+          <tr>
+            <td><%= error.full_message %></td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+
+
+<%# signature(@organization_owner) %>

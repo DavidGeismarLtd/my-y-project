@@ -1,0 +1,6 @@
+- identifier: "testimonial_example"
+  content_fr: "Je suis un exemple de témoignage. Pour créer un témoignage rdv <a href='/admin/testimonials/new'>ici</a>."
+  content_en: "I am an example testimonial. To create a testimonial go <a href='/admin/testimonials/new'>here</a>."
+  learner_title_fr: "Exemple de Témoignage"
+  learner_title_en: "Testimonial Example"
+  image: "https://images.pexels.com/photos/3183153/pexels-photo-3183153.jpeg?auto=compress&cs=tinysrgb&w=1600"

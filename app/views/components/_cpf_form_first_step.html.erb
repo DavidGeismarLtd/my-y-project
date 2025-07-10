@@ -1,0 +1,46 @@
+<div data-target='cpf-form.firstStepContainer' class='flex gap-x-2'>
+  <div class='flex-1'>
+    <%= f.label :contact_kind, class: "block text-sm font-medium text-gray-700" %>
+    <div class="mt-1 w-full">
+      <%= f.select(
+        :contact_kind,
+        Ticket.contact_kinds.keys.map { |k| [I18n.t("activerecord.attributes.ticket.contact_kinds.#{k}"), k] },
+        { prompt: I18n.t("views.products.show.cpf_modal.cpf_form.contact_kind.prompt") },
+        {
+          class: "appearance-none block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm placeholder-gray-400 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm",
+          data: {
+            action: 'change->cpf-form#validateCurrentInput',
+            target: 'cpf-form.input',
+            validate: {
+              presence: {
+                allowEmpty: false,
+                message: "^#{I18n.t("activerecord.errors.models.ticket.attributes.contact_kind.blank")}"
+              }
+            }
+          }
+        }) %>
+    </div>
+  </div>
+  <div class='flex-1'>
+    <%= f.label :contact_level, class: "block text-sm font-medium text-gray-700" %>
+    <div class="mt-1">
+      <%= f.select(
+        :contact_level,
+        Ticket.contact_levels.keys.map { |k| [I18n.t("activerecord.attributes.ticket.contact_levels.#{k}"), k] },
+        { prompt: I18n.t("views.products.show.cpf_modal.cpf_form.contact_level.prompt") },
+        {
+          class: "appearance-none block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm placeholder-gray-400 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm",
+          data: {
+            action: 'change->cpf-form#validateCurrentInput',
+            target: 'cpf-form.input',
+            validate: {
+              presence: {
+                allowEmpty: false,
+                message:  "^#{I18n.t("activerecord.errors.models.ticket.attributes.contact_level.blank")}"
+              }
+            }
+          }
+        }) %>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,91 @@
+/* errors */
+.yunoo {
+  .hidden {
+    display: none;
+  }
+  
+  .field-unit--error input {
+    border-color: red;
+  }
+  .field-unit--error text-area {
+    border-color: red;
+  }
+
+  .field-unit--error select {
+    border-color: red;
+  }
+
+  .field-unit--error .select2-selection {
+    border-color: red;
+  }
+
+  .field-unit--error trix-editor {
+    border-color: red;
+  }
+
+  /* Administrate positions the dt and dd tags as float elements. so we MUST apply the 
+  clear:both css statement to maintain the real height of the parent tag (dl)
+  */ 
+  dl:after {
+    content: '';
+    display: block;
+    clear: both;
+  }
+
+  /* CSS rules for the locale switcher */
+
+  .translatable-fields-pane {
+    top: 0rem;
+    position: sticky;
+    display: flex; 
+    align-items: center;
+    justify-content: space-between;
+    background: #fff;
+    z-index: 1;
+    padding: 1rem 0 2rem;
+  }
+
+  .translatable-fields-title {
+    color: #000000;
+  }
+
+  .translatable-fields-description {
+    margin-bottom: 0;
+  }
+
+  .field-unit__label--mobility > label {
+    display: inline-block;
+  }
+
+  .badge-locale {
+    text-transform: uppercase;
+    font-size: 0.7rem;
+    color: #fff;
+    background-color: #2E3F52;
+    padding: 0.25rem;
+  }
+
+  .form-locale-selector { 
+  /*  margin: 1rem 0rem;*/
+  }
+
+  .form-locale-selector a {
+    margin-left: 1rem;
+    display: inline-block;
+    padding: 0.5rem 0.75rem;
+    background-color: #F7F7F8;
+    color: #686D7B;
+    text-transform: uppercase;
+    font-size: 0.75rem;
+    font-weight: bold;
+    text-decoration: none;
+  }
+
+  .form-locale-selector a:hover { color: #686D7B; } 
+  .form-locale-selector a:focus { outline: none; } 
+
+  .form-locale-selector a.active {
+    background: #202026;
+    color: #ffffff;
+  }
+}

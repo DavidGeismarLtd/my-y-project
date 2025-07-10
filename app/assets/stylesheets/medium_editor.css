@@ -1,0 +1,32 @@
+/* necessaru to style medium editor action buttons */
+.medium-editor-action b {
+  color: white !important;
+}
+
+.medium-editor-action i {
+  color: white !important;
+}
+
+
+.medium-editor-action u {
+  color: white !important;
+}
+
+/* styling editable fields */
+*[data-editablekind] {
+  position: relative;
+  box-sizing: border-box;
+  border: 1px solid transparent ;
+}
+
+*[data-editablekind]:focus {
+  outline: none ;
+}
+
+*[data-editablekind]:hover {
+  border: 1px solid black ;
+}
+
+*[contenteditable="true"] {
+  display: block;
+}

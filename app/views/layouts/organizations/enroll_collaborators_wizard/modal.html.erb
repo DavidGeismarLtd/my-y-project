@@ -1,0 +1,8 @@
+<%= component :modal, wide: true, title: t('views.modal.enroll_collaborator_wizard.title'), subtitle: I18n.t('views.modal.enroll_collaborator_wizard.subtitle')  do |c| %>
+  <div data-controller='enroll-collaborators'>
+    <%= render 'organizations/shared/step_bar', steps: %i(select_collaborators validate_assignations success) %>
+    <div data-target='enroll-collaborators.content'>
+      <%= yield %>
+    </div>
+  </div>
+<% end %>

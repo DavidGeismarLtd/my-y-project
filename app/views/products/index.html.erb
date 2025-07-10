@@ -1,0 +1,35 @@
+<% title @page.seo_title %>
+<% description @page.meta_description %>
+<% og_title @page.og_title %>
+<% og_description @page.og_description %>
+<%= render(
+    'shared/alternate_links',
+    account: current_tenant,
+    url_proc: -> (locale) { products_url(locale: locale) }
+  )
+%>
+<div class="lg:grid lg:grid-cols-12 min-h-screen">
+  <div class="lg:col-span-12 relative bg-riseup-light-hero-background">
+    <%= render 'hero' %>
+    <div class="px-4 md:px-10">
+     <div class="max-w-[94.5rem] m-auto">
+        <div class="lg:flex gap-6 py-6 items-start">
+          <% if should_render_filters_on_homepage? %>
+            <aside class='min-w-[290px] hidden lg:block'>
+              <div class="border border-inputs-border-default bg-white rounded-lg overflow-hidden">
+                <div class="sr-only"><%= t('screen_reader.filters.title') %></div>
+                <h2 class="sr-only"><%= t('screen_reader.filters.title') %></h2>
+                <%= render 'filters', url: products_path %>
+              </div>
+            </aside>
+          <% end %>
+          <div class= "gap-4 pb-5 grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 xl:max-w-7xl xl:mx-auto">
+            <% cache([current_tenant.id, products, I18n.locale, current_currency ]) do %>
+              <%= render ProductComponent.with_collection(products) %>
+            <% end %>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

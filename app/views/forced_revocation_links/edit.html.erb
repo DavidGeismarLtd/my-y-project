@@ -1,0 +1,25 @@
+
+
+  <div class="py-10 h-screen">
+    <header class="mb-4">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <h1 class="text-3xl font-bold leading-tight tracking-tight text-gray-900"><%= t('views.forced_revocation_links.edit.title', required_revocation_count: @forced_revocation_link.required_revocation_count ) %></h1>
+      </div>
+    </header>
+    <main>
+      <div class="mx-auto max-w-7xl sm:px-6 lg:px-8">
+        <%= form_with(model: @forced_revocation_link, local: true) do |form| %>
+          <%= form.hidden_field :id, value: @forced_revocation_link.id %>
+          <% @potential_registrations_to_revoke.each do |potential_registration_to_revoke| %>
+            <%= render potential_registration_to_revoke, show_learner: true, form: form, with_stats: false %>
+          <% end %>
+          <div class="flex items-center justify-between">
+            <div class="flex w-full justify-end">
+              <%= form.submit t('views.forced_revocation_links.edit.submit'), class: 'btn bg-red-500 text-white p-2 text-right mt-2' %>
+            </div>
+          </div>
+        <% end %>
+      </div>
+    </main>
+  </div>
+</div>

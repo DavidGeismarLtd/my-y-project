@@ -1,0 +1,28 @@
+<% mobile = false if local_assigns[:mobile].nil? %>
+
+<% if product.allow_registration_request %>
+  <div class="my-3">
+    <%= component(
+        :button_primary,
+        t('views.products.show.registration_request'),
+        new_registration_request_path(product_id: product.id)
+      ) %>
+  </div>
+<% elsif product.redirect_to_contact_form_for_registration %>
+  <%= component :button_primary, I18n.t('views.products.show.register'), contact_path %>
+<% elsif current_user&.organization_owner? %>
+  <%= render "products/ctas/product_cta_for_organization_owner", user: current_user, product: %>
+<% elsif current_user&.has_access_to_product?(product) %>
+  <%= render "products/ctas/current_user_has_access_to_product_cta", user: current_user, product: %>
+<% elsif product.should_display_sessions? %>
+  <%= render "products/ctas/display_sessions_selector_cta", product:, cart_has_product: %>
+<% elsif product.acquisition_mode_free? %>
+  <%= render "products/ctas/acquisition_mode_free_cta", product: %>
+<% elsif product.subscription_pricing? && product.allow_online_payment %>
+  <%= render "products/ctas/acquisition_mode_subscription_cta", product: %>
+<% elsif mobile && (product.acquisition_mode_payment? || product.acquisition_mode_tiered?) && product.allow_online_payment %>
+  <%= render "products/ctas/buy_now_cta", product: %>
+<% elsif (product.acquisition_mode_payment?|| product.acquisition_mode_tiered?) && product.allow_online_payment %>
+  <%= render "products/ctas/default_desktop_ctas", product:, cart_has_product: %>
+<% end %>
+

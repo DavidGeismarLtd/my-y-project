@@ -1,0 +1,65 @@
+module SessionSupport
+  extend ActiveSupport::Concern
+  include Lms::BaseValidations
+  include Argumentable
+  include DatetimeScopeSupport
+  include ActionView::Helpers::DateHelper
+
+  included do
+    has_many :products, dependent: :destroy, as: :learning_item
+    has_many :registrations, as: :learning_item, dependent: :destroy
+    # max 200 caracteres
+    translates :details, type: :text
+    validates :details, length: { minimum: 5, maximum: 200 }, allow_blank: true
+    scope :available_seats, -> { where(fully_booked: false) }
+    scope :fully_booked, -> { where(fully_booked: true) }
+  end
+
+  def sessionable
+    raise 'Method not implemented'
+  end
+
+  def short_yunoo_title
+    if sessionable
+      <<~SHORT_YUNOO_TITLE
+        #{I18n.t("activerecord.models.#{self.class.to_s.underscore}.one")} \
+        - #{sessionable.lms_name.truncate(50)} - #{lms_name.truncate(50)} \
+        #{dates_presenter}
+      SHORT_YUNOO_TITLE
+    else
+      <<~SHORT_YUNOO_TITLE
+        #{I18n.t("activerecord.models.#{self.class.to_s.underscore}.one")} \
+        - #{lms_name.truncate(50)} \
+        #{dates_presenter}
+      SHORT_YUNOO_TITLE
+    end
+  end
+
+  def yunoo_title
+    if sessionable
+      <<~YUNOO_TITLE
+        #{I18n.t("activerecord.models.#{self.class.to_s.underscore}.one")} \
+        - #{sessionable.lms_name} - #{lms_name} \
+        #{dates_presenter}
+      YUNOO_TITLE
+    else
+      <<~YUNOO_TITLE
+        #{I18n.t("activerecord.models.#{self.class.to_s.underscore}.one")} \
+        - #{lms_name} \
+        #{dates_presenter}
+      YUNOO_TITLE
+    end
+  end
+
+  def dates_presenter
+    if start_date && end_date
+      "- #{I18n.l(start_date, format: :short)} - #{I18n.l(end_date, format: :short)}"
+    elsif start_date
+      "- #{I18n.t('views.sessions.starting_from')} #{I18n.l(start_date, format: :short)}"
+    end
+  end
+
+  def sessionable?
+    false
+  end
+end

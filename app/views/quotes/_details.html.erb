@@ -1,0 +1,65 @@
+
+  <section class="flex flex-col items-center justify-center mb-12">
+    <% if quote.status_accepted? %>
+      <div class="w-[64px] h-[64px] mb-2" 
+          data-controller="lottie-animation"
+          data-lottie-animation-path-value="<%= asset_url('animations/thankyou_animation.json', host: account.app_host) %>"
+          data-lottie-animation-loop-value="false"
+          data-lottie-animation-autoplay-value="true">
+        <div data-lottie-animation-target="container" class="w-full h-full"></div>
+      </div>
+    <% elsif quote.status_draft? %>
+      <i class="fas fa-file-contract text-5xl mt-8 mb-4"></i>
+    <% elsif quote.status_open? %>
+      <div class="w-[64px] h-[64px] mb-2" 
+          data-controller="lottie-animation"
+          data-lottie-animation-path-value="<%= asset_url('animations/thankyou_animation.json', host: account.app_host) %>"
+          data-lottie-animation-loop-value="false"
+          data-lottie-animation-autoplay-value="true">
+        <div data-lottie-animation-target="container" class="w-full h-full"></div>
+      </div>
+    <% end %>
+    <h1 class="text-3xl lg:text-5xl font-bold leading-none text-center mb-6">
+      <%= I18n.t("views.quotes.show.title.#{quote.status}") %>
+    </h1>
+    <h2 class="font-light text-xl md:text-2xl px-8 text-center">
+      <%= I18n.t("views.quotes.show.subtitle.#{quote.status}") %>
+      <% if quote.status_draft? %>
+        <div><i class="fas fa-spinner fa-spin text-6xl"></i></div>
+      <% end %>
+    </h2>
+  </section>
+
+  <div class="border border-riseup-inputs-border-default rounded-lg mt-6 w-full">
+    <% if quote.status_open? && quote.pdf_record.attached? %>
+    <!-- Embed the PDF in the page -->
+    <iframe src="<%= cl_image_path(quote.pdf_record.key, secure: true) %>" width="100%" height="600px" style="border: none;" class="rounded-lg"></iframe>
+    <!-- Provide a download button -->
+  <% elsif quote.status_accepted? && quote.invoice.pdf_record.attached? %>
+      <iframe src="<%= cl_image_path(quote.invoice.pdf_record.key, secure: true) %>" width="100%" height="450px" style="border: none;"></iframe>
+  <% else %>
+    <div class="p-4">
+      <p class="text-sm text-center"><%= I18n.t("views.quotes.show.important_informations.#{quote.status}") %></p>
+      <!-- Include a spinner image or use CSS animations -->
+    </div>
+  <% end %>
+    <div>
+  <% if quote.status_open? %>
+    <div class="flex items-center justify-center mt-4 mb-4 gap-4">
+    <%= component :modal, title: I18n.t('views.quotes.accept_modal.title') do |c| %>
+      <% c.with_button do %>
+        <%= link_to I18n.t('views.quotes.show.accept'), '#', class: "btn btn-primary validate", data: { action: 'click->modal#open' } %>
+      <% end %>
+
+      <%= render "quotes/accept_quote_modal", quote: %>
+    <% end %>
+
+      <%= button_to I18n.t('views.quotes.show.cancel'), cancel_quote_path(quote), method: :patch, class: "btn btn-primary danger", data: { confirm: I18n.t('views.users.show.are_you_sure'), turbo: false } %>
+    </div>
+  <% elsif quote.status_accepted? && quote&.invoice&.status_open? %>
+    <div class="flex items-center justify-center mt-4">
+      <%= link_to I18n.t('views.users.show.pay_invoice'), quote.invoice.hosted_invoice_url, class: "btn btn-primary validate", data: { confirm: I18n.t('views.users.show.are_you_sure') }, target: "_blank" %>
+    </div>
+  <% end %>
+  </div>
+  </div>

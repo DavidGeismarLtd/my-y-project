@@ -1,0 +1,93 @@
+- name: "create_products"
+  description: "create products for trainings"
+  parameters:
+    type: "object"
+    properties:
+      products:
+        type: "array"
+        description: "array of products"
+        items:
+          type: "object"
+          properties:
+            yunoo_title_fr:
+              type: "string"
+              description: "Le titre pour une formation/cours. Par exemple, un titre général pourrait être : 'Le Guide Complet des Bases du Trading en Bourse'."
+            description_fr:
+              type: "string"
+              description: >
+                Description détaillée pour une formation/cours. La description peut utiliser des éléments HTML tels que les balises ul/li et bold.
+                Un exemple de description générale :
+                'Classé comme le meilleur cours de Trading en Bourse, ce guide complet est parfait pour les débutants ainsi que pour ceux ayant quelques connaissances préalables.
+                Plongez dans les subtilités du marché boursier, en commençant par les bases et en progressant vers des sujets avancés.
+                À la fin du cours, vous aurez une compréhension approfondie du trading en bourse, y compris le rôle des courtiers, des bourses et de la mécanique d'achat et de vente d'actions.
+                Explorez l'Analyse Technique, en étudiant les graphiques, les tendances et divers indicateurs techniques.
+                L'accent est également mis sur des domaines cruciaux tels que la Gestion des Risques et la Psychologie du Trading, vous assurant d'être bien équipé pour naviguer dans les défis du marché.
+                Rejoignez notre communauté d'apprenants satisfaits et lancez-vous dans votre voyage de trading.'
+            goals_fr:
+              type: "string"
+              description:  > 
+                Définissez les objectifs principaux d'une formation/cours sur %{context}. Ceci peut être formaté en utilisant des éléments HTML tels que les balises ul/li et bold.
+                Un exemple général d'objectifs comprend :
+                'Acquérir une compréhension profonde des principes fondamentaux de la blockchain.
+                Décrypter le fonctionnement de Bitcoin.
+                Familiarisez-vous avec les terminologies et concepts clés essentiels dans les discussions commerciales liées à la blockchain.'
+            prerequisites_fr:
+              type: "string"
+              description: >
+                Prérequis nécessaires pour une formation/cours. Ceci peut être formaté en utilisant des éléments HTML tels que les balises ul/li et bold.
+                Par exemple : 'Aucune connaissance préalable n'est requise, juste un enthousiasme à comprendre les subtilités de la technologie blockchain.'
+            short_description_fr:
+              type: "string"
+              description: "Description concise pour une formation/cours. Un exemple de description générale est : 'Maîtrisez les fondamentaux du trading en bourse. De l'analyse technique aux stratégies de day trading, ce cours a tout pour plaire.'"
+            yunoo_title_en:
+              type: "string"
+              description: "Title for a training/course. For instance, a general title might be: 'The Comprehensive Guide to Stock Trading Basics'."
+            description_en:
+              type: "string"
+              description:  >
+                A detailed description for a training/course. The description can utilize HTML elements like ul/li and bold tags.
+                A general description example:
+                'Ranked as the top Stock Trading course, this comprehensive guide is perfect for both beginners and those with some prior knowledge.
+                Dive into the intricacies of the Stock Market, starting from the basics and progressing to advanced topics.
+                By the course's conclusion, you'll have a thorough understanding of stock trading, including the role of brokers, exchanges, and the mechanics of buying and selling stocks.
+                Delve into Technical Analysis, exploring charts, trends, and various technical indicators.
+                Emphasis is also placed on crucial areas like Risk Management and Trading Psychology, ensuring you're well-equipped to navigate the market's challenges.
+                Join our community of satisfied learners and embark on your trading journey.'
+            goals_en:
+              type: "string"
+              description:  > 
+                Primary objectives of a training/course. This can be formatted using HTML elements like ul/li and bold tags.
+                A general example of goals includes:
+                'Gain a deep understanding of blockchain's core principles.
+                Decipher the workings of Bitcoin.
+                Familiarize yourself with key terminologies and concepts pivotal in blockchain-related business discussions.'
+            prerequisites_en:
+              type: "string"
+              description: >
+                Prerequisites required for a training/course focused. This can be formatted using HTML elements like ul/li and bold tags.
+                For example: 'No prior knowledge is required, just an enthusiasm to understand the intricacies of blockchain technology.'
+            short_description_en:
+              type: "string"
+              description: "Concise description for a training/course. An example of a general short description is: 'Master the essentials of stock trading. From technical analysis to day trading strategies, this course has it all.'"
+            stripe_product_name:
+              type: "string"
+              description: "A product name for stripe"
+            stripe_product_description:
+              type: "string"
+              description: "A product description for stripe"
+          required:
+            - "stripe_product_description"
+            - "stripe_product_name"
+            - "yunoo_title_fr"
+            - "description_fr"
+            - "goals_fr"
+            - "prerequisites_fr"
+            - "short_description_fr"
+            - "yunoo_title_en"
+            - "description_en"
+            - "goals_en"
+            - "prerequisites_en"
+            - "short_description_en"
+
+
+

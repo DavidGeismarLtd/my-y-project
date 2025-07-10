@@ -1,0 +1,312 @@
+<div class="ctc-registration-form">
+  <style>
+    .ctc-registration-form .field-unit .field-unit__label label, .field-unit .field-unit__label .label {
+      color: #414A4C;
+    }
+  </style>
+
+  <%= form_with(
+      model: registration_request, 
+      url: main_app.registration_requests_path, 
+      method: :post, 
+      local: true,
+      data: {
+        turbo: false
+      }) do |form| %>
+    <% if registration_request.errors.any? %>
+      <div id="error_explanation" class="py-2 bg-red-100 border border-red-400 text-red-700 px-4 my-3 rounded relative" role="alert">
+        <strong class="font-bold"><%= pluralize(registration_request.errors.count, "error") %></strong> prohibited this registration_request from being saved:
+        <ul>
+          <% registration_request.errors.full_messages.each do |message| %>
+            <li class="flash flash-error">
+              <i class="<%= flash_icon(:error) %>"></i>
+              <div class="flash-message">
+                <%= message %>
+              </div>
+            </li>
+          <% end %>
+        </ul>
+      </div>
+    <% end %>
+
+    <% registration_request.line_items.each do |line_item| %>
+      <%= form.fields_for :line_items, line_item do |line_item_form| %>
+        <%= render partial: 'registration_requests/line_item_fields', locals: { form: line_item_form } %>
+      <% end %>
+    <% end %>
+
+    <div class="space-y-12 container">
+      <div class="grid grid-cols-1 gap-x-8 gap-y-10 border-b border-gray-900/10 pb-12 md:grid-cols-3" >
+        <div>
+          <h2 class="text-base font-semibold leading-7">Course Details</h2>
+        </div>
+
+        <div class="grid max-w-2xl grid-cols-1 gap-x-6 gap-y-8 sm:grid-cols-6 md:col-span-2">
+          <div class="col-span-6">
+            <div class="field-unit">
+              <div class="field-unit__label">
+                <%= form.label "If you are booking Module B, please confirm you have completed the Module A online units", class: "text-black" %>
+              </div>
+              <div class="mt-1 field-unit__field">
+                <%= form.select "data[if_booking_module_b_confirm_module_a_online_units]", ["YES", "NO", "N/A"], { include_blank: true }, value: @registration_request.data["if_booking_module_b_confirm_module_a_online_units"], class: "w-full", required: true  %>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 gap-x-8 gap-y-10 border-b border-gray-900/10 pb-12 md:grid-cols-3" >
+        <div>
+          <h2 class="text-base font-semibold leading-7"><%= t 'views.registration_requests.new.personal_informations.title' %></h2>
+          <p class="mt-1 text-sm leading-6 text-gray-600"><%= t 'views.registration_requests.new.personal_informations.description' %></p>
+        </div>
+
+        <div class="grid max-w-2xl grid-cols-1 gap-x-6 gap-y-8 sm:grid-cols-6 md:col-span-2">
+          <div class="col-span-6">
+            <div class="field-unit">
+              <div class="field-unit__label">
+                <%= form.label :to_first_name %>
+              </div>
+              <div class="mt-1 field-unit__field">
+                <%= form.text_field "data[to_first_name]", value: @registration_request.data["to_first_name"] || billing_detail.first_name || current_user.first_name, class: "w-full", required: true %>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-span-6">
+            <div class="field-unit">
+              <div class="field-unit__label">
+                <%= form.label :to_last_name %>
+              </div>
+              <div class="mt-1 field-unit__field">
+                <%= form.text_field "data[to_last_name]", value: @registration_request.data["to_last_name"] || billing_detail.last_name || current_user.last_name, class: "w-full", required: true  %>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-span-6">
+            <div class="field-unit">
+              <div class="field-unit__label">
+                <%= form.label "Email (Please use your NHS email address if you have one)" %>
+              </div>
+              <div class="mt-1 field-unit__field">
+                <%= form.email_field "data[to_email]", value: @registration_request.data["to_email"] || billing_detail.email || current_user.email, class: "w-full", required: true %>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-span-6">
+            <div class="field-unit">
+              <div class="field-unit__label">
+                <%= form.label :job_role %>
+              </div>
+              <div class="mt-1 field-unit__field">
+                <%= form.select "data[job_role]", ["Radiographer", "Radiology Registrar", "Radiology Consultant", "Other"], value: @registration_request.data["job_role"], class: "w-full", required: true  %>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="space-y-12 container">
+      <div class="grid grid-cols-1 gap-x-8 gap-y-10 border-b border-gray-900/10 pb-12 md:grid-cols-3 mt-12">
+        <div>
+          <h2 class="text-base font-semibold leading-7">Professional Information</h2>
+          <p class="mt-1 text-sm leading-6 text-gray-600">Details of your professional role and memberships</p>
+        </div>
+
+        <%# add google map autocomplete here %>
+        <div class="grid max-w-2xl grid-cols-1 gap-x-6 gap-y-8 sm:grid-cols-6 md:col-span-2">
+            <div class="col-span-6">
+            <div class="field-unit">
+              <div class="field-unit__label">
+                <%= form.label "GMC, HCPC or Professional Registration Number" %>
+              </div>
+              <div class="mt-1 field-unit__field">
+                <%= form.text_field "data[gmc_hcpc_number]", value: registration_request.data["gmc_hcpc_number"], class: "w-full" %>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-span-6">
+            <div class="field-unit">
+              <div class="field-unit__label">
+                <%= form.label "NHS staff" %>
+              </div>
+              <div class="mt-1 field-unit__field">
+                <%= form.select "data[nhs_staff]", ["Yes", "No"],  { include_blank: true }, value: registration_request.data["nhs_staff"], class: "w-full", required: true  %>
+              </div>
+            </div>
+          </div>
+          <div class="col-span-6">
+            <div class="field-unit">
+              <div class="field-unit__label">
+                <%= form.label "Full Hospital name (and Trust) / Company name" %>
+              </div>
+              <div class="mt-1 field-unit__field">
+                <%= form.text_field "data[full_hospital_and_trust_name_or_company_name]", value: registration_request.data["full_hospital_and_trust_name_or_company_name"], class: "w-full", required: true  %>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-span-6">
+            <div class="field-unit">
+              <div class="field-unit__label">
+                <%= form.label "BSGAR member" %>
+              </div>
+              <div class="mt-1 field-unit__field">
+                <%= form.select "data[bgsar_member]", ["Yes", "No", "N/A"],  { include_blank: true }, value: registration_request.data["bgsar_member"], class: "w-full" %>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-span-6" id="bgsar_username-field-group">
+            <div class="field-unit">
+              <div class="field-unit__label">
+                <%= form.label "BSGAR username" %>
+              </div>
+              <div class="mt-1 field-unit__field">
+                <%= form.text_field "data[bgsar_username]", value: registration_request.data["bgsar_username"], class: "w-full" %>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+        <div class="grid grid-cols-1 gap-x-8 gap-y-10 border-b border-gray-900/10 pb-12 md:grid-cols-3 mt-12">
+        <div>
+          <h2 class="text-base font-semibold leading-7">CT Colonography experience</h2>
+          <p class="mt-1 text-sm leading-6 text-gray-600">Details about your CTC experience</p>
+        </div>
+
+        <div class="grid max-w-2xl grid-cols-1 gap-x-6 gap-y-8 sm:grid-cols-6 md:col-span-2">
+            <div class="col-span-6">
+            <div class="field-unit">
+              <div class="field-unit__label">
+                <%= form.label "Do you hold a postgraduate certificate (PgCert) in CTC" %>
+              </div>
+              <div class="mt-1 field-unit__field">
+            <%= form.select "data[pg_cert]", ["YES", "NO"],
+                { include_blank: true },  
+                { 
+                  class: "w-full",
+                  selected: registration_request.data["pg_cert"],
+                }   
+              %>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-span-6" data-reveal-target="item" id="registration_request_documents-field-group">
+            <div class="field-unit">
+              <div class="field-unit__label">
+                <%= form.label "If yes upload your certificate" %>
+              </div>
+              <div class="mt-1 field-unit__field">
+                  <div data-controller="file-upload" class="relative mt-4 flex justify-center px-6 pt-5 pb-6 border-2 border-riseup-inputs-border-default border-dashed rounded-md">
+                    <%= form.file_field(
+                        :documents,
+                        class: "absolute w-full h-full z-100 cursor-pointer opacity-0 top-0 left-0",
+                        accept: '.pdf,application/pdf',
+                        data: { file_upload_target: "input" }
+                    ) %>
+                    <div class="space-y-1 text-center py-9">
+                        <div class="text-4xl icon-light-gray-color">
+                            <i class="fa-solid fa-file-circle-plus"></i>
+                        </div>
+                        <div class="flex flex-col text-sm">
+                          <label for="file-upload"
+                              class="relative cursor-pointer bg-white rounded-md font-medium bg-primary-as-text flex">
+                              <span class="text-riseup-text-light-gray pt-4">Upload your certificate</span>
+                          </label>
+                          <span data-file-upload-target="filename" class="mt-2 text-sm text-riseup-text-light-gray hidden"></span>
+                        </div>
+                    </div>
+                  </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-span-6">
+            <div class="field-unit">
+              <div class="field-unit__label">
+                <%= form.label "Approximately, how many CTCs have you performed?" %>
+              </div>
+              <div class="mt-1 field-unit__field">
+                <%= form.select "data[ctcs_performed]", ["0", "1-50", "51-100", "101-150", "151-200", "201-300", "300+"], class: "w-full" %>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-span-6">
+            <div class="field-unit">
+              <div class="field-unit__label">
+                <%= form.label "Approximately, how many CTCs have you reported?" %>
+              </div>
+              <div class="mt-1 field-unit__field">
+                <%= form.select "data[ctcs_reported]", ["0", "1-50", "51-100", "101-150", "151-200", "201-300", "300+"], class: "w-full"%>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 gap-x-8 gap-y-10 border-b border-gray-900/10 pb-12 md:grid-cols-3">
+        <div>
+          <h2 class="text-base font-semibold leading-7">Send your request</h2>
+          <p class="mt-1 text-sm leading-6 text-gray-600">We will process your request within 10 working days</p>
+        </div>
+        <div class="flex items-center justify-end gap-x-6">
+          <%= form.submit(
+              t('views.registration_requests.new.actions.create_registration_request'), 
+              class: "btn btn-primary", 
+              data: { line_items_target: "submitButton" }) %>
+        </div>
+      </div>
+    </div>
+  <% end %>
+    <script>
+      document.addEventListener("turbo:load", function(){
+        // PG Cert Field
+        var pgCertSelect   = document.getElementById("registration_request_data[pg_cert]");
+        var pgCertUpload   = document.getElementById("registration_request_documents-field-group");
+
+        // BSGAR Fields
+        var bgsarMemberSelect  = document.getElementById("registration_request_data[bgsar_member]");
+        var bgsarUsernameField = document.getElementById("bgsar_username-field-group");
+        // Find the input inside the bgsar username container
+        var bgsarUsernameInput = bgsarUsernameField.querySelector('input');
+
+        function togglePgCert(){
+          if (pgCertSelect.value === "YES") {
+            pgCertUpload.style.display = "block";
+          } else {
+            pgCertUpload.style.display = "none";
+          }
+        }
+
+        function toggleBgsar(){
+          if (bgsarMemberSelect.value === "Yes") {
+            bgsarUsernameField.style.display = "block";
+            if(bgsarUsernameInput) {
+              bgsarUsernameInput.required = true;
+            }
+          } else {
+            bgsarUsernameField.style.display = "none";
+            if(bgsarUsernameInput) {
+              bgsarUsernameInput.required = false;
+            }
+          }
+        }
+
+        // Listen for changes
+        pgCertSelect.addEventListener("change", togglePgCert);
+        bgsarMemberSelect.addEventListener("change", toggleBgsar);
+
+        console.log("Page loaded");
+        // Run initial check in case of a pre-selected value (for example, when editing the form)
+        togglePgCert();
+        toggleBgsar();
+      });
+  </script>
+</div>

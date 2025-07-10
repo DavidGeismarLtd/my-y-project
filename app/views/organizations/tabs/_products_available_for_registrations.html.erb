@@ -1,0 +1,51 @@
+<% i18n_scope = %i[views organizations courses table header] %>
+<% show_enroll_button = true if local_assigns[:show_enroll_button].nil? %>
+<% show_buy_button = true if local_assigns[:show_buy_button].nil? %>
+
+<% form = false if local_assigns[:form].nil? %>
+<% collaborator = nil if local_assigns[:collaborator].nil? %>
+<% credit_count = nil if local_assigns[:collaborator].nil? %>
+
+<% with_actions = false if local_assigns[:with_actions].nil? %>
+<div>
+  <thead class="sticky bg-white top-0 z-10 box-shadow-border">
+    <tr>
+      <% if form %>
+        <th scope="col"></th>
+      <% end %>
+      <th scope="col"
+          class="p-4 text-left text-xs text-riseup-inputs-border-darker font-bold uppercase">
+          <%= I18n.t('title', scope: i18n_scope) %></th>
+      <th scope="col"
+          class="p-4 text-left text-xs text-riseup-inputs-border-darker font-bold uppercase">
+          <%= I18n.t('informations', scope: i18n_scope) %></th>
+      <th scope="col"
+          class="p-4 text-left text-xs text-riseup-inputs-border-darker font-bold uppercase">
+          <%= I18n.t('categories', scope: i18n_scope) %></th>
+      <% if with_actions %>
+        <th scope="col"
+            class="p-4 text-right text-xs text-riseup-inputs-border-darker font-bold uppercase">
+            <%= I18n.t('actions', scope: i18n_scope) %></th>
+      <% else %>
+        <th scope="col"></th>
+      <% end %>
+    </tr>
+  </thead>
+  <tbody>
+  <!-- accessible products -->
+  <% products.each do |product| %>
+    <% next if product.learning_item.nil? %>
+    <%= render(
+        "/organizations/rows/#{product.learning_item_type.underscore}",
+        product: product,
+        learning_item: product.learning_item,
+        credit_count: product.valid_credits_count,
+        show_enroll_button: show_enroll_button,
+        show_buy_button: show_buy_button,
+        organization: organization,
+        form: form,
+        collaborator: collaborator
+      ) %>
+    <% end %>
+  </tbody>
+</div>

@@ -1,0 +1,7 @@
+.accordion-header::after {
+  content: "\25BE";
+}
+
+.accordion-header.active::after {
+  transform: rotate(-180deg);
+}
