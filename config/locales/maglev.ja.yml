@@ -37,8 +37,11 @@ ja:
           navbar_constrained:
             name: "制約付きナビゲーションバー"
             settings:
+              with_cart: "カートあり"
               logo: "ロゴ"
               mobile_logo: "モバイルロゴ"
+              display_search: "検索の表示"
+              with_currency: "通貨あり"
               login_link: "ログインリンク"
             blocks:
               label: "ナビリンク"

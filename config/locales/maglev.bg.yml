@@ -37,8 +37,11 @@ bg:
           navbar_constrained:
             name: "Navbar с ограничения"
             settings:
+              with_cart: "С кошница"
               logo: "Лого"
               mobile_logo: "Мобилно лого"
+              display_search: "Показване на търсенето"
+              with_currency: "С валута"
               login_link: "Връзка за вход"
             blocks:
               label: "Навигационни връзки"

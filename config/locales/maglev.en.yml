@@ -37,8 +37,11 @@ en:
           navbar_constrained:
             name: "Navbar Constrained"
             settings:
+              with_cart: "With cart"
               logo: "Logo"
               mobile_logo: "Mobile logo"
+              display_search: "Display search"
+              with_currency: "With currency"
               login_link: "Login Link"
             blocks:
               label: "Nav links"

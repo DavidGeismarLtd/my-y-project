@@ -37,8 +37,11 @@ uk:
           navbar_constrained:
             name: "Обмежена навігаційна панель"
             settings:
+              with_cart: "З кошиком"
               logo: "Логотип"
               mobile_logo: "Мобільний логотип"
+              display_search: "Пошук відображення"
+              with_currency: "З валютою"
               login_link: "Посилання для входу"
             blocks:
               label: "Посилання навігації"

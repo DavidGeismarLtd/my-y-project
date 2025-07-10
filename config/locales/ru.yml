@@ -251,7 +251,7 @@ ru:
         publication_status: "Языки, на которых будет опубликован продукт."
         catalogs: "Каталоги, в которых будет отображаться этот продукт."
       global_config:
-        email_recipients: "Email recipients for notifications (account creation, purchases, etc.) max 3 emails."
+        email_recipients: "Получатели эл. почты для уведомлений (создание учетной записи, покупки и т. д.) не более 3 эл. писем."
         live_stripe_webhook_signature: "Подпись веб-хука, отправляемого Stripe для проверки подлинности запроса в реальном режиме."
         test_stripe_webhook_signature: "Подпись веб-хука, отправляемого Stripe для проверки подлинности запроса в режиме теста."
         timezone: "Часовой пояс - Ваши учащиеся будут созданы в СДО с этим часовым поясом."

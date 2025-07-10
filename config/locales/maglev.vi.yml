@@ -37,8 +37,11 @@ vi:
           navbar_constrained:
             name: "Thanh điều hướng giới hạn"
             settings:
+              with_cart: "Có giỏ hàng"
               logo: "Lô-gô"
               mobile_logo: "Logo di động"
+              display_search: "Hiển thị tìm kiếm"
+              with_currency: "Có tiền tệ"
               login_link: "Liên kết đăng nhập"
             blocks:
               label: "Liên kết điều hướng"

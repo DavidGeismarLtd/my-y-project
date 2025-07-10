@@ -37,8 +37,11 @@ ro:
           navbar_constrained:
             name: "Navbar Constrained"
             settings:
+              with_cart: "Cu coș"
               logo: "Logo"
               mobile_logo: "Logo mobil"
+              display_search: "Afișare căutare"
+              with_currency: "Cu valută"
               login_link: "Link de conectare"
             blocks:
               label: "Link-uri de navigare"

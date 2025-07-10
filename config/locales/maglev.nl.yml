@@ -37,8 +37,11 @@ nl:
           navbar_constrained:
             name: "Beperkte navigatiebalk"
             settings:
+              with_cart: "Met winkelwagen"
               logo: "Logo"
               mobile_logo: "Mobiel logo"
+              display_search: "Zoekopdracht weergeven"
+              with_currency: "Met valuta"
               login_link: "Inloglink"
             blocks:
               label: "Navigatielinks"

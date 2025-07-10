@@ -251,7 +251,7 @@ hr:
         publication_status: "Jezici na kojima će proizvod biti objavljen."
         catalogs: "Katalog u kojem će se ovaj proizvod prikazivati."
       global_config:
-        email_recipients: "Email recipients for notifications (account creation, purchases, etc.) max 3 emails."
+        email_recipients: "Primatelji e-pošte za obavijesti (izrada računa, kupnje, itd.) – najviše 3 e-pošte."
         live_stripe_webhook_signature: "Potpis web kuke koju šalje Stripe za provjeru autentičnosti zahtjeva u aktivnom načinu rada."
         test_stripe_webhook_signature: "Potpis web kuke koju šalje Stripe za provjeru autentičnosti zahtjeva u probnom načinu rada."
         timezone: "Vremenska zona - Vaši će se polaznici stvoriti u LMS-u s ovom vremenskom zonom."

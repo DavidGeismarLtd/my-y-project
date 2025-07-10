@@ -251,7 +251,7 @@ tr:
         publication_status: "Ürünün yayınlanacağı diller."
         catalogs: "Bu ürünün görüntüleneceği Kataloglar."
       global_config:
-        email_recipients: "Email recipients for notifications (account creation, purchases, etc.) max 3 emails."
+        email_recipients: "Bildirimler için e-posta alıcıları (hesap oluşturma, satın almalar vb.) en fazla 3 e-posta."
         live_stripe_webhook_signature: "Canlı modda isteğin gerçekliğini doğrulamak için Stripe tarafından gönderilen web kancasının i̇mzası."
         test_stripe_webhook_signature: "Test modunda isteğin gerçekliğini doğrulamak için Stripe tarafından gönderilen web kancasının i̇mzası."
         timezone: "Zaman Dilimi - Öğrencileriniz bu zaman diliminde LMS'de oluşturulacaktır."

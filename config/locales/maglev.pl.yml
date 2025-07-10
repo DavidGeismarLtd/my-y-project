@@ -37,8 +37,11 @@ pl:
           navbar_constrained:
             name: "Zawężony pasek nawigacji"
             settings:
+              with_cart: "Z koszykiem"
               logo: "Logo"
               mobile_logo: "Logo mobilne"
+              display_search: "Wyświetl wyszukiwanie"
+              with_currency: "Z walutą"
               login_link: "Link do logowania"
             blocks:
               label: "Linki nawigacyjne"
