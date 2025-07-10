@@ -1,2 +1,0 @@
-class CategoryPolicy < AdministrationPolicy
-end

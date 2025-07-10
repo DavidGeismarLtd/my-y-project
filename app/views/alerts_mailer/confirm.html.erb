@@ -1,8 +1,0 @@
-<p><%= I18n.t('mailers.hello', identifier: @invoice.user.email ) %></p>
-<%= raw I18n.t('mailers.order_fulfillment.confirm.content_html', invoice_email: @invoice.from_email) %>
-<ul>
-  <% @invoice.line_items.each do |line_item| %>
-    <li>Formation: <%= line_item.description %></li>
-  <% end %>
-</ul>
-<%= render 'shared/mailers/account_signature', account: @invoice.account %>

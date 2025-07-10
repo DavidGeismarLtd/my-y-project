@@ -703,7 +703,7 @@ uk:
       show_filters_on_homepage: Показати фільтри на головній сторінці
       support_email: Електронна адреса служби підтримки
       support_phone_number: Номер телефону служби підтримки
-      email_recipient: Електронна адреса отримувача сповіщень
+      email_recipients: Електронні адреси одержувачів для сповіщень
       active_fundings_filter: Видимі фільтри фінансування
       active_checkout_types_filter: Видимі фільтри бізнес-моделей
       active_languages_filter: Видимі мовні фільтри
@@ -1507,7 +1507,7 @@ uk:
         show_filters_on_homepage: Показувати фільтри на головній сторінці
         support_email: Електронна адреса служби підтримки
         support_phone_number: Номер телефону служби підтримки
-        email_recipient: Електронна адреса отримувача для сповіщень
+        email_recipients: Електронні адреси одержувачів для сповіщень
         active_fundings_filter: Видимі фільтри фінансування
         active_checkout_types_filter: Видимі фільтри бізнес-моделей
         active_languages_filter: Видимі мовні фільтри
@@ -2317,7 +2317,7 @@ uk:
         show_filters_on_homepage: Відображати фільтри на головній сторінці
         support_email: Електронна адреса служби підтримки
         support_phone_number: Номер телефону служби підтримки
-        email_recipient: Електронна адреса отримувача сповіщень
+        email_recipients: Ел. адреси одержувачів для сповіщень
         active_fundings_filter: Видимі фільтри фінансування
         active_checkout_types_filter: Видимі фільтри бізнес-моделей
         active_languages_filter: Видимі мовні фільтри
@@ -3459,7 +3459,7 @@ uk:
         show_filters_on_homepage: Відображати фільтри на головній сторінці
         support_email: Електронна адреса служби підтримки
         support_phone_number: Номер телефону служби підтримки
-        email_recipient: Електронна адреса отримувача сповіщень
+        email_recipients: Ел. адреси одержувачів для сповіщень
         active_fundings_filter: Видимі фільтри фінансування
         active_checkout_types_filter: Видимі фільтри бізнес-моделей
         active_languages_filter: Видимі мовні фільтри

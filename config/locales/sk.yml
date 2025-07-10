@@ -703,7 +703,7 @@ sk:
       show_filters_on_homepage: Zobraziť filtre na domovskej stránke
       support_email: E-mail podpory
       support_phone_number: Telefónne číslo podpory
-      email_recipient: E-mail príjemcu pre upozornenia
+      email_recipients: E-maily príjemcov pre upozornenia
       active_fundings_filter: Viditeľné filtre financovania
       active_checkout_types_filter: Viditeľné filtre obchodných modelov
       active_languages_filter: Viditeľné jazykové filtre
@@ -1507,7 +1507,7 @@ sk:
         show_filters_on_homepage: Zobraziť filtre na domovskej stránke
         support_email: E-mail podpory
         support_phone_number: Telefónne číslo podpory
-        email_recipient: E-mail príjemcu pre upozornenia
+        email_recipients: E-maily príjemcov pre upozornenia
         active_fundings_filter: Viditeľné filtre financovania
         active_checkout_types_filter: Viditeľné filtre obchodných modelov
         active_languages_filter: Viditeľné jazykové filtre
@@ -2317,7 +2317,7 @@ sk:
         show_filters_on_homepage: Zobraziť filtre na domovskej stránke
         support_email: E-mail podpory
         support_phone_number: Telefónne číslo podpory
-        email_recipient: E-mail príjemcu pre upozornenia
+        email_recipients: E-maily príjemcov pre upozornenia
         active_fundings_filter: Viditeľné filtre financovania
         active_checkout_types_filter: Viditeľné filtre obchodných modelov
         active_languages_filter: Viditeľné jazykové filtre
@@ -3459,7 +3459,7 @@ sk:
         show_filters_on_homepage: Zobraziť filtre na domovskej stránke
         support_email: Email podpory
         support_phone_number: Telefónne číslo podpory
-        email_recipient: Email príjemcu pre upozornenia
+        email_recipients: E-maily príjemcov pre upozornenia
         active_fundings_filter: Viditeľné filtre financovania
         active_checkout_types_filter: Viditeľné filtre obchodných modelov
         active_languages_filter: Viditeľné jazykové filtre

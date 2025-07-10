@@ -1,7 +1,0 @@
-<% if field.attached? %>
-  <%= render partial: 'fields/active_storage/items', locals: { field: field } %>
-<% elsif field.data.record.default_lms_image["url"].present? %>
-  <%= image_tag field.data.record.default_lms_image["url"], height: "200" %>
-<% else %>
-  <%= render partial: 'fields/active_storage/show', locals: { field: field } %>
-<% end %>

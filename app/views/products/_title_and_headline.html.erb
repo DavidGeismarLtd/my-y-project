@@ -1,9 +1,0 @@
-<div class="p-0 mt-6 md:mt-16">
-  <h1 class="text-[28px] leading-[28px] font-bold mb-2"><%= product.yunoo_title&.strip %></h1>
-  <h2 class="text-xl mb-4 md:mb-6"><%= product.headline&.strip %></h2>
-  <div class='flex gap-2 flex-wrap'>
-    <% product.skills.first(2).each_with_index do |skill, index| %>
-      <%= render partial: 'shared/tag', locals: { skill: skill, klasses: 'px-3 active-tag text-sm', index: index  } %>
-    <% end %>
-  </div>
-</div>

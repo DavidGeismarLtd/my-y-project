@@ -1,9 +1,0 @@
-<p><%= I18n.t('mailers.hello', identifier: @organization_owner.user.email ) %></p>
-<%= raw I18n.t('mailers.organization_mailer.notify_organization_manager_revocation_done.content_html', subscription_name: @product.yunoo_title) %>
-
-<ul>
-  <%= @revoked_registrations.each do |revoked_registration| %>
-    <li><%= I18n.t('mailers.organization_mailer.notify_organization_manager_revocation_done.revoked_registration', learning_item: revoked_registration.yunoo_title, learner: revoked_registration.user) %></li>
-  <% end %>
-</ul>
-<%= render 'shared/mailers/account_signature', account: @organization.account %>

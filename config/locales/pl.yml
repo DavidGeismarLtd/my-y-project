@@ -703,7 +703,7 @@ pl:
       show_filters_on_homepage: Pokaż filtry na stronie głównej
       support_email: E-mail wsparcia
       support_phone_number: Numer telefonu wsparcia
-      email_recipient: E-mail odbiorcy powiadomień
+      email_recipients: Adresy e-mail odbiorców powiadomień
       active_fundings_filter: Widoczne filtry finansowania
       active_checkout_types_filter: Widoczne filtry modeli biznesowych
       active_languages_filter: Widoczne filtry językowe
@@ -1507,7 +1507,7 @@ pl:
         show_filters_on_homepage: Pokaż filtry na stronie głównej
         support_email: E-mail wsparcia
         support_phone_number: Numer telefonu wsparcia
-        email_recipient: E-mail odbiorcy dla powiadomień
+        email_recipients: Adresy e-mail odbiorców powiadomień
         active_fundings_filter: Widoczne filtry finansowania
         active_checkout_types_filter: Widoczne filtry modeli biznesowych
         active_languages_filter: Widoczne filtry językowe
@@ -2317,7 +2317,7 @@ pl:
         show_filters_on_homepage: Pokaż filtry na stronie głównej
         support_email: Wspierający email
         support_phone_number: Wspierający numer telefonu
-        email_recipient: Email odbiorcy dla powiadomień
+        email_recipients: Adresy e-mail odbiorców powiadomień
         active_fundings_filter: Widoczne filtry finansowania
         active_checkout_types_filter: Widoczne filtry modeli biznesowych
         active_languages_filter: Widoczne filtry językowe
@@ -3459,7 +3459,7 @@ pl:
         show_filters_on_homepage: Pokaż filtry na stronie głównej
         support_email: Wsparcie email
         support_phone_number: Numer telefonu wsparcia
-        email_recipient: Email odbiorcy powiadomień
+        email_recipients: Adresy e-mail odbiorców powiadomień
         active_fundings_filter: Widoczne filtry finansowania
         active_checkout_types_filter: Widoczne filtry modeli biznesowych
         active_languages_filter: Widoczne filtry językowe

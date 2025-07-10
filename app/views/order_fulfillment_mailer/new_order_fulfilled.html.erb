@@ -1,9 +1,0 @@
-<p><%= I18n.t('mailers.hello', identifier: @account.email_delivery) %></p>
-<%= raw I18n.t("mailers.order_fulfillment.new_order_fulfilled.content_html", full_name: @user.full_name, email: @user.email ) %>
-<ul>
-  <% @payment_transaction.line_items.each do |line_item| %>
-    <li><%=  "#{line_item['quantity']} x #{line_item['price']['unit_amount_decimal'].to_f / 100}#{line_item['price']['currency']} - #{line_item['description']}" %></li>
-  <% end %>
-</ul>
-
-<%= render 'shared/mailers/account_signature' %>

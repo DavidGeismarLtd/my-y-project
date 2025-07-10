@@ -703,7 +703,7 @@ tr:
       show_filters_on_homepage: Anasayfada filtreleri göster
       support_email: Destek e-postası
       support_phone_number: Destek telefon numarası
-      email_recipient: Bildirimler için alıcı e-posta
+      email_recipients: Bildirimler i\[TETRA_ELEM:email\] al\[TETRA_ELEM:email\]eri
       active_fundings_filter: Görünür finansman filtreleri
       active_checkout_types_filter: Görünür iş modelleri filtreleri
       active_languages_filter: Görünür dil filtreleri
@@ -1507,7 +1507,7 @@ tr:
         show_filters_on_homepage: Ana sayfada filtreleri göster
         support_email: Destek e-postası
         support_phone_number: Destek telefon numarası
-        email_recipient: Bildirimler için alıcı e-postası
+        email_recipients: Bildirimler i\[TETRA_ELEM:email\] al\[TETRA_ELEM:email\]eri
         active_fundings_filter: Görünür fonlama filtreleri
         active_checkout_types_filter: Görünür iş modeli filtreleri
         active_languages_filter: Görünür dil filtreleri
@@ -2317,7 +2317,7 @@ tr:
         show_filters_on_homepage: Anasayfada filtreleri göster
         support_email: Destek e-postası
         support_phone_number: Destek telefon numarası
-        email_recipient: Bildirimler için alıcı e-postası
+        email_recipients: Bildirimler için alıcı e-postaları
         active_fundings_filter: Görünür finansman filtreleri
         active_checkout_types_filter: Görünür iş modelleri filtreleri
         active_languages_filter: Görünür dil filtreleri
@@ -3343,7 +3343,7 @@ tr:
         show_filters_on_homepage: Anasayfada filtreleri göster
         support_email: Destek e-postası
         support_phone_number: Destek telefon numarası
-        email_recipient: Bildirimler için alıcı e-postası
+        email_recipients: Bildirimler için alıcı e-postaları
         active_fundings_filter: Görünür finansman filtreleri
         active_checkout_types_filter: Görünür iş modelleri filtreleri
         active_languages_filter: Görünür dil filtreleri

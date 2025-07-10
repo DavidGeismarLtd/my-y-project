@@ -1,8 +1,0 @@
-<% if skill.yunoo_name.present? %>
-  <div>
-    <!-- This example requires Tailwind CSS v2.0+ -->
-      <span title="<%= skill.yunoo_name %>" data-value='<%= skill.name %>' class="filter-tag inline-block text-ellipsis overflow-hidden rounded-md items-center py-1 font-medium btn-primary bg-white text-bluegray-900 <%= klasses %> transition">
-      <%= skill.yunoo_name.truncate(20) %>
-    </span>
-  </div>
-<% end %>

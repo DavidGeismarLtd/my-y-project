@@ -1,7 +1,0 @@
-<%= component :modal, title: I18n.t('views.training_request_modal.title'), subtitle:  I18n.t('views.training_request_modal.subtitle') do |c| %>
-  <% c.with_button do %>
-    <%= component :button_primary, I18n.t('views.products.show.register'), '#', data: { action: 'click->modal#open' } %>
-  <% end %>
-
-  <%= render "components/training_request_form", ticket: Ticket.new, product_id: product.id %>
-<% end %>

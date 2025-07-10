@@ -1,9 +1,0 @@
-<div aria-hidden="true" class="overflow-hidden brightness-[70%] aspect-[4/1] relative">
-    <% if product.image_cover_3x1.attached? %>
-      <source media="(min-width: 768px)" data-srcset="<%= cl_image_path(product.image_cover_3x1.key, secure: true) %>" onerror="this.onerror=null; this.src='<%= Product::DEFAULT_IMG_COVER %>';">>
-    <% end %>
-    <% if product.image_cover_2x1.attached? %>
-      <source media="(min-width: 250px)" data-srcset="<%= cl_image_path(product.image_cover_2x1.key, secure: true) %>" onerror="this.onerror=null; this.src='<%= Product::DEFAULT_IMG_COVER %>';">>
-    <% end %>
-    <img data-src="<%= product.banner_url_with_fallback %>"  class="h-full w-full object-cover object-center lazy" onerror="this.onerror=null; this.src='<%= Product::DEFAULT_IMG_COVER %>';">>
-</div>

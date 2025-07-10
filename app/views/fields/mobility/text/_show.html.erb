@@ -1,5 +1,0 @@
-<% ActsAsTenant.current_tenant.available_languages_codes.each do |lang_code| %>
-  <div data-translatable-fields-target="field" data-lang="<%= lang_code %>" class="<%= lang_code.to_s == ActsAsTenant.current_tenant.default_language_code.downcase.to_s ? '' : 'hidden' %>">
-    <span class="preserve-whitespace"><%= "#{field.resource.send("#{field.attribute}_#{lang_code}")}" %></span>
-  </div>
-<% end %>

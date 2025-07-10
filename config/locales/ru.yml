@@ -703,7 +703,7 @@ ru:
       show_filters_on_homepage: Показать фильтры на главной странице
       support_email: Электронная почта службы поддержки
       support_phone_number: Номер телефона службы поддержки
-      email_recipient: Адрес электронной почты получателя уведомлений
+      email_recipients: Эл. почта получателя для уведомлений
       active_fundings_filter: Видимые фильтры финансирования
       active_checkout_types_filter: Отображаемые фильтры бизнес-моделей
       active_languages_filter: Видимые языковые фильтры
@@ -1507,7 +1507,7 @@ ru:
         show_filters_on_homepage: Показать фильтры на главной странице
         support_email: Электронная почта службы поддержки
         support_phone_number: Номер телефона службы поддержки
-        email_recipient: Адрес электронной почты получателя уведомлений
+        email_recipients: Эл. почта получателя для уведомлений
         active_fundings_filter: Отображаемые фильтры финансирования
         active_checkout_types_filter: Отображаемые фильтры бизнес-моделей
         active_languages_filter: Отображаемые языковые фильтры
@@ -2317,7 +2317,7 @@ ru:
         show_filters_on_homepage: Отображать фильтры на главной странице
         support_email: Электронная почта службы поддержки
         support_phone_number: Номер телефона службы поддержки
-        email_recipient: Адрес электронной почты получателя уведомлений
+        email_recipients: Адреса эл. почты получателей уведомлений
         active_fundings_filter: Отображаемые фильтры финансирования
         active_checkout_types_filter: Отображаемые фильтры бизнес-моделей
         active_languages_filter: Отображаемые языковые фильтры
@@ -3459,7 +3459,7 @@ ru:
         show_filters_on_homepage: Показывать фильтры на главной странице
         support_email: Электронная почта службы поддержки
         support_phone_number: Номер телефона службы поддержки
-        email_recipient: Адрес электронной почты получателя уведомлений
+        email_recipients: Адреса эл. почты получателей уведомлений
         active_fundings_filter: Отображаемые фильтры финансирования
         active_checkout_types_filter: Отображаемые фильтры бизнес-моделей
         active_languages_filter: Отображаемые языковые фильтры

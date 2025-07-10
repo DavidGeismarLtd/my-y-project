@@ -1,5 +1,0 @@
-- yunoo_title_fr: "Une question fréquemment posée"
-  yunoo_title_en: "A frequently asked question"
-  content_fr: "Je suis un exemple de question fréquemment posée. Pour créer une question rdv <a href='/admin/frequently_asked_questions/new'>ici</a>."
-  content_en: "I am an example frequently asked question. To create a question go <a href='/admin/frequently_asked_questions/new'>here</a>"
-  identifier: "frequently_asked_question_example"

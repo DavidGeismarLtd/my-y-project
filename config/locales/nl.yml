@@ -703,7 +703,7 @@ nl:
       show_filters_on_homepage: Filters tonen op startpagina
       support_email: E-mailadres ondersteuning
       support_phone_number: Telefoonnummer voor ondersteuning
-      email_recipient: E-mailadres voor ontvangen van meldingen
+      email_recipients: E-mailadressen voor het ontvangen van meldingen
       active_fundings_filter: Zichtbare filters voor financieringen
       active_checkout_types_filter: Zichtbare filters voor bedrijfsmodellen
       active_languages_filter: Zichtbare filters voor talen
@@ -1507,7 +1507,7 @@ nl:
         show_filters_on_homepage: Filters tonen op startpagina
         support_email: E-mailadres ondersteuning
         support_phone_number: Telefoonnummer voor ondersteuning
-        email_recipient: E-mailadres voor ontvangen van meldingen
+        email_recipients: E-mailadressen voor het ontvangen van meldingen
         active_fundings_filter: Zichtbare filters voor financieringen
         active_checkout_types_filter: Zichtbare filters voor bedrijfsmodellen
         active_languages_filter: Zichtbare filters voor talen
@@ -2317,7 +2317,7 @@ nl:
         show_filters_on_homepage: Filters tonen op startpagina
         support_email: E-mailadres ondersteuning
         support_phone_number: Telefoonnummer voor ondersteuning
-        email_recipient: E-mailadres voor ontvangen van meldingen
+        email_recipients: E-mailadressen voor het ontvangen van meldingen
         active_fundings_filter: Zichtbare filters voor financieringen
         active_checkout_types_filter: Zichtbare filters voor bedrijfsmodellen
         active_languages_filter: Zichtbare filters voor talen
@@ -3343,7 +3343,7 @@ nl:
         show_filters_on_homepage: Filters tonen op startpagina
         support_email: E-mailadres ondersteuning
         support_phone_number: Telefoonnummer voor ondersteuning
-        email_recipient: E-mailadres voor ontvangen van meldingen
+        email_recipients: E-mailadressen voor het ontvangen van meldingen
         active_fundings_filter: Zichtbare filters voor financieringen
         active_checkout_types_filter: Zichtbare filters voor bedrijfsmodellen
         active_languages_filter: Zichtbare filters voor talen

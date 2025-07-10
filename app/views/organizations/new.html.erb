@@ -1,9 +1,0 @@
-<% if hybrid_maglev_page? %>
-  <% content_for(:title) { maglev_page.seo_title } %>
-  <% content_for(:description) { maglev_page.meta_description } %>
-  <% content_for(:og_title) { maglev_page.og_title } %>
-  <% content_for(:og_description) { maglev_page.og_description } %>
-  <% content_for(:og_image) { maglev_page.og_image_url } %>
-<% else %>
-  <%= render 'organizations/form_and_editables' %>
-<% end %>

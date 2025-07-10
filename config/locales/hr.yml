@@ -703,7 +703,7 @@ hr:
       show_filters_on_homepage: Prikaži filtere na početnoj stranici
       support_email: E-pošta za podršku
       support_phone_number: Broj telefona za podršku
-      email_recipient: E-pošta primatelja za obavijesti
+      email_recipients: E-adrese primatelja za obavijesti
       active_fundings_filter: Vidljivi filteri financiranja
       active_checkout_types_filter: Vidljivi filteri poslovnih modela
       active_languages_filter: Vidljivi filteri jezika
@@ -1507,7 +1507,7 @@ hr:
         show_filters_on_homepage: Prikaži filtere na početnoj stranici
         support_email: E-pošta za podršku
         support_phone_number: Broj telefona za podršku
-        email_recipient: E-pošta primatelja za obavijesti
+        email_recipients: E-adrese primatelja za obavijesti
         active_fundings_filter: Vidljivi filteri financiranja
         active_checkout_types_filter: Vidljivi filteri poslovnih modela
         active_languages_filter: Vidljivi jezični filteri
@@ -2317,7 +2317,7 @@ hr:
         show_filters_on_homepage: Prikaži filtere na početnoj stranici
         support_email: E-pošta za podršku
         support_phone_number: Telefonski broj za podršku
-        email_recipient: E-pošta primatelja za obavijesti
+        email_recipients: E-mail adrese primatelja za obavijesti
         active_fundings_filter: Vidljivi filteri financiranja
         active_checkout_types_filter: Vidljivi filteri poslovnih modela
         active_languages_filter: Filtri vidljivih jezika
@@ -3401,7 +3401,7 @@ hr:
         show_filters_on_homepage: Prikaži filtere na početnoj stranici
         support_email: Email za podršku
         support_phone_number: Broj telefona za podršku
-        email_recipient: Email primatelja za obavijesti
+        email_recipients: E-mail adrese primatelja za obavijesti
         active_fundings_filter: Filteri vidljivog financiranja
         active_checkout_types_filter: Filteri vidljivih poslovnih modela
         active_languages_filter: Filteri vidljivih jezika

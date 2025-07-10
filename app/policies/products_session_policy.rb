@@ -1,2 +1,0 @@
-class ProductsSessionPolicy < AdministrationPolicy
-end

@@ -703,7 +703,7 @@ fr:
       show_filters_on_homepage: Activer les filtres sur la page d'accueil
       support_email: Email de support
       support_phone_number: Numéro de tel de support
-      email_recipient: Email réceptionnaire des notifications
+      email_recipients: E-mails destinataires des notifications
       active_fundings_filter: Filtres de financement visibles
       active_checkout_types_filter: Fitres de modèle économique visibles
       active_languages_filter: Filtres de langues visibles
@@ -1507,7 +1507,7 @@ fr:
         show_filters_on_homepage: Activer les filtres sur la page d'accueil
         support_email: Email de support
         support_phone_number: Numéro de tel de support
-        email_recipient: Email réceptionnaire des notifications
+        email_recipients: E-mails destinataires des notifications
         active_fundings_filter: Filtres de financement visibles
         active_checkout_types_filter: Fitres de modèle économique visibles
         active_languages_filter: Filtres de langues visibles
@@ -2317,7 +2317,7 @@ fr:
         show_filters_on_homepage: Activer les filtres sur la page d'accueil
         support_email: Email de support
         support_phone_number: Numéro de tel de support
-        email_recipient: Email réceptionnaire des notifications
+        email_recipients: E-mails destinataires des notifications
         active_fundings_filter: Filtres de financement visibles
         active_checkout_types_filter: Fitres de modèle économique visibles
         active_languages_filter: Filtres de langues visibles
@@ -3343,7 +3343,7 @@ fr:
         show_filters_on_homepage: Activer les filtres sur la page d'accueil
         support_email: Email de support
         support_phone_number: Numéro de tel de support
-        email_recipient: Email réceptionnaire des notifications
+        email_recipients: E-mails destinataires des notifications
         active_fundings_filter: Filtres de financement visibles
         active_checkout_types_filter: Fitres de modèle économique visibles
         active_languages_filter: Filtres de langues visibles

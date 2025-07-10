@@ -1,9 +1,0 @@
-  <% url = search_products_path if local_assigns[:url].nil? %>
-  <% fill_color_button = 'black' if local_assigns[:fill_color_button].nil? %>
-  
-  <div class="flex items-center" data-controller='slide-over' data-reveal-hidden-class='hidden'>
-    <div class="z-30">
-      <%= render 'products/filters/mobile/button', fill: fill_color_button %>
-    </div>
-    <%= render 'products/filters/mobile/sidebar', url: url %>
-  </div>
