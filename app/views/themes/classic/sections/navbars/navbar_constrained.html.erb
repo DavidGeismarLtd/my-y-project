@@ -19,11 +19,44 @@
       </button>
     </div>
     <div class="hidden lg:flex lg:gap-x-12">
-      <% maglev_section.blocks.each do |maglev_block| %>
-        <%= maglev_block.wrapper_tag.div class: "flex" do %>
-          <%= maglev_block.setting_tag :link, class: 'text-sm/6 font-semibold text-gray-900' %>
+        <% maglev_section.blocks.each do |maglev_block| %>
+        <div class="relative">
+          <%= maglev_block.wrapper_tag.div class: "flex items-center gap-x-1 text-sm/6 font-semibold text-gray-900", "aria-expanded": "false", data: { navbar_constrained_target: "dropdownTrigger", action: "mouseenter->navbar-constrained#showDropdown mouseleave->navbar-constrained#hideDropdown" } do %>
+            <%= maglev_block.setting_tag :link, class: 'text-sm/6 font-semibold text-gray-900' do %>
+              <%= maglev_block.setting_tag :label, html_tag: :span %>
+            <% end %>
+            <% if maglev_block.children? %>
+              <svg class="size-5 flex-none text-gray-400" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                <path fill-rule="evenodd" d="M5.22 8.22a.75.75 0 0 1 1.06 0L10 11.94l3.72-3.72a.75.75 0 1 1 1.06 1.06l-4.25 4.25a.75.75 0 0 1-1.06 0L5.22 9.28a.75.75 0 0 1 0-1.06Z" clip-rule="evenodd" />
+              </svg>
+              <!--
+                'Product' flyout menu, show/hide based on flyout menu state.
+
+                Entering: "transition ease-out duration-200"
+                  From: "opacity-0 translate-y-1"
+                  To: "opacity-100 translate-y-0"
+                Leaving: "transition ease-in duration-150"
+                  From: "opacity-100 translate-y-0"
+                  To: "opacity-0 translate-y-1"
+              -->
+              <div class="hidden absolute top-full left-1/2 z-10 pt-2 w-screen max-w-xs -translate-x-1/2" data-navbar-constrained-target="dropdown" data-action="mouseenter->navbar-constrained#keepDropdownOpen mouseleave->navbar-constrained#hideDropdown">
+                <div class="overflow-hidden rounded-3xl bg-white shadow-lg ring-1 ring-gray-900/5 transition ease-out duration-200 opacity-0 translate-y-1">
+                <div class="p-4">
+                  <% maglev_block.children.each do |nested_maglev_block| %>
+                    <%= nested_maglev_block.wrapper_tag.div class: "group relative flex items-center text-center gap-x-6 rounded-lg p-4 text-sm/6 hover:bg-gray-50" do %>
+                      <%= nested_maglev_block.setting_tag :link, class: 'block w-full font-semibold text-gray-900' do %>
+                        <%= nested_maglev_block.setting_tag :label, html_tag: :span %>
+                        <span class="absolute inset-0"></span>
+                      <% end %>
+                    <% end %>
+                  <% end %>
+                </div>
+                </div>
+              </div>
+            <% end %>
+          <% end %>
+        </div>
         <% end %>
-      <% end %>
     </div>
     <div class="hidden lg:flex lg:flex-1 lg:justify-end">
       <%= maglev_section.setting_tag :login_link, class: "text-sm/6 font-semibold text-gray-900" %>
@@ -54,8 +87,35 @@
         <div class="-my-6 divide-y divide-gray-500/10">
           <div class="space-y-2 py-6">
             <% maglev_section.blocks.each do |maglev_block| %>
-              <%= maglev_block.wrapper_tag.div class: "flex" do %>
-                <%= maglev_block.setting_tag :link, class: '-mx-3 block rounded-lg px-3 py-2 text-base/7 font-semibold text-gray-900 hover:bg-gray-50' %>
+              <%= maglev_block.wrapper_tag.div class: "block" do %>
+                <% if maglev_block.children? %>
+                  <!-- Parent menu item with submenu -->
+                  <div class="-mx-3 flex items-center rounded-lg hover:bg-gray-50">
+                    <%= maglev_block.setting_tag :link, class: 'flex-1 block px-3 py-2 text-base/7 font-semibold text-gray-900' do %>
+                      <%= maglev_block.setting_tag :label, html_tag: :span %>
+                    <% end %>
+                    <button type="button" class="p-2 text-gray-900" data-action="click->navbar-constrained#toggleMobileSubmenu">
+                      <svg class="size-5 transition-transform duration-200" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
+                        <path fill-rule="evenodd" d="M5.22 8.22a.75.75 0 0 1 1.06 0L10 11.94l3.72-3.72a.75.75 0 1 1 1.06 1.06l-4.25 4.25a.75.75 0 0 1-1.06 0L5.22 9.28a.75.75 0 0 1 0-1.06Z" clip-rule="evenodd" />
+                      </svg>
+                    </button>
+                  </div>
+                  <!-- Submenu items -->
+                  <div class="hidden mt-2 ml-4 space-y-1" data-navbar-constrained-target="mobileSubmenu">
+                    <% maglev_block.children.each do |nested_maglev_block| %>
+                      <%= nested_maglev_block.wrapper_tag.div do %>
+                        <%= nested_maglev_block.setting_tag :link, class: '-mx-3 block rounded-lg px-3 py-2 text-sm font-medium text-gray-700 hover:bg-gray-50' do %>
+                          <%= nested_maglev_block.setting_tag :label, html_tag: :span %>
+                        <% end %>
+                      <% end %>
+                    <% end %>
+                  </div>
+                <% else %>
+                  <!-- Regular menu item without submenu -->
+                  <%= maglev_block.setting_tag :link, class: '-mx-3 block rounded-lg px-3 py-2 text-base/7 font-semibold text-gray-900 hover:bg-gray-50' do %>
+                    <%= maglev_block.setting_tag :label, html_tag: :span %>
+                  <% end %>
+                <% end %>
               <% end %>
             <% end %>
           </div>

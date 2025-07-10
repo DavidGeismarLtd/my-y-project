@@ -44,16 +44,24 @@ settings:
 blocks:
   - name: "Menu link"
     type: menu_link
+    accept:
+      - menu_link
     settings:
+      - label: "Label"
+        id: label
+        type: text
+        default: "Menu item"
       - label: "Link"
         id: link
         type: link
-        with_text: true
-        default:
-          text: "Link"
-          href: "#"
+        default: "#"
 
-blocks_label: "Nav links"
+accept:
+  - menu_link
+
+blocks_label: "Menu"
+
+blocks_presentation: "tree"
 # - name: "List item"
 #   type: list_item
 #   settings:
