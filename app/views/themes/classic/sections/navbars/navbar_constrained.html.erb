@@ -96,7 +96,7 @@
 
       <% if current_user.present? %>
         <div class="relative cursor-pointer flex items-center gap-2" data-controller="floating-menu" data-floating-menu-target="trigger" data-floating-menu-trigger="user-settings" data-action="click->floating-menu#toggle">
-          <div class="user-initials-icon shrink-0 grow-0 font-bold w-[44px] h-[44px] rounded-full bg-gray-900 text-white text-sm flex items-center justify-center">
+          <div class="user-initials-icon shrink-0 grow-0 font-bold w-[44px] h-[44px] rounded-full bg-primary text-white text-sm flex items-center justify-center">
             <%= current_user.initials %>
           </div>
           <div class="toogle-icon min-w-[1.5rem] min-h-[1.5rem] flex items-center justify-center relative rounded-full hover:bg-gray-100 transition">
@@ -232,7 +232,7 @@
           <% if current_user.present? %>
             <div class="py-6 border-t border-gray-200">
               <div class="relative cursor-pointer flex items-center gap-2" data-controller="floating-menu" data-floating-menu-target="trigger" data-floating-menu-trigger="user-settings" data-action="click->floating-menu#toggle">
-                <div class="user-initials-icon shrink-0 grow-0 font-bold w-[44px] h-[44px] rounded-full bg-gray-900 text-white text-sm flex items-center justify-center">
+                <div class="user-initials-icon shrink-0 grow-0 font-bold w-[44px] h-[44px] rounded-full bg-primary text-white text-sm flex items-center justify-center">
                   <%= current_user.initials %>
                 </div>
                 <div class="user-info shrink-1 grow-1 overflow-hidden whitespace-nowrap flex flex-col">
