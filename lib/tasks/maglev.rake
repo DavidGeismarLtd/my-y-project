@@ -52,33 +52,33 @@ namespace :maglev do
     puts "🎉 Maglev site created!"
   end
 
-  desc "Delete specified sections from every page of a Maglev site for a given account"
-  task delete_sections: :environment do
-    # ENV parameters: ACCOUNT_NAME (String), SECTIONS (comma-separated)
-    account_name = ENV['ACCOUNT_NAME']
-    sections_to_delete = ENV['SECTIONS']&.split(',') || []
+  # desc "Delete specified sections from every page of a Maglev site for a given account"
+  # task delete_sections: :environment do
+  #   # ENV parameters: ACCOUNT_NAME (String), SECTIONS (comma-separated)
+  #   account_name = ENV['ACCOUNT_NAME']
+  #   sections_to_delete = ENV['SECTIONS']&.split(',') || []
 
-    unless account_name && sections_to_delete.any?
-      puts "Usage: rake maglev:delete_sections ACCOUNT_NAME=... SECTIONS=section1,section2"
-      exit 1
-    end
+  #   unless account_name && sections_to_delete.any?
+  #     puts "Usage: rake maglev:delete_sections ACCOUNT_NAME=... SECTIONS=section1,section2"
+  #     exit 1
+  #   end
 
-    account = Account.find_by(name: account_name)
-    unless account && account.maglev_site
-      puts "Account or Maglev site not found for '#{account_name}'"
-      exit 1
-    end
+  #   account = Account.find_by(name: account_name)
+  #   unless account && account.maglev_site
+  #     puts "Account or Maglev site not found for '#{account_name}'"
+  #     exit 1
+  #   end
 
-    account.maglev_site.pages.find_each do |page|
-      original = page.sections_translations.deep_dup
-      cleaned = original.transform_values do |sections|
-        Array(sections).reject { |sec| sections_to_delete.include?(sec['type']) }
-      end
+  #   account.maglev_site.pages.find_each do |page|
+  #     original = page.sections_translations.deep_dup
+  #     cleaned = original.transform_values do |sections|
+  #       Array(sections).reject { |sec| sections_to_delete.include?(sec['type']) }
+  #     end
 
-      page.update_columns(sections_translations: cleaned)
-      puts "Cleaned page id=#{page.id}: removed #{sections_to_delete.join(', ')}"
-    end
+  #     page.update_columns(sections_translations: cleaned)
+  #     puts "Cleaned page id=#{page.id}: removed #{sections_to_delete.join(', ')}"
+  #   end
 
-    puts "Done deleting sections: #{sections_to_delete.join(', ')} for account: #{account_name}"
-  end
+  #   puts "Done deleting sections: #{sections_to_delete.join(', ')} for account: #{account_name}"
+  # end
 end
