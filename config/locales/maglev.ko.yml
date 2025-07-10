@@ -37,8 +37,11 @@ ko:
           navbar_constrained:
             name: "제약된 탐색 모음"
             settings:
+              with_cart: "장바구니 있음"
               logo: "로고"
               mobile_logo: "모바일 로고"
+              display_search: "검색 표시"
+              with_currency: "통화 포함"
               login_link: "로그인 링크"
             blocks:
               label: "탐색 링크"

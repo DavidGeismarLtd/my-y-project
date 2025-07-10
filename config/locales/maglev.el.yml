@@ -37,8 +37,11 @@ el:
           navbar_constrained:
             name: "Περιορισμένη γραμμή πλοήγησης"
             settings:
+              with_cart: "Με καλάθι"
               logo: "Λογότυπο"
               mobile_logo: "Λογότυπο για κινητά"
+              display_search: "Εμφάνιση αναζήτησης"
+              with_currency: "Με νόμισμα"
               login_link: "Σύνδεσμος εισόδου"
             blocks:
               label: "Σύνδεσμοι πλοήγησης"

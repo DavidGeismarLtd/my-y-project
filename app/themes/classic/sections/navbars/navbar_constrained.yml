@@ -21,6 +21,12 @@ singleton: true
 # A setting type can be one of the following values: text, image, link, collection_item, checkbox, color and icon.
 # Please visit: https://docs.maglev.dev/concepts/setting for more explanation.
 settings:
+  - label: "with cart"
+    id: with_cart
+    type: checkbox
+    advanced: true
+    default: true
+
   - label: "Logo"
     id: logo
     type: image
@@ -31,12 +37,24 @@ settings:
     type: image
     default: "/themes/logo-placeholder.svg"
 
-  - label: "Login Link"
-    id: login_link
+  - label: "Display search"
+    id: display_search
+    type: checkbox
+    advanced: true
+    default: false
+
+  - label: "With currency"
+    id: with_currency
+    type: checkbox
+    advanced: true
+    default: true
+
+  - label: "Side link"
+    id: side_link
     type: link
     with_text: true
     default:
-      text: "Log in"
+      text: "Learning space"
       href: "#"
 
 # Definition of the blocks.
@@ -44,16 +62,39 @@ settings:
 blocks:
   - name: "Menu link"
     type: menu_link
+    accept:
+      - child_link
     settings:
+      - label: "Label"
+        id: label
+        type: text
+        default: "Menu item"
       - label: "Link"
         id: link
         type: link
-        with_text: true
-        default:
-          text: "Link"
-          href: "#"
+        default: "#"
+  - name: "Child link"
+    type: child_link
+    settings:
+      - label: "Label"
+        id: label
+        type: text
+        default: "Child item"
+      - label: "Link"
+        id: link
+        type: link
+        default: "#"
+      - label: "Icon"
+        id: icon
+        type: icon
+        default: "fas fa-fw fa-solid fa-phone"
 
-blocks_label: "Nav links"
+accept:
+  - menu_link
+
+blocks_label: "Menu"
+
+blocks_presentation: "tree"
 # - name: "List item"
 #   type: list_item
 #   settings:
@@ -94,6 +135,9 @@ sample:
   settings:
     logo: null
     mobile_logo: null
+    with_cart: true
+    display_search: false
+    with_currency: true
     login_link:
       text: "Log in"
       href: "#"

@@ -37,8 +37,11 @@ it:
           navbar_constrained:
             name: "Navbar vincolato"
             settings:
+              with_cart: "Con carrello"
               logo: "Logo"
               mobile_logo: "Logo mobile"
+              display_search: "Display ricerca"
+              with_currency: "Con valuta"
               login_link: "Link di accesso"
             blocks:
               label: "Link di navigazione"

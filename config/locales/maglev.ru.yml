@@ -37,8 +37,11 @@ ru:
           navbar_constrained:
             name: "Ограниченная панель навигации"
             settings:
+              with_cart: "С корзиной"
               logo: "Логотип"
               mobile_logo: "Мобильный логотип"
+              display_search: "Поиск"
+              with_currency: "С валютой"
               login_link: "Ссылка для входа"
             blocks:
               label: "Навигационные ссылки"

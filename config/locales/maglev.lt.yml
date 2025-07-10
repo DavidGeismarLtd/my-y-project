@@ -37,8 +37,11 @@ lt:
           navbar_constrained:
             name: "Apribota naršymo juosta"
             settings:
+              with_cart: "Su krepšeliu"
               logo: "Logotipas"
               mobile_logo: "Logotipas mobiliesiems įrenginiams"
+              display_search: "Rodyti paiešką"
+              with_currency: "Su valiuta"
               login_link: "Prisijungimo nuoroda"
             blocks:
               label: "Navigacijos nuorodos"

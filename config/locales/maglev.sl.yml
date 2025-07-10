@@ -37,8 +37,11 @@ sl:
           navbar_constrained:
             name: "Omejena navigacijska vrstica"
             settings:
+              with_cart: "S košarico"
               logo: "Logotip"
               mobile_logo: "Mobilni logotip"
+              display_search: "Prikaži iskanje"
+              with_currency: "Z valuto"
               login_link: "Povezava za prijavo"
             blocks:
               label: "Povezave za navigacijo"

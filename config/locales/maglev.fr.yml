@@ -37,8 +37,11 @@ fr:
           navbar_constrained:
             name: "Barre de navigation restreinte"
             settings:
+              with_cart: "Avec panier"
               logo: "Logo"
               mobile_logo: "Logo mobile"
+              display_search: "Afficher la recherche"
+              with_currency: "Avec devise"
               login_link: "Lien de connexion"
             blocks:
               label: "Liens de navigation"

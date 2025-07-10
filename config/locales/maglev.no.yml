@@ -37,8 +37,11 @@
           navbar_constrained:
             name: "Begrenset navigasjonsmeny"
             settings:
+              with_cart: "Med handlekurv"
               logo: "Logo"
               mobile_logo: "Mobil logo"
+              display_search: "Vis søk"
+              with_currency: "Med valuta"
               login_link: "Pålogging-lenke"
             blocks:
               label: "Navigasjonslenker"

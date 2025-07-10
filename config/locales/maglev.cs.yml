@@ -37,8 +37,11 @@ cs:
           navbar_constrained:
             name: "Omezená navigace"
             settings:
+              with_cart: "S košíkem"
               logo: "Logo"
               mobile_logo: "Mobilní logo"
+              display_search: "Zobrazit vyhledávání"
+              with_currency: "S měnou"
               login_link: "Odkaz pro přihlášení"
             blocks:
               label: "Navigační odkazy"

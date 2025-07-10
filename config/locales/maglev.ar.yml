@@ -37,8 +37,11 @@ ar:
           navbar_constrained:
             name: "شريط التنقل المقيد"
             settings:
+              with_cart: "مع سلة التسوق"
               logo: "شعار"
               mobile_logo: "شعار الجوال"
+              display_search: "عرض البحث"
+              with_currency: "مع العملة"
               login_link: "رابط تسجيل الدخول"
             blocks:
               label: "روابط التنقل"

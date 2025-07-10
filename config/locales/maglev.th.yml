@@ -37,8 +37,11 @@ th:
           navbar_constrained:
             name: "แถบนำทางแบบจำกัด"
             settings:
+              with_cart: "มีรถเข็น"
               logo: "โลโก้"
               mobile_logo: "โลโก้บนมือถือ"
+              display_search: "แสดงการค้นหา"
+              with_currency: "มีสกุลเงิน"
               login_link: "ลิงก์เข้าสู่ระบบ"
             blocks:
               label: "ลิงก์นำทาง"

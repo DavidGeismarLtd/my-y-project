@@ -37,8 +37,11 @@ he:
           navbar_constrained:
             name: "סרגל ניווט מוגבל"
             settings:
+              with_cart: "עם עגלה"
               logo: "לוגו"
               mobile_logo: "לוגו לנייד"
+              display_search: "הצג חיפוש"
+              with_currency: "עם מטבע"
               login_link: "קישור התחברות"
             blocks:
               label: "קישורי ניווט"

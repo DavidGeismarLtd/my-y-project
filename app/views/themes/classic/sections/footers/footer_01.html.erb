@@ -16,14 +16,38 @@
     </div>
     <div class="z-1 flex flex-wrap items-center text-center md:text-left md:gap-14 md:ml-auto md:items-start">
       <% if maglev_section.blocks.any? %>
-        <div class="flex flex-col w-full mb-6 md:mb-0 md:w-auto md:min-w-[128px]">
-          <div class="font-semibold text-sm mb-2" style="color: <%= section.settings.text_color %>;"><%= I18n.t('views.footer.links') %></div>
-          <div class="flex flex-col text-sm">
-            <% maglev_section.blocks.each do |maglev_block| %>
-              <%= maglev_block.setting_tag :link, class: 'block mb-2 [&:only-child]:mb-0 footer-link', style: "color: #{section.settings.text_color}" %>
+        <% maglev_section.blocks.each do |maglev_block| %>
+          <div class="flex flex-col w-full mb-6 md:mb-0 md:w-auto md:min-w-[128px]">
+            <% if maglev_block.children? %>
+              <!-- Parent menu item with children -->
+              <%= maglev_block.wrapper_tag.div do %>
+                <div class="font-semibold text-sm mb-2" style="color: <%= section.settings.text_color %>;">
+                  <%= maglev_block.setting_tag :link, style: "color: #{section.settings.text_color}" do %>
+                    <%= maglev_block.setting_tag :label, html_tag: :span %>
+                  <% end %>
+                </div>
+              <% end %>
+              <div class="flex flex-col text-sm space-y-1">
+                <% maglev_block.children.each do |nested_maglev_block| %>
+                  <%= nested_maglev_block.wrapper_tag.div do %>
+                    <%= nested_maglev_block.setting_tag :link, class: 'block hover:opacity-80 transition-opacity', style: "color: #{section.settings.text_color}" do %>
+                      <%= nested_maglev_block.setting_tag :label, html_tag: :span %>
+                    <% end %>
+                  <% end %>
+                <% end %>
+              </div>
+            <% else %>
+              <!-- Single menu item without children -->
+              <%= maglev_block.wrapper_tag.div do %>
+                <div class="font-semibold text-sm mb-2">
+                  <%= maglev_block.setting_tag :link, style: "color: #{section.settings.text_color}" do %>
+                    <%= maglev_block.setting_tag :label, html_tag: :span %>
+                  <% end %>
+                </div>
+              <% end %>
             <% end %>
           </div>
-        </div>
+        <% end %>
       <% end %>
       <div class="flex flex-col w-full mb-6 md:mb-0 md:w-auto md:min-w-[128px]">
         <div class="font-semibold text-sm mb-2" style="color: <%= section.settings.text_color %>;"><%= I18n.t('views.footer.ressources') %></div>

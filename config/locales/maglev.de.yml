@@ -37,8 +37,11 @@ de:
           navbar_constrained:
             name: "Navbar Constrained"
             settings:
+              with_cart: "Mit Warenkorb"
               logo: "Logo"
               mobile_logo: "Handy-Logo"
+              display_search: "Daten anzeigen nach Suche"
+              with_currency: "Mit Währung"
               login_link: "Einloggen Link"
             blocks:
               label: "Navigationslinks"

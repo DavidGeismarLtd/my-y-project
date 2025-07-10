@@ -37,8 +37,11 @@ sk:
           navbar_constrained:
             name: "Navbar Constrained"
             settings:
+              with_cart: "S košíkom"
               logo: "Logo"
               mobile_logo: "Mobilné logo"
+              display_search: "Zobraziť vyhľadávanie"
+              with_currency: "S menou"
               login_link: "Odkaz na prihlásenie"
             blocks:
               label: "Navigačné odkazy"

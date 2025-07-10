@@ -37,8 +37,11 @@ tr:
           navbar_constrained:
             name: "Navbar Kısıtlı"
             settings:
+              with_cart: "Sepet ile"
               logo: "Logo"
               mobile_logo: "Mobil logosu"
+              display_search: "Aramayı Görüntüle"
+              with_currency: "Para birimi ile"
               login_link: "Giriş Linki"
             blocks:
               label: "Gezinti bağlantıları"

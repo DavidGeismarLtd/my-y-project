@@ -37,8 +37,11 @@ hu:
           navbar_constrained:
             name: "Korlátozott navigációs sáv"
             settings:
+              with_cart: "Kosárral"
               logo: "Logó"
               mobile_logo: "Mobil logó"
+              display_search: "Keresés megjelenítése"
+              with_currency: "Pénznemmel"
               login_link: "Bejelentkezés link"
             blocks:
               label: "Navigációs linkek"
