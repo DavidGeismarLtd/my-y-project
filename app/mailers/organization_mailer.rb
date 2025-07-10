@@ -1,7 +1,8 @@
 class OrganizationMailer < ApplicationMailer
   def organization_credit_created
     @organization = params[:organization]
-    @organization_credit_count = params[:organization_credit_count] || 1
+    @organization_credit_count = params[:quantity] || 1
+    @product_id = params[:product_id]
     @organization_owner = @organization.organization_owner
     @account = @organization.account
 

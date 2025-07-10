@@ -251,6 +251,7 @@ sk:
         publication_status: "Jazyky, v ktorých bude produkt publikovaný."
         catalogs: "Katalógy, v ktorých sa tento produkt zobrazí."
       global_config:
+        email_recipients: "Príjemcovia e-mailov pre upozornenia (vytvorenie účtu, nákupy atď.) max. 3 e-maily."
         live_stripe_webhook_signature: "Podpis webhooku odoslaného Stripe na overenie pravosti požiadavky v živom režime."
         test_stripe_webhook_signature: "Podpis webhooku odoslaného Stripe na overenie pravosti požiadavky v testovacom režime."
         timezone: "Časové pásmo - Vaši študenti budú v LMS vytvorení s týmto časovým pásmom."
@@ -4043,8 +4044,8 @@ sk:
         button_text: "Zaplatiť faktúru"
     organization:
       organization_credit_created:
-        subject: "You were assigned some seats to use on our training platform"
-        content_html: "You have been assigned %{organization_credit_count} seats to use on our training platform. You can now assign them to your team members. Please visit your organization dashboard to check it out : <a href=\"%{organization_dashboard_url}\">Organization Dashboard</a>"
+        subject: "Boli vám pridelené nejaké miesta na používanie na našej školiacej platforme"
+        content_html: "Bolo vám pridelených %{organization_credit_count} miest na používanie na našej školiacej platforme. Teraz ich môžete priradiť členom vášho tímu. Navštívte svoj organizačný Dashboard a pozrite si ho: <a href=\"%{organization_dashboard_url}\">Organizačný Dashboard</a>"
       notify_organization_manager_revocation_done:
         subject: Zrušili sme registrácie spojené s vaším predplatným
         content_html: "Registrácie spojené s predplatným %{subscription_name} ste včas nezrušili. Preto sme pre vás vykonali potrebné zrušenia. Tu sú registrácie, ktoré boli zrušené:"

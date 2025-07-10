@@ -251,6 +251,7 @@ vi:
         publication_status: "Ngôn ngữ mà sản phẩm sẽ được xuất bản."
         catalogs: "Các danh mục mà sản phẩm này sẽ được hiển thị."
       global_config:
+        email_recipients: "Địa chỉ email nhận thông báo (tạo tài khoản, mua hàng, v.v.) tối đa 3 email."
         live_stripe_webhook_signature: "Chữ ký của webhook gửi từ Stripe để xác minh tính xác thực của yêu cầu trong chế độ trực tiếp."
         test_stripe_webhook_signature: "Chữ ký của webhook gửi từ Stripe để xác minh tính xác thực của yêu cầu trong chế độ kiểm tra."
         timezone: "Múi giờ - Người học của bạn sẽ được tạo trong LMS với múi giờ này."

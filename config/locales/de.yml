@@ -251,6 +251,7 @@ de:
         publication_status: "Die Sprachen, in denen das Produkt veröffentlicht wird."
         catalogs: "Die Kataloge, in denen dieses Produkt angezeigt wird."
       global_config:
+        email_recipients: "E-Mail-Empfänger f\r\n	ür Benachrichtigungen (Kontoerstellung, K\r\n	\n\n	\n\n	\naufe, usw.), max. 3 E-Mails."
         live_stripe_webhook_signature: "Die Signatur des Webhooks, der von Stripe gesendet wurde, um die Echtheit der Anfrage im Live-Modus zu überprüfen."
         test_stripe_webhook_signature: "Die Signatur des Webhooks, der von Stripe gesendet wurde, um die Echtheit der Anfrage im Testmodus zu überprüfen."
         timezone: "Zeitzone – Ihre Lernenden werden im LMS mit dieser Zeitzone erstellt."

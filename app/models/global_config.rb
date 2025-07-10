@@ -34,7 +34,7 @@
 #  canvas_api_access_token_ciphertext          :text
 #  canvas_instructure_base_url                 :string
 #  email_notifications_activated               :boolean          default(FALSE)
-#  email_recipient                             :string
+#  email_recipients                            :string
 #  enable_contact_page                         :boolean          default(TRUE), not null
 #  enable_search                               :boolean          default(FALSE), not null
 #  google_map_api_key_ciphertext               :text
@@ -96,6 +96,7 @@
 # TODO: this model should probably be deleted and all its fields and methods moved to account
 class GlobalConfig < ApplicationRecord
   include Tenantable
+  include EmailRecipientsSupport
 
   after_initialize :generate_moodle_jwt_keys, if: -> { moodle_jwt_private_key_pem.blank? && account.lms_type_moodle? }
   # INSERT_NEW_LMS_SECRETS
@@ -140,7 +141,7 @@ class GlobalConfig < ApplicationRecord
                       with: %r{\Ahttps?://[\w.\-]+(:\d+)?(?:/[\w.\-]*)*(?:\?.*)?\z},
                       allow_blank: true,
                       message: 'must be a valid URL'
-  validates_format_of :email_recipient, with: Devise.email_regexp, allow_blank: true
+  # validates_format_of :email_recipient, with: Devise.email_regexp, allow_blank: true
   validate :check_record, on: :create # please not that validate in this case is singular
 
   after_save :reset_cache

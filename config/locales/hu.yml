@@ -251,6 +251,7 @@ hu:
         publication_status: "Azok a nyelvek, amelyekben a termék meg lesz jelenítve."
         catalogs: "Azok a katalógusok, amelyekben ez a termék meg lesz jelenítve."
       global_config:
+        email_recipients: "Értesítések e-mail címei (fiók létrehozása, vásárlások stb.) max. 3 e-mail cím."
         live_stripe_webhook_signature: "A Stripe által küldött webhook aláírása az élő üzemmódban lévő kérelem hitelességének ellenőrzéséhez."
         test_stripe_webhook_signature: "A Stripe által küldött webhook aláírása a teszt üzemmódban lévő kérelem hitelességének ellenőrzéséhez."
         timezone: "Időzóna - A tanulók az LMS-ben ezzel az időzónával lesznek létrehozva."

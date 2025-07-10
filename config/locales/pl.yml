@@ -251,6 +251,7 @@ pl:
         publication_status: "Języki, w których produkt będzie publikowany."
         catalogs: "Katalogi, w których ten produkt będzie wyświetlany."
       global_config:
+        email_recipients: "Odbiorcy powiadomień e-mail (zakładanie kont, zakupy itp.), maksymalnie 3 adresy e-mail."
         live_stripe_webhook_signature: "Podpis webhook wysyłany przez Stripe w celu zweryfikowania autentyczności żądania w trybie na żywo."
         test_stripe_webhook_signature: "Podpis webhook wysyłany przez Stripe w celu zweryfikowania autentyczności żądania w trybie sprawdzianu."
         timezone: "Strefa czasowa - Twoi uczniowie będą tworzeni w LMS z tą strefą czasową."

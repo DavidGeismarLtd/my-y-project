@@ -12,7 +12,12 @@ module Admin
       end
       # send email to organization_owner to notify about the credit creation
       organization = Organization.find(params[:organization_credit][:organization_id])
-      OrganizationMailer.organization_credit_created(organization).deliver_later
+      OrganizationMailer.with(
+        organization: organization, 
+        quantity: params[:organization_credit][:quantity], 
+        kind: params[:organization_credit][:kind], 
+        product_id: params[:organization_credit][:product_id]
+      ).organization_credit_created.deliver_later
       flash[:notice] = translate_with_resource('create.success')
     rescue ActiveRecord::RecordInvalid => e
       flash[:error] = e.message

@@ -251,6 +251,7 @@ fr:
         publication_status: "Les langues dans lesquels le produit sera publié"
         catalogs: "Les catalogues dans lesquels ce produit sera affiché"
       global_config:
+        email_recipients: "Destinataires des notifications par e-mail (création de compte, achats, etc.), maximum 3 e-mails."
         live_stripe_webhook_signature: "La signature du webhook envoyé par Stripe pour vérifier l'authenticité de la demande en mode direct."
         test_stripe_webhook_signature: "La signature du webhook envoyé par Stripe pour vérifier l'authenticité de la demande en mode test."
         timezone: "Fuseau horaire - Vos apprenants seront crées dans le LMS avec ce fuseau horaire"

@@ -117,7 +117,7 @@ class GlobalConfigDashboard < Administrate::BaseDashboard
     account_owner: Field::String,
     maintenance_mode: Field::Boolean,
     send_customer_confirmation_email: Field::Boolean,
-    email_recipient: Field::Email,
+    email_recipients: Field::String,
     account_name: Field::String,
     account_subdomain: Field::String,
     backoffice_language: Field::Select.with_options(collection: %w[fr en]),
@@ -162,7 +162,7 @@ class GlobalConfigDashboard < Administrate::BaseDashboard
   # an array of attributes that will be displayed on the model's show page.
   SHOW_PAGE_ATTRIBUTES = {
     options: %i[
-      email_recipient
+      email_recipients
       backoffice_language
       activate_authors_module
       show_filters_on_homepage
@@ -253,7 +253,7 @@ class GlobalConfigDashboard < Administrate::BaseDashboard
   # on the model's form (`new` and `edit`) pages.
   FORM_ATTRIBUTES = {
     options: %i[
-      email_recipient
+      email_recipients
       backoffice_language
       activate_authors_module
       show_filters_on_homepage

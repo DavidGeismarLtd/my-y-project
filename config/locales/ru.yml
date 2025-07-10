@@ -251,6 +251,7 @@ ru:
         publication_status: "Языки, на которых будет опубликован продукт."
         catalogs: "Каталоги, в которых будет отображаться этот продукт."
       global_config:
+        email_recipients: "Email recipients for notifications (account creation, purchases, etc.) max 3 emails."
         live_stripe_webhook_signature: "Подпись веб-хука, отправляемого Stripe для проверки подлинности запроса в реальном режиме."
         test_stripe_webhook_signature: "Подпись веб-хука, отправляемого Stripe для проверки подлинности запроса в режиме теста."
         timezone: "Часовой пояс - Ваши учащиеся будут созданы в СДО с этим часовым поясом."
@@ -4043,8 +4044,8 @@ ru:
         button_text: "Оплатить счет"
     organization:
       organization_credit_created:
-        subject: "You were assigned some seats to use on our training platform"
-        content_html: "You have been assigned %{organization_credit_count} seats to use on our training platform. You can now assign them to your team members. Please visit your organization dashboard to check it out : <a href=\"%{organization_dashboard_url}\">Organization Dashboard</a>"
+        subject: "Вам было выделено несколько мест для использования на нашей training платформе"
+        content_html: "Вам было выделено %{organization_credit_count} мест для использования на нашей training платформе. Теперь вы можете назначить их членам своей команды. Посетите свою панель организации, чтобы посмотреть: <a href=\"%{organization_dashboard_url}\">Панель организации</a>"
       notify_organization_manager_revocation_done:
         subject: Мы аннулировали регистрации, связанные с вашей подпиской
         content_html: "Вы не отменили вовремя регистрации, связанные с подпиской %{subscription_name}. Поэтому мы сделали это за вас. Список аннулированных регистраций:"

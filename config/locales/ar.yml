@@ -251,6 +251,7 @@ ar:
         publication_status: "اللغات التي سيتم نشر المنتج بها."
         catalogs: "الكتالوجات التي سيتم عرض هذا المنتج فيها."
       global_config:
+        email_recipients: "مستلمو <html-tag-0>البريد الإلكتروني</html-tag-0> للإشعارات (إنشاء حساب، مشتريات، إلخ) 3 رسائل <html-tag-1>بريد إلكتروني</html-tag-1> كحد أقصى."
         live_stripe_webhook_signature: "توقيع webhook الذي أرسله Stripe للتحقق من صحة الطلب في الوضع الفعلي."
         test_stripe_webhook_signature: "توقيع webhook الذي أرسله Stripe للتحقق من صحة الطلب في وضع الاختبار."
         timezone: "التوقيت - سيتم إنشاء المتعلمين في LMS بهذا التوقيت."

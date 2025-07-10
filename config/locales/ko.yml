@@ -251,6 +251,7 @@ ko:
         publication_status: "상품이 게시될 언어입니다."
         catalogs: "이 상품이 표시될 카탈로그입니다."
       global_config:
+        email_recipients: "알림(계정 생성, 구매 등)을 받을 이메일 수신인 (최대 3개의 이메일)."
         live_stripe_webhook_signature: "라이브 모드에서 요청의 진위 여부를 확인하기 위해 Stripe에서 전송한 웹훅의 서명입니다."
         test_stripe_webhook_signature: "테스트 모드에서 요청의 진위 여부를 확인하기 위해 Stripe에서 전송한 웹훅의 서명입니다."
         timezone: "시간대 - 학습자는 이 시간대를 사용하여 LMS에서 생성됩니다."

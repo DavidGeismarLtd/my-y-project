@@ -251,6 +251,7 @@ ja:
         publication_status: "商品が公開される言語。"
         catalogs: "この商品が表示されるカタログ。"
       global_config:
+        email_recipients: "通知のメール受信者 (アカウント作成、購入など) 最大3メール。"
         live_stripe_webhook_signature: "ライブモードでのリクエストの信頼性を検証するためにStripeから送信されたwebhookの署名。"
         test_stripe_webhook_signature: "テストモードでのリクエストの信頼性を検証するためにStripeから送信されたwebhookの署名。"
         timezone: "タイムゾーン - 学習者はこのタイムゾーンでLMSに作成されます。"

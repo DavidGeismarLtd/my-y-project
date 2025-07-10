@@ -251,6 +251,7 @@ lt:
         publication_status: "Kalbos, kuriomis bus publikuojamas produktas."
         catalogs: "Katalogai, kuriuose bus rodomas šis produktas."
       global_config:
+        email_recipients: "El. pašto gavėjai, skirti pranešimams (paskyros sukūrimas, pirkiniai ir t. t.) daugiausia 3 el. laiškai."
         live_stripe_webhook_signature: "Stripe siunčiamo webhook parašas, skirtas užklausos autentiškumui patvirtinti tiesioginiu režimu."
         test_stripe_webhook_signature: "Stripe siunčiamo webhook parašas, skirtas užklausos autentiškumui patvirtinti bandomuoju režimu."
         timezone: "Laiko juosta - jūsų besimokantieji bus sukurti LMS su šia laiko juosta."

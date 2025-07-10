@@ -1,0 +1,4931 @@
+zh-CN:
+  screen_reader:
+    cart:
+      heading: "购物车中的商品"
+      remove_item: "移除"
+    social:
+      linkedin: "LinkedIn"
+      twitter: "Twitter"
+    menu:
+      main: "打开主菜单"
+      close: "关闭菜单"
+    filters:
+      title: "Filtry"
+    pagination:
+      previous: "Předchozí"
+      next: "下一步"
+    contact:
+      phone: "电话号码"
+      email: "电子邮件地址"
+      address: "地址"
+    quantity:
+      label: "数量，基本 T 恤"
+    organizations:
+      phone: "电话号码"
+      email: "电子邮件地址"
+    newsletter:
+      email: "电子邮件地址"
+  demos:
+    catalog:
+      title: 您的全新目录已上线
+      subtitle: 查看卡片以了解更多使用方法！
+  account_registration:
+    title: 在不到一分钟的时间内启动您的已连接培训目录
+  build_account:
+    navigation:
+      previous: Předchozí
+      next: 下一步
+      submit: 提交
+    steps:
+      ready_to_start:
+        title: "让我们开始吧。我们将用几个步骤设置您的账户。准备好了吗？"
+        subtitle: "我们将根据您的业务需求帮助您设置。"
+      account_email:
+        title: "帐户电子邮件"
+        subtitle: "提供您的电子邮件地址。"
+      subdomain_configuration:
+        title: "子域配置"
+        subtitle: "这是将要部署您的网站的子域。例如：myshop.yunoo.io。您将能够在您的自有域名上部署您的网站。"
+        site_url: "您的目录将于此处可用："
+      language_selection:
+        title: "语言选择"
+        subtitle: "选择您账户的主要语言。"
+      currency_selection:
+        title: "货币选择"
+        subtitle: "选择交易的默认货币。"
+      lms_type_selection:
+        title: "LMS类型选择"
+        subtitle: "这是您希望连接Yunoo的LMS。您的LMS不在列表中？ <a href='https://www.yunoo.io/fr/request-a-demo' class='text-black underline text-bold '>联系我们以便我们可以添加它！</a>"
+      recaptcha:
+        title: "Recaptcha"
+        subtitle: "请确认您不是机器人。"
+  yunoo_lms:
+    navbar:
+      course_shop: 返回商店
+      courses: 您的课程
+  paths:
+    paths:
+      index:
+        view_path: 开始课程
+        title: "您可以访问的所有课程："
+    show:
+      start_course: 开始
+      table_of_content: 目录表
+    show_step:
+      table_of_content: 目录表
+      previous: "Předchozí"
+      next: "下一步"
+      finish: "完成 🎉"
+      no_video: "暂无可用视频"
+    finish:
+      title: 路径已完成
+      subtitle: 恭喜，您已经完成了此路径！
+      link: 查找新的课程
+  magic_forms:
+    domain: 您的帐户将部署于
+  stripe:
+    checkout_session:
+      invoice_data:
+        custom_fields:
+          name:
+            buyer_full_name: 买家全名
+            learner_full_name: 学员全名
+            training_details: 培训详情
+    connected_accounts:
+      registration_completed: 您的Stripe账户已成功创建
+  register:
+    title: 在不到一分钟的时间内启动您的已连接培训目录
+  multi_step_form:
+    navigation_buttons:
+      submit: 提交
+      next: 下一步
+      previous: Předchozí
+  flash:
+    invoices:
+      create:
+        success: "您的发票正在生成"
+    quotes:
+      create:
+        success: 您的报价请求已成功注册，我们将尽快与您联系以为您提供报价
+      accept:
+        success: 您已接受报价，您将收到一张发票以进行支付以完成您的购买
+    registrations:
+      swap: "您已成功更换您的注册"
+    forced_revocation_links:
+      update:
+        revocation_complete: 谢谢，您的撤销已成功处理，您无需执行其它操作。
+        revocation_incomplete: 谢谢，您的撤销已成功处理，但您仍需完成%{count}项撤销。
+        alert_empty: 您尚未选择任何注册以撤销
+        alert_excess: 您选择撤销的注册数量过多
+  languages:
+    fr: '法语'
+    en: '英语'
+    de: '德语'
+    es: '西班牙语'
+    it: '意大利语'
+    ru: '俄语'
+    pt: '葡萄牙语'
+    nl: '荷兰语'
+    pl: '波兰语'
+    ja: '日语'
+    ko: '韩语'
+    tr: '土耳其语'
+    zh-CN: '中文（简体）'
+    available_in: 可用于
+    self_translated:
+      en: '英语'
+      fr: '法语'
+      es: '西班牙语'
+      de: '德语'
+      it: '意大利语'
+      pl: '波兰语'
+      ru: '俄语'
+      ja: '日语'
+      zh: '中文'
+      ar: '阿拉伯语'
+      pt: '葡萄牙语'
+  learning_management_systems:
+    moodle: Moodle
+    three_sixty_learning: "360Learning"
+    rise_up: RiseUp
+    canvas_instructure: Canvas
+  direct_checkouts:
+    already_subscribed:
+      message: 您已注册此课程。要访问它，请点击“访问课程”。
+  collaborators:
+    remove_collaborator_from_organization:
+      success: 已成功从您的组织中移除协作者
+      error: 发生错误，请稍后重试或联系系统管理员
+  collaborators_controller:
+    create:
+      success: '合作成员已成功创建'
+      failure: '无法保存合作成员'
+  organizations_controller:
+    upload_collaborators:
+      success_message: "我们正在处理您的文件，请稍后刷新页面以查看合作成员"
+      error_message: "导入文件时发生错误，请稍后重试：%{errors}"
+    create:
+      success_message: '感谢您创建企业账户。您现在可以为您的团队购买培训。'
+      error_message: '以下错误导致您的账户无法创建：%{errors}'
+    register_collaborators_to_learning_item:
+      notice_message: 您的任务已发送，请检查您的电子邮件以获取摘要。
+    register_collaborator_to_learning_items:
+      notice_message: 您的任务已发送，请检查您的电子邮件以获取摘要。
+  import_collaborators_mailer:
+    errors:
+      subject: 无法创建合作成员
+      not_created: 导入期间出现错误，某些合作成员无法注册
+      not_registered_header:
+        collaborator: 错误
+  register_collaborators_mailer:
+    subject: 您的作业审查
+    recap:
+      successfully_created: 以下员工已被登记参加培训
+      registered_header:
+        collaborator: 合作成员
+        learning_item: 培训
+      not_created: 以下员工无法登记参加培训
+      not_registered_header:
+        collaborator: 合作成员
+        learning_item: 培训
+        error: 错误消息
+  recap:
+    not_created: 以下合作成员无法注册参加培训
+    not_registered_header:
+      collaborator: 合作成员
+      learning_item: 培训
+      error: 错误消息
+  banner:
+    free_trial_ending: "您的免费试用将在<strong style='color: white'> %{remaining_free_trial_days} 天</strong>后结束。请 <a href='https://www.yunoo.io/en/request-a-demo'>联系我们</a> 以继续使用Yunoo。"
+    contact_us: 这是一个演示版本，请通过contact@yunoo.io或致电 +33622247331 来联系我们以获取您自己的平台。
+    training_teams: 培训团队？这边来创建一个
+    organization_account: 企业账户
+  checkout:
+    organizations:
+      add_budget: '购买培训预算，价值：'
+    errors:
+      cart_already_includes_item: 此产品已添加到购物车
+      full_session: "%{session details} 已无法容纳新参与者。请选择其他会话。"
+      stripe:
+        api_error: '发生错误，请稍后重试'
+        invalid_request: '发生错误，请联系网站管理员：%{error}'
+        live_key_for_test_user_mismatch: 您正在使用测试用户，但此账户现已上线。
+        cart_total_max_amount_exceeded: 您的购买金额不能超过€10,000
+  errors:
+    invalid_sessions_selection_mode: "请为会话选择模式选择“不适用”"
+    missing_sessions_selection_mode: "请为会话选择模式选择一个值"
+    messages:
+      blank_in_locale: "不能为空"
+      conflict_with_subscription_pricing: "如果启用了“允许在线支付”则无法激活"
+      conflict_with_registration_request: "如果启用了“通过表单允许注册请求”则无法激活"
+      not_saved: 我们无法注册您的账户
+  stripe_account_created:
+    success: 您的Stripe账户已成功连接到Yunoo！
+  embedded_videos:
+    wrong_format: '不支持的格式。支持的提供商为Youtube或Vimeo'
+    youtube:
+      wrong_format: 格式错误，请遵循 %{embed_pattern} 或 %{watch_pattern}
+    vimeo:
+      wrong_format: 格式错误，请遵循%{embed_pattern}或%{watch_pattern}
+  user:
+    delete:
+      cta: 删除您的帐户
+      success: 您的帐户已被删除。很遗憾看到您离开
+  popup:
+    confirm: 确定吗？
+  user_not_authorized: 您未被授权访问此资源
+  administrate:
+    greetings: "早上好, %{name}!"
+    syncs:
+      last_lms_sync_date: 最后一次 LMS 同步
+    field_hints:
+      product:
+        product_access_period_in_days: 用户将可以访问产品的天数。
+        activation_date: "用户将在此日期已激活于Riseup。未激活的用户不会占用许可。仅适用于未激活的用户。"
+        main_video: "YouTube 或 Vimeo 的视频将在产品页面顶部显示 - 从 YouTube -> 分享 -> 嵌入中检索 URL（仅限 URL）。"
+        sessions_selection_mode: "会话选择模式决定您是否希望允许客户选择他们希望注册的会话。"
+        rise_up_groups: "与此课程相关的 Riseup 群组 - 学员将自动添加到这些群组中。"
+        payment_mode: "您的产品的付款模式。在测试模式下，如果您使用 Stripe，您可以使用测试卡进行购买 - 4242424242424242。"
+        stripe_payment_mode: "您的产品的付款模式。在测试模式下，您可以使用测试卡进行购买 - 4242424242424242。"
+        display_price_kind: "产品页面上显示的价格类型。"
+        publication_status: "产品将以这些语言发布。"
+        catalogs: "此产品将显示在这些目录中。"
+      global_config:
+        email_recipients: "通知邮件接收人（账户创建、购买等），最多3个电子邮件地址。"
+        live_stripe_webhook_signature: "由Stripe发送的webhook签名，以验证实模式下请求的真实性。"
+        test_stripe_webhook_signature: "由Stripe发送的webhook签名，以验证测试模式下请求的真实性。"
+        timezone: "时区 - 学员将在 LMS 中根据此时区创建。"
+        email_recipient: "通知接收人的电子邮件（帐户创建、购买等）。"
+        backoffice_language: "后台语言。"
+        activate_authors_module: "将在目录中为作者创建一个专属页面。"
+        active_languages_filter: "允许按语言过滤课程。"
+        active_skills_filter: "允许按技能过滤课程。"
+        active_checkout_types_filter: "允许按经济模型过滤课程。"
+        active_fundings_filter: "允许按资金过滤课程。"
+        active_categories_filter: "允许按类别筛选课程。"
+        show_filters_on_homepage: "允许在主页上显示过滤器。"
+        enable_search: "在目录中启用搜索。"
+        google_map_api_key: "启用表单中的地址自动完成（例如，注册）。"
+        maintenance_mode: "允许将站点设置为维护模式。"
+        revocation_notice_period_in_days: "自动撤销许可证之前的天数。从此时起，通知将发送给组织的经理，以选择要撤销的学习者，以防 B2B 订阅的许可证数量减少。如果没有进行选择，部分学习者将被自动撤销。"
+        subscription_grace_period_in_days: "自动撤销许可证之前的宽限期。例如：如果订阅在 10 月 12 日结束，并且宽限期为 7 天，则许可证将在 12 月 17 日撤销。"
+    fields:
+      active_storage:
+        upload_a_file: Nahrát soubor
+        actual_file: 实际文件
+    stats:
+      customer_count: 已创建的帐户数量
+      total_turnover: 总收入
+      ticket_todo_count: 待处理票证数
+      ticket_done_count: 已处理票证数
+      payment_transaction_count: 交易次数
+      registration_count: 注册数
+    rise_up:
+      collection_header:
+        actions: 操作
+      back_to_app: 返回站点
+      search_results: 搜索结果
+      results_count: "%{resources_count} 结果"
+      no_results: 无结果
+      responsive_tabs:
+        content: 内容
+        filter: Filtry
+      header:
+        my_account: 我的帐户
+        dashboard: 信息中心
+        security: 安全
+      actions:
+        view_resource: 查看
+        new_resource: 创建%{resource}
+        edit_resource: 编辑%{resource}
+        show_resource: '%{resource} 详细信息'
+        back_to_list: 返回列表
+        create: 创建
+    actions:
+      create: 创建
+      destroy: 删除
+      show_resource: 返回%{name}
+      back_to_list: 返回列表
+    navigation:
+      back_to_app: 返回目录
+  devise:
+    registrations:
+      user:
+        signed_up: "您已成功注册！"
+      alerts:
+        sign_ups_not_enabled: 目前不允许注册
+    collaborators_excluded: 协作者账户没有访问购买平台的权限，请前往我们的E-learning平台
+    registration:
+      terms_of_use: 使用条款
+      and: 和我们的
+      accept_terms: 注册即表示您同意我们的
+    omniauth_callbacks:
+      user:
+        failure: "无法验证您来自%{kind}，因为“%{reason}”。"
+        success: 您已成功登录
+    failure:
+      administrator:
+        already_authenticated_as_user: 您已作为用户登录，请先注销
+        already_authenticated: 您已通过身份验证
+        not_found_in_database: 此帐户与我们的记录不符
+      unauthenticated: 在继续之前，您需要先登录或注册。
+      unconfirmed: 您需要确认您的电子邮件地址才能继续。
+      locked: 您已成功注册。但是，由于您的账户被锁定，我们无法让您登录。
+      invalid: 无效的%{authentication_keys}或密码。
+      invalid_token: 认证令牌错误。
+      timeout: 您的会话已过期。请重新登录以继续。
+      inactive: 您已成功注册。但是，由于您的账户尚未激活，我们无法让您登录。
+      user:
+        already_authenticated_as_user: 您已作为用户登录，请先注销
+        already_authenticated: 您已登录。
+        not_found_in_database: 无效的%{authentication_keys}或密码。
+        unauthenticated: 在继续之前，您需要先登录或注册。
+        unconfirmed: 在继续之前，您需要确认您的邮箱地址。
+        locked: 您已成功注册。但由于您的账户已被锁定，我们无法让您登录。
+        invalid: 无效的%{authentication_keys}或密码。
+        invalid_token: 认证令牌错误。
+        timeout: 您的会话已过期。请重新登录以继续。
+        inactive: 您已成功注册。但由于您的账户尚未激活，我们无法让您登录。
+    sessions:
+      signed_out: 成功注销。
+      signed_in: 已成功登录。
+      user:
+        signed_out: 成功注销。
+        signed_in: 成功登录。
+      administrator:
+        signed_in: 成功登录。
+        signed_out: 成功注销。
+    passwords:
+      edit:
+        change_your_password: 请更改您的密码
+        change_my_password: 请更改您的密码
+    mailer:
+      confirmation_instructions:
+        subject: "%{account_name} - 确认说明"
+      invitation_instructions:
+        organization_owner:
+          subject: "恭喜在%{account_name}上创建您的商业帐户！"
+        account_owner:
+          subject: "您对Yunoo的订阅现已激活！%{account_name}已部署并运行。"
+        user:
+          subject: "您被邀请加入%{account_name}以参加课程"
+        administrator:
+          subject: "您被邀请以管理员身份加入%{account_name}"
+  common:
+    entity:
+      position: 位置
+      color: 颜色
+      name: 名称
+      slug: ''''''
+      created_at: 创建时间
+      updated_at: 更新
+      rise_up_partner: RiseUp 合作伙伴
+    account_owner:
+      first_name: 名
+      last_name: 姓
+      email: 电子邮件地址
+    navigation:
+      back_to_ressource: 返回%{resource}
+    page:
+      meta_description: Meta 描述
+      og_description: OG 描述
+      og_title: OG标题
+      seo_title: SEO标题
+    rise_up/custom_header:
+      tab: 标签名称
+      embedded_url: 嵌入式URL
+      kind: 种类
+      rise_up_groups: 关联群组
+      rise_up_id: RiseUp Id
+      full_width: 全宽
+      hide_breadcrumb: 隐藏面包屑
+      open_in_new_window: 在新窗口中打开
+    custom_field_definition:
+      name: 名称
+      description: 描述
+      field_type: 类型
+      field_types:
+        text: 文本
+        integer: 整数
+        date: 日期
+        boolean: 布尔
+      required: 必填
+    custom_field_value:
+      value: 值
+      entity: 实体
+      custom_field_definition: 定义
+    collaborator:
+      email: 电子邮件地址
+      first_name: 名
+      last_name: 姓
+      organization: 组织
+      user: 用户
+      full_name: 全名
+      avatar: 个人资料图片
+    invoice_billing_detail_form:
+      billable_kind:
+        individual: '个人'
+        company: 'Společnost'
+      to_first_name: "名"
+      to_last_name: "姓"
+      to_email: "电子邮件地址"
+      to_phone: "电话"
+      to_contact_first_name: "联系名字"
+      to_contact_last_name: "联系姓氏"
+      to_contact_email: "联系电子邮件"
+      to_contact_phone: "联系电话"
+      to_company_name: "公司名称"
+      to_tax_number: "税号"
+      to_line_1: "地址行 1"
+      to_line_2: "地址行 2"
+      to_city: "城市"
+      to_country: "国家/地区"
+      to_postal_code: "邮政编码"
+    opportunity:
+      riseupcontent:
+        placeholder:
+          email_quote_signatory: johndoe@gmail.com
+          phone_number: "0622247331"
+          message: 您的消息
+        message: 消息
+        wished_start_date: 期望开始日期
+        email_quote_signatory: 报价签名者的电子邮件地址
+        collaborators_count: 合作者人数
+        phone_number: 电话号码
+        collaborators_count_options:
+          between_0_and_1000: 0 至 1000 之间
+          between_1001_and_5000: 1000 至 5000 之间
+          between_5001_and_10000: 5000 至 10000 之间
+          more_than_10000: 超过 10000
+      user: 用户
+      status: 状态
+      line_items: 项目明细
+      created_at: 创建时间
+      statuses:
+        pending: 待定
+        open: 开放
+        accepted: 已接受
+        canceled: 已取消
+    quote:
+      purchase_order_number: 采购订单号
+      billable_kind: 计费类型
+      billable_kinds:
+        individual: 个人
+        company: Společnost
+      to_tax_number: 税号
+      user: 客户
+      pdf_record: PDF
+      number: 编号
+      to_city: 城市
+      to_country: 国家/地区
+      to_line_1: 行 1
+      to_line_2: 行 2
+      to_phone: 电话
+      to_postal_code: 邮政编码
+      to_company_name: 公司名称
+      to_email: 电子邮件地址
+      to_first_name: 名
+      to_last_name: 姓
+      to_contact_first_name: 联系人的名字
+      to_contact_last_name: 联系姓氏
+      to_contact_email: 联系电子邮件
+      to_contact_phone: 联系电话
+      line_items: 项目
+      pdf: PDF
+      city: 城市
+      country: 国家/地区
+      line_1: 行 1
+      line_2: 行 2
+      phone: 电话
+      postal_code: 邮政编码
+      company_name: 公司名称
+      email: 电子邮件地址
+      first_name: 名
+      last_name: 姓
+      phone_number: 电话号码
+      stripe_quote: Stripe 报价
+      invoice: 账单
+      statuses:
+        open: 打开
+        accepted: 已接受
+        canceled: 已取消
+    line_item:
+      product_id: 产品
+      quantity: 数量
+    registration_request:
+      created_at: 创建时间
+      registrations: 注册
+      rejection_reason: 拒绝原因
+      billable: 计费实体
+      billable_kind: 计费类型
+      billable_kinds:
+        individual: 个人
+        company: Společnost
+      to_tax_number: 税号
+      user: 用户
+      pdf_record: PDF
+      number: 编号
+      to_city: 城市
+      to_country: 国家/地区
+      to_line_1: 行 1
+      to_line_2: 行 2
+      to_phone: 电话
+      to_postal_code: 邮政编码
+      to_company_name: 公司名称
+      to_email: 电子邮件地址
+      to_first_name: 名
+      to_last_name: 姓
+      to_contact_first_name: 联系名字
+      to_contact_last_name: 联系人的姓氏
+      to_contact_email: 联系电子邮件
+      to_contact_phone: 联系电话
+      line_items: 项目行
+      pdf: PDF
+      city: 城市
+      country: 国家/地区
+      line_1: 行 1
+      line_2: 行 2
+      phone: 电话
+      postal_code: 邮政编码
+      company_name: 公司名称
+      email: 电子邮件地址
+      first_name: 名
+      last_name: 姓
+      phone_number: 电话号码
+      status: 状态
+      data: 数据
+      organization: 组织
+      statuses:
+        approved: 批准
+        approved_subject_to_payment: 待付款批准
+        pending: 待定
+        accepted: 已接受
+        rejected: 已拒绝
+        payment_completed: 付款已完成
+    organization_form:
+      password: 密码
+      name: 组织名称
+      learners_count: 学员人数
+      organization_owner_last_name: 管理者的姓氏
+      organization_owner_first_name: 经理名字
+      first_name: 管理者的名字
+      last_name: 经理姓氏
+      organization_owner_email: 管理者的电子邮件
+      email: 管理者的电子邮件
+      organization: 组织
+      organization_owner: 账户所有者
+    organization:
+      organization_title: 组织
+      general_informations: 通用信息
+      Configuration: 配置
+      lms_configuration: LMS 配置
+      consumption: 消费
+      financials: 财务
+      stripe_configuration: Stripe 配置
+      billing_details: 账单信息
+      catalog_and_collaborators: 目录和合作者
+      three_sixty_learning_groups: 关联组
+      rise_up_groups: 关联组
+      three_sixty_learning_group_items: 关联组
+      rise_up_group_items: 关联组
+      collaborators_count: 合作者数量
+      management_modes:
+        budget: 预算
+        buy: 出售
+      management_mode: 管理模式
+      valid_credits: 有效积分
+      used_credits: 已使用积分
+      valid_grouped_organization_credits: Valid credits (total)
+      used_grouped_organization_credits: Used credits (total)
+      create_collaborator_on_lms_from_import: Creation of collaborator on LMS during import (or create)
+      name: 组织名称
+      learners_count: 学员人数
+      last_name: 管理者的姓氏
+      first_name: 管理者的名字
+      email: 管理者的电子邮件
+      allow_buy_budget: 启用预算模式
+      enable_collaborator_upload: 启用合作者上传
+      organization_owner: 组织管理员
+      tax_number: 税号
+      phone: 电话
+    organization_owner:
+      email: 电子邮件地址
+      first_name: 名
+      last_name: 姓
+    organization_credit:
+      swappable: 可交换
+      organization: 组织
+      Product: 产品
+      registration: 注册
+      quantity: 数量
+      kind: 类型
+      kinds:
+        universal: 通用
+        product: 产品
+      statuses:
+        open: 打开
+        used: 已使用
+        canceled: 已取消
+    grouped_organization_credit:
+      universal: 通用
+      product: 产品
+      organization_credits_count: 积分数
+    app_style:
+      personalisation: 个性化
+      logos: 徽标
+      colors: 颜色
+      general: 通用
+      buttons: 按钮
+      gradient_banner: 渐变大横幅
+      tags: 标签
+      font: Font
+      app_logo_footer: Logo desktop (footer)
+      app_logo: Logo desktop (header)
+      logo_1x1: 移动徽标
+      tag_background_color: Tags background color (coming soon tag)
+      tag_text_color: Tags text color (coming soon tag)
+      base_text_color: 基础文字颜色
+      text_color_on_gradient: Text color on gradient background (homepage, objectives on training page)
+      btn_primary_background_color: Primary buttons background color (Find out more, Buy now)
+      btn_primary_text_color: Primary buttons text color (Find out more, Buy now)
+      btn_secondary_background_color: Background color secondary buttons (Add to cart)
+      btn_secondary_text_color: Text color secondary buttons (Add to cart)
+      btn_tertiary_background_color: Background color tertiary buttons (Access cart)
+      btn_tertiary_text_color: 次要按钮文本颜色（访问购物车）
+      background_gradient_start: Starting gradient color (homepage, goals on training page)
+      background_gradient_end: End gradient color (homepage, goals on training page)
+      font_css_rule: Css 规则（字体系列）
+      font_href: 排版链接
+    global_config:
+      stripe_checkout_allow_promo_code: 允许折扣优惠券
+      global_config: 全局配置
+      rise_up_base_url: Rise Up 基本网址
+      iban: IBAN
+      bic: BIC
+      search: 搜索
+      root_redirect_url: 重定向根URL
+      options: "选项"
+      billing_details: "账单信息"
+      support: "支持"
+      social_logins: "社交登录"
+      stripe_integration: "Stripe 集成"
+      live_stripe_webhook_signature: "Stripe实时Webhook签名"
+      test_stripe_webhook_signature: "Stripe测试Webhook签名"
+      payment_integration: 支付集成
+      lms_integration: LMS集成
+      website_tracking: "网站跟踪"
+      bank_account_details: "银行账户详情"
+      design_settings: "设计设置"
+      subscription_config: "订阅配置"
+      admin_primary_color: 管理员主颜色
+      google_map_api_key: 谷歌地图API密钥
+      bank_account_name: 银行账户名称
+      billing_details_company_name: 公司名称
+      billing_details_company_number: 公司号码
+      billing_details_line_1: 地址行1
+      billing_details_line_2: 地址行2
+      billing_details_city: 城市
+      billing_details_zip_code: 邮政编码
+      billing_details_country: 国家/地区
+      billing_details_email: 电子邮件地址
+      billing_details_tax_number: 税号
+      billing_details_invoice_prefix: 发票前缀
+      billing_details_send_invoice_after_checkout: 自动发送发票
+      billing_details_current_increment: 发票起始编号
+      enable_sign_ups: 显示企业横幅
+      default_currency_code: 默认货币
+      default_language_code: 默认语言
+      present_alternate_currencies_codes: 备用货币
+      present_alternate_languages_codes: 备用语言
+      activate_authors_module: 激活作者模块
+      enable_search: 激活搜索
+      enable_contact_page: 激活联系页面
+      show_filters_on_homepage: 在主页上显示过滤器
+      support_email: 支持电子邮件
+      support_phone_number: 支持电话号码
+      email_recipient: 通知收件人电子邮件
+      active_fundings_filter: 可见资金过滤器
+      active_checkout_types_filter: 可见商业模型过滤器
+      active_languages_filter: 可见语言过滤器
+      active_skills_filter: 可见技能过滤器
+      active_entities_filter: 可见实体筛选
+      google_tag_manager_container_id: GTM容器ID
+      send_customer_confirmation_email: 发送客户确认电子邮件
+      maintenance_message: 维护消息
+      maintenance_mode: 维护模式
+      backoffice_language: 后台语言
+      default_locale: 默认语言
+      program_index_seo_title: SEO标题目录页（索引）
+      program_index_meta_description: 元描述目录页（索引）
+      program_index_og_title: OG标题目录页（索引）
+      program_index_og_description: OG描述目录页（索引）
+      account_name: 账户名称
+      account_subdomain: 账户子域名
+      account_owner: 账户所有者
+      locale: 语言
+      moodle_lms_base_url: Moodle LMS基础URL
+      three_sixty_learning_base_url: 360Learning LMS基本URL
+      three_sixty_learning_api_key: 360Learning API密钥
+      three_sixty_learning_company_id: 360Learning组织ID
+      three_sixty_learning_sso_secret: SSO密钥
+      revocation_notice_period_in_days: 撤销通知期限（天）
+      subscription_grace_period_in_days: 订阅宽限期（天）
+      rise_up_partner_id: RiseUp 合作伙伴
+    invoice:
+      purchase_order_number: 采购订单号
+      billable_kind:
+        individual: 个人
+        company: Společnost
+      to_tax_number: 税号
+      user: 客户
+      pdf_record: PDF
+      number: 编号
+      to_city: 城市
+      to_country: 国家/地区
+      to_line_1: 行1
+      to_line_2: 行2
+      to_phone: 电话
+      to_postal_code: 邮政编码
+      to_company_name: 公司名称
+      to_email: 电子邮件地址
+      to_first_name: 名
+      to_last_name: 姓
+      to_contact_first_name: 联系人名字
+      to_contact_last_name: 联系人姓氏
+      to_contact_email: 联系电子邮件
+      to_contact_phone: 联系电话
+      line_items: 行项目
+      pdf: PDF
+      statuses:
+        open: 开放
+        accepted: 已接受
+        canceled: 已取消
+        draft: 草稿
+        paid: 已支付
+    billing_detail:
+      next_invoice_number: 下一发票编号
+      invoice_prefix: 发票名称前缀
+      current_increment: 发票起始编号
+      email: 电子邮件地址
+      send_invoice_after_checkout: 自动发送发票
+      company_name: 公司名称
+      line_1: 地址行1
+      line_2: 地址行2
+      city: 城市
+      country: 国家/地区
+      postal_code: 邮政编码
+    argument:
+      description: 描述
+      identifier: 标识符
+      icon: 图标
+    catalog:
+      slug: URL
+      name: 标识符
+      title: 标题
+      description: 描述
+      subtitle: 字幕
+      products: 产品
+      is_default: 默认
+      catalogs_products: 产品
+      allow_user_signup: 允许用户注册
+      allow_user_signin: 允许用户注册
+      access_type: 访问类型
+      access_types:
+        public: 公共
+        private: 私密
+    catalogs_product:
+      catalog: 目录
+      product: 产品
+    training_budget_transaction:
+      total_cents: 金额（单位）
+      total: 金额（单位）
+      organization: 组织
+    ticket:
+      customer: 客户
+      kind: 请求类型
+      product: 产品
+      product_id: 产品
+      kinds:
+        cpf_request: CPF请求
+        generic_request: 通用请求
+        training_request: 培训要求
+      contact_kind: 联系类型
+      contact_level: 联系等级
+      sent_at: 发送日期
+      status: 状态
+      email: 电子邮件地址
+      first_name: 名
+      last_name: 姓
+      message: 消息
+      company_name: 公司名称
+      phone: 电话
+      phone_number: 电话
+      user: 客户端
+      user_id: 客户
+      program: 计划
+      learners_count: 您希望培训多少人？
+      themes_of_interest: 感兴趣的话题
+      statuses:
+        to_do: 待办事项
+        doing: 进行中
+        done: 已完成
+      learners_counts:
+        one: '1'
+        two_to_ten: 2到10之间
+        eleven_to_one_hundred: 11到100之间
+        more_than_one_hundred: 超过 100 次浏览
+        less_than_1000: 小于 1000
+        less_than_5000: 小于 5000
+        more_than_5000: 超过 5000
+      contact_levels:
+        bep_cap: BEP CAP
+        bac: BAC
+        bac_plus_two: BAC +2
+        bac_plus_three: BAC +3
+        bac_plus_four: BAC +4
+        bac_plus_five: BAC +5
+        sup_bac_plus_five: '> BAC +5'
+      contact_kinds:
+        current_employee: 现任员工
+        job_seeker: 求职者
+        company: Společnost
+        student: 学生
+    session:
+      fully_booked: 已订满
+      program: 计划
+      hasUserLimit: 有用户限制
+      userLimit: 用户限制
+      start_date: 开始日期
+      end_date: 结束日期
+      argument_ids: 参数
+    skill:
+      slug: 标识符
+      identifier: 标识符
+      order: 顺序
+      yunoo_name: Yunoo名称
+    frequently_asked_question:
+      identifier: 标识符
+      yunoo_title: 问题
+      content: 回答
+    yunoo/path:
+      identifer: 标识符
+      name: 标题
+      description: 描述
+      image_cover: 封面图片
+      courses: 模块
+    yunoo/course:
+      identifier: 标识符
+      yunoo_title: 标题
+      description: 描述
+      embeddable_url: 嵌入资源的URL
+    three_sixty_learning/course:
+      duration_in_minutes: 持续时间（分钟）
+      preview_video_url: 视频预览
+      description: 描述
+      yunoo_title: 标题
+    three_sixty_learning/path_session:
+      lms_name: LMS标题
+      end_date: 结束日期
+      details: 详细信息
+      lms_id: LMS ID
+    three_sixty_learning/group:
+      name: LMS标题
+      lms_id: LMS ID
+    three_sixty_learning/path:
+      lms_name: LMS标题
+      author: 作者
+      steps: 步骤
+    three_sixty_learning/step:
+      yunoo_title: Yunoo标题
+      lms_id: LMS ID
+    three_sixty_learning/program:
+      group_items: 关联群组
+      best_seller_tag: 畅销书标签
+      short_description: 简短说明 (最多120字符)
+      recommended_programs: 推荐的培训项目）
+      og_title: OG标题
+      og_description: OG说明
+      meta_description: Meta说明
+      languages: 语言
+      programs_skills: 技能
+      future_sessions: 未来课程时段
+      default_lms_image: LMS的默认image
+      lms_name: LMS标题
+      courses_programs: 课程
+      image_cover: Image封面
+      upcoming_date: 即将到来的日期
+      argument_ids: 参数
+      publication_status: 状态
+      author: 作者
+      category: 类别
+      goals: 目标
+      yunoo_title: Yunoo标题
+      headline: 标题
+      description: 描述
+      created_at: 创建时间
+      updated_at: 更新
+      author_id: 作者
+      no_available_open_session: 没有与您选择的模式匹配的课程时段
+      open_for_registrations_session_presenter: 客户将被添加到以下课程时段
+      session_subscription_modes:
+        unique: 唯一
+        selectable: 可选择
+    shop:
+      currency: 货币
+      locale: 语言
+      current_month_revenue: 当月收入
+      total_revenue: 总收入
+      total_application_fee_amount: 申请费用
+    administrator:
+      email: 电子邮件地址
+      password: 密码
+      email_recipient: 电子邮件通知接收者
+      password_confirmation: 密码确认
+      accepted_legal_notice_at: 法律公告
+      first_name: 名
+      last_name: 姓
+    user:
+      types:
+        collaborator: 合作伙伴
+        administrator: 管理员
+        manager: 管理员
+        account_owner: 帐户所有者
+      created_at: 创建于
+      payment_transactions: 购买
+      registrations: 注册
+      email: 电子邮件地址
+      password: 密码
+      password_confirmation: 密码确认
+      accepted_legal_notice_at: 法律公告
+      first_name: 名
+      last_name: 姓
+      custom_field_values: 自定义字段值
+    payment_transaction:
+      invoice: 账单
+      stripe_charge_ids: Stripe收费用编号
+      discount_coupons: 折扣券
+      lms_learning_item_names: 培训<b>(</b>LMS 标题<b>)</b>
+      user: 客户
+      registrations: 注册
+      total_amount_with_tax: 总价
+      unit_price: 单价
+      price: 价格
+      total_amount_without_tax: 税前总计
+      total_amount_tax: 税额
+      total_amount_discount: 总折扣
+      created_at: 日期
+      total_with_tax: 含税总计
+      total_without_tax: 税前总计
+      total_tax: 总税额
+      total_discount: 总折扣
+    registration:
+      learning_item: 培训
+      user_id: 学员
+      user: 学员
+      session_id: 时段
+      created_at: 日期
+    faq_item:
+      answer: 回答
+      question: 问题
+      position: 位置
+    course:
+      duration_in_minutes: 持续时间（分钟）
+      preview_video_url: 预览视频
+      description: 描述
+      yunoo_title: 标题
+    courses_program:
+      visible: 显示
+      program_id: 计划
+      course_id: 课程
+      yunoo_title: Yunoo 标题
+      preview_video_url: 视频预览<b>(</b>嵌入的 YouTube URL<b>)</b>
+    testimonial:
+      ranking_percentage: 满意率<b>(</b>%<b>)</b>
+      identifier: 标识符
+      content: 内容
+      image: 图像
+      learner_title: 学员的标题
+      name: 名称
+      learner_full_name: 全名
+    category:
+      identifier: 标识符
+      slug: 标识符
+      name: 标题
+      description: 描述
+      image: "图像<b>(</b>推荐尺寸：1185 x 396<b>)</b>"
+      display_image: 展示图片
+    learning_items_skill:
+      skill: 名称
+    subscription:
+      canceled_at: 取消时间
+      current_period_end: 当前周期结束
+      current_period_start: 当前周期开始
+      cancel_at: 取消于
+      status: 状态
+      user: 购买者
+      registrations: 注册
+      access_histories: 访问历史记录
+      start_date: 开始日期
+    manager:
+      email: 电子邮件地址
+      first_name: 名
+      last_name: 姓
+      access_control_list: 权限
+    product:
+      show_learning_item_content: 显示课程内容
+      position: 位置
+      registration_form_url: 个注册表单URL
+      product_access_period_in_days: 访问期天数
+      activation_date: 用户激活日期
+      recommended_products: 推荐的产品
+      recommended_product_ids: 推荐的产品
+      general_informations: 通用信息
+      seo_configuration: SEO 配置
+      marketing: 市场营销
+      learning_configuration: 学习配置
+      funding_configuration: 可用资金
+      registration_configuration: 注册配置
+      pricing_configuration: 定价配置
+      publication_configuration: 发布配置
+      stripe_integration: Stripe 集成
+      invoice_request: 允许发票请求
+      show_price_details: 显示价格详情
+      allow_online_payment: 允许在线支付
+      allow_registration_request: 通过表单允许注册请求
+      quote_request: 允许报价请求
+      redirect_to_contact_form_for_registration: 重定向到注册联系人表单
+      price_cents_currencies: 其他货币价格
+      price_tiers: 定价等级
+      price_tiers_attributes:
+        currency: 货币
+        min: 最小值
+        max: 最大值
+        price_without_tax_cents: 无税价格
+        price_with_tax_cents: 含税价格
+      fundings:
+        cpf: CPF
+      seo_title: SEO 标题
+      og_title: OG 标题
+      arguments: 卖点
+      meta_description: Meta 描述
+      og_description: OG 描述
+      frequently_asked_questions: 常见问题
+      rise_up_groups: 相关的 LMS 群组
+      three_sixty_learning_groups: 相关的 LMS 群组
+      three_sixty_learning_sessions: 可选的课程<b>(</b>如果先前选择了自定义模式<b>)</b>
+      three_sixty_learning_path_sessions: 可选的路径课程<b>(</b>如果先前选择了自定义模式<b>)</b>
+      group_items: 关联的群组
+      yunoo_title: Yunoo 标题
+      display_image: 显示图像
+      argument_ids: 卖点
+      author: 时段讲师
+      publication_status: 发布于
+      categories: 类别
+      author_id: 作者
+      skills: 技能
+      image_cover: 默认图像封面
+      image_cover_2x1: "图像封面（2x1）<b>(</b>推荐尺寸：1920 x 960<b>)</b>"
+      image_cover_3x1: "图像封面（3x1）<b>(</b>推荐尺寸：3057 x 1019<b>)</b>"
+      image_cover_5x2: "图像封面（5x2）<b>(</b>推荐尺寸：1821 x 728<b>)</b>"
+      duration_in_minutes: 持续时间<b>(</b>分钟<b>)</b>
+      groups: 关联的群组
+      products_sessions: 可选的课程<b>(</b>若选择自定义模式<b>)</b>
+      path_sessions: 可用路径课程（如果选择自定义模式）
+      sessions_selection_modes:
+        not_applicable: '不适用'
+        automatic_earliest_start_date_with_future_end_date: 自动选择（最早开始日期 - 已经过或未来 - 以及未来的开始日期）
+        automatic_next_earliest_future_start_date: 自动选择（最早未来的开始日期）
+        display_sessions_with_future_end_date: 显示具有未来结束日期的课程
+        display_sessions_with_future_start_date: 显示具有未来开始日期的课程
+        custom: 显示自定义课程（从课程选择器中选择）
+      sessions: 可供选择的课程（默认情况下 - 如果留空 - 从所选项目中选择所有未来的课程）
+      sessions_selection_mode: 课程显示模式
+      funding: 资金类型
+      cpf_training_url: CPF培训网址
+      stripe_product_name: Stripe产品名称
+      stripe_product_description: Stripe产品描述
+      short_description: 简短描述
+      goals: 学习目标
+      languages: 可用语言
+      testimonials: 推荐内容
+      marketplace: 市场
+      users_and_role: 用户 & 角色
+      sales_and_billing: 销售 & 账单
+      settings: 设置
+      content: 内容
+      ranking_percentage: 满意度 (%)
+      learning_item: 相关LMS对象
+      display_price_kind: 显示价格
+      display_price_kinds:
+        price_with_tax: 含税价格
+        price_without_tax: 不含税价格
+      course_program_pdf: 培训项目 (PDF)
+      prerequisites: 能力基础
+      main_video: 主视频（YouTube或Vimeo）
+      price_cents: 含税价格（单位分）
+      default_price_without_tax_cents: 不含税价格 - 默认货币
+      default_price_with_tax_cents: 含税价格 - 默认货币
+      default_price_with_tax: 含税价格 - 默认货币
+      default_price_without_tax: 不含税价格 - 默认货币
+      price_currency: 货币
+      price_in_euros: 价格
+      headline: 标题
+      order: 顺序
+      price_recurring_interval: 计费间隔
+      price_recurring_intervals:
+        day: 每日
+        week: 每周
+        month: 每月
+        year: 每年
+      acquisition_mode: 结账模式
+      payment_mode: 支付模式
+      payment_modes:
+        live: 现场
+        test: 测试
+      acquisition_modes:
+        no_payment: 无付款
+        free: 免费
+        payment: 一次性付款
+        subscription: 订阅
+        training_request: 培训要求
+        tiered: 分级
+        tiered_with_subscription: 分级订阅
+      publication_statuses:
+        published: 已发布
+        draft: 草稿
+        upcoming: 即将到来
+    author:
+      avatar: 头像
+      first_name: 名
+      last_name: 姓
+      headline: 标题
+      email: 电子邮件地址
+      twitter_url: Twitter URL
+      linkedin_url: Linkedin URL
+    group_item:
+      present_group_name: 群组名称
+      item: 项目 (产品/组织...)
+    remove_tier: 移除级别
+    add_tier: 添加级别
+    registration_requests:
+      statuses:
+        approved: 批准
+        pending: 待定
+        rejected: 拒绝
+        payment_completed: 付款完成
+        approved_subject_to_payment: 批准但需付款
+  helpers:
+    label:
+      entity:
+        position: 位置
+        color: 颜色
+        name: ''''''
+        slug: 编码
+        created_at: 创建时间
+        updated_at: 更新
+        rise_up_partner: RiseUp 合作伙伴
+      account_owner:
+        first_name: 名
+        last_name: 姓
+        email: 电子邮件地址
+      navigation:
+        back_to_ressource: 返回%{resource}
+      page:
+        meta_description: 元描述
+        og_description: OG描述
+        og_title: OG标题
+        seo_title: SEO标题
+      rise_up/custom_header:
+        tab: 标签名
+        embedded_url: 嵌入式URL
+        kind: 类型
+        rise_up_groups: 关联组
+        rise_up_id: RiseUp ID
+        full_width: 全宽
+        hide_breadcrumb: 隐藏面包屑导航
+        open_in_new_window: 在新窗口中打开
+      custom_field_definition:
+        name: 名称
+        description: 描述
+        field_type: 类型
+        field_types:
+          text: 文本
+          integer: 整数
+          date: 日期
+          boolean: 布尔值
+        required: 必填
+      custom_field_value:
+        value: 值
+        entity: 实体
+        custom_field_definition: 定义
+      collaborator:
+        email: 电子邮件地址
+        first_name: 名
+        last_name: 姓
+        organization: 组织
+        user: 用户
+        full_name: 全名
+        avatar: 个人资料图片
+      invoice_billing_detail_form:
+        billable_kind:
+          individual: 个人
+          company: Společnost
+        to_first_name: 名
+        to_last_name: 姓
+        to_email: 电子邮件地址
+        to_phone: 电话
+        to_contact_first_name: 联系姓名
+        to_contact_last_name: 联系姓氏
+        to_contact_email: 联系电子邮件
+        to_contact_phone: 联系电话
+        to_company_name: 公司名称
+        to_tax_number: 税号
+        to_line_1: 地址行1
+        to_line_2: 地址行2
+        to_city: 城市
+        to_country: 国家/地区
+        to_postal_code: 邮政编码
+      opportunity:
+        riseupcontent:
+          placeholder:
+            email_quote_signatory: johndoe@gmail.com
+            phone_number: 0622247331
+            message: 您的消息
+          message: 消息
+          wished_start_date: 期望开始日期
+          email_quote_signatory: 报价签名者的电子邮件地址
+          collaborators_count: 合作者人数
+          phone_number: 电话号码
+          collaborators_count_options:
+            between_0_and_1000: 0 至 1000 之间
+            between_1001_and_5000: 介于 1000 和 5000 之间
+            between_5001_and_10000: 介于 5000 和 10000 之间
+            more_than_10000: 超过 10000
+        user: 用户
+        status: 状态
+        line_items: 项目明细
+        created_at: 创建时间
+        statuses:
+          pending: 待定
+          open: 开放
+          accepted: 已接受
+          canceled: 已取消
+      quote:
+        purchase_order_number: 采购订单号
+        billable_kind: 应计类别
+        billable_kinds:
+          individual: 个人
+          company: Společnost
+        to_tax_number: 税号
+        user: 顾客
+        pdf_record: PDF
+        number: 号码
+        to_city: 城市
+        to_country: 国家/地区
+        to_line_1: 第1行
+        to_line_2: 第2行
+        to_phone: 电话
+        to_postal_code: 邮政编码
+        to_company_name: 公司名称
+        to_email: 电子邮件地址
+        to_first_name: 名
+        to_last_name: 姓
+        to_contact_first_name: 联系名字
+        to_contact_last_name: 联系姓氏
+        to_contact_email: 联系电子邮件
+        to_contact_phone: 联系电话
+        line_items: 行项目
+        pdf: PDF
+        city: 城市
+        country: 国家/地区
+        line_1: 第1行
+        line_2: 第2行
+        phone: 电话
+        postal_code: 邮政编码
+        company_name: 公司名称
+        email: 电子邮件地址
+        first_name: 名
+        last_name: 姓
+        phone_number: 电话号码
+        stripe_quote: Stripe报价
+        invoice: 账单
+        statuses:
+          open: 打开
+          accepted: 已接受
+          canceled: 已取消
+      line_item:
+        product_id: 产品
+        quantity: 数量
+      registration_request:
+        created_at: 创建时间
+        registrations: 注册
+        rejection_reason: 拒绝原因
+        billable: 计费实体
+        billable_kind: 计费种类
+        billable_kinds:
+          individual: 个人
+          company: Společnost
+        to_tax_number: 税号
+        user: 用户
+        pdf_record: PDF
+        number: 号码
+        to_city: 城市
+        to_country: 国家/地区
+        to_line_1: 第1行
+        to_line_2: 第2行
+        to_phone: 电话
+        to_postal_code: 邮政编码
+        to_company_name: 公司名称
+        to_email: 电子邮件地址
+        to_first_name: 名
+        to_last_name: 姓
+        to_contact_first_name: 联系名字
+        to_contact_last_name: 联系姓氏
+        to_contact_email: 联系电子邮件
+        to_contact_phone: 联系电话
+        line_items: 行项目
+        pdf: PDF
+        city: 城市
+        country: 国家/地区
+        line_1: 第1行
+        line_2: 第2行
+        phone: 电话
+        postal_code: 邮政编码
+        company_name: 公司名称
+        email: 电子邮件地址
+        first_name: 名
+        last_name: 姓
+        phone_number: 电话号码
+        status: 状态
+        data: 数据
+        organization: 组织
+        statuses:
+          approved: 批准
+          approved_subject_to_payment: 付款后批准
+          pending: 待定
+          accepted: 已接受
+          rejected: 已拒绝
+          payment_completed: 付款已完成
+      organization_form:
+        password: 密码
+        name: 组织名称
+        learners_count: 学员人数
+        organization_owner_last_name: 经理姓氏
+        organization_owner_first_name: 经理名字
+        first_name: 经理名字
+        last_name: 经理姓氏
+        organization_owner_email: 经理电子邮件
+        email: 经理电子邮件
+        organization: 组织
+        organization_owner: 账户所有者
+      organization:
+        organization_title: 组织
+        general_informations: 通用信息
+        Configuration: 配置
+        lms_configuration: LMS配置
+        consumption: 消费
+        financials: 财务
+        stripe_configuration: Stripe配置
+        billing_details: 计费详情
+        catalog_and_collaborators: 目录和合作者
+        three_sixty_learning_groups: 关联的团体
+        rise_up_groups: 关联的团体
+        three_sixty_learning_group_items: 关联的团体
+        rise_up_group_items: 关联的团体
+        collaborators_count: 合作者数量
+        management_modes:
+          budget: 预算
+          buy: 销售
+        management_mode: 管理模式
+        valid_credits: 有效积分
+        used_credits: 已使用积分
+        valid_grouped_organization_credits: 有效积分（总计）
+        used_grouped_organization_credits: 已用积分（总计）
+        create_collaborator_on_lms_from_import: 导入（或创建）时在LMS上创建合作者
+        name: 组织名称
+        learners_count: 学员人数
+        last_name: 经理姓氏
+        first_name: 经理名字
+        email: 经理电子邮件
+        allow_buy_budget: 启用预算模式
+        enable_collaborator_upload: 启用合作者上传
+        organization_owner: 组织经理
+        tax_number: 税号
+        phone: 电话
+      organization_owner:
+        email: 电子邮件地址
+        first_name: 名
+        last_name: 姓
+      organization_credit:
+        swappable: 可交换
+        organization: 组织
+        Product: 产品
+        registration: 注册
+        quantity: 数量
+        kind: 种类
+        kinds:
+          universal: 通用
+          product: 产品
+        statuses:
+          open: 打开
+          used: 已使用
+          canceled: 已取消
+      grouped_organization_credit:
+        universal: 通用
+        product: 产品
+        organization_credits_count: 积分数
+      app_style:
+        personalisation: 个性化
+        logos: 徽标
+        colors: 颜色
+        general: 通用
+        buttons: 按钮
+        gradient_banner: 渐变大横幅
+        tags: 标签
+        font: Font
+        app_logo_footer: 桌面徽标（页脚）
+        app_logo: 桌面徽标（页眉）
+        logo_1x1: 移动徽标
+        tag_background_color: 标签背景色（即将推出标签）
+        tag_text_color: 标签文字颜色（即将推出标签）
+        base_text_color: 基本文字颜色
+        text_color_on_gradient: 渐变背景上的文字颜色（主页，培训页面上的目标）
+        btn_primary_background_color: 按钮主颜色（了解更多，立即购买）
+        btn_primary_text_color: 主按钮文字颜色（了解更多，立即购买）
+        btn_secondary_background_color: 次要按钮背景颜色（加入购物车）
+        btn_secondary_text_color: 次要按钮文字颜色（加入购物车）
+        btn_tertiary_background_color: 三级按钮背景颜色（访问购物车）
+        btn_tertiary_text_color: 次要按钮文字颜色（访问购物车）
+        background_gradient_start: 起始渐变颜色（主页，培训页面上的目标）
+        background_gradient_end: 结束渐变颜色（主页，培训页面上的目标）
+        font_css_rule: CSS 规则 （字体家族）
+        font_href: 排版链接
+      global_config:
+        stripe_checkout_allow_promo_code: 允许折扣券
+        global_config: 全局配置
+        rise_up_base_url: Rise Up 基本网址
+        iban: IBAN
+        bic: BIC
+        search: 搜索
+        root_redirect_url: 重定向根 URL
+        options: 选项
+        billing_details: 账单详情
+        support: 支持
+        social_logins: 社交登录
+        stripe_integration: Stripe 集成
+        live_stripe_webhook_signature: Stripe实时Webhook签名
+        test_stripe_webhook_signature: Stripe测试Webhook签名
+        payment_integration: 支付集成
+        lms_integration: LMS 集成
+        website_tracking: 网站跟踪
+        bank_account_details: 银行账户详情
+        design_settings: 设计设置
+        subscription_config: 订阅配置
+        admin_primary_color: 管理员主颜色
+        google_map_api_key: Google 地图 API 密钥
+        bank_account_name: 银行账户名称
+        billing_details_company_name: 公司名称
+        billing_details_company_number: 公司编号
+        billing_details_line_1: 地址行 1
+        billing_details_line_2: 地址行 2
+        billing_details_city: 城市
+        billing_details_zip_code: 邮政编码
+        billing_details_country: 国家/地区
+        billing_details_email: 电子邮件地址
+        billing_details_tax_number: 税号
+        billing_details_invoice_prefix: 发票前缀
+        billing_details_send_invoice_after_checkout: 已自动发送
+        billing_details_current_increment: 发票起始编号
+        enable_sign_ups: 显示企业横幅
+        default_currency_code: 默认货币
+        default_language_code: 默认语言
+        present_alternate_currencies_codes: 备用货币
+        present_alternate_languages_codes: 备用语言
+        activate_authors_module: 激活作者模块
+        enable_search: 启用搜索
+        enable_contact_page: 启用联系页面
+        show_filters_on_homepage: 在主页上显示过滤器
+        support_email: 支持电子邮件
+        support_phone_number: 支持电话号码
+        email_recipient: 通知的收件人邮箱
+        active_fundings_filter: 可见的筹资过滤器
+        active_checkout_types_filter: 可见的商业模式过滤器
+        active_languages_filter: 可见的语言过滤器
+        active_skills_filter: 可见技能过滤器
+        active_entities_filter: 可见实体筛选
+        google_tag_manager_container_id: GTM容器ID
+        send_customer_confirmation_email: 发送客户确认邮件
+        maintenance_message: 维护消息
+        maintenance_mode: 维护模式
+        backoffice_language: 后台语言
+        default_locale: 默认语言
+        program_index_seo_title: SEO标题目录页<b>(</b>索引<b>)</b>
+        program_index_meta_description: 元描述目录页<b>(</b>索引<b>)</b>
+        program_index_og_title: OG标题目录页<b>(</b>索引<b>)</b>
+        program_index_og_description: OG描述目录页<b>(</b>索引<b>)</b>
+        account_name: 帐户名称
+        account_subdomain: 帐户子域
+        account_owner: 帐户所有者
+        locale: 语言
+        moodle_lms_base_url: Moodle LMS基本URL
+        three_sixty_learning_base_url: 360Learning LMS基本URL
+        three_sixty_learning_api_key: API密钥360Learning
+        three_sixty_learning_company_id: 组织ID 360Learning
+        three_sixty_learning_sso_secret: SSO密钥
+        revocation_notice_period_in_days: 撤销通知期限（天）
+        subscription_grace_period_in_days: 订阅宽限期（天）
+        rise_up_partner_id: RiseUp 合作伙伴
+      invoice:
+        purchase_order_number: 采购订单号
+        billable_kind:
+          individual: 个人
+          company: Společnost
+        to_tax_number: 税号
+        user: 客户
+        pdf_record: PDF
+        number: 号码
+        to_city: 城市
+        to_country: 国家/地区
+        to_line_1: 行 1
+        to_line_2: 行 2
+        to_phone: 电话
+        to_postal_code: 邮政编码
+        to_company_name: 公司名称
+        to_email: 电子邮件地址
+        to_first_name: 名
+        to_last_name: 姓
+        to_contact_first_name: 联系人名字
+        to_contact_last_name: 联系人姓氏
+        to_contact_email: 联系邮箱
+        to_contact_phone: 联系电话
+        line_items: 行项目
+        pdf: PDF
+        statuses:
+          open: 打开
+          accepted: 已接受
+          canceled: 已取消
+          draft: 草稿
+          paid: 已支付
+      billing_detail:
+        next_invoice_number: 下一个帐单编号
+        invoice_prefix: 账单名称前缀
+        current_increment: 账单起始编号
+        email: 电子邮件地址
+        send_invoice_after_checkout: 已自动发送账单
+        company_name: 公司名称
+        line_1: 地址行 1
+        line_2: 地址行 2
+        city: 城市
+        country: 国家/地区
+        postal_code: 邮政编码
+      argument:
+        description: 描述
+        identifier: 标识符
+        icon: 图标
+      catalog:
+        slug: URL
+        name: 标识符
+        title: 标题
+        description: 描述
+        subtitle: 字幕
+        products: 产品
+        is_default: 默认
+        catalogs_products: 产品
+        allow_user_signup: 允许用户注册
+        allow_user_signin: 允许用户注册
+        access_type: 访问类型
+        access_types:
+          public: 公共
+          private: 私密
+      catalogs_product:
+        catalog: 目录
+        product: 产品
+      training_budget_transaction:
+        total_cents: 数量<b>(</b>单位<b>)</b>
+        total: 数量<b>(</b>单位<b>)</b>
+        organization: 组织
+      ticket:
+        customer: 客户
+        kind: 请求类型
+        product: 产品
+        product_id: 产品
+        kinds:
+          cpf_request: CPF请求
+          generic_request: 常规请求
+          training_request: 培训申请
+        contact_kind: 联系人类型
+        contact_level: 联系人级别
+        sent_at: 发送于
+        status: 状态
+        email: 电子邮件地址
+        first_name: 名
+        last_name: 姓
+        message: 消息
+        company_name: 公司名称
+        phone: 电话
+        phone_number: 电话
+        user: 客户
+        user_id: 客户
+        program: 计划
+        learners_count: 您希望培训多少人？
+        themes_of_interest: 感兴趣的主题
+        statuses:
+          to_do: 待办事项
+          doing: 进行中
+          done: 完成
+        learners_counts:
+          one: 1
+          two_to_ten: 2到10之间
+          eleven_to_one_hundred: 11到100之间
+          more_than_one_hundred: 超过 100 次浏览
+          less_than_1000: 小于 1000
+          less_than_5000: 小于 5000
+          more_than_5000: 超过 5000
+        contact_levels:
+          bep_cap: BEP CAP
+          bac: BAC
+          bac_plus_two: BAC +2
+          bac_plus_three: BAC +3
+          bac_plus_four: BAC +4
+          bac_plus_five: BAC +5
+          sup_bac_plus_five: '> BAC +5'
+        contact_kinds:
+          current_employee: 当前员工
+          job_seeker: 求职者
+          company: Společnost
+          student: 学生
+      session:
+        fully_booked: 已满员
+        program: 计划
+        hasUserLimit: 有用户限制
+        userLimit: 用户限制
+        start_date: 开始日期
+        end_date: 结束日期
+        argument_ids: 参数
+      skill:
+        slug: 标识符
+        identifier: 标识符
+        order: 顺序
+        yunoo_name: Yunoo 名称
+      frequently_asked_question:
+        identifier: 标识符
+        yunoo_title: 问题
+        content: 回答
+      yunoo/path:
+        identifer: 标识符
+        name: 标题
+        description: 描述
+        image_cover: 封面图像
+        courses: 模块
+      yunoo/course:
+        identifier: 标识符
+        yunoo_title: 标题
+        description: 描述
+        embeddable_url: 嵌入资源网址
+      three_sixty_learning/course:
+        duration_in_minutes: 持续时间（分钟）
+        preview_video_url: 视频预览
+        description: 描述
+        yunoo_title: 标题
+      three_sixty_learning/path_session:
+        lms_name: LMS 标题
+        end_date: 结束日期
+        details: 详细信息
+        lms_id: LMS ID
+      three_sixty_learning/group:
+        name: LMS 标题
+        lms_id: LMS ID
+      three_sixty_learning/path:
+        lms_name: LMS 标题
+        author: 作者
+        steps: 步骤
+      three_sixty_learning/step:
+        yunoo_title: Yunoo 标题
+        lms_id: LMS ID
+      three_sixty_learning/program:
+        group_items: 关联的群组
+        best_seller_tag: 畅销标签
+        short_description: 简短描述 (最多120个字符)
+        recommended_programs: 推荐的项目
+        og_title: OG 标题
+        og_description: OG 描述
+        meta_description: Meta 描述
+        languages: 语言
+        programs_skills: 技能
+        future_sessions: 未来的时段
+        default_lms_image: LMS 默认图像
+        lms_name: LMS 标题
+        courses_programs: 课程
+        image_cover: 图像封面
+        upcoming_date: 即将到来的日期
+        argument_ids: 参数
+        publication_status: 状态
+        author: 作者
+        category: 类别
+        goals: 目标
+        yunoo_title: Yunoo 标题
+        headline: 标题
+        description: 描述
+        created_at: 创建时间
+        updated_at: 更新
+        author_id: 作者
+        no_available_open_session: 没有与您选择的模式匹配的时段
+        open_for_registrations_session_presenter: 客户将添加到以下会话
+        session_subscription_modes:
+          unique: 唯一
+          selectable: 可选择
+      shop:
+        currency: 货币
+        locale: 语言
+        current_month_revenue: 当前月收入
+        total_revenue: 总收入
+        total_application_fee_amount: 应用费
+      administrator:
+        email: 电子邮件地址
+        password: 密码
+        email_recipient: 邮件通知接收者
+        password_confirmation: 密码确认
+        accepted_legal_notice_at: 法律公告
+        first_name: 名
+        last_name: 姓
+      user:
+        types:
+          collaborator: 协作者
+          administrator: 管理员
+          manager: 管理员
+          account_owner: 帐户所有者
+        created_at: 创建于
+        payment_transactions: 购买
+        registrations: 注册
+        email: 电子邮件地址
+        password: 密码
+        password_confirmation: 密码确认
+        accepted_legal_notice_at: 法律公告
+        first_name: 名
+        last_name: 姓
+        custom_field_values: 自定义字段值
+      payment_transaction:
+        invoice: 账单
+        stripe_charge_ids: Stripe 收费 ID
+        discount_coupons: 折扣券
+        lms_learning_item_names: 培训 (LMS 标题)
+        user: 客户
+        registrations: 注册
+        total_amount_with_tax: 总价
+        unit_price: 单价
+        price: 价格
+        total_amount_without_tax: 税前总计
+        total_amount_tax: 税额
+        total_amount_discount: 总折扣
+        created_at: 日期
+        total_with_tax: 税后总计
+        total_without_tax: 税前总计
+        total_tax: 总税额
+        total_discount: 总折扣
+      registration:
+        learning_item: 培训
+        user_id: 学员
+        user: 学员
+        session_id: 时段
+        created_at: 日期
+      faq_item:
+        answer: 回答
+        question: 问题
+        position: 位置
+      course:
+        duration_in_minutes: 持续时间（分钟）
+        preview_video_url: 视频预览
+        description: 描述
+        yunoo_title: 标题
+      courses_program:
+        visible: 显示
+        program_id: 计划
+        course_id: 课程
+        yunoo_title: Yunoo 标题
+        preview_video_url: 视频预览 (<b>嵌入的</b> YouTube URL)
+      testimonial:
+        ranking_percentage: 满意度 (%)
+        identifier: 标识符
+        content: 内容
+        image: 图像
+        learner_title: 学员的头衔
+        name: 名称
+        learner_full_name: 全名
+      category:
+        identifier: 标识符
+        slug: 标识符
+        name: 标题
+        description: 描述
+        image: 图像（推荐尺寸：1185 x 396）
+        display_image: 展示图片
+      learning_items_skill:
+        skill: 名称
+      subscription:
+        canceled_at: 取消时间
+        current_period_end: 当前周期结束
+        current_period_start: 当前周期开始
+        cancel_at: 取消于
+        status: 状态
+        user: 买家
+        registrations: 注册
+        access_histories: 访问历史
+        start_date: 开始日期
+      manager:
+        email: 电子邮件地址
+        first_name: 名
+        last_name: 姓
+        access_control_list: 权限
+      product:
+        show_learning_item_content: 显示课程内容
+        position: 位置
+        registration_form_url: 个注册表单URL
+        product_access_period_in_days: 访问期天数
+        activation_date: 用户激活日期
+        recommended_products: 推荐的产品
+        recommended_product_ids: 推荐的产品
+        general_informations: 通用信息
+        seo_configuration: SEO 配置
+        marketing: 营销
+        learning_configuration: 学习配置
+        funding_configuration: 可用资金
+        registration_configuration: 注册配置
+        pricing_configuration: 定价配置
+        publication_configuration: 发布配置
+        stripe_integration: Stripe 集成
+        invoice_request: 允许发票请求
+        show_price_details: 显示价格细节
+        allow_online_payment: 允许在线支付
+        allow_registration_request: 允许通过表单请求注册
+        quote_request: 允许报价请求
+        redirect_to_contact_form_for_registration: 注册重定向到联系表单
+        price_cents_currencies: 替代货币的价格
+        price_tiers: 价格等级
+        price_tiers_attributes:
+          currency: 货币
+          min: 最小值
+          max: 最大值
+          price_without_tax_cents: 不含税价格
+          price_with_tax_cents: 含税价格
+        fundings:
+          cpf: CPF
+        seo_title: SEO 标题
+        og_title: OG 标题
+        arguments: 卖点
+        meta_description: Meta 描述
+        og_description: OG 描述
+        frequently_asked_questions: 常见问题
+        rise_up_groups: 关联的 LMS 群组
+        three_sixty_learning_groups: 关联的 LMS 群组
+        three_sixty_learning_sessions: 可选择的会话（如果在上一步中选择了自定义模式）
+        three_sixty_learning_path_sessions: 可选择的路径会话（如果在上一步中选择了自定义模式）
+        group_items: 关联的群组
+        yunoo_title: Yunoo 标题
+        display_image: 显示图片
+        argument_ids: 卖点
+        author: 时段讲师
+        publication_status: 已发布
+        categories: 类别
+        author_id: 作者
+        skills: 技能
+        image_cover: 默认图片封面
+        image_cover_2x1: 图片封面（2x1）（推荐尺寸：1920 x 960）
+        image_cover_3x1: 图片封面（3x1）（推荐尺寸：3057 x 1019）
+        image_cover_5x2: 图片封面（5x2）（推荐尺寸：1821 x 728）
+        duration_in_minutes: 持续时间（分钟）
+        groups: 关联的群组
+        products_sessions: 可选择的会话（如果选择了自定义模式）
+        path_sessions: 可用的路径会话（如果选择了自定义模式）
+        sessions_selection_modes:
+          not_applicable: 不适用
+          automatic_earliest_start_date_with_future_end_date: 自动选择（最早的开始日期-已过或未来的-和未来的开始日期）
+          automatic_next_earliest_future_start_date: 自动选择（最早的未来开始日期）
+          display_sessions_with_future_end_date: 显示具有未来结束日期的会话
+          display_sessions_with_future_start_date: 显示具有未来开始日期的会话
+          custom: 显示自定义会话（从会话选择器中选择）
+        sessions: 可供选择的会话（默认 - 如果留空 - 从所选程序中选择所有未来的会话）
+        sessions_selection_mode: 会话显示模式
+        funding: 出资类型
+        cpf_training_url: CPF 培训网址
+        stripe_product_name: Stripe 产品名称
+        stripe_product_description: Stripe 产品描述
+        short_description: 简短描述
+        goals: 学习目标
+        languages: 可用语言
+        testimonials: 推荐
+        marketplace: 市场
+        users_and_role: 用户 & 角色
+        sales_and_billing: 销售 & 账单
+        settings: 设置
+        content: 内容
+        ranking_percentage: 满意率 (%)
+        learning_item: 相关 LMS 对象
+        display_price_kind: 显示价格
+        display_price_kinds:
+          price_with_tax: 含税价格
+          price_without_tax: 不含税价格
+        course_program_pdf: 培训项目 (PDF)
+        prerequisites: 能力基础
+        main_video: 主视频 (YouTube 或 Vimeo)
+        price_cents: 含税价格（分）
+        default_price_without_tax_cents: 不含税价格 - 默认货币单位
+        default_price_with_tax_cents: 含税价格 - 默认货币单位
+        default_price_with_tax: 含税价格 - 默认货币单位
+        default_price_without_tax: 不含税价格 - 默认货币单位
+        price_currency: 货币
+        price_in_euros: 价格
+        headline: 标题
+        order: 顺序
+        price_recurring_interval: 计费间隔
+        price_recurring_intervals:
+          day: 每日
+          week: 每周
+          month: 每月
+          year: 年度
+        acquisition_mode: 结账模式
+        payment_mode: 支付模式
+        payment_modes:
+          live: 实时
+          test: 测试
+        acquisition_modes:
+          no_payment: 无需付款
+          free: 免费
+          payment: 一次性付款
+          subscription: 订阅
+          training_request: 培训要求
+          tiered: 分层
+          tiered_with_subscription: 分层订阅
+        publication_statuses:
+          published: 已发布
+          draft: 草稿
+          upcoming: 即将到来
+      author:
+        avatar: 头像
+        first_name: 名
+        last_name: 姓
+        headline: 标题
+        email: 电子邮件地址
+        twitter_url: Twitter URL
+        linkedin_url: Linkedin URL
+      group_item:
+        present_group_name: 群组名称
+        item: 项目（产品/组织）
+      remove_tier: 移除层级
+      add_tier: 添加层级
+      registration_requests:
+        statuses:
+          approved: 批准
+          pending: 待定
+          rejected: 拒绝
+          payment_completed: 付款完成
+          approved_subject_to_payment: 批准，需付款
+  activemodel:
+    errors:
+      models:
+        product_price:
+          attributes:
+            currency:
+              invalid_currency_code: 货币代码无效
+    attributes:
+      entity:
+        position: 位置
+        color: 颜色
+        name: 名称
+        slug: ''''''
+        created_at: 创建时间
+        updated_at: 更新
+        rise_up_partner: RiseUp 合作伙伴
+      account_owner:
+        first_name: 名
+        last_name: 姓
+        email: 电子邮件地址
+      navigation:
+        back_to_ressource: 返回%{resource}
+      page:
+        meta_description: 元描述
+        og_description: OG描述
+        og_title: OG标题
+        seo_title: SEO标题
+      rise_up/custom_header:
+        tab: 选项卡名称
+        embedded_url: 嵌入式URL
+        kind: 类别
+        rise_up_groups: 关联的群组
+        rise_up_id: RiseUp ID
+        full_width: 全宽
+        hide_breadcrumb: 隐藏面包屑
+        open_in_new_window: 在新窗口中打开
+      custom_field_definition:
+        name: 名称
+        description: 描述
+        field_type: 类型
+        field_types:
+          text: 文本
+          integer: 整数
+          date: 日期
+          boolean: 布尔
+        required: 必填
+      custom_field_value:
+        value: 值
+        entity: 实体
+        custom_field_definition: 定义
+      collaborator:
+        email: 电子邮件地址
+        first_name: 名
+        last_name: 姓
+        organization: 组织
+        user: 用户
+        full_name: 全名
+        avatar: 头像
+      invoice_billing_detail_form:
+        billable_kind:
+          individual: 个人
+          company: Společnost
+        to_first_name: 名
+        to_last_name: 姓
+        to_email: 电子邮件地址
+        to_phone: 电话
+        to_contact_first_name: 联系人名字
+        to_contact_last_name: 联系人姓氏
+        to_contact_email: 联系电话邮箱
+        to_contact_phone: 联系电话
+        to_company_name: 公司名称
+        to_tax_number: 税号
+        to_line_1: 地址1
+        to_line_2: 地址2
+        to_city: 城市
+        to_country: 国家/地区
+        to_postal_code: 邮政编码
+      opportunity:
+        riseupcontent:
+          placeholder:
+            email_quote_signatory: johndoe@gmail.com
+            phone_number: 0622247331
+            message: 您的消息
+          message: 消息
+          wished_start_date: 期望开始日期
+          email_quote_signatory: 报价签署人的电子邮件地址
+          collaborators_count: 合作者人数
+          phone_number: 电话号码
+          collaborators_count_options:
+            between_0_and_1000: 介于 0 和 1000 之间
+            between_1001_and_5000: 介于 1000 和 5000 之间
+            between_5001_and_10000: 介于 5000 和 10000 之间
+            more_than_10000: 超过 10000
+        user: 用户
+        status: 状态
+        line_items: 项目明细
+        created_at: 创建时间
+        statuses:
+          pending: 待定
+          open: 开启
+          accepted: 已接受
+          canceled: 已取消
+      quote:
+        purchase_order_number: 采购订单号
+        billable_kind: 可计费类别
+        billable_kinds:
+          individual: 个人
+          company: Společnost
+        to_tax_number: 税号
+        user: 客户
+        pdf_record: PDF
+        number: 编号
+        to_city: 城市
+        to_country: 国家/地区
+        to_line_1: 行1
+        to_line_2: 第2行
+        to_phone: 电话
+        to_postal_code: 邮政编码
+        to_company_name: 公司名称
+        to_email: 电子邮件地址
+        to_first_name: 名
+        to_last_name: 姓
+        to_contact_first_name: 联系人名字
+        to_contact_last_name: 联系人姓氏
+        to_contact_email: 联系电子邮件
+        to_contact_phone: 联系电话
+        line_items: 物品清单
+        pdf: PDF
+        city: 城市
+        country: 国家/地区
+        line_1: 第1行
+        line_2: 第2行
+        phone: 电话
+        postal_code: 邮政编码
+        company_name: 公司名称
+        email: 电子邮件地址
+        first_name: 名
+        last_name: 姓
+        phone_number: 电话号码
+        stripe_quote: Stripe 报价
+        invoice: 账单
+        statuses:
+          open: 打开
+          accepted: 已接受
+          canceled: 已取消
+      line_item:
+        product_id: 产品
+        quantity: 数量
+      registration_request:
+        created_at: 创建时间
+        registrations: 注册
+        rejection_reason: 拒绝原因
+        billable: 可计费实体
+        billable_kind: 计费类型
+        billable_kinds:
+          individual: 个人
+          company: Společnost
+        to_tax_number: 税号
+        user: 用户
+        pdf_record: PDF
+        number: 号码
+        to_city: 城市
+        to_country: 国家/地区
+        to_line_1: 第1行
+        to_line_2: 第2行
+        to_phone: 电话
+        to_postal_code: 邮政编码
+        to_company_name: 公司名称
+        to_email: 电子邮件地址
+        to_first_name: 名
+        to_last_name: 姓
+        to_contact_first_name: 联系人名字
+        to_contact_last_name: 联系人姓氏
+        to_contact_email: 联系电子邮件
+        to_contact_phone: 联系电话
+        line_items: 物品清单
+        pdf: PDF
+        city: 城市
+        country: 国家/地区
+        line_1: 第1行
+        line_2: 第2行
+        phone: 电话
+        postal_code: 邮政编码
+        company_name: 公司名称
+        email: 电子邮件地址
+        first_name: 名
+        last_name: 姓
+        phone_number: 电话号码
+        status: 状态
+        data: 数据
+        organization: 组织
+        statuses:
+          approved: 批准
+          approved_subject_to_payment: 待付款批准
+          pending: 待定
+          accepted: 已接受
+          rejected: 已拒绝
+          payment_completed: 付款已完成
+      organization_form:
+        password: 密码
+        name: 组织名称
+        learners_count: 学员人数
+        organization_owner_last_name: 经理姓氏
+        organization_owner_first_name: 经理名字
+        first_name: 经理名字
+        last_name: 经理姓氏
+        organization_owner_email: 经理电子邮件
+        email: 经理电子邮件
+        organization: 组织
+        organization_owner: 账户所有者
+      organization:
+        organization_title: 组织
+        general_informations: 通用信息
+        Configuration: 配置
+        lms_configuration: LMS 配置
+        consumption: 消费
+        financials: 财务
+        stripe_configuration: Stripe 配置
+        billing_details: 计费详情
+        catalog_and_collaborators: 目录和合作伙伴
+        three_sixty_learning_groups: 关联群组
+        rise_up_groups: 关联群组
+        three_sixty_learning_group_items: 关联群组
+        rise_up_group_items: 关联群组
+        collaborators_count: 合作伙伴计数
+        management_modes:
+          budget: 预算
+          buy: 销售
+        management_mode: 管理模式
+        valid_credits: 有效积分
+        used_credits: 已用积分
+        valid_grouped_organization_credits: 有效积分<b>(</b>总计)
+        used_grouped_organization_credits: 已用积分<b>(</b>总计)
+        create_collaborator_on_lms_from_import: 在导入期间<b>(</b>或创建）在LMS上创建协作者
+        name: 组织名称
+        learners_count: 学员人数
+        last_name: 经理的姓氏
+        first_name: 经理的名字
+        email: 经理的电子邮件
+        allow_buy_budget: 启用预算模式
+        enable_collaborator_upload: 启用协作者上传
+        organization_owner: 组织经理
+        tax_number: 税号
+        phone: 电话
+      organization_owner:
+        email: 电子邮件地址
+        first_name: 名
+        last_name: 姓
+      organization_credit:
+        swappable: 可交换的
+        organization: 组织
+        Product: 产品
+        registration: 注册
+        quantity: 数量
+        kind: 种类
+        kinds:
+          universal: 通用的
+          product: 产品
+        statuses:
+          open: 开放
+          used: 已使用
+          canceled: 已取消
+      grouped_organization_credit:
+        universal: 通用的
+        product: 产品
+        organization_credits_count: 积分数
+      app_style:
+        personalisation: 个性化
+        logos: 徽标
+        colors: 颜色
+        general: 通用
+        buttons: 按钮
+        gradient_banner: 渐变大横幅
+        tags: 标签
+        font: Font
+        app_logo_footer: 台式机徽标<b>(</b>页脚）
+        app_logo: 台式机徽标<b>(</b>页眉）
+        logo_1x1: 移动徽标
+        tag_background_color: 标签背景颜色<b>(</b>即将推出标签）
+        tag_text_color: 标签文字颜色<b>(</b>即将推出标签）
+        base_text_color: 基本文字颜色
+        text_color_on_gradient: 梯度背景上的文字颜色<b>(</b>主页，培训页面上的目标）
+        btn_primary_background_color: 主要按钮背景颜色<b>(</b>了解更多，立即购买）
+        btn_primary_text_color: 主要按钮文字颜色<b>(</b>了解更多，立即购买）
+        btn_secondary_background_color: 次要按钮背景颜色<b>(</b>添加到购物车）
+        btn_secondary_text_color: 次要按钮文字颜色<b>(</b>添加到购物车）
+        btn_tertiary_background_color: 三级按钮背景颜色<b>(</b>访问购物车）
+        btn_tertiary_text_color: 次要按钮文字颜色<b>(</b>访问购物车）
+        background_gradient_start: 起始梯度颜色<b>(</b>主页，培训页面上的目标）
+        background_gradient_end: 结束梯度颜色<b>(</b>主页，培训页面上的目标）
+        font_css_rule: CSS规则<b>(</b>font-family)
+        font_href: 排版链接
+      global_config:
+        stripe_checkout_allow_promo_code: 允许折扣优惠券
+        global_config: 全局配置
+        rise_up_base_url: Rise Up 基本网址
+        iban: IBAN
+        bic: BIC
+        search: 搜索
+        root_redirect_url: 重定向根 URL
+        options: 选项
+        billing_details: 账单详情
+        support: 支持
+        social_logins: 社交登录
+        stripe_integration: Stripe 集成
+        live_stripe_webhook_signature: 实模式下的Stripe webhook签名
+        test_stripe_webhook_signature: 测试模式下的Stripe webhook签名
+        payment_integration: 支付集成
+        lms_integration: LMS 集成
+        website_tracking: 网站跟踪
+        bank_account_details: 银行账户详情
+        design_settings: 设计设置
+        subscription_config: 订阅配置
+        admin_primary_color: 管理员主颜色
+        google_map_api_key: Google地图API密钥
+        bank_account_name: 银行账户名称
+        billing_details_company_name: 公司名称
+        billing_details_company_number: 公司编号
+        billing_details_line_1: 地址行 1
+        billing_details_line_2: 地址行 2
+        billing_details_city: 城市
+        billing_details_zip_code: 邮政编码
+        billing_details_country: 国家/地区
+        billing_details_email: 电子邮件地址
+        billing_details_tax_number: 税号
+        billing_details_invoice_prefix: 发票前缀
+        billing_details_send_invoice_after_checkout: 自动发送发票
+        billing_details_current_increment: 发票起始号
+        enable_sign_ups: 显示企业横幅
+        default_currency_code: 默认货币
+        default_language_code: 默认语言
+        present_alternate_currencies_codes: 替代货币
+        present_alternate_languages_codes: 替代语言
+        activate_authors_module: 激活作者模块
+        enable_search: 启用搜索
+        enable_contact_page: 激活联系页面
+        show_filters_on_homepage: 在主页显示过滤器
+        support_email: 支持邮箱
+        support_phone_number: 支持电话号码
+        email_recipient: 接收通知的邮箱
+        active_fundings_filter: 可见的资金过滤器
+        active_checkout_types_filter: 可见的商业模型过滤器
+        active_languages_filter: 可见的语言过滤器
+        active_skills_filter: 可见的技能过滤器
+        active_entities_filter: 可见实体筛选
+        google_tag_manager_container_id: GTM容器ID
+        send_customer_confirmation_email: 发送客户确认邮件
+        maintenance_message: 维护消息
+        maintenance_mode: 维护模式
+        backoffice_language: 后台语言
+        default_locale: 默认语言
+        program_index_seo_title: SEO标题目录页面<b>(</b>索引)
+        program_index_meta_description: Meta描述目录页面<b>(</b>索引)
+        program_index_og_title: OG标题目录页面<b>(</b>索引)
+        program_index_og_description: OG描述目录页面<b>(</b>索引)
+        account_name: 帐户名称
+        account_subdomain: 帐户子域名
+        account_owner: 帐户所有者
+        locale: 语言
+        moodle_lms_base_url: Moodle LMS基础URL
+        three_sixty_learning_base_url: 360Learning LMS基础URL
+        three_sixty_learning_api_key: 360Learning API密钥
+        three_sixty_learning_company_id: 360Learning 组织ID
+        three_sixty_learning_sso_secret: SSO密钥
+        revocation_notice_period_in_days: 撤销通知期（以天为单位）
+        subscription_grace_period_in_days: 订阅宽限期（以天为单位）
+        rise_up_partner_id: RiseUp 合作伙伴
+      invoice:
+        purchase_order_number: 采购订单号
+        billable_kind:
+          individual: 个人
+          company: Společnost
+        to_tax_number: 税号
+        user: 客户
+        pdf_record: PDF
+        number: 编号
+        to_city: 城市
+        to_country: 国家/地区
+        to_line_1: 地址行1
+        to_line_2: 地址行2
+        to_phone: 电话
+        to_postal_code: 邮政编码
+        to_company_name: 公司名称
+        to_email: 电子邮件地址
+        to_first_name: 名
+        to_last_name: 姓
+        to_contact_first_name: 联系人名
+        to_contact_last_name: 联系人姓
+        to_contact_email: 联系人电邮
+        to_contact_phone: 联系人电话
+        line_items: 行项目
+        pdf: PDF
+        statuses:
+          open: 打开
+          accepted: 已接受
+          canceled: 已取消
+          draft: 草稿
+          paid: 已支付
+      billing_detail:
+        next_invoice_number: 下一个发票编号
+        invoice_prefix: 发票名称前缀
+        current_increment: 发票起始编号
+        email: 电子邮件地址
+        send_invoice_after_checkout: 已自动发送
+        company_name: 公司名称
+        line_1: 地址行1
+        line_2: 地址行2
+        city: 城市
+        country: 国家/地区
+        postal_code: 邮政编码
+      argument:
+        description: 描述
+        identifier: 标识符
+        icon: 图标
+      catalog:
+        slug: URL
+        name: 标识符
+        title: 标题
+        description: 描述
+        subtitle: 字幕
+        products: 产品
+        is_default: 默认
+        catalogs_products: 产品
+        allow_user_signup: 允许用户注册
+        allow_user_signin: 允许用户注册
+        access_type: 访问类型
+        access_types:
+          public: 公共
+          private: 私密
+      catalogs_product:
+        catalog: 目录
+        product: 产品
+      training_budget_transaction:
+        total_cents: 金额<b>(</b>单位)
+        total: 金额<b>(</b>单位)
+        organization: 组织
+      ticket:
+        customer: 客户
+        kind: 请求类型
+        product: 产品
+        product_id: 产品
+        kinds:
+          cpf_request: CPF请求
+          generic_request: 通用请求
+          training_request: 培训请求
+        contact_kind: 联系类型
+        contact_level: 联系等级
+        sent_at: 发送时间
+        status: 状态
+        email: 电子邮件地址
+        first_name: 名
+        last_name: 姓
+        message: 消息
+        company_name: 公司名称
+        phone: 电话
+        phone_number: 电话
+        user: 客户端
+        user_id: 客户
+        program: 计划
+        learners_count: 您希望培训多少人？
+        themes_of_interest: 感兴趣的主题
+        statuses:
+          to_do: 待办事项
+          doing: 进行中
+          done: 已完成
+        learners_counts:
+          one: 1
+          two_to_ten: 2到10之间
+          eleven_to_one_hundred: 11到100之间
+          more_than_one_hundred: 超过 100 次浏览
+          less_than_1000: 少于 1000
+          less_than_5000: 少于 5000
+          more_than_5000: 超过 5000
+        contact_levels:
+          bep_cap: BEP CAP
+          bac: BAC
+          bac_plus_two: BAC +2
+          bac_plus_three: BAC +3
+          bac_plus_four: BAC +4
+          bac_plus_five: BAC +5
+          sup_bac_plus_five: '> BAC +5'
+        contact_kinds:
+          current_employee: 在职员工
+          job_seeker: 求职者
+          company: Společnost
+          student: 学生
+      session:
+        fully_booked: 已订满
+        program: 计划
+        hasUserLimit: 已设定用户限制
+        userLimit: 用户限制
+        start_date: 开始日期
+        end_date: 结束日期
+        argument_ids: 参数
+      skill:
+        slug: 标识符
+        identifier: 标识符
+        order: 排序
+        yunoo_name: Yunoo 名称
+      frequently_asked_question:
+        identifier: 标识符
+        yunoo_title: 问题
+        content: 回答
+      yunoo/path:
+        identifer: 标识符
+        name: 标题
+        description: 描述
+        image_cover: 封面图片
+        courses: 模块
+      yunoo/course:
+        identifier: 标识符
+        yunoo_title: 标题
+        description: 描述
+        embeddable_url: 嵌入资源网址
+      three_sixty_learning/course:
+        duration_in_minutes: 持续时间（分钟）
+        preview_video_url: 预览视频
+        description: 描述
+        yunoo_title: 标题
+      three_sixty_learning/path_session:
+        lms_name: LMS 标题
+        end_date: 结束日期
+        details: 细节
+        lms_id: LMS ID
+      three_sixty_learning/group:
+        name: LMS 标题
+        lms_id: LMS ID
+      three_sixty_learning/path:
+        lms_name: LMS 标题
+        author: 作者
+        steps: 步骤
+      three_sixty_learning/step:
+        yunoo_title: Yunoo 标题
+        lms_id: LMS ID
+      three_sixty_learning/program:
+        group_items: 关联的群组
+        best_seller_tag: 畅销标签
+        short_description: 简短说明 (最多 120 字)
+        recommended_programs: 推荐的计划
+        og_title: OG 标题
+        og_description: OG 描述
+        meta_description: Meta 描述
+        languages: 语言
+        programs_skills: 技能
+        future_sessions: 未来的课程时段
+        default_lms_image: LMS 的默认图片
+        lms_name: LMS 标题
+        courses_programs: 课程
+        image_cover: 图片封面
+        upcoming_date: 即将来临的日期
+        argument_ids: 参数
+        publication_status: 状态
+        author: 作者
+        category: 类别
+        goals: 目标
+        yunoo_title: Yunoo 标题
+        headline: 标题
+        description: 描述
+        created_at: 创建时间
+        updated_at: 更新
+        author_id: 作者
+        no_available_open_session: 没有符合您选择模式的课程时段
+        open_for_registrations_session_presenter: 客户将被添加到以下课程时段
+        session_subscription_modes:
+          unique: 唯一
+          selectable: 可选择
+      shop:
+        currency: 货币
+        locale: 语言
+        current_month_revenue: 当月收入
+        total_revenue: 总收入
+        total_application_fee_amount: 应用费用
+      administrator:
+        email: 电子邮件地址
+        password: 密码
+        email_recipient: 电子邮件通知接收者
+        password_confirmation: 密码确认
+        accepted_legal_notice_at: 法律公告
+        first_name: 名
+        last_name: 姓
+      user:
+        types:
+          collaborator: 合作伙伴
+          administrator: 管理员
+          manager: 管理员
+          account_owner: 帐户所有者
+        created_at: 创建日期
+        payment_transactions: 购买
+        registrations: 注册
+        email: 电子邮件地址
+        password: 密码
+        password_confirmation: 密码确认
+        accepted_legal_notice_at: 法律公告
+        first_name: 名
+        last_name: 姓
+        custom_field_values: 自定义字段值
+      payment_transaction:
+        invoice: 账单
+        stripe_charge_ids: Stripe Charge Ids
+        discount_coupons: 折扣券
+        lms_learning_item_names: 培训 (LMS 标题)
+        user: 客户
+        registrations: 注册
+        total_amount_with_tax: 总价
+        unit_price: 单价
+        price: 价格
+        total_amount_without_tax: 税前总计
+        total_amount_tax: 税额
+        total_amount_discount: 总折扣
+        created_at: 日期
+        total_with_tax: 税后总计
+        total_without_tax: 税前总计
+        total_tax: 总税额
+        total_discount: 总折扣
+      registration:
+        learning_item: 培训
+        user_id: 学员
+        user: 学员
+        session_id: 时段
+        created_at: 日期
+      faq_item:
+        answer: 回答
+        question: 问题
+        position: 位置
+      course:
+        duration_in_minutes: 持续时间（分钟）
+        preview_video_url: 预览视频
+        description: 描述
+        yunoo_title: 标题
+      courses_program:
+        visible: 显示
+        program_id: 计划
+        course_id: 课程
+        yunoo_title: Yunoo 标题
+        preview_video_url: Video Preview (URL embedded youtube)
+      testimonial:
+        ranking_percentage: 满意度 (%)
+        identifier: 识别码
+        content: 内容
+        image: 图像
+        learner_title: 学习者的标题
+        name: 名称
+        learner_full_name: 全名
+      category:
+        identifier: 识别码
+        slug: 识别码
+        name: 标题
+        description: 描述
+        image: 'Image (Recommended dimensions : 1185 x 396)'
+        display_image: 展示图片
+      learning_items_skill:
+        skill: 名称
+      subscription:
+        canceled_at: 取消于
+        current_period_end: 当前周期结束
+        current_period_start: 当前周期开始
+        cancel_at: 取消于
+        status: 状态
+        user: 购买者
+        registrations: 注册
+        access_histories: 访问历史
+        start_date: 开始日期
+      manager:
+        email: 电子邮件地址
+        first_name: 名
+        last_name: 姓
+        access_control_list: 权限
+      product:
+        show_learning_item_content: 显示课程内容
+        position: 位置
+        registration_form_url: 个注册表单URL
+        product_access_period_in_days: 访问期（天）
+        activation_date: 用户激活日期
+        recommended_products: 推荐的产品
+        recommended_product_ids: 推荐的产品
+        general_informations: 通用信息
+        seo_configuration: SEO 配置
+        marketing: 营销
+        learning_configuration: 学习配置
+        funding_configuration: 可用资金
+        registration_configuration: 注册配置
+        pricing_configuration: 定价配置
+        publication_configuration: 发布配置
+        stripe_integration: Stripe 集成
+        invoice_request: 允许发票请求
+        show_price_details: 显示价格详情
+        allow_online_payment: 允许在线支付
+        allow_registration_request: 允许通过表单注册请求
+        quote_request: 允许报价请求
+        redirect_to_contact_form_for_registration: 重定向到联系表单进行注册
+        price_cents_currencies: 备用货币中的价格
+        price_tiers: 价格分级
+        price_tiers_attributes:
+          currency: 货币
+          min: 最小值
+          max: 最大值
+          price_without_tax_cents: 税前价格
+          price_with_tax_cents: 税后价格
+        fundings:
+          cpf: CPF
+        seo_title: SEO 标题
+        og_title: OG 标题
+        arguments: 卖点
+        meta_description: Meta 描述
+        og_description: OG 描述
+        frequently_asked_questions: 常见问题
+        rise_up_groups: 关联的 LMS 群组
+        three_sixty_learning_groups: 关联的 LMS 群组
+        three_sixty_learning_sessions: Selectable sessions (if custom mode chosen in previous step)
+        three_sixty_learning_path_sessions: Selectable path sessions (if custom mode chosen in previous step)
+        group_items: 关联的群组
+        yunoo_title: Yunoo 标题
+        display_image: 显示图片
+        argument_ids: 卖点
+        author: 时段讲师
+        publication_status: 发布在
+        categories: 类别
+        author_id: 作者
+        skills: 技能
+        image_cover: 默认图片封面
+        image_cover_2x1: '图片封面 (2x1) (推荐尺寸: 1920 x 960)'
+        image_cover_3x1: '图片封面 (3x1) (推荐尺寸: 3057 x 1019)'
+        image_cover_5x2: '图片封面 (5x2) (推荐尺寸: 1821 x 728)'
+        duration_in_minutes: 持续时间（分钟）
+        groups: 关联群组
+        products_sessions: 可选择的会话 (如果选择自定义模式)
+        path_sessions: 可用的路径会话 (如果选择自定义模式)
+        sessions_selection_modes:
+          not_applicable: 不适用
+          automatic_earliest_start_date_with_future_end_date: 自动选择 (最早的开始日期——已过或将来的日期——和未来的开始日期)
+          automatic_next_earliest_future_start_date: 自动选择 (最早的未来开始日期)
+          display_sessions_with_future_end_date: 显示具有未来结束日期的会话
+          display_sessions_with_future_start_date: 显示具有未来开始日期的会话
+          custom: 显示自定义会话 (从会话选择器中选择)
+        sessions: 可供选择的会话 (默认-如果留空-将选择该计划中的所有未来会话)
+        sessions_selection_mode: 会话显示模式
+        funding: 资助类型
+        cpf_training_url: CPF培训网址
+        stripe_product_name: Stripe产品名称
+        stripe_product_description: Stripe产品描述
+        short_description: 简要描述
+        goals: 学习目标
+        languages: 可用语言
+        testimonials: 推荐词
+        marketplace: 市场
+        users_and_role: 用户 & 角色
+        sales_and_billing: 销售 & 账单
+        settings: 设置
+        content: 内容
+        ranking_percentage: 满意度比例 (%)
+        learning_item: 相关Lms对象
+        display_price_kind: 显示价格
+        display_price_kinds:
+          price_with_tax: 含税价格
+          price_without_tax: 不含税价格
+        course_program_pdf: 培训项目 (PDF)
+        prerequisites: 能力基础
+        main_video: 主要视频 (youtube或vimeo)
+        price_cents: 含税价格 (以分计)
+        default_price_without_tax_cents: 不含税价格 - 默认货币
+        default_price_with_tax_cents: 含税价格 - 默认货币
+        default_price_with_tax: 含税价格 - 默认货币
+        default_price_without_tax: 不含税价格 - 默认货币
+        price_currency: 货币
+        price_in_euros: 价格
+        headline: 标题
+        order: 订单
+        price_recurring_interval: 账单间隔
+        price_recurring_intervals:
+          day: 每日
+          week: 每周
+          month: 每月
+          year: 每年
+        acquisition_mode: 结账模式
+        payment_mode: 付款方式
+        payment_modes:
+          live: 活动
+          test: 测试
+        acquisition_modes:
+          no_payment: 无付款
+          free: 免费
+          payment: 一次性付款
+          subscription: 订阅
+          training_request: 培训要求
+          tiered: 分层
+          tiered_with_subscription: 带订阅的分层
+        publication_statuses:
+          published: 已发布
+          draft: 草稿
+          upcoming: 即将到来
+      author:
+        avatar: 头像
+        first_name: 名
+        last_name: 姓
+        headline: 标题
+        email: 电子邮件地址
+        twitter_url: Twitter URL
+        linkedin_url: Linkedin URL
+      group_item:
+        present_group_name: 群组名称
+        item: 项目 (产品/组织...)
+      remove_tier: 移除层级
+      add_tier: 添加层级
+      registration_requests:
+        statuses:
+          approved: 批准
+          pending: 待定
+          rejected: 拒绝
+          payment_completed: 付款已完成
+          approved_subject_to_payment: 批准，需付款
+  activerecord:
+    errors:
+      models:
+        ticket:
+          attributes:
+            contact_kind:
+              blank: 联系方式不能留空
+            contact_level:
+              blank: 联系级别不能为空
+            first_name:
+              blank: 名字不能为空
+            last_name:
+              blank: 姓氏不能为空
+            phone_number:
+              blank: 电话号码不能为空
+            email:
+              blank: 电子邮件不能为空
+        file_size_to_big: 您尝试上传的文件太大。请选择一个较小的文件（最大1MB）
+        programs_skill:
+          too_many_visible_skills: 每个计划只能有两个可见技能
+        shop:
+          prevent_update_currency_after_first_transaction: 您不能更改商店货币
+          single_shop_per_account: 每个账户只能有一个商店
+        registration:
+          attributes:
+            user_id:
+              taken: 已经注册
+        administrator:
+          already_email_recipient: 您已定义电子邮件接收者
+          max_reached: 您不能拥有超过3个管理员
+          attributes:
+            email:
+              not_found: 找不到电子邮件
+        organization_owner:
+          attributes:
+            email:
+              already_confirmed: 您的电子邮件已确认，您可以登录。
+        customer:
+          attributes:
+            email:
+              already_confirmed: 您的电子邮件已确认，您可以登录。
+        user:
+          attributes:
+            email:
+              not_found: 找不到电子邮件
+    models:
+      opportunity:
+        other: 机会
+      entity:
+        other: 合作伙伴
+      organization_credit:
+        other: 积分
+      category:
+        other: 类别
+      global_config:
+        other: 全局配置
+      custom_field_value:
+        other: 自定义字段值
+      custom_field_definition:
+        other: 自定义字段定义
+      yunoo/custom_field_values:
+        other: 自定义字段值
+      yunoo/custom_field_definitions:
+        other: 自定义字段定义
+      catalogs_product:
+        other: 产品
+      registration_request:
+        other: 注册请求
+      catalog:
+        other: 目录
+      subscription:
+        other: 订阅
+      three_sixty_learning/session:
+        other: 时段
+      three_sixty_learning/step:
+        other: 步骤
+      three_sixty_learning/path:
+        other: 路径
+      three_sixty_learning/path_session:
+        other: 路径时段
+      three_sixty_learning/course:
+        other: 课程
+      skill:
+        other: 技能
+      yunoo/path:
+        other: Yunoo 路径
+      yunoo/course:
+        other: Yunoo 模块
+      three_sixty_learning/group:
+        other: 群组
+      three_sixty_learning/group_item:
+        other: 群组自动化
+      three_sixty_learning/program:
+        other: 计划
+      moodle/course:
+        other: 课程
+      moodle/tenant:
+        other: 租户
+      rise_up/session_group:
+        other: Rise Up 会话群组
+      rise_up/group:
+        other: Rise Up 群组
+      rise_up/training:
+        other: Rise Up 培训
+      rise_up/training_path:
+        other: Rise Up 路径
+      rise_up/session:
+        other: Rise Up 会话
+      canvas_instructure/section:
+        other: 部分
+      canvas_instructure/course:
+        other: 课程
+      courses_program:
+        other: 课程
+      payment_transaction:
+        other: 付款
+      organization_owner:
+        other: 组织所有者
+      frequently_asked_question:
+        other: 常见问题
+      billing_detail:
+        other: 账单详情
+      shop:
+        other: 商店
+      collaborator:
+        one: 协作者
+        many: 协作者
+      programs_skill:
+        other: 技能
+      manager:
+        other: 管理员
+      user:
+        other: 客户
+      app_style:
+        other: 设计设置
+      argument:
+        other: 销售点
+      training_budget_transaction:
+        other: 培训预算
+      testimonial:
+        other: Recenze
+      invoice:
+        other: 账单
+      categories_products:
+        other: 类别
+      categories:
+        other: 类别
+      product:
+        other: 产品
+      author:
+        other: 协调人
+      faq_item:
+        other: 常见问题
+      registration:
+        other: 注册
+      ticket:
+        other: 请求
+      mobility_text_translation:
+        other: 翻译
+      mobility_string_translation:
+        other: 翻译
+      organization:
+        other: 组织
+      quote:
+        other: 报价
+    attributes:
+      entity:
+        position: 位置
+        color: 颜色
+        name: 名称
+        slug: 编码
+        created_at: 创建时间
+        updated_at: 更新
+        rise_up_partner: RiseUp 合作伙伴
+      account_owner:
+        first_name: 名
+        last_name: 姓
+        email: 电子邮件地址
+      navigation:
+        back_to_ressource: 返回%{resource}
+      page:
+        meta_description: 元描述
+        og_description: OG描述
+        og_title: OG标题
+        seo_title: SEO标题
+      rise_up/custom_header:
+        tab: 标签名称
+        embedded_url: 嵌入网址
+        kind: 类型
+        rise_up_groups: 关联群组
+        rise_up_id: RiseUp ID
+        full_width: 全宽
+        hide_breadcrumb: 隐藏面包屑
+        open_in_new_window: 在新窗口中打开
+      custom_field_definition:
+        name: 名称
+        description: 描述
+        field_type: 类型
+        field_types:
+          text: 文本
+          integer: 整数
+          date: 日期
+          boolean: 布尔值
+        required: 必填
+      custom_field_value:
+        value: 值
+        entity: 实体
+        custom_field_definition: 定义
+      collaborator:
+        email: 电子邮件地址
+        first_name: 名
+        last_name: 姓
+        organization: 组织
+        user: 用户
+        full_name: 全名
+        avatar: 头像
+      invoice_billing_detail_form:
+        billable_kind:
+          individual: 个人
+          company: Společnost
+        to_first_name: 名
+        to_last_name: 姓
+        to_email: 电子邮件地址
+        to_phone: 电话
+        to_contact_first_name: 联系名字
+        to_contact_last_name: 联系姓氏
+        to_contact_email: 联系电子邮件
+        to_contact_phone: 联系电话
+        to_company_name: 公司名称
+        to_tax_number: 税号
+        to_line_1: 地址行 1
+        to_line_2: 地址行 2
+        to_city: 城市
+        to_country: 国家/地区
+        to_postal_code: 邮政编码
+      opportunity:
+        riseupcontent:
+          placeholder:
+            email_quote_signatory: johndoe@gmail.com
+            phone_number: 0622247331
+            message: 您的消息
+          message: 消息
+          wished_start_date: 期望开始日期
+          email_quote_signatory: 报价签署人的电子邮件地址
+          collaborators_count: 合作者人数
+          phone_number: 电话号码
+          collaborators_count_options:
+            between_0_and_1000: 介于 0 和 1000 之间
+            between_1001_and_5000: 介于 1000 和 5000 之间
+            between_5001_and_10000: 介于 5000 和 10000 之间
+            more_than_10000: 超过 10000
+        user: 用户
+        status: 状态
+        line_items: 项目明细
+        created_at: 创建时间
+        statuses:
+          pending: 待定
+          open: 开启
+          accepted: 已接受
+          canceled: 已取消
+      quote:
+        purchase_order_number: 采购订单号
+        billable_kind: 可计费类型
+        billable_kinds:
+          individual: 个人
+          company: Společnost
+        to_tax_number: 税号
+        user: 客户
+        pdf_record: PDF
+        number: 编号
+        to_city: 城市
+        to_country: 国家/地区
+        to_line_1: 地址行 1
+        to_line_2: 地址行 2
+        to_phone: 电话
+        to_postal_code: 邮政编码
+        to_company_name: 公司名称
+        to_email: 电子邮件地址
+        to_first_name: 名
+        to_last_name: 姓
+        to_contact_first_name: 联系人名
+        to_contact_last_name: 联系人姓
+        to_contact_email: 联系电子邮件
+        to_contact_phone: 联系电话
+        line_items: 项目行
+        pdf: PDF
+        city: 城市
+        country: 国家/地区
+        line_1: 地址行 1
+        line_2: 地址行 2
+        phone: 电话
+        postal_code: 邮政编码
+        company_name: 公司名称
+        email: 电子邮件地址
+        first_name: 名
+        last_name: 姓
+        phone_number: 电话号码
+        stripe_quote: Stripe 报价
+        invoice: 账单
+        statuses:
+          open: 打开
+          accepted: 已接受
+          canceled: 已取消
+      line_item:
+        product_id: 产品
+        quantity: 数量
+      registration_request:
+        created_at: 创建时间
+        registrations: 个注册
+        rejection_reason: 拒绝原因
+        billable: 可计费实体
+        billable_kind: 可计费类型
+        billable_kinds:
+          individual: 个人
+          company: Společnost
+        to_tax_number: 税号
+        user: 用户
+        pdf_record: PDF
+        number: 编号
+        to_city: 城市
+        to_country: 国家/地区
+        to_line_1: 地址行 1
+        to_line_2: 地址行 2
+        to_phone: 电话
+        to_postal_code: 邮政编码
+        to_company_name: 公司名称
+        to_email: 电子邮件地址
+        to_first_name: 名
+        to_last_name: 姓
+        to_contact_first_name: 联系人名
+        to_contact_last_name: 联系人姓
+        to_contact_email: 联系电子邮件
+        to_contact_phone: 联系电话
+        line_items: 项目行
+        pdf: PDF
+        city: 城市
+        country: 国家/地区
+        line_1: 地址行 1
+        line_2: 地址行 2
+        phone: 电话
+        postal_code: 邮政编码
+        company_name: 公司名称
+        email: 电子邮件地址
+        first_name: 名
+        last_name: 姓
+        phone_number: 电话号码
+        status: 状态
+        data: 数据
+        organization: 组织
+        statuses:
+          approved: 批准
+          approved_subject_to_payment: 付款后批准
+          pending: 待定
+          accepted: 已接受
+          rejected: 已拒绝
+          payment_completed: 付款已完成
+      organization_form:
+        password: 密码
+        name: 组织名称
+        learners_count: 学员人数
+        organization_owner_last_name: 经理姓
+        organization_owner_first_name: 经理名
+        first_name: 经理名
+        last_name: 经理姓
+        organization_owner_email: 经理邮件
+        email: 经理邮件
+        organization: 组织
+        organization_owner: 账户所有者
+      organization:
+        organization_title: 组织
+        general_informations: 通用信息
+        Configuration: 配置
+        lms_configuration: LMS 配置
+        consumption: 消费
+        financials: 财务
+        stripe_configuration: Stripe 配置
+        billing_details: 账单详情
+        catalog_and_collaborators: 目录和合作伙伴
+        three_sixty_learning_groups: 关联群组
+        rise_up_groups: 关联群组
+        three_sixty_learning_group_items: 关联群组
+        rise_up_group_items: 关联群组
+        collaborators_count: 合作伙伴数量
+        management_modes:
+          budget: 预算
+          buy: 销售
+        management_mode: 管理模式
+        valid_credits: 有效积分
+        used_credits: 已消费的积分
+        valid_grouped_organization_credits: Valid credits (total)
+        used_grouped_organization_credits: Used credits (total)
+        create_collaborator_on_lms_from_import: Creation of collaborator on LMS during import (or create)
+        name: 组织名称
+        learners_count: 学员人数
+        last_name: 经理姓
+        first_name: 经理名
+        email: 经理邮件
+        allow_buy_budget: 启用预算模式
+        enable_collaborator_upload: 启用协作伙伴上传
+        organization_owner: 组织管理员
+        tax_number: 税号
+        phone: 电话
+      organization_owner:
+        email: 电子邮件地址
+        first_name: 名
+        last_name: 姓
+      organization_credit:
+        swappable: 可互换
+        organization: 组织
+        Product: 产品
+        registration: 注册
+        quantity: 数量
+        kind: 种类
+        kinds:
+          universal: 通用
+          product: 产品
+        statuses:
+          open: 打开
+          used: 已使用
+          canceled: 已取消
+      grouped_organization_credit:
+        universal: 通用
+        product: 产品
+        organization_credits_count: 积分数
+      app_style:
+        personalisation: 个性化
+        logos: 徽标
+        colors: 颜色
+        general: 通用
+        buttons: 按钮
+        gradient_banner: 渐变大横幅
+        tags: 标签
+        font: Font
+        app_logo_footer: Logo desktop (footer)
+        app_logo: Logo desktop (header)
+        logo_1x1: 移动徽标
+        tag_background_color: 标签背景颜色（即将推出的标签）
+        tag_text_color: 标签文字颜色（即将推出的标签）
+        base_text_color: 基础文字颜色
+        text_color_on_gradient: 渐变背景下的文字颜色（主页，培训页目标）
+        btn_primary_background_color: 主要按钮背景颜色（了解更多，立即购买）
+        btn_primary_text_color: 主要按钮文字颜色（了解更多，立即购买）
+        btn_secondary_background_color: 次要按钮背景颜色（加入购物车）
+        btn_secondary_text_color: 次要按钮文字颜色（加入购物车）
+        btn_tertiary_background_color: 三级按钮背景颜色（进入购物车）
+        btn_tertiary_text_color: 次要按钮文字颜色（进入购物车）
+        background_gradient_start: 起始渐变颜色（主页，培训页目标）
+        background_gradient_end: 结束渐变颜色（主页，培训页目标）
+        font_css_rule: CSS规则（字体族）
+        font_href: 链接排版
+      global_config:
+        stripe_checkout_allow_promo_code: 允许折扣优惠券
+        global_config: 全局配置
+        rise_up_base_url: Rise Up 基本网址
+        iban: IBAN
+        bic: BIC
+        search: 搜索
+        root_redirect_url: 根重定向URL
+        options: 选项
+        billing_details: 结算详情
+        support: 支持
+        social_logins: 社交登录
+        stripe_integration: Stripe集成
+        live_stripe_webhook_signature: 实模式下的Stripe webhook签名
+        test_stripe_webhook_signature: 测试模式下的Stripe webhook签名
+        payment_integration: 付款集成
+        lms_integration: LMS 集成
+        website_tracking: 网站跟踪
+        bank_account_details: 银行账户详情
+        design_settings: 设计设置
+        subscription_config: 订阅配置
+        admin_primary_color: 管理主颜色
+        google_map_api_key: Google 地图 api key
+        bank_account_name: 银行账户名称
+        billing_details_company_name: 公司名称
+        billing_details_company_number: 公司编号
+        billing_details_line_1: 地址行 1
+        billing_details_line_2: 地址行 2
+        billing_details_city: 城市
+        billing_details_zip_code: 邮政编码
+        billing_details_country: 国家/地区
+        billing_details_email: 电子邮件地址
+        billing_details_tax_number: 税号
+        billing_details_invoice_prefix: 账单前缀
+        billing_details_send_invoice_after_checkout: 已自动发送
+        billing_details_current_increment: 账单起始编号
+        enable_sign_ups: 展示企业横幅
+        default_currency_code: 默认货币
+        default_language_code: 默认语言
+        present_alternate_currencies_codes: 备用货币
+        present_alternate_languages_codes: 备用语言
+        activate_authors_module: 激活作者模块
+        enable_search: 激活搜索
+        enable_contact_page: 激活联系页面
+        show_filters_on_homepage: 在首页显示筛选器
+        support_email: 支持电子邮件
+        support_phone_number: 支持电话号码
+        email_recipient: 通知收件人电子邮件
+        active_fundings_filter: 可见资金过滤器
+        active_checkout_types_filter: 可见商业模式过滤器
+        active_languages_filter: 可见语言过滤器
+        active_skills_filter: 可见技能过滤器
+        active_entities_filter: 可见实体筛选
+        google_tag_manager_container_id: GTM 容器 ID
+        send_customer_confirmation_email: 发送客户确认电子邮件
+        maintenance_message: 维护消息
+        maintenance_mode: 维护模式
+        backoffice_language: 后台语言
+        default_locale: 默认语言
+        program_index_seo_title: SEO 标题目录页面<b>(</b>索引)
+        program_index_meta_description: 目录页面的元描述<b>(</b>索引)
+        program_index_og_title: OG 标题目录页面<b>(</b>索引)
+        program_index_og_description: OG 描述目录页面<b>(</b>索引)
+        account_name: 账户名称
+        account_subdomain: 账户子域
+        account_owner: 账户拥有者
+        locale: 语言
+        moodle_lms_base_url: Moodle LMS 基础 URL
+        three_sixty_learning_base_url: 360Learning LMS 基本 URL
+        three_sixty_learning_api_key: API 密钥 360Learning
+        three_sixty_learning_company_id: 组织 ID 360Learning
+        three_sixty_learning_sso_secret: SSO 秘密
+        revocation_notice_period_in_days: 撤销通知期限（天）
+        subscription_grace_period_in_days: 订阅宽限期（天）
+        rise_up_partner_id: RiseUp 合作伙伴
+      invoice:
+        purchase_order_number: 采购订单编号
+        billable_kind:
+          individual: 个人
+          company: Společnost
+        to_tax_number: 税号
+        user: 客户
+        pdf_record: PDF
+        number: 编号
+        to_city: 城市
+        to_country: 国家/地区
+        to_line_1: 行 1
+        to_line_2: 行 2
+        to_phone: 电话
+        to_postal_code: 邮政编码
+        to_company_name: 公司名称
+        to_email: 电子邮件地址
+        to_first_name: 名
+        to_last_name: 姓
+        to_contact_first_name: 联系人名字
+        to_contact_last_name: 联系人姓氏
+        to_contact_email: 联系电子邮件
+        to_contact_phone: 联系人电话
+        line_items: 行项目
+        pdf: PDF
+        statuses:
+          open: 打开
+          accepted: 已接受
+          canceled: 已取消
+          draft: 草稿
+          paid: 已支付
+      billing_detail:
+        next_invoice_number: 下一个账单编号
+        invoice_prefix: 账单名称前缀
+        current_increment: 账单起始编号
+        email: 电子邮件地址
+        send_invoice_after_checkout: 已自动发送
+        company_name: 公司名称
+        line_1: 地址行 1
+        line_2: 地址行 2
+        city: 城市
+        country: 国家/地区
+        postal_code: 邮政编码
+      argument:
+        description: 描述
+        identifier: 标识符
+        icon: 图标
+      catalog:
+        slug: URL
+        name: 标识符
+        title: 标题
+        description: 描述
+        subtitle: 字幕
+        products: 产品
+        is_default: 默认
+        catalogs_products: 产品
+        allow_user_signup: 允许用户注册
+        allow_user_signin: 允许用户注册
+        access_type: 访问类型
+        access_types:
+          public: 公共
+          private: 私密
+      catalogs_product:
+        catalog: 目录
+        product: 产品
+      training_budget_transaction:
+        total_cents: 金额（单位）
+        total: 金额（单位）
+        organization: 组织
+      ticket:
+        customer: 客户
+        kind: 请求类型
+        product: 产品
+        product_id: 产品
+        kinds:
+          cpf_request: CPF 请求
+          generic_request: 通用请求
+          training_request: 培训要求
+        contact_kind: 联系类型
+        contact_level: 联系等级
+        sent_at: 发送日期
+        status: 状态
+        email: 电子邮件地址
+        first_name: 名
+        last_name: 姓
+        message: 消息
+        company_name: 公司名称
+        phone: 电话
+        phone_number: 电话
+        user: 客户端
+        user_id: 客户
+        program: 计划
+        learners_count: 您想培训多少人？
+        themes_of_interest: 感兴趣的话题
+        statuses:
+          to_do: 待办事项
+          doing: 进行中
+          done: 完成
+        learners_counts:
+          one: 1
+          two_to_ten: 2到10之间
+          eleven_to_one_hundred: 11到100之间
+          more_than_one_hundred: 超过 100 次浏览
+          less_than_1000: 少于 1000
+          less_than_5000: 少于 5000
+          more_than_5000: 超过 5000
+        contact_levels:
+          bep_cap: BEP CAP
+          bac: BAC
+          bac_plus_two: BAC +2
+          bac_plus_three: BAC +3
+          bac_plus_four: BAC +4
+          bac_plus_five: BAC +5
+          sup_bac_plus_five: '> BAC +5'
+        contact_kinds:
+          current_employee: 当前员工
+          job_seeker: 求职者
+          company: Společnost
+          student: 学生
+      session:
+        fully_booked: 已满员
+        program: 计划
+        hasUserLimit: 有用户限制
+        userLimit: 用户限制
+        start_date: 开始日期
+        end_date: 结束日期
+        argument_ids: 参数
+      skill:
+        slug: 标识符
+        identifier: 标识符
+        order: 排序
+        yunoo_name: Yunoo名称
+      frequently_asked_question:
+        identifier: 标识符
+        yunoo_title: 问题
+        content: 回答
+      yunoo/path:
+        identifer: 标识符
+        name: 标题
+        description: 描述
+        image_cover: 封面图像
+        courses: 模块
+      yunoo/course:
+        identifier: 标识符
+        yunoo_title: 标题
+        description: 描述
+        embeddable_url: 嵌入资源URL
+      three_sixty_learning/course:
+        duration_in_minutes: 持续时间（分钟）
+        preview_video_url: 预览视频
+        description: 描述
+        yunoo_title: 标题
+      three_sixty_learning/path_session:
+        lms_name: LMS标题
+        end_date: 结束日期
+        details: 详细信息
+        lms_id: LMS Id
+      three_sixty_learning/group:
+        name: LMS标题
+        lms_id: LMS id
+      three_sixty_learning/path:
+        lms_name: LMS标题
+        author: 作者
+        steps: 步骤
+      three_sixty_learning/step:
+        yunoo_title: Yunoo标题
+        lms_id: LMS Id
+      three_sixty_learning/program:
+        group_items: 关联的群组
+        best_seller_tag: 畅销标记
+        short_description: 简短描述（最多120个字符）
+        recommended_programs: 推荐的项目
+        og_title: OG标题
+        og_description: OG描述
+        meta_description: Meta描述
+        languages: 语言
+        programs_skills: 技能
+        future_sessions: 未来的时段
+        default_lms_image: LMS默认图像
+        lms_name: LMS标题
+        courses_programs: 课程
+        image_cover: 图像封面
+        upcoming_date: 即将到来的日期
+        argument_ids: 参数
+        publication_status: 状态
+        author: 作者
+        category: 类别
+        goals: 目标
+        yunoo_title: Yunoo标题
+        headline: 标题
+        description: 描述
+        created_at: 创建时间
+        updated_at: 更新
+        author_id: 作者
+        no_available_open_session: 没有与您选择的模式匹配的时段
+        open_for_registrations_session_presenter: 客户将被添加到以下时段
+        session_subscription_modes:
+          unique: 独特
+          selectable: 可选择
+      shop:
+        currency: 货币
+        locale: 语言
+        current_month_revenue: 当前月收入
+        total_revenue: 总收入
+        total_application_fee_amount: 应用程序费用
+      administrator:
+        email: 电子邮件地址
+        password: 密码
+        email_recipient: 电子邮件通知接收人
+        password_confirmation: 密码确认
+        accepted_legal_notice_at: 法律公告
+        first_name: 名
+        last_name: 姓
+      user:
+        types:
+          collaborator: 合作
+          administrator: 管理员
+          manager: 管理员
+          account_owner: 帐户所有者
+        created_at: 创建日期
+        payment_transactions: 购买
+        registrations: 注册
+        email: 电子邮件地址
+        password: 密码
+        password_confirmation: 密码确认
+        accepted_legal_notice_at: 法律公告
+        first_name: 名
+        last_name: 姓
+        custom_field_values: 自定义字段值
+      payment_transaction:
+        invoice: 账单
+        stripe_charge_ids: Stripe 费用 ID
+        discount_coupons: 折扣券
+        lms_learning_item_names: 培训（LMS 标题）
+        user: 客户
+        registrations: 注册
+        total_amount_with_tax: 总价
+        unit_price: 单价
+        price: 价格
+        total_amount_without_tax: 税前总计
+        total_amount_tax: 税额
+        total_amount_discount: 总折扣
+        created_at: 日期
+        total_with_tax: 含税总额
+        total_without_tax: 不含税总额
+        total_tax: 总税额
+        total_discount: 总折扣
+      registration:
+        learning_item: 培训
+        user_id: 学员
+        user: 学员
+        session_id: 时段
+        created_at: 日期
+      faq_item:
+        answer: 回答
+        question: 问题
+        position: 位置
+      course:
+        duration_in_minutes: 持续时间（分钟）
+        preview_video_url: 视频预览
+        description: 描述
+        yunoo_title: 标题
+      courses_program:
+        visible: 显示
+        program_id: 计划
+        course_id: 课程
+        yunoo_title: Yunoo 标题
+        preview_video_url: 视频预览（嵌入的 Youtube URL）
+      testimonial:
+        ranking_percentage: 满意度率 (%)
+        identifier: 标识符
+        content: 内容
+        image: 图像
+        learner_title: 学员的标题
+        name: 名称
+        learner_full_name: 全名
+      category:
+        identifier: 标识符
+        slug: 标识符
+        name: 标题
+        description: 描述
+        image: 图像（推荐尺寸：1185 x 396）
+        display_image: 展示图片
+      learning_items_skill:
+        skill: 名称
+      subscription:
+        canceled_at: 取消时间
+        current_period_end: 当前周期结束
+        current_period_start: 当前周期开始
+        cancel_at: 取消时间
+        status: 状态
+        user: 买家
+        registrations: 注册
+        access_histories: 访问历史记录
+        start_date: 开始日期
+      manager:
+        email: 电子邮件地址
+        first_name: 名
+        last_name: 姓
+        access_control_list: 权限
+      product:
+        show_learning_item_content: 显示课程内容
+        position: 位置
+        registration_form_url: 个注册表单URL
+        product_access_period_in_days: 访问期（天）
+        activation_date: 用户激活日期
+        recommended_products: 推荐的产品
+        recommended_product_ids: 推荐的产品
+        general_informations: 通用信息
+        seo_configuration: SEO 配置
+        marketing: 营销
+        learning_configuration: 学习配置
+        funding_configuration: 可用资金
+        registration_configuration: 注册配置
+        pricing_configuration: 定价配置
+        publication_configuration: 发布配置
+        stripe_integration: Stripe 集成
+        invoice_request: 允许发票请求
+        show_price_details: 显示价格详情
+        allow_online_payment: 允许在线支付
+        allow_registration_request: 允许通过表单申请注册
+        quote_request: 允许报价请求
+        redirect_to_contact_form_for_registration: 重定向至联系表单进行注册
+        price_cents_currencies: 其他货币的价格
+        price_tiers: 价格层级
+        price_tiers_attributes:
+          currency: 货币
+          min: 最小值
+          max: 最大值
+          price_without_tax_cents: 不含税价格
+          price_with_tax_cents: 含税价格
+        fundings:
+          cpf: CPF
+        seo_title: SEO 标题
+        og_title: OG 标题
+        arguments: 销售亮点
+        meta_description: Meta 描述
+        og_description: OG 描述
+        frequently_asked_questions: 常见问题
+        rise_up_groups: 关联的 LMS 群组
+        three_sixty_learning_groups: 关联的 LMS 群组
+        three_sixty_learning_sessions: 可选会话（如果在上一步中选择了自定义模式）
+        three_sixty_learning_path_sessions: 可选路径会话（如果在上一步中选择了自定义模式）
+        group_items: 关联的群组
+        yunoo_title: Yunoo 标题
+        display_image: 显示图像
+        argument_ids: 卖点
+        author: 时段讲师
+        publication_status: 发布于
+        categories: 类别
+        author_id: 作者
+        skills: 技能
+        image_cover: 默认图像封面
+        image_cover_2x1: 图像封面 (2x1)  （推荐尺寸：1920 x 960）
+        image_cover_3x1: 图像封面 (3x1)  （推荐尺寸：3057 x 1019）
+        image_cover_5x2: 图像封面 (5x2) （推荐尺寸：1821 x 728）
+        duration_in_minutes: 持续时间（分钟）
+        groups: 关联的群组
+        products_sessions: 可选会话（如果选择了自定义模式）
+        path_sessions: 可用路径会话（如果选择了自定义模式）
+        sessions_selection_modes:
+          not_applicable: 不适用
+          automatic_earliest_start_date_with_future_end_date: 自动选择（最早的开始日期 - 已经过去或将来 - 和未来的开始日期）
+          automatic_next_earliest_future_start_date: 自动选择（最早的未来开始日期）
+          display_sessions_with_future_end_date: 显示具有未来结束日期的会话
+          display_sessions_with_future_start_date: 显示具有未来开始日期的会话
+          custom: 显示自定义会话（从会话选择器中选择）
+        sessions: 可供选择的会话（默认情况下 - 如果留空 - 选择来自已选程序的所有未来会话）
+        sessions_selection_mode: 会话显示模式
+        funding: 资助类型
+        cpf_training_url: CPF培训网址
+        stripe_product_name: Stripe 产品名称
+        stripe_product_description: Stripe 产品描述
+        short_description: 简短描述
+        goals: 学习目标
+        languages: 可用语言
+        testimonials: 推荐词
+        marketplace: 市场
+        users_and_role: 用户 & 角色
+        sales_and_billing: 销售 & 账单
+        settings: 设置
+        content: 内容
+        ranking_percentage: 满意率 (%)
+        learning_item: 相关LMS对象
+        display_price_kind: 显示价格
+        display_price_kinds:
+          price_with_tax: 含税价格
+          price_without_tax: 不含税价格
+        course_program_pdf: 培训项目 (PDF)
+        prerequisites: 能力基础
+        main_video: 主视频 (youtube 或 vimeo)
+        price_cents: 含税价格（单位为分）
+        default_price_without_tax_cents: 不含税价格 - 默认货币
+        default_price_with_tax_cents: 含税价格 - 默认货币
+        default_price_with_tax: 含税价格 - 默认货币
+        default_price_without_tax: 不含税价格 - 默认货币
+        price_currency: 货币
+        price_in_euros: 价格
+        headline: 标题
+        order: 顺序
+        price_recurring_interval: 账单间隔
+        price_recurring_intervals:
+          day: 每日
+          week: 每周
+          month: 每月
+          year: 每年
+        acquisition_mode: 结账模式
+        payment_mode: 支付方式
+        payment_modes:
+          live: 直播
+          test: 测试
+        acquisition_modes:
+          no_payment: 无支付
+          free: 免费
+          payment: 一次性支付
+          subscription: 订阅
+          training_request: 培训要求
+          tiered: 分级
+          tiered_with_subscription: 带有订阅的分级
+        publication_statuses:
+          published: 已发布
+          draft: 草稿
+          upcoming: 即将到来
+      author:
+        avatar: 头像
+        first_name: 名
+        last_name: 姓
+        headline: 标题
+        email: 电子邮件地址
+        twitter_url: Twitter URL
+        linkedin_url: Linkedin URL
+      group_item:
+        present_group_name: 群组名称
+        item: 项目（产品/组织...）
+      remove_tier: 移除层级
+      add_tier: 添加层级
+      registration_requests:
+        statuses:
+          approved: 批准
+          pending: 待定
+          rejected: 拒绝
+          payment_completed: 付款已完成
+          approved_subject_to_payment: 批准，需付款
+  menu:
+    syncs: 同步
+    authors: 我们的协调人
+    entities: 我们的合作伙伴
+    categories: 类别
+    admin:
+      organizations: 组织
+    dashboard: 信息中心
+    organization_space: 信息中心
+    site_currencies: 网站货币
+    site_languages: 网站语言
+    languages: 语言
+    submenus:
+      funding:
+        cpf: CPF资助的课程
+      checkout_mode:
+        payment: 按需课程
+        subscription: 订阅优惠
+        free: 免费课程
+      courses_in: 课程在
+      browse_languages: 语言
+      browse_skills: 技能
+      title: 类别
+      view_more: 查看更多
+    contact_us: 联系人
+    all_programs: 所有课程
+    skills: 技能
+    admin_space: 设置
+    trainings: 课程
+    profile: Profil
+    logout: 注销
+    login: 登录
+    sign_up_business: 注册您的团队
+    sign_up: 注册
+    mission: 我们的愿景
+    contact: 联系人
+    home: 首页
+    pedagogical_space: 我的培训
+    about: 关于
+    help: 帮助
+  product_card:
+    cta_text: 了解更多
+    duration_unit:
+      hours: 小时
+      hour: 小时
+      minute: 分钟
+      minutes: 分钟
+      short_minutes: 分
+  funnels:
+    errors:
+      buy_as_admin: "管理员不能购买课程"
+  path:
+    programs: 课程
+  mailers:
+    opportunity_mailer:
+      new_opportunity_created:
+        subject: "新机会"
+        message: "由 %{opportunity_owner_email} 创建了一个新机会。您可以通过点击下面的按钮进行评价"
+        button_text: "查看机会"
+    registration_request_mailer:
+      request_created_notify_requester:
+        subject: "您的培训请求已成功发送到我们的团队"
+        title: "您的培训请求已成功发送到我们的团队"
+        greeting: "您好 %{customer_full_name},"
+        message: "您对 training %{learning_items_titles} 的请求已经创建。 您将被通知其批准或拒绝"
+      request_created_notify_admin:
+        subject: "已创建新的个注册请求"
+        title: "已创建新的个注册请求"
+        greeting: "您好 %{admin_email},"
+        message: "已为 training %{learning_items_titles} 创建新的个注册请求。 您可以通过单击下面的按钮进行评价"
+        button_text: "查看个注册请求"
+      request_approved_subject_to_payment:
+        subject: "您的请求已获批准，需付款"
+        title: "您的请求已获批准，需付款"
+        greeting: "您好 %{customer_name},"
+        message: "您对 training %{learning_items_titles} 的请求已获批准。 您现在可以进行付款以获得培训的访问权限"
+        button_text: "立即付款"
+      request_approved:
+        title: "您的请求已获批准"
+        greeting: "您好 %{customer_name},"
+        message: "您对 training %{learning_items_titles} 的请求已被批准。 您现在可以访问您的培训"
+        button_text: "访问培训"
+      request_rejected:
+        subject: "您的请求被拒绝"
+        title: "您的请求被拒绝"
+        greeting: "您好 %{customer_name},"
+        message: "您对 training %{learning_items_titles} 的请求已被拒绝。 如果您有任何疑问，请联系我们"
+        button_text: "联系我们"
+    account_notifications_mailer:
+      new_customer: "新客户注册："
+      new_organization: "新组织注册："
+      new_ticket: "新工单："
+    quote_mailer:
+      send_quote:
+        subject: "您从 %{account_name} 的报价"
+        title: "您的报价"
+        greeting: "您好 %{customer_name},"
+        message: "感谢您请求报价。请查看并在准备好后接受。"
+        button_text: "接受报价"
+    invoice_mailer:
+      invoice_paid_by_customer:
+        subject: "感谢您的付款"
+        message: "您已支付发票 %{invoice_number}。现在可以通过点击 <a href='%{customer_space_url}'>此处</a> 访问您的培训空间"
+      invoice_paid_by_organization:
+        subject: "感谢您的付款"
+        message: "您已支付发票 %{invoice_number}。现在可以通过点击 <a href='%{organization_space_url}'>此处</a> 访问您的培训空间"
+      send_invoice_from_quote:
+        subject: "您从 %{account_name} 的发票"
+        title: "您的发票"
+        greeting: "您好 %{customer_name},"
+        message: "感谢您接受报价。请查看发票并在准备好后支付。"
+        button_text: "支付发票"
+    organization:
+      organization_credit_created:
+        subject: "您已被分配使用我们培训平台的座位"
+        content_html: "您已被分配 %{organization_credit_count} 个座位，供您在我们的培训平台上使用。您现在可以将这些座位分配给您的团队成员。请访问您的组织信息中心查看：<a href=\"%{organization_dashboard_url}\">组织信息中心</a>"
+      notify_organization_manager_revocation_done:
+        subject: 我们已撤销与您订阅相关的注册
+        content_html: "您没有及时撤销与订阅 %{subscription_name} 相关的注册。因此，我们已为您进行了必要的撤销。以下是已撤销的注册："
+    forced_revocation_link_mailer:
+      alert:
+        subject: 请撤销与您的订阅相关的注册。
+        content_html: "由于您的订阅 %{subscription_title} 修改（减少名额），您现在必须撤销 %{count} 个活跃注册。请通过此 <a href=\"%{link}\">链接</a> 撤销注册"
+    yunoo_name: Yunoo团队
+    products:
+      alert_products_with_archived_related_lms_objects:
+        subject: 请注意，您的Yunoo商店中有与已归档LMS对象相关的产品。
+        content_html: 产品 <strong>%{product_slug}</strong> 关联到一个已归档的LMS对象。已归档的项目如下 - %{archived_items}。在LMS上的注册将不会成功 <a href="%{product_url}">查看产品</a>。
+      alert_products_published_in_test_mode:
+        subject: 请注意，您的Yunoo商店中有以“测试”模式发布的产品。
+        content_html: 产品<strong>%{product_slug}</strong>在测试模式下发布，因此目前无法购买。如果这是错误，请将其切换到“在线”模式以开始销售。<a href='%{product_url}'>查看产品</a>
+    link: 链接
+    team_with_name: 队伍@%{account_name}.
+    team: 队伍
+    hello: "您好 %{identifier},"
+    thank_you: 谢谢！
+    invoice:
+      subject: 您与%{account_name}培训的发票
+    user_creation_failure:
+      subject: "为%{customer_email}在LMS上创建帐户失败"
+      recap:
+        content_html: "<p>由于以下原因，无法在您的LMS上创建用户帐户：%{failure_reason}</p>"
+    registration_failure:
+      subject: "%{customer_email}为%{learning_item_title}的订阅失败"
+      recap:
+        account_owner:
+          content_html: "<p>由于以下原因，无法订阅：%{failure_reason}</p> <p>购买了产品%{product_title}的客户%{customer_email}无法订阅%{learning_item_title}，lms_id: %{learning_item_lms_id}</p> <p>供您存档，这是Stripe结账会话的ID：%{stripe_checkout_session_id}</p>"
+    order_fulfillment:
+      new_order_fulfilled:
+        subject: "您的Yunoo培训店铺创建了一个新订单"
+        content_html: "新订单已由%{full_name} - %{email}完成。请查看以下详细信息："
+      confirm:
+        customer:
+          content_html: "<p>您的付款成功。感谢您对我们培训的信任。</p> <p>您已获得我们的培训平台的访问权限，如果没有，请通过以下方式联系我们：%{invoice_email}</p> <p>请在此处找到您的订单摘要和附加的发票：</p>"
+        organization_owner:
+          content_html: "<p>我们已收到您的付款，并感谢您的信任。</p> <p>您可以访问您的企业区域，从那里管理您的学员。</p> <p>以下是您的购买摘要以及您的发票附件：</p>"
+    unlock_instructions:
+      unlock: '解锁我的帐户'
+      locked_reason: 多次连接尝试后，您的帐户被锁定
+      click_to_unlock: 请点击以解锁您的帐户
+    email_changed:
+      unconfirmed_email: '我们联系您是为了告知您的电子邮件地址已更改为%{unconfirmed_email}。'
+      confirmed_email: '我们联系您是为了通知您您的电子邮件地址已更改为：%{email}'
+    password_change:
+      confirm: 此邮件用于确认您的密码已更改
+    invitation_instructions:
+      organization_owner:
+        content_html: "<p>恭喜，您收到了团队经理的邀请</p> <p>请注意，作为团队经理登录时，您可以：</p> <ul> <li>将培训分配给您的团队成员</li> </ul> <p>要完成您的注册，请点击以下链接：%{accept_invitation_link}。</p>"
+      confirm_yunoo_account_html: "<p>您的Yunoo帐户已成功创建，请接受此邀请%{accept_invitation_link}以开始使用Yunoo。</p>"
+      accept_invitation: 接受邀请
+      accept_invitation_v2: 接受邀请
+      account_owner_demo:
+        congrats_html: |
+          <p>我们很高兴您加入这个演示帐户。要开始，请遵循这些关键步骤：</p>
+
+          <h3>步骤1：账号确认和密码设置</h3>
+          <ol>
+              <li>
+                  <p><strong>确认您的账号</strong></p>
+                  <p>首先，<a href='%{accept_invitation_url}'>确认您的账号</a>。这是访问我们服务的基本第一步。</p>
+              </li>
+              <li>
+                  <p><strong>创建您的个人密码</strong></p>
+                  <p>确认后，请创建一个安全的密码以保护您的访问。</p>
+              </li>
+          </ol>
+
+          <h3>步骤2：观看介绍视频</h3>
+          <p>我们已准备了一段视频，指导您经过 Yunoo 的初始步骤。这将解释如何有效地设置您的在线商城。</p>
+          <div>
+            <a href='https://www.loom.com/share/2423eb47c9214efb9491ba9d6916234c'>
+                <p>FR - Yunoo: Déploiement de votre catalogue de formation en ligne 🚀 - Watch the Video</p>
+            </a>
+            <a href='https://www.loom.com/share/2423eb47c9214efb9491ba9d6916234c'>
+                <img style='max-width:300px;' src='https://assets-global.website-files.com/655388d3ae9ff26904820370/6559258d038e8e69b72473e8_img-hero.png'>
+            </a>
+          </div>
+          <h3>您已连接到演示 Stripe 账户</h3>
+          <p>要测试支付，您只需使用 Stripe 测试卡 4242424242424242</p>
+
+          <p>您的培训目录网站已经上线，并可以通过以下地址访问：<a href='%{site_url}'>%{site_url}</a></p>
+          <p>我们期待支持您通过 Yunoo 部署您的在线培训目录。</p>
+      account_owner:
+        confirm_stripe: "要开始在线销售课程，您必须通过点击此链接创建您的 stripe 帐户 "
+        congrats_html: |
+          <p>我们很高兴您加入。要开始，请遵循这些关键步骤：</p>
+
+          <h3>步骤 1：帐户确认和密码设置</h3>
+          <ol>
+              <li>
+                  <p><strong>确认您的帐户</strong></p>
+                  <p>首先，<a href='%{accept_invitation_url}'>确认您的帐户</a>。这是访问我们服务的基本第一步。</p>
+              </li>
+              <li>
+                  <p><strong>创建您的个人密码</strong></p>
+                  <p>确认后，创建一个安全密码以保护您的访问。</p>
+              </li>
+          </ol>
+
+          <h3>步骤 2：观看介绍视频</h3>
+          <p>我们已准备了一段视频，指导您通过 Yunoo 的初始步骤。这将解释如何有效地设置您的在线商店。</p>
+          <div>
+            <a href='https://www.loom.com/share/2423eb47c9214efb9491ba9d6916234c'>
+                <p>FR - Yunoo: Déploiement de votre catalogue de formation en ligne 🚀 - 看视频</p>
+            </a>
+            <a href='https://www.loom.com/share/2423eb47c9214efb9491ba9d6916234c'>
+                <img style='max-width:300px;'' src='https://assets-global.website-files.com/655388d3ae9ff26904820370/6559258d038e8e69b72473e8_img-hero.png'>
+            </a>
+          </div>
+          <!-- 步骤 2 的其余内容 -->
+
+          <h3>步骤 3：为在线销售设置您的 Stripe 帐户</h3>
+          <p>如果您希望在线销售您的课程，则需要完成您的 Stripe 帐户的设置。这将使您能够安全地管理付款。</p>
+          <a href='%{stripe_url}'>设置您的 Stripe 帐户</a>
+          <!-- 步骤 3 的其余内容 -->
+
+          <h3>步骤 4：安排个性化演示</h3>
+          <p>要了解我们的所有选项和功能，请通过我的日历安排个性化演示的预约。</p>
+          <a href='https://calendly.com/davidgeismaryunoo'>安排演示</a>
+          <!-- 步骤 4 的其余内容 -->
+
+          <p>您的培训目录网站已经上线并可通过以下地址访问：<a href='%{site_url}'>%{site_url}</a></p>
+          <p>我们期待支持您通过 Yunoo 部署您的在线培训目录。</p>
+      administrator:
+        content_html: "<p>您被邀请加入%{account_name}成为管理员。</p><p>作为管理员，您可以：</p><ul><li>编辑网站内容</li><li>从您的LMS中导入课程</li><li>管理产品和价格</li><li>以及更多！</li></ul><p>要开始使用您的帐户，请接受此邀请%{accept_invitation_link}。</p>"
+      user:
+        content_html: <p>您被邀请在%{account_name}上创建帐户以访问您的课程。</p>
+    confirmation_instructions:
+      main_content_html: "<p>您已成功在%{account_name}上创建一个帐户。</p><p>请点击以下链接以确认您的帐户。</p>"
+      confirm_account: 确认帐户
+    reset_password_instructions:
+      change_password: 更改密码
+      click_to_change_password_html: '<p>这封邮件是因请求更改密码而发送的。</p><p>点击以下链接以更改您的密码</p>'
+      how_to_change_password_html: '<p></p>'
+  contact_form_submission:
+    success: 您的消息已成功发送，我们将很快回复您
+    error: "由于以下原因，您的消息无法发送：%{error_message}"
+  callback_form_submission:
+    success: 您的消息已成功发送，我们将很快回复您
+  views:
+    riseup:
+      training_preview: 预览此training
+    riseupcontent:
+      cart:
+        modal:
+          title: "请求您的个性化报价"
+          subtitle: "您将收到个性化报价，以便订购内容播放列表。我们的报价是根据您购物车中选择的内容而计算的。一旦签署，该订单将成为您的订阅，为您在一年内提供此内容的无限制访问（根据您的员工人数）。如有任何疑问，您可联系专家。"
+      ctas:
+        test_training: "测试此课程"
+        playlist:
+          access: 访问播放列表
+          add: 添加到播放列表
+      playlist:
+        show:
+          ask_for_quote: "请求您的个性化报价"
+          register_interest: "注册您的兴趣"
+          order_summary: 播放列表摘要
+          total: 总计
+          title: 您的播放列表
+          by_author: By
+          remove: 移除
+          empty_playlist: 您的播放列表是空的。
+          continue_composing: 继续浏览以找到一个课程
+          continue_compose: 继续浏览
+          alert:
+            added_successfully: '%{item_name} 成功地添加到播放列表'
+            removed_successfully: '%{item_name} 成功地从播放列表中移除'
+      users:
+        show:
+          subtitle: 个人详情，请求……
+    entities:
+      index:
+        title: "我们的合作伙伴"
+        subtitle: "发现我们的合作伙伴"
+      show:
+        riseupcontent:
+          cta_text: "了解更多关于供应商的信息"
+        title: "发现他们的课程"
+    footer:
+      account: 帐户
+      ressources: 资源
+      links: 链接
+    learners:
+      learner:
+        organization_owner: 团队负责人
+        created_on_lms: 在LMS上创建
+    accounts:
+      new:
+        title: 让我们开始吧。我们将在几个步骤中设置您的帐户。准备好了？
+    free_trial_ended: "Your free trial has ended, Please <a href='https://meetings-eu1.hubspot.com/david-geismar' style='font-style: large; font-weight: bold; text-decoration: underline'>contact us</a> to continue using Yunoo"
+    register:
+      title: 在不到一分钟内启动您的连接培训目录
+      thank_you:
+        title: 感谢您的注册
+        next_steps: "您将在几分钟内收到一封确认邮件。<br> <br>如果您未收到，请检查您的垃圾邮件文件夹。<br> <br>如果您有任何问题，请通过以下地址联系我们："
+        support: 您可以通过contact@yunoo.io或在<a href=%{link}>联系表单</a>中联系我们
+    registration_requests:
+      new:
+        title: 注册请求
+        description: 请填写以下表格以请求注册
+        get_back: 返回
+        company_or_individual:
+          title: "您是公司还是个人？"
+        personal_informations:
+          title: "个人信息"
+          description: "请填写您的个人信息"
+        company_informations:
+          title: "公司信息"
+          description: "请填写您的公司信息"
+        address:
+          title: "地址"
+          description: "请填写您的地址详情"
+        choose_items:
+          title: "选择项目"
+          description: "请为您的请求选择项目"
+        finalize_quote:
+          title: "完成您的请求"
+          description: "请填写您的公司信息"
+        actions:
+          cancel: "取消"
+          create_registration_request: "请求注册"
+          add_line_item: "添加行项目"
+    quotes:
+      accept_modal:
+        title: 您想添加采购订单号吗？
+      show:
+        accept: 接受报价
+        cancel: 取消报价
+        support_details: 如果您对您的报价有任何问题，可以通过我们的<a href=%{contact_page_path}>联系页面</a>联系我们。
+        title:
+          draft: 请稍候，您的报价正在生成...
+          open: 您的报价已准备好！
+          accepted: 感谢您接受报价
+          canceled: 报价已取消
+        subtitle:
+          draft: ""
+          accepted: "Here is your invoice (you will also receive it by email). You just have to proceed to the payment to be able to access your training."
+          open: 您的报价正在等待您的确认。如果您希望继续，请点击“接受”。我们将自动向您发送发票。
+          canceled: 您的报价已被取消
+        important_informations:
+          draft: 您的报价正在最终确定。如果几分钟后仍未出现，请检查您的邮箱或联系我们的支持团队。
+          open: 您的报价正在等待您的确认。如果您希望继续，请点击“接受”。我们将自动向您发送发票。
+          canceled: 您已取消此报价，该报价现已无效
+      new:
+        get_back: 返回
+        title: 请求报价
+        description: 请填写下面的表格以创建报价
+        company_or_individual:
+          title: "您是公司还是个人？"
+        personal_informations:
+          title: "个人信息"
+          description: "请填写您的个人信息"
+        company_informations:
+          title: "公司信息"
+          description: "请填写您的公司信息"
+        address:
+          title: "地址"
+          description: "请填写您的地址详情"
+        choose_items:
+          title: "选择物品"
+          description: "请选择您报价的物品"
+        finalize_quote:
+          title: "完成您的报价"
+          description: "请填写您的公司信息"
+        actions:
+          cancel: "取消"
+          create_quote: "创建报价"
+          add_line_item: "添加项目条目"
+      line_items:
+        add_item: 添加项目
+        partials:
+          line_item_fields:
+            remove: "移除项目条目"
+    forced_revocation_links:
+      edit:
+        title: 请选择%{required_revocation_count}个注册进行撤销
+        submit: 撤销所需的注册
+    authors:
+      show:
+        discover_trainings: 探索他们的培训
+    registration_details:
+      total_time: 总时间
+      no_data: 没有可用数据
+      progress: 进度
+      global_time: 花费的时间
+      certifications: 认证
+      score: 分数
+      status: 状态
+      completed_at: 完成于
+      result: 结果
+    registration:
+      granted_on: 注册于
+    collaborator_modal:
+      registrations: 注册
+    collaborator_details:
+      registered_on: 创建于
+      email: 电子邮件地址
+    select_account:
+      select_account_type:
+        title:
+          default: 要完成您的购买，请<strong>请选择您要创建的账户类型</strong>
+          registration_request: 要完成您的注册请求，请<strong>请选择您要创建的账户类型</strong>
+          tiered_with_subscription: 要完成您的订阅，请<strong>请选择您要创建的账户类型</strong>
+          subscription: 要完成您的订阅，请<strong>请选择您要创建的账户类型</strong>
+          tiered: 要完成您的购买，请<strong>请选择您要创建的账户类型</strong>
+          free: 要完成您的注册，请<strong>请选择您要创建的账户类型</strong>
+          payment: 要完成您的购买，请<strong>请选择您要创建的账户类型</strong>
+          invoice: 要完成您的发票请求，请<strong>请选择您要创建的账户类型</strong>
+          quote: 要完成您的报价请求，请<strong>请选择您要创建的账户类型</strong>
+      individual_account:
+        title: 创建个人账户
+        description: 个人账户允许您查看目录并购买培训课程以自学。
+      already_have_account:
+        title: 已有帐户？登录
+        description: ''
+      team_account:
+        title: 创建企业账户
+        description: "<strong>为什么要创建企业账户？</strong> 作为团队领导者，企业账户允许您购买多门培训课程并将每门课程分配给相关员工。 <br> <strong>如何注册您的团队？</strong> 所有购买的培训课程都会列在您的账户中。一旦您输入了团队成员的信息（姓、名、电子邮件地址），他们将收到一封电子邮件，以便他们可以参加您分配给他们的培训课程。"
+    organization_form:
+      submit: 创建企业账户
+    layouts:
+      organizations:
+        recap_table:
+          collaborator: 合作者
+          learning_item: 培训课程/课程
+    partials:
+      enroll_collaborator_to_learning_items_modal:
+        confirm: "注意，一旦发送，任务将不可撤销。请确保在分配合作者之前没有犯任何错误。"
+      enroll_collaborators_modal:
+        confirm: "注意，一旦发送，任务将不可撤销。请确保在分配合作者之前没有犯任何错误。"
+    search:
+      label: 搜索
+      collaborators:
+        placeholder: 搜索合作者
+      products:
+        placeholder: 搜索培训
+    collaborators:
+      show:
+        back_to_organization: 返回组织
+      edit:
+        personal_informations:
+          title: 个人信息
+          description: 请注意，一旦学员在LMS上创建，就无法更改其电子邮件地址。此外，如果学员已经在LMS上创建，这里的更新信息将不会在LMS上更新。
+      action:
+        update: 更新
+        cancel: 取消
+    organizations:
+      request_quote: 请求报价
+      sessionable_sessions_details:
+        no_available_sessions: 没有可用的课程时段
+      select_quantity:
+        modal:
+          title: 选择您想在本课程中培训的学员人数
+          subtitle: 购买完成后，您可以将培训分配给您的学员。
+          learner: 学员
+          total: 总额 - 任何税费将在付款时计算
+          cancel: 取消
+      registrations:
+        registrations_for_learning_item:
+          title: 从%{learning_item_title}注册
+          collaborators: 注册合作者<b>(</b>)
+          no_collaborator: 没有注册的合作者
+        registrations_for_user:
+          title: 学员个人详情
+          registrations: 个注册<b>(</b>)
+          no_registration: 无注册
+      collaborators:
+        action:
+          update: 更新
+          cancel: 取消
+        table:
+          header:
+            collaborators: 合作伙伴
+            actions: 操作
+          row:
+            edit: 编辑
+            remove_collaborator_from_organization:
+              confirm: 这是一个破坏性操作，关于合作者的所有数据将丢失。你确定吗？
+              remove: 移除
+            register: 注册
+      courses:
+        table:
+          header:
+            title: 标题
+            informations: 信息
+            categories: 类别
+            actions: 操作
+      new:
+        title:
+          quote: 为了完成您的报价请求，请 <strong>创建一个帐户</strong>
+          default: 创建企业账户
+          registration_request: 为了完成您的注册请求，请 <strong>创建一个帐户</strong>
+          tiered_with_subscription: 为了完成您的订阅，请 <strong>创建一个帐户</strong>
+          subscription: 为了完成您的订阅，请 <strong>创建一个帐户</strong>
+          free: 为了完成您的注册，请 <strong>创建一个帐户</strong>
+          payment: 为了完成您的购买，请 <strong>创建一个帐户</strong>
+          tiered: 为了完成您的购买，请 <strong>创建一个帐户</strong>
+      enrollment_wizard:
+        steps:
+          select_collaborators: 选择您的合作者们
+          select_courses: 选择课程
+          validate_assignations: 检查您的注册
+          success: "Dokončeno !"
+        success:
+          title: 恭喜，您的邀请已发送。
+          subtitle: '几分钟后您将收到此交易的电子邮件摘要。要查看仪表盘上的更新，请重新加载页面。'
+          reload_dashboard: 更新仪表盘
+      enroll_collaborators_wizard:
+        select_all: 选择全部
+        expected_collaborators_enrolled: 您将为以下合作者发送邀请
+        expected_budget_expenditure: 您将为此交易花费%{expected_budget_expenditure}
+        expected_credit_expenditure: 您将为%{product_title}花费%{expected_credit_expenditure}积分
+        free_transaction: 此次交易免费
+        course: 课程
+        selected_collaborators:
+          other: "选择的合作者"
+      enroll_collaborator_wizard:
+        select_learning_items:
+          title: 选择培训课程
+        expected_budget_expenditure: 您将为此交易花费%{expected_budget_expenditure}
+        expected_credit_expenditure: 您将为%{product_title}花费1个积分
+        expected_collaborators_enrolled: 您将为以下合作者发送邀请
+        expected_expenditure:
+          product_free_of_charge: 此次交易免费
+        collaborator: 合作者
+        selected_courses:
+          other: "选择的课程"
+      index:
+        title: 组织
+        table:
+          header:
+            collaborators_count: 合作者数量
+            allow_buy_budget: 购买预算
+            enable_collaborator_upload: 上传合作者（csv）
+            organization: 组织
+            learners_count: 学员数量
+            organization_owner: 管理员
+            action: 操作
+            management_mode: 管理模式
+      collaborator_list:
+        title: 符合此培训条件的员工
+      show:
+        learn_more: 了解详情
+        buy_credit: 购买
+        budget:
+          available_budget: 可用预算
+          add_budget: 兑据信用
+          modal:
+            title: 兑据信用
+            subtitle: 请输入您希望兑付的金额
+        add_collaborator:
+          button: 添加合作者
+        add_collaborators:
+          title: 合作者
+          button: 上传您的合作者列表
+        hero_banner:
+          title: 了解如何使用您的管理面板
+          subtitle: 管理面板可让您将员工分配到培训中
+          welcome: 欢迎
+          view_tutorial: 发现
+        upload_collaborators_list_modal:
+          title: 上传您的合作者列表
+          subtitle: 列表必须符合CSV格式
+          example_file: 下载示例文件
+          upload_text: 上传您的CSV文件或拖放
+        add_collaborator_modal:
+          title: 添加合作者
+          subtitle: 请填写合作者的详细信息
+        tab:
+          collaborators:
+            title: 您的合作者
+            no_collaborator:
+              title: 您尚未添加合作者
+              subtitle: 请添加合作者以继续
+              add_collaborator: 添加合作者
+              add_collaborators: 添加合作者 (csv)
+          products:
+            title: 您的培训
+        rows:
+          sessions: 时段
+          free_of_charge: 免费
+          always_available: 免费访问
+          collaborators_enrolled: 注册合作者
+          no_seats_available: 班级中没有可用座位
+          available_seats:
+            other: "%{count}个席位可用"
+          submit: 注册
+        universal_credits:
+          title: 通用积分
+    modal:
+      cancel: 取消
+      submit: 提交
+      close: 关闭
+      enroll_collaborators_wizard:
+        title: 将合作者注册到课程中
+        subtitle: 请按照不同的步骤发送您的邀请
+        submit: 提交
+      enroll_collaborator_wizard:
+        no_assignable_collaborators: 您没有符合此培训条件的员工
+        title: 将您的员工注册到课程中
+        subtitle: 请按照不同的步骤发送您的邀请
+        submit: 提交
+    price_recurring_interval:
+      short:
+        day: 天
+        week: 周
+        month: 月
+        year: 年
+    maintenances:
+      show:
+        title: '%{account_name}正在维护中！'
+        message: 抱歉给您带来不便，我们目前正在进行一些维护工作。我们将很快恢复上线！
+        team: '%{account_name}团队。'
+    invoices:
+      line_items:
+        add_item: 添加产品
+        partials:
+          line_item_fields:
+            remove: 移除产品
+      new:
+        line_items:
+          add_item: 添加产品
+        title: 请求账单
+        description: 请填写下面的表格以创建账单 - 您可以稍后在线或通过银行转账支付
+        finalize_invoice_billing_detail_form:
+          title: "完成您的账单创建"
+          description: "点击下面的按钮以完成您的账单创建"
+        company_or_individual:
+          title: "您是公司还是个人？"
+        personal_informations:
+          title: "个人信息"
+          description: "请填写您的个人信息"
+        purchase_order:
+          title: "订单号码"
+          description: "如果您希望其显示在账单上，请填写您的订单号码"
+        company_informations:
+          title: "公司信息"
+          description: "请填写公司信息"
+        address:
+          title: "地址"
+          description: "请填写您的地址详情"
+        choose_items:
+          title: "选择项目"
+          description: "请选择您的账单项目"
+        finalize_invoice:
+          title: "完成您的账单"
+          description: "请填写公司信息"
+        actions:
+          create_invoice: "创建账单"
+      show:
+        bic: BIC
+        iban: IBAN
+        bank_name: 银行
+        access_trainings: 访问培训
+        download_invoice: 下载账单
+        pay_invoice_now: 您可以通过点击以下按钮在线支付您的账单
+        or: 或者
+        pay_by_wire_transfer: "您可以通过转账支付至以下银行账户："
+        table:
+          iban: IBAN
+          bic: BIC
+          bank_name: 银行
+        support_details: 如果您在培训中遇到任何问题，您可以通过我们的<a href=%{contact_page_path}>联系页面</a>与我们联系。
+        subtotal: 总计(未含税)
+        title:
+          draft: 请稍候，您的账单正在生成中...
+          open: 您的账单已准备就绪
+          paid: 感谢您的付款
+          generating: 请稍候，您的账单正在生成中...
+          generated: 您的账单已准备就绪
+        subtitle:
+          generating: "请稍候，我们正在生成您的账单。"
+          generated: "您可以通过点击以下按钮下载您的账单。您也会收到一封邮件。"
+      yunoo_invoice:
+        title: 您的账单
+        created_at: 创建于
+        tax_number: VAT号码
+        payment_method:
+          label: 付款方式
+          card: 卡片
+        header:
+          item:
+            designation: 指定
+            quantity: 数量
+            total_with_tax: 总计（含税）
+            total_without_tax: 总计（未含税）
+          total_without_tax: 总计（未含税）
+          total_discount: 折扣
+          total_tax: 税
+          total_with_tax: 含税总计)
+          total_with_tax_and_discount: 含税总计)
+    privacy_policy: 隐私政策
+    thank_you:
+      subtitle_opportunity: 您的请求已发送。我们会尽快回复您。
+      no_sso: 请检查您的电子邮件以访问我们培训平台上的培训。
+      no_lms: 我们的团队成员将很快与您联系并为您提供培训的访问权限。
+      about_enterprise_training: 现在，您必须进入您的商业空间，将员工分配到您购买的不同培训课程中。
+      title: 谢谢！
+      subtitle: 您的付款成功了，您将很快就可以开始您的课程！
+      subtitle_registration_request:
+        pending: 您的个注册请求已发送。 状态更改后，您将收到电子邮件地址通知
+        approved: 您的个注册请求已获批准。 培训可用时，您将收到电子邮件地址通知
+        rejected: 您的个注册请求被拒绝。您将收到电子邮件地址通知
+        approved_subject_to_payment: 您的个注册请求已获批准，需付款。 您将收到电子邮件地址中的付款链接以完成注册
+        payment_completed: 您的付款已收到。您将收到一封电子邮件地址，其中包含您对培训的访问权限
+      cta: 访问课程
+      important_informations: 重要说明
+      enterprise_space: 访问用户信息中心
+      about_training:
+        access_training_button: 您的培训在您的培训空间中可用。您可以通过下面的按钮直接访问。您还将收到一封包含您的访问凭证的电子邮件。
+        no_access_training_button: 您的培训在您的培训空间中可用。您将收到一封电子邮件，其中包含您的访问凭证。
+      support: 支持
+      support_details: 如果您的培训有任何问题，您可以通过我们的<a href=%{contact_page_path}>联系页面<a/>与我们联系。
+      contect_page: 联系页面
+      training_available: 您的培训可用！
+    cart:
+      show:
+        tax_info: 如适用，税费将在结算时计算。
+        order_summary: 订单摘要
+        total: 总计
+        title: 您的购物车
+        checkout: 结账
+        by_author: By
+        remove: 移除
+        empty_cart: 您的购物车是空的。继续购物以查找课程！
+        continue_shopping: 继续购物以寻找课程
+        continue_sales: 继续购物
+        alert:
+          added_successfully: '%{item_name}成功添加到购物车'
+          removed_successfully: '%{item_name}成功从购物车中移除'
+    header:
+      search_input:
+        placeholder: 搜索课程
+    devise:
+      omniauth:
+        google_auth: 继续使用 Google
+        facebook_auth: 继续使用 Facebook
+      passwords:
+        new:
+          title: 忘记了密码？
+          change_password: 更改我的密码
+        edit:
+          new_password: 新密码
+          confirm_password: "确认新密码"
+          change_password: "更改密码"
+      confirmations:
+        new:
+          title: 发送确认说明
+          cta: 发送说明
+      invitations:
+        edit:
+          first_name: 名
+          last_name: 姓
+          password: 密码
+          password_confirmation: 密码确认
+      registrations:
+        new:
+          account_type:
+            label: 您想要创建哪种类型的帐户？
+            individual_learner: 个人账户（用于您自己培训）
+            team: 集体账户（用于培训您的团队）
+          title_checkout_started_html:
+            registration_request: 要完成您的注册请求，请<strong>创建一个帐户</strong>
+            tiered_with_subscription: 要完成您的订阅请<strong>创建一个帐户</strong>
+            subscription: 要完成您的订阅请<strong>创建一个帐户</strong>
+            default: 要完成您的购买请<strong>创建一个帐户</strong>
+            free: 要完成您的注册请<strong>创建一个帐户</strong>
+            payment: 要完成您的购买请<strong>创建一个帐户</strong>
+            tiered: 要完成您的购买请<strong>创建一个帐户</strong>
+            invoice: 要完成您的发票请求请<strong>创建一个帐户</strong>
+            quote: 要完成您的报价请求请<strong>创建一个帐户</strong>
+          title: 创建一个帐户
+          first_name: 名
+          last_name: 姓
+          email: 电子邮件地址
+          password: 密码
+          password_confirmation: 密码确认
+          create_account: 创建我的帐户
+      sessions:
+        new:
+          title: 登录
+          connect: 登录
+          remember_me: 记住我
+          email: 电子邮件地址
+          password: 密码
+          title_ruc: 欢迎来到 Rise Up 内容！您希望如何登录？
+          login_as_client:
+            title: 以客户端身份登录
+            description: 要访问您的内容，请通过您的平台登录。在下方输入您的平台网址，我们将带您到登录页面。
+            platform_url: 您的平台 URL
+          not_a_client:
+            title: 还不是客户？
+            description: 立即联系我们，与我们的专家交流，了解如何设置您的帐户。
+      shared:
+        links:
+          already_client: 已经是客户了吗？
+          not_client_yet: 还不是客户？
+          create_account: 创建帐户
+          forgot_password: 忘记密码
+          not_received_confirmation_email: 未收到确认电子邮件？
+          login: 登录
+    sessions:
+      info: 学习者将可以访问所有会话
+      unlimited_seats: 无限座位
+      no_seats_available: 班级中没有可用座位
+      available_seats:
+        other: "%{count}个座位可用"
+      starting_from: 起始于
+      from: 从
+      to: 至
+    terms_and_conditions: 条款与条件
+    training_request_modal:
+      title: 发送培训请求
+      subtitle: 我们会尽快与您联系。
+      form:
+        info: 通过提交此表格，您同意%{account_name}可以使用您的数据与您联系，并向您提供我们的培训产品。<br/> <a class='font-bold' href=%{privacy_policy_url}>了解更多关于您的数据管理和您的权利。</a>
+        first_name: 名
+        last_name: 名称
+        company_name: Společnost
+        learner_count: 学员人数
+        phone_number: 电话
+        email: 电子邮件地址
+        message: 消息
+        submit: 已确认
+    callback_modal:
+      title: 联系用户
+      subtitle: 我们会尽快与您联系。
+      form:
+        info: 通过提交此表格，您同意%{account_name}可以使用您的数据与您联系，并向您提供我们的培训产品。<br/> <a class='font-bold' href=%{privacy_policy_url}>了解更多关于您的数据管理和您的权利。</a>
+        first_name: 名
+        last_name: 名称
+        phone_number: 电话
+        email: 电子邮件地址
+        message: 消息
+        submit: 已确认
+    products:
+      search_bar:
+        placeholder: 搜索培训
+      search:
+        without_query:
+          result: "%{results_count} 结果"
+          results: "%{results_count} 结果"
+        result: '%{results_count} 结果"%{query}"'
+        results: '%{results_count} 结果"%{query}"'
+      price:
+        with_tax: 含税
+        without_tax: 不含税
+      filters:
+        title: Filtry
+        fundings:
+          cpf: CPF
+        checkout_types:
+          payment: 课程
+          subscription: 订阅
+          free: 免费课程
+      show:
+        registration_request: 注册
+        invoice_request: 请求发票
+        request_quote: 请求报价
+        register: 注册
+        duration:
+          content: 内容
+        cpf_info:
+          cta_text: 查看您的CPF权益
+          title: 此课程可用您的CPF权益进行融资
+        cpf_modal:
+          title: 我免费且无义务地了解情况
+          success:
+            title: 恭喜，您的请求已被考虑。
+            subtitle: 要完成此注册，您必须访问政府网站并按照以下步骤进行操作
+            finalize_subscription_step_1:
+              title: 在政府网站上创建培训账户 <b>(</b>1分钟)
+              subtitle: 创建您的培训账户或登录
+            finalize_subscription_step_2:
+              title: 转到培训表
+              subtitle: 点击“创建我的注册文件”并填写所需信息
+            finalize_subscription_step_3:
+              title: 支付余额
+              subtitle: 如果在扣除培训权益金额后仍有未结余额，您必须在政府网站上支付以完成注册。
+          cpf_form:
+            contact_level:
+              prompt: 选择您的等级
+            contact_kind:
+              prompt: 选择
+        frequently_asked_questions: 常见问题
+        testimonials: Recenze
+        download_course_program_pdf: 下载培训方案
+        select_quantity:
+          label: 选择要培训的员工人数
+        buy_for_collaborators: 培训员工
+        train_collaborators: 培训员工
+        program_duration:
+          hours: '%{hours}小时.'
+          minutes: '%{minutes}分钟'
+        indicative_price: 价格可能因时段而异
+        select_session:
+          no_available_sessions: 当前暂无时段
+          subtitle: 请选择一个时段
+          label: 请选择一个时段
+          price: 价格
+          advantages: 特价
+          add_to_cart: 加入购物车
+          buy_now_cta: 立即购买
+        buy_now_cta: 立即购买
+        subscribe_cta: 订阅
+        free_subscribe_cta: 注册
+        price_free: 免费
+        recommendation: 另一个您可能感兴趣的课程
+        recommendations: 其他您可能感兴趣的课程
+        access_course:
+          cta_text: 访问课程
+          confirm_redirection: 您即将被重定向到我们的在线学习平台。
+          wait: 请稍候...您的注册正在处理中。如果访问按钮未出现，请查看您的邮箱以访问您的培训空间。
+        session_selectable_cta: 选择课程时段
+        callback_cta: 请求详细信息
+        description: 摘要
+        prerequisites: 能力基础
+        goals: 目标
+        view_more_course_modules: 查看更多
+        view_less_course_modules: 查看更少
+        course_modules: 课程模块
+        trainer: 培训师
+      index:
+        featured_funding:
+          cpf: 课程由CPF资助
+        featured_checkout_mode:
+          payment: 按需课程
+          subscription: 订阅优惠
+          free: 免费课程
+        filter_by_funding: 按资助类型筛选
+        filter_by_acquisition_mode: 按优惠筛选
+        filter_by_language: 按语言筛选
+        filter_by_skill: 按技能筛选
+        filter_by_category: 按类别筛选
+        filter_by_entity: 按合作伙伴筛选
+        filter_by_duration: 按时长筛选
+        featured_category: '%{category}课程'
+        featured_language: '以...的形式进行的课程'
+        admin:
+          no_programs:
+            subtitle: 请导航到您的
+            title: 您还没有发布课程
+            message: 您可以自定义您网站的设计，并从360Learning导入您的所有课程。
+        customer:
+          no_programs:
+            subtitle: 我们还没有可用的课程
+            message: 请稍后回来发现我们的课程...
+    programs:
+      date:
+        starting_from: 开始
+      price:
+        starting_from: 从
+      next_session_tag: '新时段 : '
+      upcoming_tag: 即将推出
+      index:
+        featured_category: '%{category}课程'
+        featured_language: '%{category}语言的课程'
+        admin:
+          no_programs:
+            subtitle: 请导航到您的
+            title: 您还没有发布课程
+            message: 您可以自定义您网站的设计，并从360Learning导入您的所有课程。
+        customer:
+          no_programs:
+            subtitle: 我们还没有可用的课程
+            message: 请稍后回来发现我们的课程...
+      show:
+        program_duration:
+          hours: '%{hours}小时.'
+          minutes: '%{minutes}分钟'
+        indicative_price: 价格可能会根据时段而有所不同
+        select_session:
+          label: 请选择一个时段
+          price: 价格
+          advantages: 特价
+          add_to_cart: 添加到购物车
+          buy_now_cta: 立即购买
+        buy_now_cta: 立即购买
+        recommendation: 您可能感兴趣的其他课程
+        recommendations: 您可能感兴趣的其他课程
+        access_course: 访问课程
+        session_selectable_cta: 选择课程时段
+        callback_cta: 请求详细信息
+        description: 简要概述
+        goals: 目标
+        course_modules: 课程模块
+        trainer: 培训师
+    users:
+      update:
+        success: 个人信息已成功更新
+      edit:
+        title: 个人信息
+        form:
+          info: 通过提交此表单，您同意%{account_name}可以使用您的数据来联系您并为您提供我们的培训优惠。<br/> <a class='font-bold' href=%{privacy_policy_url}>了解更多关于数据管理和您的权利的信息。</a>
+          first_name: 名
+          last_name: 名称
+          phone_number: 电话
+          email: 电子邮件地址
+          message: 消息
+          submit: 保存
+      show:
+        page_title: Profil
+        registration_request: 注册请求
+        organization: 组织
+        quotes: "报价"
+        pdf_link: "PDF链接"
+        status: "状态"
+        creation_date: "创建日期"
+        actions: "操作"
+        view_pdf: "查看PDF"
+        no_pdf_attached: "未附加PDF"
+        accept: "接受"
+        cancel: "取消"
+        pay_invoice: "在线支付发票"
+        see_invoice: "查看账单"
+        are_you_sure: "确定吗？"
+        subscriptions: 您的订阅
+        edit: 编辑
+        no_registrations: 您尚未购买任何课程。
+        cta_text: '访问'
+        heading: 我的个人资料
+        courses: 您的课程
+        download: 下载
+        full_name: 全名
+        email: 电子邮件地址
+        subtitle: 个人详情、发票和课程
+        invoices: 账单
+        download_invoice: 发票编号%{invoice_number}于%{invoice_date}开具
+        access_catalog: 访问课程目录
+        no_invoices: 您没有任何发票。
+        opportunities:
+          title: 您的报价
+          created_at: 创建日期
+          status: 状态
+          line_items: 产品
+        stripe_customer_portal:
+          access: 管理付款
+          handle_subscriptions: 和订阅
+    contact:
+      submit: 提交
+      cancel: 取消
+      optional: 可选
+      max_chars: 最大%{max}字符
+    pagination:
+      previous: Předchozí
+      next: 下一步
+      truncate: '……'
+  admin:
+    registration_requests:
+      payment_link_sent: 付款链接已成功地发送
+      missing_stripe_price_id: 请填写Stripe价格ID
+      inconsistent_stripe_payment_mode: 与此个注册请求相关的产品中的Stripe付款模式不一致，因此我们无法生成付款链接。请确保您所有的产品都有相同的付款模式。
+      registration_request_rejected: 个注册请求被拒绝
+      registration_request_approved: 个注册请求已批准
+      approve_modal:
+        title: 批准注册请求
+        description: 请选择您希望如何处理此个注册请求。您可以立即批准它，或在付款后批准，或必要时拒绝它。
+        send_payment_link:
+          label: 发送付款链接
+        reject: 拒绝
+        approve: 批准
+        approve_subject_to_payment: 付款批准
+    organizations:
+      buttons:
+        add_organization_owner: 添加组织所有者
+        remove_organization_owner: 移除组织所有者
+      remove_organization_owner:
+        success: 负责人已成功移除
+    page_builder: CMS
+    activate_stripe: 激活Stripe
+    translatable_attributes:
+      title: 可翻译属性
+      description: 这些是可以在为此账户定义的语言中翻译的属性。
+    draft: 草稿
+    published_in: 已发布于
+    products:
+      price_cents_currencies:
+        currency: 货币
+        price_without_tax: 不含税价格
+        price_with_tax: 含税价格
+        create_product: 创建产品
+      new:
+        prefill_inputs_title: 用现有数据预填
+        prefill_inputs: 您是否希望使用来自您的LMS的数据预填写表单（标题、描述、技能、作者、类别）？
+        cancel: 取消
+        validate: 验证
+    payment_transactions:
+      regenerate_invoice:
+        cta: 重新生成发票
+        success: 发票正在重新生成，请几秒钟后返回再次下载
+    actions:
+      new_organization_credit: 创建积分
+      administer: 管理
+    select_version_language: 选择版本语言
+    translatable_field: 可翻译字段
+    logout: 注销
+    import_cta: 导入%{lms_name}
+    boolean:
+      false: "错误"
+      true: "正确"
+    administrators:
+      errors:
+        invalid_email: 这不是有效的电子邮件
+    users:
+      errors:
+        invalid_email: 这不是有效的电子邮件
+    organizations_owners:
+      errors:
+        invalid_email: 请提供一个有效的电子邮件地址
+        organization_owner_already_exists: 此电子邮件已经存在一个账户
+    mobility_translations:
+      title_form: 翻译
+      title_form_in: 在
+      new: 创建此翻译
+      edit: 编辑此翻译
+    programs:
+      session_subscription_mode:
+        explanations:
+          title: Yunoo使您可以配置不同的注册模式
+          unique: '<strong>唯一</strong>：您只有一个针对该计划的长会话。用户将被自动添加到具有<strong>最早 - 过去或未来 - 开始日期</strong>并且具有<strong>未来结束日期</strong>的会话中。'
+          selectable: '<strong>可选择</strong>：用户可以选择最适合他的会话。提供给用户的会话必然会有一个<strong>未来的结束日期</strong>'
+      image_cover_purge:
+        success: 封面图片已成功删除
+      import:
+        errors:
+          no_creds: 请在全局配置选项卡中填写您的LMS API凭据
+        wait: 当前正从LMS导入，请几秒钟后重新加载页面
+    form:
+      submit: 保存更改
+      create: 创建
+    placeholders:
+      font_css_rule: 为您的排版添加CSS字体系列规则（例如，'Raleway', sans-serif;）
+      font_href: 输入您的字体链接（例如，https://fonts.googleapis.com/css2?family=Raleway）
+      product_author_id: 作者
+  ctas:
+    cart:
+      add: 加入购物车
+      remove: 从购物车中移除
+      access: 前往购物车
+  cookie_banner:
+    cookies: Cookies
+    authorizations: 授权
+    accept: 全盘接受
+    choose: 选择
+    no_thanks: 全盘拒绝
+    accept_general: 此网站使用cookie，您可以通过点击此按钮来接受
+    authorizing: 您可以选择授权哪些内容
+    required: 仅必需的cookie
+    performance: 性能cookie
+    features: 功能cookie
+    personnalization: 个性化cookie
+    advertising: 广告cookie
+    save: 保存

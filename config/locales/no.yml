@@ -251,6 +251,7 @@
         publication_status: "Språket der produktet skal publiseres"
         catalogs: "Katalogene som produktet vises i."
       global_config:
+        email_recipients: "E-postmottakere for varsler (opprettelse av konto, kjøp osv.) maks 3 e-poster."
         live_stripe_webhook_signature: "Signatur av webhook sendt av Stripe for å bekrefte autentiseringen av forespørselen i live-modus."
         test_stripe_webhook_signature: "Signatur av webhook sendt av Stripe for å bekrefte autentiseringen av forespørselen i testmodus."
         timezone: "Tidssone – Lærerne dine vil bli opprettet i LMS med denne tidssonen."

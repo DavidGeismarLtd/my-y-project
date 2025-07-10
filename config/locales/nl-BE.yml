@@ -251,6 +251,7 @@ nl-BE:
         publication_status: "De talen waarin het product zal worden gepubliceerd."
         catalogs: "De catalogi waarin dit product zal worden weergegeven."
       global_config:
+        email_recipients: "Email recipients for notifications (account creation, purchases, etc.) max 3 emails."
         live_stripe_webhook_signature: "De handtekening van de webhook die Stripe verstuurt om de authenticiteit van de aanvraag in de livemodus te controleren."
         test_stripe_webhook_signature: "De handtekening van de webhook die Stripe verstuurt om de authenticiteit van de aanvraag in de testmodus te controleren."
         timezone: "Tijdzone - Uw leerlingen worden in het LMS aangemaakt met deze tijdzone."
@@ -3927,8 +3928,8 @@ nl-BE:
         button_text: "Factuur betalen"
     organization:
       organization_credit_created:
-        subject: "You were assigned some seats to use on our training platform"
-        content_html: "You have been assigned %{organization_credit_count} seats to use on our training platform. You can now assign them to your team members. Please visit your organization dashboard to check it out : <a href=\"%{organization_dashboard_url}\">Organization Dashboard</a>"
+        subject: "U hebt een aantal seats toegewezen gekregen om te gebruiken op ons trainingplatform"
+        content_html: "Er zijn %{organization_credit_count} seats toegewezen om te gebruiken op ons trainingplatform. U kunt deze nu toewijzen aan uw teamleden. Ga naar uw organisatie-dashboard om het te bekijken: <a href=\"%{organization_dashboard_url}\">Organisatie-dashboard</a>"
       notify_organization_manager_revocation_done:
         subject: We hebben aan uw abonnement gekoppelde registraties opgezegd
         content_html: "U heeft de registraties die zijn gekoppeld aan het abonnement %{subscription_name} niet tijdig opgezegd. We hebben daarom de noodzakelijke opzeggingen voor u verricht. Dit zijn de registraties die zijn opgezegd:"

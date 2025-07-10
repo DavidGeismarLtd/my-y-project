@@ -251,6 +251,7 @@ sl:
         publication_status: "Jeziki, v katerih bo izdelek objavljen."
         catalogs: "Katalogi, v katerih bo ta izdelek prikazan."
       global_config:
+        email_recipients: "Prejemniki e-pošte za obvestila (ustvarjanje računa, nakupi itd.) največ 3 e-pošte."
         live_stripe_webhook_signature: "Podpis webhooka, ki ga Stripe pošlje za preverjanje pristnosti zahteve v načinu v živo."
         test_stripe_webhook_signature: "Podpis webhooka, ki ga Stripe pošlje za preverjanje pristnosti zahteve v testnem načinu."
         timezone: "Časovni pas - vaši učenci bodo v LMS ustvarjeni s tem časovnim pasom."
@@ -4043,8 +4044,8 @@ sl:
         button_text: "Plačaj račun"
     organization:
       organization_credit_created:
-        subject: "You were assigned some seats to use on our training platform"
-        content_html: "You have been assigned %{organization_credit_count} seats to use on our training platform. You can now assign them to your team members. Please visit your organization dashboard to check it out : <a href=\"%{organization_dashboard_url}\">Organization Dashboard</a>"
+        subject: "Dodeljenih vam je bilo nekaj sedežev za uporabo na naši platformi za usposabljanje"
+        content_html: "Dodeljenih vam je bilo %{organization_credit_count} sedežev za uporabo na naši platformi za usposabljanje. Zdaj jih lahko dodelite članom svoje ekipe. Obiščite svojo nadzorno ploščo organizacije, da si jo ogledate: <a href=\"%{organization_dashboard_url}\">Nadzorna plošča organizacije</a>"
       notify_organization_manager_revocation_done:
         subject: Preklicali smo registracije, povezane z vašo naročnino
         content_html: "Registracij, povezanih z naročnino %{subscription_name}, niste pravočasno preklicali. Zato smo za vas izvedli potrebne preklice. Tukaj so registracije, ki so bile preklicane:"

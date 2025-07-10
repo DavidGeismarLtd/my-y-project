@@ -251,6 +251,7 @@ cs:
         publication_status: "Jazyky, ve kterých bude produkt publikován."
         catalogs: "Katalogy, ve kterých bude tento produkt zobrazen."
       global_config:
+        email_recipients: "E-mailoví příjemci oznámení (vytvoření účtu, nákupy atd.) max. 3 e-maily."
         live_stripe_webhook_signature: "Podpis webové události odeslané službou Stripe pro ověření pravosti požadavku v ostrém režimu."
         test_stripe_webhook_signature: "Podpis webové události odeslané službou Stripe pro ověření pravosti požadavku v testovacím režimu."
         timezone: "Časové pásmo - Vaši studenti budou v LMS vytvořeni s tímto časovým pásmem."

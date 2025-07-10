@@ -251,6 +251,7 @@ fr-CH:
         publication_status: "Les langues dans lesquels le produit sera publié"
         catalogs: "Les catalogues dans lesquels ce produit sera affiché"
       global_config:
+        email_recipients: "Email recipients for notifications (account creation, purchases, etc.) max 3 emails."
         live_stripe_webhook_signature: "La signature du webhook envoyé par Stripe pour vérifier l'authenticité de la requête en mode réel."
         test_stripe_webhook_signature: "La signature du webhook envoyé par Stripe pour vérifier l'authenticité de la requête en mode test."
         timezone: "Fuseau horaire - Vos apprenants seront crées dans le LMS avec ce fuseau horaire"
@@ -3927,8 +3928,8 @@ fr-CH:
         button_text: "Payer"
     organization:
       organization_credit_created:
-        subject: "You were assigned some seats to use on our training platform"
-        content_html: "You have been assigned %{organization_credit_count} seats to use on our training platform. You can now assign them to your team members. Please visit your organization dashboard to check it out : <a href=\"%{organization_dashboard_url}\">Organization Dashboard</a>"
+        subject: "Des sièges vous ont été attribués pour être utilisés sur notre plate-forme de formation"
+        content_html: "%{organization_credit_count} sièges vous ont été attribués pour être utilisés sur notre plate-forme de formation. Vous pouvez maintenant les attribuer aux membres de votre équipe. Veuillez consulter votre tableau de bord de l'organisation pour le consulter : <a href=\"%{organization_dashboard_url}\">Tableau de bord de l'organisation</a>"
       notify_organization_manager_revocation_done:
         subject: Nous avons révoqué des inscriptions lié à votre abonnement
         content_html: "Vous n'avez pas révoqué les inscriptions lié à l'abonnement %{subscription_name} à temps. Nous avons donc procéder au révocations nécéssaire pour vous. Voici les inscriptions ayant été révoqué :"

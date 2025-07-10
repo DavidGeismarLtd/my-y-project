@@ -251,6 +251,7 @@ ro:
         publication_status: "Limbile în care va fi publicat produsul."
         catalogs: "Cataloagele în care va fi afișat acest produs."
       global_config:
+        email_recipients: "Destinatarii de e-mail pentru notificări (creare cont, achiziții, etc.) max 3 e-mailuri."
         live_stripe_webhook_signature: "Semnătura webhook-ului trimis de Stripe pentru a verifica autenticitatea solicitării în modul live."
         test_stripe_webhook_signature: "Semnătura webhook-ului trimis de Stripe pentru a verifica autenticitatea solicitării în modul de testare."
         timezone: "Fus orar - Cursanții dvs. vor fi creați în LMS cu acest fus orar."
