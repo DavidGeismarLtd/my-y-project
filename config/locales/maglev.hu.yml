@@ -107,10 +107,13 @@ hu:
               primary_cta_link: "Elsődleges CTA link"
               secondary_cta_link: "Másodlagos CTA link"
               image: "Kép"
+              image_contained: "A kép mérete"
               title: "Cím"
               subtitle: "Felirat"
+              body: "Szövegtörzs"
               title_color: "Címsor színe"
               subtitle_color: "Felirat színe"
+              body_color: "Szövegtörzs színe"
           author_simple:
             name: "Szerzők #1"
             settings:
@@ -161,6 +164,8 @@ hu:
           text_and_image:
             name: "Szöveg és kép"
             settings:
+              gradient_start: "Gradiens kezdete"
+              gradient_end: "Gradiens vége"
               layout: "Elrendezés"
               title: "Cím"
               subtitle: "Felirat"
@@ -168,14 +173,23 @@ hu:
               image: "Kép"
               show_primary_cta: "Elsődleges CTA megjelenítése"
               primary_cta_link: "Elsődleges CTA-hivatkozás"
+              title_color: "Cím színe"
+              subtitle_color: "Alcím színe"
+              text_color: "Szöveg színe"
           title_and_paragraph:
             name: "Cím és bekezdés"
             settings:
+              gradient_start: "Gradiens kezdete"
+              gradient_end: "Gradiens vége"
               title: "Cím"
               text: "Szöveg"
+              title_color: "Cím színe"
+              text_color: "Szöveg színe"
           full_width_image:
             name: "Teljes szélességű kép"
             settings:
+              gradient_start: "Gradiens kezdete"
+              gradient_end: "Gradiens vége"
               image: "Kép"
           new_organization:
             name: "Új szervezet"
@@ -193,11 +207,16 @@ hu:
           contact_with_image:
             name: "Kapcsolatfelvétel képpel"
             settings:
+              gradient_start: "Gradiens kezdete"
+              gradient_end: "Gradiens vége"
               title: "Cím"
               subtitle: "Felirat"
               layout: "Elrendezés"
               image: "Kép"
               button_text: "Gombszöveg"
+              title_color: "Cím színe"
+              subtitle_color: "Alcím színe"
+              text_color: "Szöveg színe"
             form:
               first_name: "Keresztnév"
               last_name: "Vezetéknév"

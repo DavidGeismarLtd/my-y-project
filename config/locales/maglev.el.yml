@@ -107,10 +107,13 @@ el:
               primary_cta_link: "Σύνδεσμος βασικής κύριας ενέργειας (CTA)"
               secondary_cta_link: "Σύνδεσμος δευτερογενούς ενέργειας (CTA)"
               image: "Εικόνα"
+              image_contained: "Η εικόνα περιέχεται"
               title: "Τίτλος"
               subtitle: "Υπότιτλος"
+              body: "Κείμενο κύριου περιεχομένου"
               title_color: "Χρώμα τίτλου"
               subtitle_color: "Χρώμα υπότιτλου"
+              body_color: "Χρώμα σώματος"
           author_simple:
             name: "Συγγραφείς #1"
             settings:
@@ -161,6 +164,8 @@ el:
           text_and_image:
             name: "Κείμενο και εικόνα"
             settings:
+              gradient_start: "Έναρξη διαβάθμισης"
+              gradient_end: "Τέλος διαβάθμισης"
               layout: "Διάταξη"
               title: "Τίτλος"
               subtitle: "Υπότιτλος"
@@ -168,14 +173,23 @@ el:
               image: "Εικόνα"
               show_primary_cta: "Εμφάνιση βασικής κύριας ενέργειας (CTA)"
               primary_cta_link: "Σύνδεσμος βασικής κύριας ενέργειας (CTA)"
+              title_color: "Χρώμα τίτλου"
+              subtitle_color: "Χρώμα υπότιτλου"
+              text_color: "Χρώμα κειμένου"
           title_and_paragraph:
             name: "Τίτλος και παράγραφος"
             settings:
+              gradient_start: "Έναρξη διαβάθμισης"
+              gradient_end: "Τέλος διαβάθμισης"
               title: "Τίτλος"
               text: "Κείμενο"
+              title_color: "Χρώμα τίτλου"
+              text_color: "Χρώμα κειμένου"
           full_width_image:
             name: "Εικόνα πλήρους πλάτους"
             settings:
+              gradient_start: "Έναρξη διαβάθμισης"
+              gradient_end: "Τέλος διαβάθμισης"
               image: "Εικόνα"
           new_organization:
             name: "Νέος οργανισμός"
@@ -193,11 +207,16 @@ el:
           contact_with_image:
             name: "Επαφή με εικόνα"
             settings:
+              gradient_start: "Έναρξη διαβάθμισης"
+              gradient_end: "Τέλος διαβάθμισης"
               title: "Τίτλος"
               subtitle: "Υπότιτλος"
               layout: "Διάταξη"
               image: "Εικόνα"
               button_text: "Κείμενο κουμπιού"
+              title_color: "Χρώμα τίτλου"
+              subtitle_color: "Χρώμα υπότιτλου"
+              text_color: "Χρώμα κειμένου"
             form:
               first_name: "Όνομα"
               last_name: "Επώνυμο"

@@ -107,10 +107,13 @@
               primary_cta_link: "Primær CTA-lenke"
               secondary_cta_link: "Sekundær CTA-lenke"
               image: "Bilde"
+              image_contained: "Bilde inneholdt"
               title: "Tittel"
               subtitle: "Undertittel"
+              body: "Brødtekst"
               title_color: "Tittelfarge"
               subtitle_color: "Undertittelfarge"
+              body_color: "Tekstfarge"
           author_simple:
             name: "Forfattere #1"
             settings:
@@ -161,6 +164,8 @@
           text_and_image:
             name: "Tekst og bilde"
             settings:
+              gradient_start: "Gradient start"
+              gradient_end: "Gradient end"
               layout: "Oppsett"
               title: "Tittel"
               subtitle: "Undertittel"
@@ -168,14 +173,23 @@
               image: "Bilde"
               show_primary_cta: "Vis primær CTA"
               primary_cta_link: "Primær CTA-lenke"
+              title_color: "Tittelfarge"
+              subtitle_color: "Undertittelfarge"
+              text_color: "Tekstfarge"
           title_and_paragraph:
             name: "Tittel og avsnitt"
             settings:
+              gradient_start: "Gradient start"
+              gradient_end: "Gradient end"
               title: "Tittel"
               text: "Tekst"
+              title_color: "Tittelfarge"
+              text_color: "Tekstfarge"
           full_width_image:
             name: "Bilde i full bredde"
             settings:
+              gradient_start: "Gradient start"
+              gradient_end: "Gradient end"
               image: "Bilde"
           new_organization:
             name: "Ny organisasjon"
@@ -193,11 +207,16 @@
           contact_with_image:
             name: "Kontakt med bilde"
             settings:
+              gradient_start: "Gradient start"
+              gradient_end: "Gradient end"
               title: "Tittel"
               subtitle: "Undertittel"
               layout: "Oppsett"
               image: "Bilde"
               button_text: "Knapptekst"
+              title_color: "Tittelfarge"
+              subtitle_color: "Undertittelfarge"
+              text_color: "Tekstfarge"
             form:
               first_name: "Fornavn"
               last_name: "Etternavn"

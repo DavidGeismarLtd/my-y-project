@@ -251,6 +251,7 @@ ja:
         publication_status: "商品が公開される言語。"
         catalogs: "この商品が表示されるカタログ。"
       global_config:
+        email_recipients: "通知のメール受信者 (アカウント作成、購入など) 最大3メール。"
         live_stripe_webhook_signature: "ライブモードでのリクエストの信頼性を検証するためにStripeから送信されたwebhookの署名。"
         test_stripe_webhook_signature: "テストモードでのリクエストの信頼性を検証するためにStripeから送信されたwebhookの署名。"
         timezone: "タイムゾーン - 学習者はこのタイムゾーンでLMSに作成されます。"
@@ -1031,7 +1032,7 @@ ja:
       last_name: 姓
       access_control_list: 権限
     product:
-      show_learning_item_content: Show course content
+      show_learning_item_content: トレーニング内容を表示
       position: ポジション
       registration_form_url: 登録フォームのURL
       product_access_period_in_days: アクセス期間（日数）
@@ -1835,7 +1836,7 @@ ja:
         last_name: 姓
         access_control_list: 権限
       product:
-        show_learning_item_content: Show course content
+        show_learning_item_content: トレーニング内容を表示
         position: ポジション
         registration_form_url: 登録フォームのURL
         product_access_period_in_days: アクセス期間（日数）
@@ -2645,7 +2646,7 @@ ja:
         last_name: 姓
         access_control_list: 権限
       product:
-        show_learning_item_content: Show course content
+        show_learning_item_content: トレーニング内容を表示
         position: ポジション
         registration_form_url: 登録フォームのURL
         product_access_period_in_days: アクセス期間（日数）
@@ -3613,7 +3614,7 @@ ja:
         last_name: 姓
         access_control_list: 権限
       product:
-        show_learning_item_content: Show course content
+        show_learning_item_content: トレーニング内容を表示
         position: ポジション
         registration_form_url: 登録フォームのURL
         product_access_period_in_days: アクセス期間（日数）
@@ -3868,6 +3869,9 @@ ja:
         message: "見積もりをご承認いただきありがとうございます。準備ができたら、請求書を確認して支払いを行ってください。"
         button_text: "請求書を支払う"
     organization:
+      organization_credit_created:
+        subject: "trainingプラットフォームで使用するために、いくつかの座席が割り当てられました"
+        content_html: "trainingプラットフォームで使用するために%{organization_credit_count}座席が割り当てられました。チームメンバーに割り当てることができます。組織の<a href=\"%{organization_dashboard_url}\">ダッシュボード</a>にアクセスして確認してください。"
       notify_organization_manager_revocation_done:
         subject: サブスクリプションに関連付けられている登録を取り消しました
         content_html: "サブスクリプション「%{subscription_name}」に関連付けられている登録を時間内に取り消しませんでした。そのため、必要な取り消しを処理しました。取り消された登録は次のとおりです。"

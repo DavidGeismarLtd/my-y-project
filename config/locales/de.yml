@@ -251,6 +251,7 @@ de:
         publication_status: "Die Sprachen, in denen das Produkt veröffentlicht wird."
         catalogs: "Die Kataloge, in denen dieses Produkt angezeigt wird."
       global_config:
+        email_recipients: "E-Mail-Empfänger f\r\n	ür Benachrichtigungen (Kontoerstellung, K\r\n	\n\n	\n\n	\naufe, usw.), max. 3 E-Mails."
         live_stripe_webhook_signature: "Die Signatur des Webhooks, der von Stripe gesendet wurde, um die Echtheit der Anfrage im Live-Modus zu überprüfen."
         test_stripe_webhook_signature: "Die Signatur des Webhooks, der von Stripe gesendet wurde, um die Echtheit der Anfrage im Testmodus zu überprüfen."
         timezone: "Zeitzone – Ihre Lernenden werden im LMS mit dieser Zeitzone erstellt."
@@ -3926,6 +3927,9 @@ de:
         message: "Vielen Dank, dass Sie das Angebot angenommen haben. Bitte überprüfen Sie die Rechnung und bezahlen Sie sie, wenn Sie bereit sind, fortzufahren."
         button_text: "Rechnung bezahlen"
     organization:
+      organization_credit_created:
+        subject: "Ihnen wurden einige Plätze zur Nutzung auf unserer Training-Plattform zugewiesen"
+        content_html: "Ihnen wurden %{organization_credit_count} plätze zur Nutzung auf unserer Training-Plattform zugewiesen. Sie können diese jetzt Ihren Teammitgliedern zuweisen. Bitte besuchen Sie Ihr Organisations-Dashboard, um es sich anzusehen: <a href=\"%{organization_dashboard_url}\">Organisations-Dashboard</a>"
       notify_organization_manager_revocation_done:
         subject: Wir haben mit Ihrem Abonnement verknüpfte Anmeldungen widerrufen
         content_html: "Sie haben die Anmeldungen, die mit dem Abonnement %{subscription_name} verbunden sind, nicht rechtzeitig widerrufen. Wir haben daher die notwendigen Widerrufungen für Sie vorgenommen. Hier sind die Anmeldungen, die widerrufen wurden:"

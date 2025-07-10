@@ -251,6 +251,7 @@ hu:
         publication_status: "Azok a nyelvek, amelyekben a termék meg lesz jelenítve."
         catalogs: "Azok a katalógusok, amelyekben ez a termék meg lesz jelenítve."
       global_config:
+        email_recipients: "Értesítések e-mail címei (fiók létrehozása, vásárlások stb.) max. 3 e-mail cím."
         live_stripe_webhook_signature: "A Stripe által küldött webhook aláírása az élő üzemmódban lévő kérelem hitelességének ellenőrzéséhez."
         test_stripe_webhook_signature: "A Stripe által küldött webhook aláírása a teszt üzemmódban lévő kérelem hitelességének ellenőrzéséhez."
         timezone: "Időzóna - A tanulók az LMS-ben ezzel az időzónával lesznek létrehozva."
@@ -1031,7 +1032,7 @@ hu:
       last_name: Vezetéknév
       access_control_list: Jogosultságok
     product:
-      show_learning_item_content: Show course content
+      show_learning_item_content: Kurzustartalom megjelenítése
       position: Pozíció
       registration_form_url: Regisztrációs űrlap URL-címe
       product_access_period_in_days: Hozzáférés időtartama napokban
@@ -1835,7 +1836,7 @@ hu:
         last_name: Vezetéknév
         access_control_list: Jogosultságok
       product:
-        show_learning_item_content: Show course content
+        show_learning_item_content: Kurzustartalom megjelenítése
         position: Pozíció
         registration_form_url: Regisztrációs űrlap URL-címe
         product_access_period_in_days: Hozzáférés időtartama napokban
@@ -2645,7 +2646,7 @@ hu:
         last_name: Vezetéknév
         access_control_list: Engedélyek
       product:
-        show_learning_item_content: Show course content
+        show_learning_item_content: Kurzustartalom megjelenítése
         position: Pozíció
         registration_form_url: Regisztrációs űrlap URL-címe
         product_access_period_in_days: Hozzáférés időtartama napokban
@@ -3671,7 +3672,7 @@ hu:
         last_name: Vezetéknév
         access_control_list: Engedélyek
       product:
-        show_learning_item_content: Show course content
+        show_learning_item_content: Kurzustartalom megjelenítése
         position: Pozíció
         registration_form_url: Regisztrációs űrlap URL-címe
         product_access_period_in_days: Hozzáférés időtartama napokban
@@ -3926,6 +3927,9 @@ hu:
         message: "Köszönjük, hogy elfogadta az árajánlatot. Kérjük, tekintse át a számlát, és fizesse ki, ha készen áll a továbblépésre."
         button_text: "Számla kifizetése"
     organization:
+      organization_credit_created:
+        subject: "Hozzárendeltek néhány helyet, amelyet a képzési platformunkon használhat"
+        content_html: "%{organization_credit_count} helyet rendeltek hozzá a képzési platformunkon való használatra. Most már hozzárendelheti őket a csapattagjaihoz. Kérjük, látogassa meg a szervezeti irányítópultot, hogy megnézze: <a href=\"%{organization_dashboard_url}\">Szervezeti irányítópult</a>"
       notify_organization_manager_revocation_done:
         subject: Visszavontunk az előfizetéséhez kapcsolódó regisztrációkat
         content_html: "Nem vonta vissza időben a(z) %{subscription_name} előfizetéshez kapcsolódó regisztrációkat. Ezért elvégeztük a szükséges visszavonásokat. A következő regisztrációk lettek visszavonva:"

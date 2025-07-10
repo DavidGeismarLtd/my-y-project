@@ -251,6 +251,7 @@ en:
         publication_status: "The languages in which the product will be published."
         catalogs: "The catalogs in which this product will be displayed."
       global_config:
+        email_recipients: "Email recipients for notifications (account creation, purchases, etc.) max 3 emails."
         live_stripe_webhook_signature: "The signature of the webhook sent by Stripe to verify the authenticity of the request in live mode."
         test_stripe_webhook_signature: "The signature of the webhook sent by Stripe to verify the authenticity of the request in test mode."
         timezone: "Timezone - Your learners will be created in the LMS with this timezone."
@@ -1537,6 +1538,9 @@ en:
         message: "Thank you for accepting the quote. Please review the invoice and pay it if you're ready to proceed."
         button_text: "Pay Invoice"
     organization:
+      organization_credit_created:
+        subject: "You were assigned some seats to use on our training platform"
+        content_html: "You have been assigned %{organization_credit_count} seats to use on our training platform. You can now assign them to your team members. Please visit your organization dashboard to check it out : <a href=\"%{organization_dashboard_url}\">Organization Dashboard</a>"
       notify_organization_manager_revocation_done:
         subject: We have revoked registrations linked to your subscription
         content_html: "You have not revoked the registrations linked to the subscription %{subscription_name} in time. We have therefore proceeded with the necessary revocations for you. Here are the registrations that have been revoked :"

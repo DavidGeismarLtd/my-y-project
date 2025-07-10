@@ -251,6 +251,7 @@
         publication_status: "Språket der produktet skal publiseres"
         catalogs: "Katalogene som produktet vises i."
       global_config:
+        email_recipients: "E-postmottakere for varsler (opprettelse av konto, kjøp osv.) maks 3 e-poster."
         live_stripe_webhook_signature: "Signatur av webhook sendt av Stripe for å bekrefte autentiseringen av forespørselen i live-modus."
         test_stripe_webhook_signature: "Signatur av webhook sendt av Stripe for å bekrefte autentiseringen av forespørselen i testmodus."
         timezone: "Tidssone – Lærerne dine vil bli opprettet i LMS med denne tidssonen."
@@ -1031,7 +1032,7 @@
       last_name: Etternavn
       access_control_list: Tillatelser
     product:
-      show_learning_item_content: Show course content
+      show_learning_item_content: Vis kursinnhold
       position: Posisjon
       registration_form_url: Registreringsskjema url
       product_access_period_in_days: Tilgangsperiode i dager
@@ -1835,7 +1836,7 @@
         last_name: Etternavn
         access_control_list: Tillatelser
       product:
-        show_learning_item_content: Show course content
+        show_learning_item_content: Vis kursinnhold
         position: Posisjon
         registration_form_url: Registreringsskjema url
         product_access_period_in_days: Tilgangsperiode i dager
@@ -2645,7 +2646,7 @@
         last_name: Etternavn
         access_control_list: Tillatelser
       product:
-        show_learning_item_content: Show course content
+        show_learning_item_content: Vis kursinnhold
         position: Posisjon
         registration_form_url: Registreringsskjema url
         product_access_period_in_days: Tilgangsperiode i dager
@@ -3671,7 +3672,7 @@
         last_name: Etternavn
         access_control_list: Tillatelser
       product:
-        show_learning_item_content: Show course content
+        show_learning_item_content: Vis kursinnhold
         position: Posisjon
         registration_form_url: Registreringsskjema url
         product_access_period_in_days: Tilgangsperiode i dager
@@ -3926,6 +3927,9 @@
         message: "Takk for at du aksepterte tilbudet. Vennligst se gjennom fakturaen og betal den hvis du er klar til å fortsette."
         button_text: "Betal faktura"
     organization:
+      organization_credit_created:
+        subject: "Du ble tildelt noen plasser for bruk på vår opplæringsplattform"
+        content_html: "Du har blitt tildelt %{organization_credit_count} plasser for bruk på vår opplæringsplattform. Du kan nå tildele dem til dine teammedlemmer. Vennligst besøk ditt organisasjonsdashbord for å sjekke det ut: <a href=\"%{organization_dashboard_url}\">Organisasjonsdashbord</a>"
       notify_organization_manager_revocation_done:
         subject: Vi har trukket tilbake registreringer knyttet til ditt abonnement
         content_html: "Du har ikke trukket tilbake registreringene knyttet til abonnementet %{subscription_name} i tide. Vi har derfor gått videre med de nødvendige tilbakekallinger for deg. Her er de registreringer som er tilbakekalt :"

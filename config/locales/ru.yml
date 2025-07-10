@@ -251,6 +251,7 @@ ru:
         publication_status: "Языки, на которых будет опубликован продукт."
         catalogs: "Каталоги, в которых будет отображаться этот продукт."
       global_config:
+        email_recipients: "Email recipients for notifications (account creation, purchases, etc.) max 3 emails."
         live_stripe_webhook_signature: "Подпись веб-хука, отправляемого Stripe для проверки подлинности запроса в реальном режиме."
         test_stripe_webhook_signature: "Подпись веб-хука, отправляемого Stripe для проверки подлинности запроса в режиме теста."
         timezone: "Часовой пояс - Ваши учащиеся будут созданы в СДО с этим часовым поясом."
@@ -1031,7 +1032,7 @@ ru:
       last_name: Фамилия
       access_control_list: Разрешения
     product:
-      show_learning_item_content: Show course content
+      show_learning_item_content: Показать контент тренинга
       position: Должность
       registration_form_url: URL-адрес формы регистрации
       product_access_period_in_days: Срок доступа в днях
@@ -1835,7 +1836,7 @@ ru:
         last_name: Фамилия
         access_control_list: Разрешения
       product:
-        show_learning_item_content: Show course content
+        show_learning_item_content: Показать контент тренинга
         position: Позиция
         registration_form_url: URL-адрес формы регистрации
         product_access_period_in_days: Срок доступа в днях
@@ -2645,7 +2646,7 @@ ru:
         last_name: Фамилия
         access_control_list: Разрешения
       product:
-        show_learning_item_content: Show course content
+        show_learning_item_content: Показать контент тренинга
         position: Позиция
         registration_form_url: URL-адрес формы регистрации
         product_access_period_in_days: Срок доступа в днях
@@ -3787,7 +3788,7 @@ ru:
         last_name: Фамилия
         access_control_list: Разрешения
       product:
-        show_learning_item_content: Show course content
+        show_learning_item_content: Показать контент тренинга
         position: Позиция
         registration_form_url: URL-адрес формы регистрации
         product_access_period_in_days: Срок доступа в днях
@@ -4042,6 +4043,9 @@ ru:
         message: "Благодарим вас, что приняли предложение. Просмотрите счет и оплатите его, если вы готовы продолжить."
         button_text: "Оплатить счет"
     organization:
+      organization_credit_created:
+        subject: "Вам было выделено несколько мест для использования на нашей training платформе"
+        content_html: "Вам было выделено %{organization_credit_count} мест для использования на нашей training платформе. Теперь вы можете назначить их членам своей команды. Посетите свою панель организации, чтобы посмотреть: <a href=\"%{organization_dashboard_url}\">Панель организации</a>"
       notify_organization_manager_revocation_done:
         subject: Мы аннулировали регистрации, связанные с вашей подпиской
         content_html: "Вы не отменили вовремя регистрации, связанные с подпиской %{subscription_name}. Поэтому мы сделали это за вас. Список аннулированных регистраций:"

@@ -251,6 +251,7 @@ he:
         publication_status: "השפות בהן יפורסם המוצר."
         catalogs: "הקטלוגים בהם יוצג מוצר זה."
       global_config:
+        email_recipients: "נמעני דואר אלקטרוני לקבלת התראות (יצירת חשבון, רכישות וכו\"). עד מקסימום 3 כתובות דואר אלקטרוני."
         live_stripe_webhook_signature: "חותם הוובהוק שנשלח על ידי Stripe לאימות אותנטיות הבקשה במצב חי."
         test_stripe_webhook_signature: "חותם הוובהוק שנשלח על ידי Stripe לאימות אותנטיות הבקשה במצב בדיקה."
         timezone: "אזור זמן - הלומדים שלך ייווצרו ב-LMS עם אזור זמן זה."
@@ -1031,7 +1032,7 @@ he:
       last_name: שם משפחה
       access_control_list: הרשאות
     product:
-      show_learning_item_content: Show course content
+      show_learning_item_content: הצג תוכן הקורס
       position: מיקום
       registration_form_url: כתובת URL של טופס הרישום
       product_access_period_in_days: תקופת גישה בימים
@@ -1835,7 +1836,7 @@ he:
         last_name: שם משפחה
         access_control_list: הרשאות
       product:
-        show_learning_item_content: Show course content
+        show_learning_item_content: הצג תוכן הקורס
         position: מיקום
         registration_form_url: כתובת URL של טופס הרישום
         product_access_period_in_days: תקופת גישה בימים
@@ -2645,7 +2646,7 @@ he:
         last_name: שם משפחה
         access_control_list: הרשאות
       product:
-        show_learning_item_content: Show course content
+        show_learning_item_content: הצג תוכן הקורס
         position: מיקום
         registration_form_url: כתובת URL של טופס הרישום
         product_access_period_in_days: תקופת גישה בימים
@@ -3787,7 +3788,7 @@ he:
         last_name: שם משפחה
         access_control_list: הרשאות
       product:
-        show_learning_item_content: Show course content
+        show_learning_item_content: הצג תוכן הקורס
         position: מיקום
         registration_form_url: כתובת URL של טופס הרישום
         product_access_period_in_days: תקופת גישה בימים
@@ -4042,6 +4043,9 @@ he:
         message: "תודה שקיבלת את הצעת המחיר. אנא בדוק את החשבונית ושלם אותה אם אתה מוכן להמשיך."
         button_text: "שלם את החשבונית"
     organization:
+      organization_credit_created:
+        subject: "הוקצו לך מושבים לשימוש בפלטפורמת האימון שלנו"
+        content_html: "הוקצו לך %{organization_credit_count} מושבים לשימוש בפלטפורמת האימון שלנו. כעת תוכל להקצותם לחברי הצוות שלך. אנא בקר בלוח המחוונים של הארגון שלך כדי לבדוק זאת: <a href=\"%{organization_dashboard_url}\">לוח מחוונים של הארגון</a>"
       notify_organization_manager_revocation_done:
         subject: ביטלנו את ההרשמות הקשורות למנוי שלך
         content_html: "לא ביטלת את ההרשמות הקשורות למנוי %{subscription_name} בזמן. לכן ביצענו את הביטולים הנדרשים עבורך. אלו ההרשמות שבוטלו:"

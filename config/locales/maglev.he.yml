@@ -107,10 +107,13 @@ he:
               primary_cta_link: "קישור קריאה לפעולה ראשית"
               secondary_cta_link: "קישור קריאה לפעולה משנית"
               image: "תמונה"
+              image_contained: "התמונה כלולה"
               title: "כותרת"
               subtitle: "כותרת משנה"
+              body: "גוף"
               title_color: "צבע כותרת"
               subtitle_color: "צבע כותרת משנה"
+              body_color: "צבע גוף"
           author_simple:
             name: "מחברים #1"
             settings:
@@ -161,6 +164,8 @@ he:
           text_and_image:
             name: "טקסט ותמונה"
             settings:
+              gradient_start: "תחילת מדרון"
+              gradient_end: "סיום מדרון"
               layout: "פריסה"
               title: "כותרת"
               subtitle: "כותרת משנה"
@@ -168,14 +173,23 @@ he:
               image: "תמונה"
               show_primary_cta: "הצג קריאה לפעולה ראשית"
               primary_cta_link: "קישור קריאה לפעולה ראשית"
+              title_color: "צבע כותרת"
+              subtitle_color: "צבע כותרת משנה"
+              text_color: "צבע טקסט"
           title_and_paragraph:
             name: "כותרת ופסקה"
             settings:
+              gradient_start: "התחלת מדרון"
+              gradient_end: "סיום מדרון"
               title: "כותרת"
               text: "טקסט"
+              title_color: "צבע כותרת"
+              text_color: "צבע טקסט"
           full_width_image:
             name: "תמונה ברוחב מלא"
             settings:
+              gradient_start: "התחלת מדרון"
+              gradient_end: "סיום מדרון"
               image: "תמונה"
           new_organization:
             name: "ארגון חדש"
@@ -193,11 +207,16 @@ he:
           contact_with_image:
             name: "יצירת קשר עם תמונה"
             settings:
+              gradient_start: "התחלת מדרון"
+              gradient_end: "סיום מדרון"
               title: "כותרת"
               subtitle: "כותרת משנה"
               layout: "פריסה"
               image: "תמונה"
               button_text: "טקסט כפתור"
+              title_color: "צבע כותרת"
+              subtitle_color: "צבע כותרת משנה"
+              text_color: "צבע טקסט"
             form:
               first_name: "שם פרטי"
               last_name: "שם משפחה"

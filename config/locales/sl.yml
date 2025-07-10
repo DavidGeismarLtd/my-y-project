@@ -251,6 +251,7 @@ sl:
         publication_status: "Jeziki, v katerih bo izdelek objavljen."
         catalogs: "Katalogi, v katerih bo ta izdelek prikazan."
       global_config:
+        email_recipients: "Prejemniki e-pošte za obvestila (ustvarjanje računa, nakupi itd.) največ 3 e-pošte."
         live_stripe_webhook_signature: "Podpis webhooka, ki ga Stripe pošlje za preverjanje pristnosti zahteve v načinu v živo."
         test_stripe_webhook_signature: "Podpis webhooka, ki ga Stripe pošlje za preverjanje pristnosti zahteve v testnem načinu."
         timezone: "Časovni pas - vaši učenci bodo v LMS ustvarjeni s tem časovnim pasom."
@@ -1031,7 +1032,7 @@ sl:
       last_name: Priimek
       access_control_list: Dovoljenja
     product:
-      show_learning_item_content: Show course content
+      show_learning_item_content: Pokaži vsebino tečaja
       position: Pozicija
       registration_form_url: URL obrazca za registracijo
       product_access_period_in_days: Obdobje dostopa v dneh
@@ -1835,7 +1836,7 @@ sl:
         last_name: Priimek
         access_control_list: Dovoljenja
       product:
-        show_learning_item_content: Show course content
+        show_learning_item_content: Pokaži vsebino tečaja
         position: Pozicija
         registration_form_url: URL obrazca za registracijo
         product_access_period_in_days: Obdobje dostopa v dneh
@@ -2645,7 +2646,7 @@ sl:
         last_name: Priimek
         access_control_list: Dovoljenja
       product:
-        show_learning_item_content: Show course content
+        show_learning_item_content: Pokaži vsebino tečaja
         position: Pozicija
         registration_form_url: URL obrazca za registracijo
         product_access_period_in_days: Obdobje dostopa v dneh
@@ -3787,7 +3788,7 @@ sl:
         last_name: Priimek
         access_control_list: Dovoljenja
       product:
-        show_learning_item_content: Show course content
+        show_learning_item_content: Pokaži vsebino tečaja
         position: Pozicija
         registration_form_url: URL obrazca za registracijo
         product_access_period_in_days: Obdobje dostopa v dneh
@@ -4042,6 +4043,9 @@ sl:
         message: "Hvala, ker ste sprejeli ponudbo. Prosimo, preglejte račun in ga plačajte, če želite nadaljevati."
         button_text: "Plačaj račun"
     organization:
+      organization_credit_created:
+        subject: "Dodeljenih vam je bilo nekaj sedežev za uporabo na naši platformi za usposabljanje"
+        content_html: "Dodeljenih vam je bilo %{organization_credit_count} sedežev za uporabo na naši platformi za usposabljanje. Zdaj jih lahko dodelite članom svoje ekipe. Obiščite svojo nadzorno ploščo organizacije, da si jo ogledate: <a href=\"%{organization_dashboard_url}\">Nadzorna plošča organizacije</a>"
       notify_organization_manager_revocation_done:
         subject: Preklicali smo registracije, povezane z vašo naročnino
         content_html: "Registracij, povezanih z naročnino %{subscription_name}, niste pravočasno preklicali. Zato smo za vas izvedli potrebne preklice. Tukaj so registracije, ki so bile preklicane:"

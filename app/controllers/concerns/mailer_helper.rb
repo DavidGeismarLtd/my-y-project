@@ -1,9 +1,8 @@
 module MailerHelper
   extend ActiveSupport::Concern
   def email_delivery
-    return email_recipient if email_recipient.present?
-
-    account_owner.email
+    list = email_recipients_list.presence || [account_owner.email]
+    list.first(3)
   end
 
   def account_mailer_from

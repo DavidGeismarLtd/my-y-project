@@ -251,6 +251,7 @@ tr:
         publication_status: "Ürünün yayınlanacağı diller."
         catalogs: "Bu ürünün görüntüleneceği Kataloglar."
       global_config:
+        email_recipients: "Email recipients for notifications (account creation, purchases, etc.) max 3 emails."
         live_stripe_webhook_signature: "Canlı modda isteğin gerçekliğini doğrulamak için Stripe tarafından gönderilen web kancasının i̇mzası."
         test_stripe_webhook_signature: "Test modunda isteğin gerçekliğini doğrulamak için Stripe tarafından gönderilen web kancasının i̇mzası."
         timezone: "Zaman Dilimi - Öğrencileriniz bu zaman diliminde LMS'de oluşturulacaktır."
@@ -1031,7 +1032,7 @@ tr:
       last_name: Soyadı
       access_control_list: İzinler
     product:
-      show_learning_item_content: Show course content
+      show_learning_item_content: Eğitim içeriğini göster
       position: Pozisyon
       registration_form_url: Kayıt formu url'si
       product_access_period_in_days: Gün cinsinden erişim süresi
@@ -1835,7 +1836,7 @@ tr:
         last_name: Soyadı
         access_control_list: İzinler
       product:
-        show_learning_item_content: Show course content
+        show_learning_item_content: Eğitim içeriğini göster
         position: Pozisyon
         registration_form_url: Kayıt formu url'si
         product_access_period_in_days: Gün cinsinden erişim süresi
@@ -2645,7 +2646,7 @@ tr:
         last_name: Soyadı
         access_control_list: İzinler
       product:
-        show_learning_item_content: Show course content
+        show_learning_item_content: Eğitim içeriğini göster
         position: Pozisyon
         registration_form_url: Kayıt formu url'si
         product_access_period_in_days: Gün cinsinden erişim süresi
@@ -3671,7 +3672,7 @@ tr:
         last_name: Soyadı
         access_control_list: İzinler
       product:
-        show_learning_item_content: Show course content
+        show_learning_item_content: Eğitim içeriğini göster
         position: Pozisyon
         registration_form_url: Kayıt formu url'si
         product_access_period_in_days: Gün cinsinden erişim süresi
@@ -3926,6 +3927,9 @@ tr:
         message: "Teklifi kabul ettiğiniz için teşekkür ederiz. Devam etmeye hazırsanız lütfen faturayı inceleyin ve ödeyin."
         button_text: "Faturayı Öde"
     organization:
+      organization_credit_created:
+        subject: "Eğitim platformumuzda kullanmanız için size bazı koltuklar atandı"
+        content_html: "Eğitim platformumuzda kullanmanız için size %{organization_credit_count} koltuklar atandı. Artık bunları ekip üyelerinize atayabilirsiniz. Kontrol etmek için lütfen organizasyon panelinizi ziyaret edin: <a href=\"%{organization_dashboard_url}\">Organizasyon Paneli</a>"
       notify_organization_manager_revocation_done:
         subject: Aboneliğinize bağlı kayıtları iptal ettik
         content_html: "%{subscription_name} aboneliğine bağlı kayıtları zamanında iptal etmediniz. Bu nedenle sizin için gerekli iptalleri gerçekleştirdik. İptal edilen kayıtlar şunlardır:"

@@ -107,10 +107,13 @@ it:
               primary_cta_link: "Link CTA primaria"
               secondary_cta_link: "Link CTA secondaria"
               image: "Immagine"
+              image_contained: "Immagine contenuta"
               title: "Titolo"
               subtitle: "Sottotitolo"
+              body: "Corpo"
               title_color: "Colore titolo"
               subtitle_color: "Colore sottotitolo"
+              body_color: "Colore corpo"
           author_simple:
             name: "Autori #1"
             settings:
@@ -161,6 +164,8 @@ it:
           text_and_image:
             name: "Testo e immagine"
             settings:
+              gradient_start: "Inizio sfumatura"
+              gradient_end: "Fine sfumatura"
               layout: "Layout"
               title: "Titolo"
               subtitle: "Sottotitolo"
@@ -168,14 +173,23 @@ it:
               image: "Immagine"
               show_primary_cta: "Mostra CTA primaria"
               primary_cta_link: "Link CTA primaria"
+              title_color: "Colore titolo"
+              subtitle_color: "Colore sottotitolo"
+              text_color: "Colore testo"
           title_and_paragraph:
             name: "Titolo e paragrafo"
             settings:
+              gradient_start: "Inizio sfumatura"
+              gradient_end: "Fine sfumatura"
               title: "Titolo"
               text: "Testo"
+              title_color: "Colore titolo"
+              text_color: "Colore testo"
           full_width_image:
             name: "Immagine a larghezza piena"
             settings:
+              gradient_start: "Inizio sfumatura"
+              gradient_end: "Fine sfumatura"
               image: "Immagine"
           new_organization:
             name: "Nuova organizzazione"
@@ -193,11 +207,16 @@ it:
           contact_with_image:
             name: "Contatto con immagine"
             settings:
+              gradient_start: "Inizio sfumatura"
+              gradient_end: "Fine sfumatura"
               title: "Titolo"
               subtitle: "Sottotitolo"
               layout: "Layout"
               image: "Immagine"
               button_text: "Testo del pulsante"
+              title_color: "Colore titolo"
+              subtitle_color: "Colore sottotitolo"
+              text_color: "Colore testo"
             form:
               first_name: "Nome"
               last_name: "Cognome"

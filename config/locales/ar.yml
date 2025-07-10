@@ -251,6 +251,7 @@ ar:
         publication_status: "اللغات التي سيتم نشر المنتج بها."
         catalogs: "الكتالوجات التي سيتم عرض هذا المنتج فيها."
       global_config:
+        email_recipients: "مستلمو <html-tag-0>البريد الإلكتروني</html-tag-0> للإشعارات (إنشاء حساب، مشتريات، إلخ) 3 رسائل <html-tag-1>بريد إلكتروني</html-tag-1> كحد أقصى."
         live_stripe_webhook_signature: "توقيع webhook الذي أرسله Stripe للتحقق من صحة الطلب في الوضع الفعلي."
         test_stripe_webhook_signature: "توقيع webhook الذي أرسله Stripe للتحقق من صحة الطلب في وضع الاختبار."
         timezone: "التوقيت - سيتم إنشاء المتعلمين في LMS بهذا التوقيت."
@@ -1031,7 +1032,7 @@ ar:
       last_name: الاسم الأخير
       access_control_list: أذونات
     product:
-      show_learning_item_content: Show course content
+      show_learning_item_content: إظهار محتوى الدورة التدريبية
       position: الموقع
       registration_form_url: رابط استمارة التسجيل
       product_access_period_in_days: فترة الوصول بالأيام
@@ -1835,7 +1836,7 @@ ar:
         last_name: الاسم الأخير
         access_control_list: أذونات
       product:
-        show_learning_item_content: Show course content
+        show_learning_item_content: إظهار محتوى الدورة التدريبية
         position: الموقع
         registration_form_url: رابط استمارة التسجيل
         product_access_period_in_days: فترة الوصول بالأيام
@@ -2645,7 +2646,7 @@ ar:
         last_name: الاسم الأخير
         access_control_list: أذونات
       product:
-        show_learning_item_content: Show course content
+        show_learning_item_content: إظهار محتوى الدورة التدريبية
         position: الموقع
         registration_form_url: رابط استمارة التسجيل
         product_access_period_in_days: فترة الوصول بالأيام
@@ -3903,7 +3904,7 @@ ar:
         last_name: الاسم الأخير
         access_control_list: أذونات
       product:
-        show_learning_item_content: Show course content
+        show_learning_item_content: إظهار محتوى الدورة التدريبية
         position: الموقع
         registration_form_url: رابط استمارة التسجيل
         product_access_period_in_days: فترة الوصول بالأيام
@@ -4158,6 +4159,9 @@ ar:
         message: "نشكرك على قبول عرض الأسعار. يرجى مراجعة الفاتورة ودفعها إذا كنت مستعدًا للمتابعة."
         button_text: "ادفع الفاتورة"
     organization:
+      organization_credit_created:
+        subject: "لقد تم تخصيص بعض المقاعد لك لاستخدامها على المنصة التدريبية الخاصة بنا"
+        content_html: "تم تخصيص %{organization_credit_count} مقعدًا لك لاستخدامها على المنصة التدريبية الخاصة بنا. يمكنك الآن تعيينها لأعضاء فريقك. يرجى زيارة <a href=\"%{organization_dashboard_url}\">لوحة معلومات المؤسسة</a> الخاصة بك للتحقق من ذلك:"
       notify_organization_manager_revocation_done:
         subject: لقد أبطلنا التسجيلات المرتبطة باشتراكك
         content_html: "لم تقم بإلغاء التسجيلات المرتبطة باشتراك %{subscription_name} في الوقت المحدد. لذلك، قمنا بإجراء عمليات الإلغاء اللازمة لك. فيما يلي التسجيلات التي تم إلغاؤها:"

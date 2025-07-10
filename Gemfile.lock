@@ -63,7 +63,7 @@ GIT
       vite_ruby (>= 3.5)
 
 GIT
-  remote: https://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:x-oauth-basic@github.com/maglevhq/maglev-cli.git
+  remote: https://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:x-oauth-basic@github.com/maglevhq/maglev-cli.git
   revision: c8450acea0646d970affdb737070bc037da831e0
   branch: master
   specs:
@@ -72,15 +72,15 @@ GIT
       tty-prompt (~> 0.23.1)
 
 GIT
-  remote: https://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:x-oauth-basic@github.com/maglevhq/maglev-pro.git
-  revision: aa73968b2177c6cb0fd71a4102c56f08f141929c
+  remote: https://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:x-oauth-basic@github.com/maglevhq/maglev-pro.git
+  revision: c60adf8772f2d4164e3ba38476b7ca7c0f3040f3
   branch: master
   specs:
-    maglevcms-pro (0.4.0)
+    maglevcms-pro (0.5.0)
       concurrent-ruby
       faraday
       haikunator (= 1.1.0)
-      jbuilder (~> 2.11.2)
+      jbuilder (>= 2, < 3)
       kaminari
       liquid (~> 5.4)
       rails (>= 6.1.6)
@@ -363,7 +363,9 @@ GEM
       addressable (~> 2.8)
     letter_opener (1.8.1)
       launchy (>= 2.2, < 3)
-    liquid (5.5.0)
+    liquid (5.6.0)
+      bigdecimal
+      strscan
     listen (3.7.1)
       rb-fsevent (~> 0.10, >= 0.10.3)
       rb-inotify (~> 0.9, >= 0.9.10)

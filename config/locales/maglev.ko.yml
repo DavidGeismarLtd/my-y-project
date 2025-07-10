@@ -107,10 +107,13 @@ ko:
               primary_cta_link: "기본 CTA 링크"
               secondary_cta_link: "보조 CTA 링크"
               image: "이미지"
+              image_contained: "이미지 포함됨"
               title: "제목"
               subtitle: "자막"
+              body: "본문"
               title_color: "제목 색상"
               subtitle_color: "자막 색상"
+              body_color: "본문 색상"
           author_simple:
             name: "작성자 #1"
             settings:
@@ -161,6 +164,8 @@ ko:
           text_and_image:
             name: "텍스트 및 이미지"
             settings:
+              gradient_start: "그라데이션 시작"
+              gradient_end: "그라데이션 끝"
               layout: "레이아웃"
               title: "제목"
               subtitle: "자막"
@@ -168,14 +173,23 @@ ko:
               image: "이미지"
               show_primary_cta: "기본 CTA 표시"
               primary_cta_link: "기본 CTA 링크"
+              title_color: "제목 색상"
+              subtitle_color: "자막 색상"
+              text_color: "텍스트 색상"
           title_and_paragraph:
             name: "제목 및 단락"
             settings:
+              gradient_start: "그라데이션 시작"
+              gradient_end: "그라데이션 끝"
               title: "제목"
               text: "텍스트"
+              title_color: "제목 색상"
+              text_color: "텍스트 색상"
           full_width_image:
             name: "전체 너비 이미지"
             settings:
+              gradient_start: "그라데이션 시작"
+              gradient_end: "그라데이션 끝"
               image: "이미지"
           new_organization:
             name: "새로운 조직"
@@ -193,11 +207,16 @@ ko:
           contact_with_image:
             name: "이미지가 있는 연락처"
             settings:
+              gradient_start: "그라데이션 시작"
+              gradient_end: "그라데이션 끝"
               title: "제목"
               subtitle: "자막"
               layout: "레이아웃"
               image: "이미지"
               button_text: "버튼 텍스트"
+              title_color: "제목 색상"
+              subtitle_color: "자막 색상"
+              text_color: "텍스트 색상"
             form:
               first_name: "이름"
               last_name: "성"

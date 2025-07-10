@@ -251,6 +251,7 @@ uk:
         publication_status: "Мови, якими буде опубліковано продукт."
         catalogs: "Каталоги, в яких відображатиметься цей продукт."
       global_config:
+        email_recipients: "Email recipients for notifications (account creation, purchases, etc.) max 3 emails."
         live_stripe_webhook_signature: "Підпис вебхука, надісланого Stripe, для перевірки автентичності запиту в живому режимі."
         test_stripe_webhook_signature: "Підпис вебхука, надісланого Stripe, для перевірки автентичності запиту в тестовому режимі."
         timezone: "Часовий пояс — ваші учні будуть створені в СДО з урахуванням цього часового поясу."
@@ -1031,7 +1032,7 @@ uk:
       last_name: Прізвище
       access_control_list: Дозволи
     product:
-      show_learning_item_content: Show course content
+      show_learning_item_content: Показати вміст тренінгу
       position: Позиція
       registration_form_url: URL-адреса форми реєстрації
       product_access_period_in_days: Термін доступу в днях
@@ -1835,7 +1836,7 @@ uk:
         last_name: Прізвище
         access_control_list: Дозволи
       product:
-        show_learning_item_content: Show course content
+        show_learning_item_content: Показати вміст тренінгу
         position: Позиція
         registration_form_url: URL-адреса форми реєстрації
         product_access_period_in_days: Термін доступу в днях
@@ -2645,7 +2646,7 @@ uk:
         last_name: Прізвище
         access_control_list: Дозволи
       product:
-        show_learning_item_content: Show course content
+        show_learning_item_content: Показати вміст тренінгу
         position: Позиція
         registration_form_url: URL-адреса форми реєстрації
         product_access_period_in_days: Термін доступу в днях
@@ -3787,7 +3788,7 @@ uk:
         last_name: Прізвище
         access_control_list: Дозволи
       product:
-        show_learning_item_content: Show course content
+        show_learning_item_content: Показати вміст тренінгу
         position: Позиція
         registration_form_url: URL-адреса форми реєстрації
         product_access_period_in_days: Термін доступу в днях
@@ -4042,6 +4043,9 @@ uk:
         message: "Дякуємо, що прийняли пропозицію. Перегляньте рахунок і оплатіть його, якщо ви готові продовжити."
         button_text: "Оплатити рахунок"
     organization:
+      organization_credit_created:
+        subject: "Вам було призначено декілька місць для використання на нашій тренінговій платформі"
+        content_html: "Вам було призначено %{organization_credit_count} місць для використання на нашій тренінговій платформі. Тепер ви можете призначити їх членам вашої команди. Відвідайте <a href=\"%{organization_dashboard_url}\">панель керування організацією</a>, щоб переглянути їх"
       notify_organization_manager_revocation_done:
         subject: Ми анулювали реєстрації, пов'язані з вашою підпискою
         content_html: "Ви не анулювали вчасно реєстрації, пов'язані з підпискою %{subscription_name}. Тому ми зробили це за вас. Список анульованих реєстрацій:"

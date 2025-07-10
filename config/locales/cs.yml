@@ -251,6 +251,7 @@ cs:
         publication_status: "Jazyky, ve kterých bude produkt publikován."
         catalogs: "Katalogy, ve kterých bude tento produkt zobrazen."
       global_config:
+        email_recipients: "E-mailoví příjemci oznámení (vytvoření účtu, nákupy atd.) max. 3 e-maily."
         live_stripe_webhook_signature: "Podpis webové události odeslané službou Stripe pro ověření pravosti požadavku v ostrém režimu."
         test_stripe_webhook_signature: "Podpis webové události odeslané službou Stripe pro ověření pravosti požadavku v testovacím režimu."
         timezone: "Časové pásmo - Vaši studenti budou v LMS vytvořeni s tímto časovým pásmem."
@@ -1031,7 +1032,7 @@ cs:
       last_name: Příjmení
       access_control_list: Oprávnění
     product:
-      show_learning_item_content: Show course content
+      show_learning_item_content: Zobrazit obsah školení
       position: Pozice
       registration_form_url: URL adresa registračního formuláře
       product_access_period_in_days: Doba přístupu ve dnech
@@ -1835,7 +1836,7 @@ cs:
         last_name: Příjmení
         access_control_list: Oprávnění
       product:
-        show_learning_item_content: Show course content
+        show_learning_item_content: Zobrazit obsah školení
         position: Pozice
         registration_form_url: URL adresa registračního formuláře
         product_access_period_in_days: Doba přístupu ve dnech
@@ -2645,7 +2646,7 @@ cs:
         last_name: Příjmení
         access_control_list: Oprávnění
       product:
-        show_learning_item_content: Show course content
+        show_learning_item_content: Zobrazit obsah školení
         position: Pozice
         registration_form_url: URL adresa registračního formuláře
         product_access_period_in_days: Doba přístupu ve dnech
@@ -3787,7 +3788,7 @@ cs:
         last_name: Příjmení
         access_control_list: Oprávnění
       product:
-        show_learning_item_content: Show course content
+        show_learning_item_content: Zobrazit obsah školení
         position: Pozice
         registration_form_url: URL adresa registračního formuláře
         product_access_period_in_days: Doba přístupu ve dnech
@@ -4042,6 +4043,9 @@ cs:
         message: "Děkujeme, že jste přijali cenovou nabídku. Projděte si prosím fakturu a zaplaťte ji, pokud chcete pokračovat."
         button_text: "Zaplatit fakturu"
     organization:
+      organization_credit_created:
+        subject: "Byly vám přiděleny sedadla k použití na naší platformě pro školení."
+        content_html: "Bylo vám přiděleno %{organization_credit_count} sedadla k použití na naší platformě pro školení. Nyní je můžete přidělit členům svého týmu. Navštivte prosím panel organizace a podívejte se na něj: <a href=\"%{organization_dashboard_url}\">Panel organizace</a>"
       notify_organization_manager_revocation_done:
         subject: Zrušili jsme registrace navázané na vaše předplatné
         content_html: "Registrace propojené s předplatným %{subscription_name} jste včas nezrušili. Proto jsme potřebná zrušení provedli za vás. Zde jsou registrace, které byly zrušeny:"

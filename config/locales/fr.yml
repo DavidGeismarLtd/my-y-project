@@ -251,6 +251,7 @@ fr:
         publication_status: "Les langues dans lesquels le produit sera publié"
         catalogs: "Les catalogues dans lesquels ce produit sera affiché"
       global_config:
+        email_recipients: "Destinataires des notifications par e-mail (création de compte, achats, etc.), maximum 3 e-mails."
         live_stripe_webhook_signature: "La signature du webhook envoyé par Stripe pour vérifier l'authenticité de la demande en mode direct."
         test_stripe_webhook_signature: "La signature du webhook envoyé par Stripe pour vérifier l'authenticité de la demande en mode test."
         timezone: "Fuseau horaire - Vos apprenants seront crées dans le LMS avec ce fuseau horaire"
@@ -3926,6 +3927,9 @@ fr:
         message: "Merci d'avoir accepté notre devis. Vous devez maintenant procéder au paiement de la facture."
         button_text: "Payer"
     organization:
+      organization_credit_created:
+        subject: "Vous avez reçu des places à utiliser sur notre plateforme de formation"
+        content_html: "Vous avez reçu %{organization_credit_count} places à utiliser sur notre plateforme de formation. Vous pouvez désormais les attribuer aux membres de votre équipe. Veuillez consulter votre <a href=\"%{organization_dashboard_url}\">Tableau de bord de l'organisation</a> pour vérifier cela."
       notify_organization_manager_revocation_done:
         subject: Nous avons révoqué des inscriptions lié à votre abonnement
         content_html: "Vous n'avez pas révoqué les inscriptions lié à l'abonnement %{subscription_name} à temps. Nous avons donc procéder au révocations nécéssaire pour vous. Voici les inscriptions ayant été révoqué :"

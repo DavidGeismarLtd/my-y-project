@@ -16,8 +16,6 @@ module RiseUp
                   :btn_primary_text_color,
                   :font_css_rule,
                   :font_href,
-                  :tag_background_color,
-                  :tag_text_color,
                   :text_color_on_gradient,
                   :riseup_cloud
 
@@ -85,11 +83,8 @@ module RiseUp
       self.background_gradient_start  = background_gradient_start.presence || defaults[:background_gradient_start]
       self.btn_primary_background_color = btn_primary_background_color.presence || defaults[:btn_primary_background_color]
       self.btn_primary_text_color     = btn_primary_text_color.presence || defaults[:btn_primary_text_color]
-      self.callback_modal_background  = callback_modal_background.presence || defaults[:callback_modal_background]
       self.font_css_rule              = font_css_rule.presence || defaults[:font_css_rule]
       self.font_href                  = font_href.presence || defaults[:font_href]
-      self.tag_background_color       = tag_background_color.presence || defaults[:tag_background_color]
-      self.tag_text_color             = tag_text_color.presence || defaults[:tag_text_color]
       self.text_color_on_gradient     = text_color_on_gradient.presence || defaults[:text_color_on_gradient]
       self.rise_up_session_mode       = rise_up_session_mode.presence || AccountDefaults.rise_up_session_mode
     end

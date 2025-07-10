@@ -100,6 +100,7 @@ module Api
           :rise_up_public_api_key,
           :rise_up_sso_secret,
           :rise_up_base_url,
+          :rise_up_session_mode,
           :logo_url,
           :btn_primary_background_color,
           :background_gradient_end,

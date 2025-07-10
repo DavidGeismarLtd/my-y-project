@@ -251,6 +251,7 @@ nl:
         publication_status: "De talen waarin het product zal worden gepubliceerd."
         catalogs: "De catalogi waarin dit product wordt weergegeven."
       global_config:
+        email_recipients: "Ontvangers van e-mail voor meldingen (accountaanmaak, aankopen, enz.) maximaal 3 e-mails."
         live_stripe_webhook_signature: "De handtekening van de webhook van Stripe om de authenticiteit van de aanvraag in live modus te verifiëren."
         test_stripe_webhook_signature: "De handtekening van de webhook van Stripe om de authenticiteit van de aanvraag in testmodus te verifiëren."
         timezone: "Tijdzone - Uw cursisten worden in de LMS aangemaakt met deze tijdzone."
@@ -3926,6 +3927,9 @@ nl:
         message: "Bedankt voor het accepteren van de offerte. Controleer de factuur en betaal deze als u verder wilt gaan."
         button_text: "Factuur betalen"
     organization:
+      organization_credit_created:
+        subject: "U heeft enkele plaatsen toegewezen gekregen om te gebruiken op ons training platform"
+        content_html: "U heeft %{organization_credit_count} plaatsen toegewezen gekregen om te gebruiken op ons training platform. U kunt ze nu toewijzen aan uw teamleden. Bezoek uw organisatie-dashboard om dit te bekijken: <a href=\"%{organization_dashboard_url}\">Organisatie Dashboard</a>"
       notify_organization_manager_revocation_done:
         subject: We hebben aan uw abonnement gekoppelde registraties opgezegd
         content_html: "U heeft de registraties die zijn gekoppeld aan het abonnement %{subscription_name} niet tijdig opgezegd. We hebben daarom de noodzakelijke opzeggingen voor u verricht. Die zijn de registraties die zijn opgezegd:"

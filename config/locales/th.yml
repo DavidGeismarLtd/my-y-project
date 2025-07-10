@@ -251,6 +251,7 @@ th:
         publication_status: "ภาษาที่จะเผยแพร่ผลิตภัณฑ์"
         catalogs: "แค็ตตาล็อกที่จะแสดงผลิตภัณฑ์นี้"
       global_config:
+        email_recipients: "Email recipients for notifications (account creation, purchases, etc.) max 3 emails."
         live_stripe_webhook_signature: "ลายเซ็นของ webhook ที่ส่งโดย Stripe เพื่อยืนยันความถูกต้องของคำขอในโหมดใช้งานจริง"
         test_stripe_webhook_signature: "ลายเซ็นของ webhook ที่ส่งโดย Stripe เพื่อยืนยันความถูกต้องของคำขอในโหมดการทดสอบ"
         timezone: "เขตเวลา - ผู้เรียนของคุณจะถูกสร้างใน LMS ด้วยเขตเวลานี้"
@@ -1031,7 +1032,7 @@ th:
       last_name: นามสกุล
       access_control_list: สิทธิ์
     product:
-      show_learning_item_content: Show course content
+      show_learning_item_content: แสดงเนื้อหาหลักสูตร
       position: ตำแหน่ง
       registration_form_url: URL แบบฟอร์มการลงทะเบียน
       product_access_period_in_days: ช่วงระยะเวลาในการเข้าถึงเป็นวัน
@@ -1835,7 +1836,7 @@ th:
         last_name: นามสกุล
         access_control_list: สิทธิ์
       product:
-        show_learning_item_content: Show course content
+        show_learning_item_content: แสดงเนื้อหาหลักสูตร
         position: ตำแหน่ง
         registration_form_url: URL แบบฟอร์มการลงทะเบียน
         product_access_period_in_days: ช่วงระยะเวลาในการเข้าถึงเป็นวัน
@@ -2645,7 +2646,7 @@ th:
         last_name: นามสกุล
         access_control_list: สิทธิ์
       product:
-        show_learning_item_content: Show course content
+        show_learning_item_content: แสดงเนื้อหาหลักสูตร
         position: ตำแหน่ง
         registration_form_url: URL แบบฟอร์มการลงทะเบียน
         product_access_period_in_days: ช่วงระยะเวลาในการเข้าถึงเป็นวัน
@@ -3613,7 +3614,7 @@ th:
         last_name: นามสกุล
         access_control_list: สิทธิ์
       product:
-        show_learning_item_content: Show course content
+        show_learning_item_content: แสดงเนื้อหาหลักสูตร
         position: ตำแหน่ง
         registration_form_url: URL แบบฟอร์มการลงทะเบียน
         product_access_period_in_days: ช่วงระยะเวลาในการเข้าถึงเป็นวัน
@@ -3868,6 +3869,9 @@ th:
         message: "ขอบคุณสำหรับการยอมรับใบเสนอราคา โปรดตรวจสอบใบแจ้งหนี้และชำระเงิน หากคุณพร้อมที่จะดำเนินการต่อ"
         button_text: "ชำระเงินใบแจ้งหนี้"
     organization:
+      organization_credit_created:
+        subject: "คุณได้รับการมอบหมาย seats เพื่อใช้บน training แพลตฟอร์มของเรา"
+        content_html: "คุณได้รับการมอบหมาย %{organization_credit_count} seats เพื่อใช้บน training แพลตฟอร์มของเรา ขณะนี้คุณสามารถมอบหมายให้สมาชิกในทีมของคุณได้ โปรดไปที่ แดชบอร์ด องค์กรของคุณเพื่อตรวจสอบ: <a href=\"%{organization_dashboard_url}\">แดชบอร์ดองค์กร</a>"
       notify_organization_manager_revocation_done:
         subject: เราได้เพิกถอนการลงทะเบียนที่เชื่อมโยงกับการสมัครของคุณแล้ว
         content_html: "คุณไม่ได้เพิกถอนการลงทะเบียนที่เชื่อมโยงกับการสมัคร %{subscription_name} ในเวลาที่กำหนด ดังนั้นเราจึงดำเนินการเพิกถอนที่จำเป็นสำหรับคุณ นี่คือการลงทะเบียนที่ถูกเพิกถอน:"
