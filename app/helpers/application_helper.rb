@@ -98,9 +98,13 @@ module ApplicationHelper
   end
 
   def sign_up_path
-    return main_app.select_account_path if enterprise_features_available
-
-    main_app.new_user_registration_path
+    if current_tenant.b2c_only?
+      main_app.new_user_registration_path
+    elsif current_tenant.b2b_only?
+      main_app.new_organization_path
+    else
+      main_app.select_account_path
+    end
   end
 
   def maglev_switch_locale_path(locale)
