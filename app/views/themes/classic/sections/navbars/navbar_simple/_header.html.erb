@@ -27,9 +27,42 @@
         </div>
       <% end %>
     </div>
-    <div class="flex gap-8 flex-grow ml-[30px] h-full">
+    <div class="flex gap-8 flex-grow ml-[30px] h-full" data-controller="navbar-simple">
       <% maglev_section.blocks.each do |maglev_block| %>
-        <%= maglev_block.setting_tag :link, class: 'hidden inset-bottom hover:inset-bottom-primary text-sm lg:flex inline-flex items-center hover:bg-primary-as-text transition' %>
+        <div class="relative flex">
+          <%= maglev_block.wrapper_tag.div class: "flex items-center gap-x-1 text-sm lg:flex inline-flex items-center hover:bg-primary-as-text transition", data: { navbar_simple_target: "dropdownTrigger", action: "mouseenter->navbar-simple#showDropdown mouseleave->navbar-simple#hideDropdown" } do %>
+            <%= maglev_block.setting_tag :link, class: 'hidden inset-bottom text-sm lg:flex inline-flex items-center hover:bg-primary-as-text transition' do %>
+              <%= maglev_block.setting_tag :label, html_tag: :span %>
+            <% end %>
+            <% if maglev_block.children? %>
+              <svg class="size-4 flex-none text-gray-400 ml-1" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                <path fill-rule="evenodd" d="M5.22 8.22a.75.75 0 0 1 1.06 0L10 11.94l3.72-3.72a.75.75 0 1 1 1.06 1.06l-4.25 4.25a.75.75 0 0 1-1.06 0L5.22 9.28a.75.75 0 0 1 0-1.06Z" clip-rule="evenodd" />
+              </svg>
+              <!-- Dropdown menu -->
+              <div class="hidden absolute top-full left-1/2 z-10 pt-2 w-screen max-w-xs -translate-x-1/2" data-navbar-simple-target="dropdown" data-action="mouseenter->navbar-simple#keepDropdownOpen mouseleave->navbar-simple#hideDropdown">
+                <div class="overflow-hidden rounded-3xl bg-white shadow-lg ring-1 ring-gray-900/5 transition ease-out duration-200 opacity-0 translate-y-1">
+                  <div class="p-4">
+                    <% maglev_block.children.each do |nested_maglev_block| %>
+                      <%= nested_maglev_block.wrapper_tag.div class: "group relative flex items-center gap-x-6 rounded-lg p-4 text-sm/6 hover:bg-gray-50" do %>
+                        <% if nested_maglev_block.settings.icon.present? %>
+                          <div class="flex h-11 w-11 flex-none items-center justify-center rounded-lg bg-gray-50 group-hover:bg-white">
+                            <%= nested_maglev_block.setting_tag :icon, class: 'h-6 w-6 text-gray-600 group-hover:text-primary' %>
+                          </div>
+                        <% end %>
+                        <div class="flex-auto">
+                          <%= nested_maglev_block.setting_tag :link, class: 'block font-semibold text-gray-900' do %>
+                            <%= nested_maglev_block.setting_tag :label, html_tag: :span %>
+                            <span class="absolute inset-0"></span>
+                          <% end %>
+                        </div>
+                      <% end %>
+                    <% end %>
+                  </div>
+                </div>
+              </div>
+            <% end %>
+          <% end %>
+        </div>
       <% end %>
     </div>
     <div class="flex items-center">

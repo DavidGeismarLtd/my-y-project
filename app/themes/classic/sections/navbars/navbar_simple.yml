@@ -48,16 +48,39 @@ settings:
 blocks:
   - name: "Menu link"
     type: menu_link
+    accept:
+      - child_link
     settings:
+      - label: "Label"
+        id: label
+        type: text
+        default: "Menu item"
       - label: "Link"
         id: link
         type: link
-        with_text: true
-        default:
-          text: "Link"
-          href: "#"
+        default: "#"
+  - name: "Child link"
+    type: child_link
+    settings:
+      - label: "Label"
+        id: label
+        type: text
+        default: "Child item"
+      - label: "Link"
+        id: link
+        type: link
+        default: "#"
+      - label: "Icon"
+        id: icon
+        type: icon
+        default: "fas fa-fw fa-solid fa-phone"
 
-blocks_label: "Nav links"
+accept:
+  - menu_link
+
+blocks_label: "Menu"
+
+blocks_presentation: "tree"
 # - name: "List item"
 #   type: list_item
 #   settings:
@@ -80,7 +103,6 @@ blocks_label: "Nav links"
 # By default, blocks are presented as a list in the editor UI.
 # If you like to use blocks to build a menu with sub menu items,
 # consider using the tree presentation
-# blocks_presentation: "tree"
 
 # In order to get a section with "meaning" content for the editors,
 # you can set the default content of a new instance of this section.

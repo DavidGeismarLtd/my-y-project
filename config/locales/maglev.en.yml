@@ -34,6 +34,15 @@ en:
               logo: "Logo"
               mobile_logo: "Mobile logo"
               display_search: "Display search"
+            blocks:
+              label: "Menu"
+              menu_link:
+                label: "Label"
+                link: "Link"
+              child_link:
+                label: "Label"
+                link: "Link"
+                icon: "Icon"
           navbar_constrained:
             name: "Navbar Constrained"
             settings:
