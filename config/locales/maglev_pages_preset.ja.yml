@@ -3,11 +3,21 @@ ja:
     pages:
       new_organization:
         title: "新しい組織"
+        sections:
+          new_organization:
+            body: "チームのeラーニングの過程を管理するために、組織を作成してください。"
       authors:
         title: "作成者"
+        sections:
+          author_simple:
+            title: "作成者"
+            subtitle: "コンテンツの背後にいる専門家をご紹介します"
       index:
         title: "ホーム"
         sections:
+          shop_all_products:
+            title: "すべての製品"
+            subtitle: "Discover our complete catalog of courses"
           hero_header_title:
             image: "https://res.cloudinary.com/dockcyr0z/image/upload/v1742209280/samples/maglev/rise%20up%20content/Holding_Note_with_Elements_EN_whcpgk.png"
             title: "<b>eラーニング文化</b>を継続的に創造する"
@@ -107,8 +117,20 @@ ja:
               title: "ハードスキル"
             skill_3:
               title: "規制トレーニング"
+          navbar_constrained:
+            blocks:
+              product: "製品"
+              product_1: "製品 1"
+              product_2: "製品 2"
+              team: "チーム"
           footer_01:
             catch_phrase: "スキルアップを通じて、従業員のキャリアチェンジを支援します"
+            blocks:
+              ressources: "リソース"
+              conditions_generales: "利用規約"
+              politique_confidentialite: "プライバシーポリシー"
+              compte: "アカウント"
+              deconnexion: "サインアウト"
       contact:
         title: "お問い合わせ先"
         sections:
@@ -120,6 +142,7 @@ ja:
         title: "アカウントを選択"
         sections:
           select_account:
+            title: "Please select the type of account you wish to create"
             individual_account_title: "個人アカウントを作成する"
             individual_account_body: "個人アカウントでは、カタログを閲覧したり、トレーニングコースを購入して、自分でトレーニングしたりできます。"
             team_account_title: "法人アカウントを作成する"

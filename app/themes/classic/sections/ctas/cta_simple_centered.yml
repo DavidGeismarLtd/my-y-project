@@ -12,7 +12,7 @@ category: ctas
 # insert_button: false
 
 # Insert this section at the top or the bottom of the page (default: nil)
-# insert_at: top 
+# insert_at: top
 
 # one single instance per page?
 # singleton: true
@@ -53,7 +53,7 @@ settings:
   type: checkbox
   advanced: true
   default: true
-  
+
 - label: "Title"
   id: title
   type: text
@@ -96,8 +96,24 @@ settings:
   default:
     text: "Link"
     href: "#"
-    
-    
-# In order to get a section with "meaning" content for the editors, 
+
+
+# In order to get a section with "meaning" content for the editors,
 # you can set the default content of a new instance of this section.
 # (it's also be useful when taking a screenshot of the section).
+sample:
+  settings:
+    title: "Ready to get started?"
+    subtitle: "Join thousands of satisfied customers who have transformed their business with our platform."
+    gradient_start: "#ffffff"
+    gradient_end: "#FFFFFF"
+    title_color: "#000000"
+    subtitle_color: "#333333"
+    show_primary_cta: true
+    show_secondary_cta: true
+    primary_cta:
+      text: "Get Started Now"
+      href: "#"
+    secondary_cta:
+      text: "Learn More"
+      href: "#"

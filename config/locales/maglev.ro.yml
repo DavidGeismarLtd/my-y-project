@@ -34,6 +34,15 @@ ro:
               logo: "Logo"
               mobile_logo: "Siglă mobilă"
               display_search: "Afișare căutare"
+            blocks:
+              label: "Meniu"
+              menu_link:
+                label: "Etichetă"
+                link: "Link"
+              child_link:
+                label: "Etichetă"
+                link: "Link"
+                icon: "Iconiță"
           navbar_constrained:
             name: "Navbar Constrained"
             settings:

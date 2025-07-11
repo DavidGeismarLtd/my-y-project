@@ -3,11 +3,21 @@ uk:
     pages:
       new_organization:
         title: "Нова організація"
+        sections:
+          new_organization:
+            body: "Створіть свою організацію, щоб керувати навчанням вашої команди."
       authors:
         title: "Автори"
+        sections:
+          author_simple:
+            title: "Наші автори"
+            subtitle: "Зустрічайте експертів, які стоять за нашим контентом"
       index:
         title: "Головна сторінка"
         sections:
+          shop_all_products:
+            title: "Всі продукти"
+            subtitle: "Discover our complete catalog of courses"
           hero_header_title:
             image: "https://res.cloudinary.com/dockcyr0z/image/upload/v1742209280/samples/maglev/rise%20up%20content/Holding_Note_with_Elements_EN_whcpgk.png"
             title: "Створіть <b>культуру навчання</b> безперервно"
@@ -107,8 +117,20 @@ uk:
               title: "Жорсткі навички"
             skill_3:
               title: "Нормативні Тренінги"
+          navbar_constrained:
+            blocks:
+              product: "Продукт"
+              product_1: "Продукт 1"
+              product_2: "Продукт 2"
+              team: "Команда"
           footer_01:
             catch_phrase: "Готуємо співробітників до змін у кар’єрі шляхом підвищення кваліфікації"
+            blocks:
+              ressources: "Ресурси"
+              conditions_generales: "Правила та умови"
+              politique_confidentialite: "Політика конфіденційности"
+              compte: "Обліковий запис"
+              deconnexion: "Вийти"
       contact:
         title: "Зв'яжіться з нами"
         sections:
@@ -120,6 +142,7 @@ uk:
         title: "Виберіть обліковий запис"
         sections:
           select_account:
+            title: "Please select the type of account you wish to create"
             individual_account_title: "Створити індивідуальний обліковий запис"
             individual_account_body: "Індивідуальний акаунт дозволяє вам переглядати каталог та купувати навчальні тренінги для самоосвіти."
             team_account_title: "Створити бізнес-акаунт"

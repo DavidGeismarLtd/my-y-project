@@ -70,3 +70,32 @@ blocks:
 # In order to get a section with "meaning" content for the editors,
 # you can set the default content of a new instance of this section.
 # (it's also be useful when taking a screenshot of the section).
+sample:
+  settings:
+    gradient_start: "#ffffff"
+    gradient_end: "#FFFFFF"
+  blocks:
+    - type: stat
+      settings:
+        icon: "fa fa-users"
+        title: "10,000+"
+        description: "Active users worldwide"
+        title_color: "#000000"
+        description_color: "#333333"
+        icon_color: "#000000"
+    - type: stat
+      settings:
+        icon: "fa fa-chart-line"
+        title: "99.9%"
+        description: "Uptime guarantee"
+        title_color: "#000000"
+        description_color: "#333333"
+        icon_color: "#000000"
+    - type: stat
+      settings:
+        icon: "fa fa-clock"
+        title: "24/7"
+        description: "Customer support"
+        title_color: "#000000"
+        description_color: "#333333"
+        icon_color: "#000000"

@@ -34,6 +34,15 @@ sk:
               logo: "Logo"
               mobile_logo: "Mobilné logo"
               display_search: "Zobraziť vyhľadávanie"
+            blocks:
+              label: "Menu"
+              menu_link:
+                label: "Označenie"
+                link: "Odkaz"
+              child_link:
+                label: "Označenie"
+                link: "Odkaz"
+                icon: "Ikona"
           navbar_constrained:
             name: "Navbar Constrained"
             settings:

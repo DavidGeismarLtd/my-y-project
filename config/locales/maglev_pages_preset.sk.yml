@@ -3,11 +3,21 @@ sk:
     pages:
       new_organization:
         title: "Nová organizácia"
+        sections:
+          new_organization:
+            body: "Vytvorte svoju organizáciu na spravovanie vzdelávania vášho tímu."
       authors:
         title: "Autori"
+        sections:
+          author_simple:
+            title: "Naši autori"
+            subtitle: "Zoznámte sa s odborníkmi, ktorí stoja za naším obsahom"
       index:
         title: "Domov"
         sections:
+          shop_all_products:
+            title: "Všetky produkty"
+            subtitle: "Discover our complete catalog of courses"
           hero_header_title:
             image: "https://res.cloudinary.com/dockcyr0z/image/upload/v1742209280/samples/maglev/rise%20up%20content/Holding_Note_with_Elements_EN_whcpgk.png"
             title: "Vzostup obsahu <b>Playlist</b> Váš Best-of e-vzdelávania v jednej ponuke!"
@@ -107,8 +117,20 @@ sk:
               title: "Tvrdé zručnosti"
             skill_3:
               title: "Regulačné kurzy"
+          navbar_constrained:
+            blocks:
+              product: "Produkt"
+              product_1: "Produkt 1"
+              product_2: "Produkt 2"
+              team: "Tím"
           footer_01:
             catch_phrase: "Príprava zamestnancov na zmeny v kariére prostredníctvom zvyšovania kvalifikácie"
+            blocks:
+              ressources: "Zdroje"
+              conditions_generales: "Obchodné podmienky"
+              politique_confidentialite: "Zásady ochrany osobných údajov"
+              compte: "Účet"
+              deconnexion: "Odhlásiť sa"
       contact:
         title: "Kontaktujte nás"
         sections:
@@ -120,6 +142,7 @@ sk:
         title: "Vyberte si účet"
         sections:
           select_account:
+            title: "Please select the type of account you wish to create"
             individual_account_title: "Vytvoriť individuálny účet"
             individual_account_body: "Individuálny účet vám umožňuje prezrieť si katalóg a zakúpiť si školenia pre vaše vlastné vzdelávanie."
             team_account_title: "Vytvoriť firemný účet"

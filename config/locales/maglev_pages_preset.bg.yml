@@ -3,11 +3,21 @@ bg:
     pages:
       new_organization:
         title: "Нова организация"
+        sections:
+          new_organization:
+            body: "Създайте своята организация, за да управлявате процеса на обучение на екипа си."
       authors:
         title: "Автори"
+        sections:
+          author_simple:
+            title: "Нашите автори"
+            subtitle: "Запознайте се с експертите зад нашето съдържание"
       index:
         title: "Начало"
         sections:
+          shop_all_products:
+            title: "Всички продукти"
+            subtitle: "Discover our complete catalog of courses"
           hero_header_title:
             image: "https://res.cloudinary.com/dockcyr0z/image/upload/v1742209280/samples/maglev/rise%20up%20content/Holding_Note_with_Elements_EN_whcpgk.png"
             title: "Създаване на <b>култура на обучение</b> непрекъснато"
@@ -107,8 +117,20 @@ bg:
               title: "Твърди умения"
             skill_3:
               title: "Регулаторни курсове"
+          navbar_constrained:
+            blocks:
+              product: "Продукт"
+              product_1: "Продукт 1"
+              product_2: "Продукт 2"
+              team: "Екип"
           footer_01:
             catch_phrase: "Подготвяме служителите за промяна в кариерата чрез повишаване на квалификацията"
+            blocks:
+              ressources: "Ресурси"
+              conditions_generales: "Общи условия"
+              politique_confidentialite: "Политика за поверителност"
+              compte: "Профил"
+              deconnexion: "Изход"
       contact:
         title: "Свържете се с нас"
         sections:
@@ -120,6 +142,7 @@ bg:
         title: "Изберете акаунт"
         sections:
           select_account:
+            title: "Please select the type of account you wish to create"
             individual_account_title: "Създаване на индивидуален профил"
             individual_account_body: "Индивидуалният профил ви позволява да разглеждате каталога и да купувате обучителни курсове, за да се обучавате."
             team_account_title: "Създаване на бизнес профил"

@@ -34,6 +34,15 @@ nl:
               logo: "Logo"
               mobile_logo: "Mobiel logo"
               display_search: "Zoek weergeven"
+            blocks:
+              label: "Menu"
+              menu_link:
+                label: "Etiket"
+                link: "Link"
+              child_link:
+                label: "Etiket"
+                link: "Link"
+                icon: "Pictogram"
           navbar_constrained:
             name: "Beperkte navigatiebalk"
             settings:

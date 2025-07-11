@@ -34,6 +34,15 @@ tr:
               logo: "Logo"
               mobile_logo: "Mobil logo"
               display_search: "Aramayı G\\\"oster"
+            blocks:
+              label: "Menü"
+              menu_link:
+                label: "Etiket"
+                link: "Link"
+              child_link:
+                label: "Etiket"
+                link: "Link"
+                icon: "İkon"
           navbar_constrained:
             name: "Navbar Kısıtlı"
             settings:

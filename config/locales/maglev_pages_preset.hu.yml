@@ -3,11 +3,21 @@ hu:
     pages:
       new_organization:
         title: "Új szervezet"
+        sections:
+          new_organization:
+            body: "Hozzon létre szervezetet, hogy kezelhesse a csoportja <0>tanulás</0>i útját."
       authors:
         title: "Szerzők"
+        sections:
+          author_simple:
+            title: "Szerzőink"
+            subtitle: "Ismerje meg a tartalmaink mögött álló szakértőket"
       index:
         title: "Főoldal"
         sections:
+          shop_all_products:
+            title: "Összes termék"
+            subtitle: "Discover our complete catalog of courses"
           hero_header_title:
             image: "https://res.cloudinary.com/dockcyr0z/image/upload/v1742209280/samples/maglev/rise%20up%20content/Holding_Note_with_Elements_EN_whcpgk.png"
             title: "Rise Up Content <b>lejátszási lista</b> A legjobb e-learning egy ajánlatban!"
@@ -107,8 +117,20 @@ hu:
               title: "Szakmai készségek"
             skill_3:
               title: "Szabályozási tanfolyamok"
+          navbar_constrained:
+            blocks:
+              product: "Termék"
+              product_1: "Termék 1"
+              product_2: "Termék 2"
+              team: "Csapat"
           footer_01:
             catch_phrase: "Munkavállalók felkészítése a karrierváltásra továbbképzés révén"
+            blocks:
+              ressources: "Források"
+              conditions_generales: "Felhasználási feltételek"
+              politique_confidentialite: "Adatvédelmi irányelvek"
+              compte: "Fiók"
+              deconnexion: "Kijelentkezés"
       contact:
         title: "Kapcsolatfelvétel"
         sections:
@@ -120,6 +142,7 @@ hu:
         title: "Fiók kiválasztása"
         sections:
           select_account:
+            title: "Please select the type of account you wish to create"
             individual_account_title: "Egyéni fiók létrehozása"
             individual_account_body: "Az egyéni fiók lehetővé teszi a katalógus megtekintését és képzési tanfolyamok vásárlását saját képzésére."
             team_account_title: "Vállalati fiók létrehozása"

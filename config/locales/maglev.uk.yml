@@ -34,6 +34,15 @@ uk:
               logo: "Логотип"
               mobile_logo: "Логотип для мобільних пристроїв"
               display_search: "Відображати пошук"
+            blocks:
+              label: "Меню"
+              menu_link:
+                label: "Мітка"
+                link: "Посилання"
+              child_link:
+                label: "Мітка"
+                link: "Посилання"
+                icon: "Іконка"
           navbar_constrained:
             name: "Обмежена навігаційна панель"
             settings:

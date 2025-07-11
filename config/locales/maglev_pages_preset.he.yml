@@ -3,11 +3,21 @@ he:
     pages:
       new_organization:
         title: "ארגון חדש"
+        sections:
+          new_organization:
+            body: "צור את הארגון שלך לניהול מסלול הלמידה של הצוות שלך."
       authors:
         title: "מחברים"
+        sections:
+          author_simple:
+            title: "המחברים שלנו"
+            subtitle: "הכר את המומחים שמאחורי התוכן שלנו"
       index:
         title: "דף הבית"
         sections:
+          shop_all_products:
+            title: "כל המוצרים"
+            subtitle: "גלו את הקטלוג המלא שלנו של קורסים"
           hero_header_title:
             image: "https://res.cloudinary.com/dockcyr0z/image/upload/v1742209280/samples/maglev/rise%20up%20content/Holding_Note_with_Elements_EN_whcpgk.png"
             title: "תוכן Rise Up <b>רשימת השמעה</b> האוסף הטוב ביותר של למידה אלקטרונית במבצע אחד!"
@@ -107,8 +117,20 @@ he:
               title: "כישורים טכניים"
             skill_3:
               title: "קורסים רגולטוריים"
+          navbar_constrained:
+            blocks:
+              product: "מוצר"
+              product_1: "מוצר 1"
+              product_2: "מוצר 2"
+              team: "צוות"
           footer_01:
             catch_phrase: "מכינים עובדים לשינויים בקריירה באמצעות פיתוח מיומנויות"
+            blocks:
+              ressources: "משאבים"
+              conditions_generales: "תנאים והגבלות"
+              politique_confidentialite: "מדיניות פרטיות"
+              compte: "חשבון"
+              deconnexion: "התנתקות"
       contact:
         title: "צור קשר"
         sections:
@@ -120,6 +142,7 @@ he:
         title: "בחר חשבון"
         sections:
           select_account:
+            title: "Please select the type of account you wish to create"
             individual_account_title: "צור חשבון אישי"
             individual_account_body: "החשבון האישי מאפשר לך לעיין בקטלוג ולקנות קורסי הכשרה ללמידה עצמית."
             team_account_title: "צור חשבון עסקי"

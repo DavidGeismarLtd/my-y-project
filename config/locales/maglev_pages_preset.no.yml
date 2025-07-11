@@ -3,11 +3,21 @@
     pages:
       new_organization:
         title: "Ny organisasjon"
+        sections:
+          new_organization:
+            body: "Opprett organisasjonen din for å administrere teamets {lære}-reise."
       authors:
         title: "Forfattere"
+        sections:
+          author_simple:
+            title: "Våre forfattere"
+            subtitle: "Møt ekspertene bak innholdet vårt"
       index:
         title: "Hjem"
         sections:
+          shop_all_products:
+            title: "Alle produkter"
+            subtitle: "Discover our complete catalog of courses"
           hero_header_title:
             image: "https://res.cloudinary.com/dockcyr0z/image/upload/v1742209280/samples/maglev/rise%20up%20content/Holding_Note_with_Elements_EN_whcpgk.png"
             title: "Opprett en <b>læringskultur</b> kontinuerlig"
@@ -107,8 +117,20 @@
               title: "Vanskelige ferdigheter"
             skill_3:
               title: "Lovgivende kurs"
+          navbar_constrained:
+            blocks:
+              product: "Produkt"
+              product_1: "Produkt 1"
+              product_2: "Produkt 2"
+              team: "Team"
           footer_01:
             catch_phrase: "Forberede ansatte på karriereendringer gjennom opptreden"
+            blocks:
+              ressources: "Ressurser"
+              conditions_generales: "Vilkår og betingelser"
+              politique_confidentialite: "Retningslinjer for personvern"
+              compte: "Konto"
+              deconnexion: "Logg ut"
       contact:
         title: "Kontakt oss"
         sections:
@@ -120,6 +142,7 @@
         title: "Velg en konto"
         sections:
           select_account:
+            title: "Please select the type of account you wish to create"
             individual_account_title: "Opprett en enkelt konto"
             individual_account_body: "Den enkelte kontoen lar deg se i katalogen og kjøpe opplæringskurs for å trene selv."
             team_account_title: "Opprett en bedriftskonto"

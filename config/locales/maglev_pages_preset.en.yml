@@ -3,11 +3,21 @@ en:
     pages:
       new_organization:
         title: "New Organization"
+        sections:
+          new_organization:
+            body: "Create your organization to manage your team's learning journey."
       authors:
         title: "Authors"
+        sections:
+          author_simple:
+            title: "Our Authors"
+            subtitle: "Meet the experts behind our content"
       index:
         title: "Home"
         sections:
+          shop_all_products:
+            title: "All Products"
+            subtitle: "Discover our complete catalog of courses"
           hero_header_title:
             image: "https://res.cloudinary.com/dockcyr0z/image/upload/v1742209280/samples/maglev/rise%20up%20content/Holding_Note_with_Elements_EN_whcpgk.png"
             title: "Rise Up Content <b>Playlist</b> Your Best-of e-Learning in One Offer!"
@@ -107,8 +117,20 @@ en:
               title: "Hard skills"
             skill_3:
               title: "Regulatory Courses"
+          navbar_constrained:
+            blocks:
+              product: "Product"
+              product_1: "Product 1"
+              product_2: "Product 2"
+              team: "Team"
           footer_01:
             catch_phrase: "Preparing employees for career changes through upskilling"
+            blocks:
+              ressources: "Resources"
+              conditions_generales: "Terms and Conditions"
+              politique_confidentialite: "Privacy Policy"
+              compte: "Account"
+              deconnexion: "Sign Out"
       contact:
         title: "Contact Us"
         sections:
@@ -120,6 +142,7 @@ en:
         title: "Select an account"
         sections:
           select_account:
+            title: "Please select the type of account you wish to create"
             individual_account_title: "Create an individual account"
             individual_account_body: "The individual account allows you to consult the catalog and buy training courses to train yourself."
             team_account_title: "Create a business account"

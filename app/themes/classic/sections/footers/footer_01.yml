@@ -24,7 +24,7 @@ settings:
   - label: "text color"
     id: text_color
     type: color
-    default: "#FFFFFF" # Default to black
+    default: "#000000" # Default to black
     advanced: true
 
   - label: "Catch phrase"
@@ -44,9 +44,9 @@ settings:
 # You can define as many types of blocks as you want.
 blocks:
   - name: "Menu items"
+    type: menu_link
     accept:
       - menu_link
-    type: menu_link
     settings:
       - label: "Label"
         id: label
@@ -73,4 +73,26 @@ sample:
   settings:
     catch_phrase: "Solutions e-learning pour accompagner votre développement professionnel"
     logo: null
-  blocks: []
+  blocks:
+    - type: menu_link
+      settings:
+        label: "Ressources"
+        link: "#"
+      children:
+        - type: menu_link
+          settings:
+            label: "Conditions générales"
+            link: "/terms"
+        - type: menu_link
+          settings:
+            label: "Politique de confidentialité"
+            link: "/privacy-policy"
+    - type: menu_link
+      settings:
+        label: "Compte"
+        link: "#"
+      children:
+        - type: menu_link
+          settings:
+            label: "Déconnexion"
+            link: "/sign_out"

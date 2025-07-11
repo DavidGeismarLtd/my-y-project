@@ -703,7 +703,7 @@ bg:
       show_filters_on_homepage: Показване на филтри на началната страница
       support_email: Имейл за поддръжка
       support_phone_number: Телефонен номер за поддръжка
-      email_recipient: Имейл на получател за известия
+      email_recipient: Имейл на получателя за известия
       active_fundings_filter: Видими филтри за финансиране
       active_checkout_types_filter: Видими филтри за бизнес модели
       active_languages_filter: Видими езикови филтри

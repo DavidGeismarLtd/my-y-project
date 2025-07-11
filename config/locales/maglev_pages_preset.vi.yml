@@ -3,11 +3,21 @@ vi:
     pages:
       new_organization:
         title: "Tổ chức mới"
+        sections:
+          new_organization:
+            body: "Tạo tổ chức của bạn để quản lý hành trình học tập của nhóm."
       authors:
         title: "Tác giả"
+        sections:
+          author_simple:
+            title: "Tác giả của chúng tôi"
+            subtitle: "Gặp gỡ các chuyên gia đứng sau nội dung của chúng tôi"
       index:
         title: "Trang chủ"
         sections:
+          shop_all_products:
+            title: "Tất cả sản phẩm"
+            subtitle: "Khám phá danh mục khoá học đầy đủ của chúng tôi"
           hero_header_title:
             image: "https://res.cloudinary.com/dockcyr0z/image/upload/v1742209280/samples/maglev/rise%20up%20content/Holding_Note_with_Elements_EN_whcpgk.png"
             title: "Tạo một <b>văn hoá học tập</b> liên tục"
@@ -107,8 +117,20 @@ vi:
               title: "Kỹ năng cứng"
             skill_3:
               title: "Khóa học Quy định"
+          navbar_constrained:
+            blocks:
+              product: "Sản phẩm"
+              product_1: "Sản phẩm 1"
+              product_2: "Sản phẩm 2"
+              team: "Đội nhóm"
           footer_01:
             catch_phrase: "Chuẩn bị nhân viên cho thay đổi công việc thông qua nâng cao kỹ năng"
+            blocks:
+              ressources: "Nguồn lực"
+              conditions_generales: "Điều khoản và Điều kiện"
+              politique_confidentialite: "Chính sách Bảo mật"
+              compte: "Tài khoản"
+              deconnexion: "Đăng xuất"
       contact:
         title: "Liên hệ với chúng tôi"
         sections:
@@ -120,6 +142,7 @@ vi:
         title: "Chọn tài khoản"
         sections:
           select_account:
+            title: "Please select the type of account you wish to create"
             individual_account_title: "Tạo một tài khoản cá nhân"
             individual_account_body: "Tài khoản cá nhân cho phép bạn tham khảo danh mục và mua các khóa đào tạo để tự rèn luyện."
             team_account_title: "Tạo một tài khoản doanh nghiệp"

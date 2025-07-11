@@ -34,6 +34,15 @@
               logo: "Logo"
               mobile_logo: "Mobil logo"
               display_search: "Vis søk"
+            blocks:
+              label: "Meny"
+              menu_link:
+                label: "Etikett"
+                link: "Lenke"
+              child_link:
+                label: "Etikett"
+                link: "Lenke"
+                icon: "Ikon"
           navbar_constrained:
             name: "Begrenset navigasjonsmeny"
             settings:

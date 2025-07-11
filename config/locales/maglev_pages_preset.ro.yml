@@ -3,11 +3,21 @@ ro:
     pages:
       new_organization:
         title: "Organizație nouă"
+        sections:
+          new_organization:
+            body: "Creați-vă organizația pentru a gestiona călătoria de învățare a echipei dvs."
       authors:
         title: "Autori"
+        sections:
+          author_simple:
+            title: "Autorii noștri"
+            subtitle: "Faceți cunoștință cu experții din spatele conținutului nostru"
       index:
         title: "Acasă"
         sections:
+          shop_all_products:
+            title: "Toate produsele"
+            subtitle: "Discover our complete catalog of courses"
           hero_header_title:
             image: "https://res.cloudinary.com/dockcyr0z/image/upload/v1742209280/samples/maglev/rise%20up%20content/Holding_Note_with_Elements_EN_whcpgk.png"
             title: "Creați o <b>cultură a învățării</b> continuu"
@@ -107,8 +117,20 @@ ro:
               title: "Competențe tehnice"
             skill_3:
               title: "Cursuri de reglementare"
+          navbar_constrained:
+            blocks:
+              product: "Produs"
+              product_1: "Produsul 1"
+              product_2: "Produsul 2"
+              team: "Echipă"
           footer_01:
             catch_phrase: "Pregătim angajații pentru schimbări de carieră prin perfecționare"
+            blocks:
+              ressources: "Resurse"
+              conditions_generales: "Termeni și condiții"
+              politique_confidentialite: "Politica de confidențialitate"
+              compte: "Cont"
+              deconnexion: "Deconectare"
       contact:
         title: "Contactați-ne"
         sections:
@@ -120,6 +142,7 @@ ro:
         title: "Selectați un cont"
         sections:
           select_account:
+            title: "Please select the type of account you wish to create"
             individual_account_title: "Creați un cont individual"
             individual_account_body: "Contul individual vă permite să consultați catalogul și să cumpărați cursuri de training pentru a vă instrui."
             team_account_title: "Creați un cont de afaceri"

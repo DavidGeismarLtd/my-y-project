@@ -34,6 +34,15 @@ de:
               logo: "Logo"
               mobile_logo: "Handy-Logo"
               display_search: "Daten anzeigen nach Suche"
+            blocks:
+              label: "Menü"
+              menu_link:
+                label: "Bezeichnung"
+                link: "Link"
+              child_link:
+                label: "Bezeichnung"
+                link: "Link"
+                icon: "Symbol"
           navbar_constrained:
             name: "Navbar Constrained"
             settings:

@@ -34,6 +34,15 @@ hr:
               logo: "Logotip"
               mobile_logo: "Mobilni logo"
               display_search: "Prikaži pretragu"
+            blocks:
+              label: "Izbornik"
+              menu_link:
+                label: "Oznaka"
+                link: "Poveznica"
+              child_link:
+                label: "Oznaka"
+                link: "Poveznica"
+                icon: "Ikona"
           navbar_constrained:
             name: "Ograničena navigacijska traka"
             settings:

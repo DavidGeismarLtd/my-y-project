@@ -3,11 +3,21 @@ ar:
     pages:
       new_organization:
         title: "منظمة جديدة"
+        sections:
+          new_organization:
+            body: "أنشئ مؤسستك لإدارة رحلة التعلّم لفريقك."
       authors:
         title: "المؤلفون"
+        sections:
+          author_simple:
+            title: "المؤلفون"
+            subtitle: "تعرّف على الخبراء الذين يقفون وراء محتوانا"
       index:
         title: "الصفحة الرئيسية"
         sections:
+          shop_all_products:
+            title: "جميع المنتجات"
+            subtitle: "Discover our complete catalog of courses"
           hero_header_title:
             image: "https://res.cloudinary.com/dockcyr0z/image/upload/v1742209280/samples/maglev/rise%20up%20content/Holding_Note_with_Elements_EN_whcpgk.png"
             title: "إنشاء <b>ثقافة التعلم</b> بشكل مستمر"
@@ -107,8 +117,20 @@ ar:
               title: "المهارات الفنية"
             skill_3:
               title: "الدورات التدريبية التنظيمية"
+          navbar_constrained:
+            blocks:
+              product: "المُنتج"
+              product_1: "المنتج 1"
+              product_2: "المنتج 2"
+              team: "الفريق"
           footer_01:
             catch_phrase: "إعداد الموظفين للتغييرات المهنية من خلال الارتقاء بالمهارات"
+            blocks:
+              ressources: "الموارد"
+              conditions_generales: "الشروط والأحكام"
+              politique_confidentialite: "سياسة الخصوصية"
+              compte: "الحساب"
+              deconnexion: "تسجيل الخروج"
       contact:
         title: "اتصل بنا"
         sections:
@@ -120,6 +142,7 @@ ar:
         title: "حدد حسابًا"
         sections:
           select_account:
+            title: "Please select the type of account you wish to create"
             individual_account_title: "إنشاء حساب"
             individual_account_body: "تتيح لك الحسابات الفردية إمكانية الرجوع إلى الكتالوج وشراء الدورات التدريبية لتدريب نفسك."
             team_account_title: "إنشاء حساب تجاري"

@@ -703,7 +703,7 @@ lt:
       show_filters_on_homepage: Rodyti filtrus pagrindiniame puslapyje
       support_email: Pagalbos el. pašto adresas
       support_phone_number: Pagalbos telefono numeris
-      email_recipient: Gavėjo el. pašto adresas pranešimams
+      email_recipient: El. pašto adresas, į kurį siunčiami pranešimai
       active_fundings_filter: Matomi finansavimo filtrai
       active_checkout_types_filter: Matomi verslo modelių filtrai
       active_languages_filter: Matomi kalbų filtrai
@@ -1507,7 +1507,7 @@ lt:
         show_filters_on_homepage: Rodyti filtrus pagrindiniame puslapyje
         support_email: Pagalbos el. pašto adresas
         support_phone_number: Pagalbos telefono numeris
-        email_recipient: Gavėjo el. pašto adresas pranešimams
+        email_recipient: El. pašto adresas, į kurį siunčiami pranešimai
         active_fundings_filter: Matomi finansavimo filtrai
         active_checkout_types_filter: Matomi verslo modelių filtrai
         active_languages_filter: Matomi kalbų filtrai
@@ -2317,7 +2317,7 @@ lt:
         show_filters_on_homepage: Rodyti filtrus pagrindiniame puslapyje
         support_email: Pagalbos el. pašto adresas
         support_phone_number: Pagalbos telefono numeris
-        email_recipient: Gavėjo el. pašto adresas pranešimams
+        email_recipient: El. pašto adresas, į kurį siunčiami pranešimai
         active_fundings_filter: Matomi finansavimo filtrai
         active_checkout_types_filter: Matomi verslo modelių filtrai
         active_languages_filter: Matomi kalbų filtrai
@@ -3459,7 +3459,7 @@ lt:
         show_filters_on_homepage: Rodyti filtrus pagrindiniame puslapyje
         support_email: Pagalbos el. pašto adresas
         support_phone_number: Pagalbos telefono numeris
-        email_recipient: Gavėjo el. pašto adresas pranešimams
+        email_recipient: El. pašto adresas, į kurį siunčiami pranešimai
         active_fundings_filter: Matomi finansavimo filtrai
         active_checkout_types_filter: Matomi verslo modelių filtrai
         active_languages_filter: Matomi kalbos filtrai

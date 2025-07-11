@@ -34,6 +34,15 @@ ar:
               logo: "شعار"
               mobile_logo: "شعار الجوال"
               display_search: "عرض البحث"
+            blocks:
+              label: "القائمة"
+              menu_link:
+                label: "تسمية"
+                link: "الرابط"
+              child_link:
+                label: "تسمية"
+                link: "الرابط"
+                icon: "أيقونة"
           navbar_constrained:
             name: "شريط التنقل المقيد"
             settings:

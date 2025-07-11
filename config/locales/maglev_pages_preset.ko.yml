@@ -3,11 +3,21 @@ ko:
     pages:
       new_organization:
         title: "새 조직"
+        sections:
+          new_organization:
+            body: "팀의 학습 여정을 관리하기 위해 조직을 만드세요."
       authors:
         title: "작성자"
+        sections:
+          author_simple:
+            title: "작성자"
+            subtitle: "콘텐츠 뒤에 숨겨진 전문가들을 만나보세요"
       index:
         title: "홈"
         sections:
+          shop_all_products:
+            title: "모든 제품"
+            subtitle: "Discover our complete catalog of courses"
           hero_header_title:
             image: "https://res.cloudinary.com/dockcyr0z/image/upload/v1742209280/samples/maglev/rise%20up%20content/Holding_Note_with_Elements_EN_whcpgk.png"
             title: "<b>학습 문화</b>를 지속적으로 조성하세요"
@@ -107,8 +117,20 @@ ko:
               title: "하드 기술"
             skill_3:
               title: "규제 교육"
+          navbar_constrained:
+            blocks:
+              product: "제품"
+              product_1: "제품 1"
+              product_2: "제품 2"
+              team: "팀"
           footer_01:
             catch_phrase: "업스킬링을 통해 직원들의 커리어 변화 준비"
+            blocks:
+              ressources: "리소스"
+              conditions_generales: "이용 약관"
+              politique_confidentialite: "개인정보 취급방침"
+              compte: "계정"
+              deconnexion: "로그아웃"
       contact:
         title: "당사에 연락하기"
         sections:
@@ -120,6 +142,7 @@ ko:
         title: "계정 선택"
         sections:
           select_account:
+            title: "Please select the type of account you wish to create"
             individual_account_title: "개인 계정 생성"
             individual_account_body: "개인 계정을 사용하면 카탈로그를 참조하고 교육 과정을 구매하여 스스로 교육할 수 있습니다."
             team_account_title: "비즈니스 계정 생성"

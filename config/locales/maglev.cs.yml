@@ -34,6 +34,15 @@ cs:
               logo: "Logo"
               mobile_logo: "Mobilní logo"
               display_search: "Zobrazit vyhledávání"
+            blocks:
+              label: "Nabídka"
+              menu_link:
+                label: "Popisek"
+                link: "Odkaz"
+              child_link:
+                label: "Popisek"
+                link: "Odkaz"
+                icon: "Ikona"
           navbar_constrained:
             name: "Omezená navigace"
             settings:

@@ -3,11 +3,21 @@ it:
     pages:
       new_organization:
         title: "Nuova organizzazione"
+        sections:
+          new_organization:
+            body: "Crea la tua organizzazione per gestire il percorso di apprendimento del tuo team."
       authors:
         title: "Autori"
+        sections:
+          author_simple:
+            title: "I nostri Autori"
+            subtitle: "Incontra gli esperti dietro i nostri contenuti"
       index:
         title: "Home"
         sections:
+          shop_all_products:
+            title: "Tutti i prodotti"
+            subtitle: "Scopri il nostro catalogo completo di corsi"
           hero_header_title:
             image: "https://res.cloudinary.com/dockcyr0z/image/upload/v1742209280/samples/maglev/rise%20up%20content/Holding_Note_with_Elements_EN_whcpgk.png"
             title: "Rise Up Content <b>Playlist</b> Il miglior e-learning in un'unica offerta!"
@@ -107,8 +117,20 @@ it:
               title: "Competenze tecniche"
             skill_3:
               title: "Corsi normativi"
+          navbar_constrained:
+            blocks:
+              product: "Prodotto"
+              product_1: "Prodotto 1"
+              product_2: "Prodotto 2"
+              team: "Team"
           footer_01:
             catch_phrase: "Preparare i dipendenti ai cambiamenti di carriera attraverso l'upskilling"
+            blocks:
+              ressources: "Risorse"
+              conditions_generales: "Termini e Condizioni"
+              politique_confidentialite: "Informativa sulla privacy"
+              compte: "Account"
+              deconnexion: "Disconnettiti"
       contact:
         title: "Contattaci"
         sections:
@@ -120,6 +142,7 @@ it:
         title: "Seleziona un account"
         sections:
           select_account:
+            title: "Seleziona il tipo di account che desideri creare"
             individual_account_title: "Crea un account individuale"
             individual_account_body: "L'account individuale permette di consultare il catalogo e acquistare corsi di formazione per allenarsi."
             team_account_title: "Crea un account business"

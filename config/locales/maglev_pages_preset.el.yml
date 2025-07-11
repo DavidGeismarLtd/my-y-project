@@ -3,11 +3,21 @@ el:
     pages:
       new_organization:
         title: "Νέος Οργανισμός"
+        sections:
+          new_organization:
+            body: "Δημιουργήστε τον οργανισμό σας για να διαχειριστείτε την πορεία μάθησης της ομάδας σας."
       authors:
         title: "Συγγραφείς"
+        sections:
+          author_simple:
+            title: "Οι Συγγραφείς μας"
+            subtitle: "Γνωρίστε τους ειδικούς πίσω από το περιεχόμενό μας"
       index:
         title: "Αρχική σελίδα"
         sections:
+          shop_all_products:
+            title: "Όλα τα προϊόντα"
+            subtitle: "Ανακαλύψτε τον πλήρη κατάλογό μας με τις καταρτίσεις"
           hero_header_title:
             image: "https://res.cloudinary.com/dockcyr0z/image/upload/v1742209280/samples/maglev/rise%20up%20content/Holding_Note_with_Elements_EN_whcpgk.png"
             title: "Δημιουργία <b>κουλτούρας μάθησης</b> συνεχώς"
@@ -107,8 +117,20 @@ el:
               title: "Σκληρές δεξιότητες"
             skill_3:
               title: "Κανονιστικά μαθήματα"
+          navbar_constrained:
+            blocks:
+              product: "Προϊόν"
+              product_1: "Προϊόν 1"
+              product_2: "Προϊόν 2"
+              team: "Ομάδα"
           footer_01:
             catch_phrase: "Προετοιμασία υπαλλήλων για αλλαγές καριέρας μέσω ανάπτυξης δεξιοτήτων"
+            blocks:
+              ressources: "Πόροι"
+              conditions_generales: "Όροι και Προϋποθέσεις"
+              politique_confidentialite: "Πολιτική Απορρήτου"
+              compte: "Λογαριασμός"
+              deconnexion: "Αποσύνδεση"
       contact:
         title: "Επικοινωνήστε μαζί μας"
         sections:
@@ -120,6 +142,7 @@ el:
         title: "Επιλέξτε λογαριασμό"
         sections:
           select_account:
+            title: "Please select the type of account you wish to create"
             individual_account_title: "Δημιουργία ατομικού λογαριασμού"
             individual_account_body: "Ο ατομικός λογαριασμός σας επιτρέπει να συμβουλεύεστε τον κατάλογο και να αγοράζετε εκπαιδευτικά μαθήματα για να εκπαιδεύετε τον εαυτό σας."
             team_account_title: "Δημιουργία λογαριασμού επιχείρησης"

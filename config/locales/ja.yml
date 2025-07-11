@@ -703,7 +703,7 @@ ja:
       show_filters_on_homepage: ホームページにフィルターを表示する
       support_email: サポートメールアドレス
       support_phone_number: サポート電話番号
-      email_recipient: 通知用受信者メールアドレス
+      email_recipient: 通知の受信者メール
       active_fundings_filter: 表示資金フィルター
       active_checkout_types_filter: 表示ビ즈ネスモデルフィルター
       active_languages_filter: 表示言語フィルター
@@ -1507,7 +1507,7 @@ ja:
         show_filters_on_homepage: ホームページにフィルターを表示する
         support_email: サポートメール
         support_phone_number: サポートの電話番号
-        email_recipient: 通知の受信者メールアドレス
+        email_recipient: 通知の受信者メール
         active_fundings_filter: 表示資金フィルター
         active_checkout_types_filter: 表示ビジネスモデルフィルター
         active_languages_filter: 表示言語フィルター
@@ -2317,7 +2317,7 @@ ja:
         show_filters_on_homepage: ホームページにフィルターを表示する
         support_email: サポートメール
         support_phone_number: サポートの電話番号
-        email_recipient: 通知用受信者メールアドレス
+        email_recipient: 通知の受信者メール
         active_fundings_filter: 表示資金フィルター
         active_checkout_types_filter: 表示ビジネスモデルフィルター
         active_languages_filter: 表示言語フィルター
@@ -3285,7 +3285,7 @@ ja:
         show_filters_on_homepage: ホームページにフィルターを表示する
         support_email: サポート用メールアドレス
         support_phone_number: サポート用電話番号
-        email_recipient: 通知用受信者メールアドレス
+        email_recipient: 通知の受信者メール
         active_fundings_filter: 表示可能な資金調達フィルター
         active_checkout_types_filter: 表示可能なビジネスモデルフィルター
         active_languages_filter: 表示可能な言語フィルター
