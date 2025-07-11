@@ -34,6 +34,15 @@ ko:
               logo: "로고"
               mobile_logo: "모바일 로고"
               display_search: "검색 표시"
+            blocks:
+              label: "메뉴"
+              menu_link:
+                label: "라벨"
+                link: "링크"
+              child_link:
+                label: "라벨"
+                link: "링크"
+                icon: "아이콘"
           navbar_constrained:
             name: "제약된 탐색 모음"
             settings:

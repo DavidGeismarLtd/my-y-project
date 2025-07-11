@@ -34,6 +34,15 @@ it:
               logo: "Logo"
               mobile_logo: "Logo mobile"
               display_search: "Ricerca Display"
+            blocks:
+              label: "Menu"
+              menu_link:
+                label: "Etichetta"
+                link: "Link"
+              child_link:
+                label: "Etichetta"
+                link: "Link"
+                icon: "Icona"
           navbar_constrained:
             name: "Navbar vincolato"
             settings:

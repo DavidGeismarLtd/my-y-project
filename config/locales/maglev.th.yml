@@ -34,6 +34,15 @@ th:
               logo: "โลโก้"
               mobile_logo: "โลโก้สำหรับมือถือ"
               display_search: "แสดงการค้นหา"
+            blocks:
+              label: "เมนู"
+              menu_link:
+                label: "ป้าย"
+                link: "ลิงก์"
+              child_link:
+                label: "ป้าย"
+                link: "ลิงก์"
+                icon: "ไอคอน"
           navbar_constrained:
             name: "แถบนำทางแบบจำกัด"
             settings:

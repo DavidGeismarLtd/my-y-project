@@ -34,6 +34,15 @@ pl:
               logo: "Logo"
               mobile_logo: "Logo mobilne"
               display_search: "Wyświetl wyszukiwanie"
+            blocks:
+              label: "Menu"
+              menu_link:
+                label: "Etykieta"
+                link: "Link"
+              child_link:
+                label: "Etykieta"
+                link: "Link"
+                icon: "Ikona"
           navbar_constrained:
             name: "Zawężony pasek nawigacji"
             settings:

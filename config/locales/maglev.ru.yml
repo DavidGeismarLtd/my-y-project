@@ -34,6 +34,15 @@ ru:
               logo: "Логотип"
               mobile_logo: "Логотип для мобильных устройств"
               display_search: "Отображать поиск"
+            blocks:
+              label: "Меню"
+              menu_link:
+                label: "Метка"
+                link: "Ссылка"
+              child_link:
+                label: "Метка"
+                link: "Ссылка"
+                icon: "Значок"
           navbar_constrained:
             name: "Ограниченная панель навигации"
             settings:

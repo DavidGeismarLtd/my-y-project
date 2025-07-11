@@ -703,7 +703,7 @@ he:
       show_filters_on_homepage: הצג מסננים בדף הבית
       support_email: מייל תמיכה
       support_phone_number: מספר טלפון לתמיכה
-      email_recipient: דואר אלקטרוני לקבלת התראות
+      email_recipient: דואר אלקטרוני של הנמען לקבלת הודעות
       active_fundings_filter: מסנני מימון נראים לעין
       active_checkout_types_filter: מסנני מודלים עסקיים נראים לעין
       active_languages_filter: מסנני שפות נראים לעין
@@ -1507,7 +1507,7 @@ he:
         show_filters_on_homepage: הצג מסננים בדף הבית
         support_email: אימייל תמיכה
         support_phone_number: מספר טלפון לתמיכה
-        email_recipient: אימייל מקבל הודעות
+        email_recipient: דואר אלקטרוני של הנמען לקבלת הודעות
         active_fundings_filter: מסנני מימון נראים
         active_checkout_types_filter: מסנני מודלי עסקים נראים
         active_languages_filter: מסנני שפות נראים
@@ -2317,7 +2317,7 @@ he:
         show_filters_on_homepage: הצג מסננים בדף הבית
         support_email: אימייל תמיכה
         support_phone_number: מספר טלפון לתמיכה
-        email_recipient: אימייל נמענים להודעות
+        email_recipient: דואר אלקטרוני של הנמען לקבלת הודעות
         active_fundings_filter: מסנני מימון נראים לעין
         active_checkout_types_filter: מסנני מודלים עסקיים נראים לעין
         active_languages_filter: מסנני שפה נראים לעין
@@ -3459,7 +3459,7 @@ he:
         show_filters_on_homepage: הצג מסננים בעמוד הבית
         support_email: אימייל תמיכה
         support_phone_number: מספר טלפון תמיכה
-        email_recipient: אימייל לנמען התראות
+        email_recipient: דואר אלקטרוני של הנמען לקבלת הודעות
         active_fundings_filter: מסנני מימון נראים
         active_checkout_types_filter: מסנני מודלי עסק נראים
         active_languages_filter: מסנני שפה נראים

@@ -34,6 +34,15 @@ sl:
               logo: "Logotip"
               mobile_logo: "Mobilni logotip"
               display_search: "Prikaži iskanje"
+            blocks:
+              label: "Meni"
+              menu_link:
+                label: "Napis"
+                link: "Povezava"
+              child_link:
+                label: "Napis"
+                link: "Povezava"
+                icon: "Ikona"
           navbar_constrained:
             name: "Omejena navigacijska vrstica"
             settings:

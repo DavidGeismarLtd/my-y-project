@@ -34,6 +34,15 @@ ja:
               logo: "ロゴ"
               mobile_logo: "モバイルロゴ"
               display_search: "検索のDisplay"
+            blocks:
+              label: "メニュー"
+              menu_link:
+                label: "ラベル"
+                link: "リンク"
+              child_link:
+                label: "ラベル"
+                link: "リンク"
+                icon: "アイコン"
           navbar_constrained:
             name: "制約付きナビゲーションバー"
             settings:

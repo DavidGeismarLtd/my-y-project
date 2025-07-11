@@ -34,6 +34,15 @@ lt:
               logo: "Logotipas"
               mobile_logo: "Mobilusis logotipas"
               display_search: "Rodyti paiešką"
+            blocks:
+              label: "Meniu"
+              menu_link:
+                label: "Etiketė"
+                link: "Nuoroda"
+              child_link:
+                label: "Etiketė"
+                link: "Nuoroda"
+                icon: "Piktograma"
           navbar_constrained:
             name: "Apribota naršymo juosta"
             settings:

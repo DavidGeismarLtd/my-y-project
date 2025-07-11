@@ -3,11 +3,21 @@ fr:
     pages:
       new_organization:
         title: "Nouvelle organisation"
+        sections:
+          new_organization:
+            body: "Créez votre organisation pour gérer le parcours d'apprentissage de votre équipe."
       authors:
         title: "Auteurs"
+        sections:
+          author_simple:
+            title: "Nos Auteurs"
+            subtitle: "Rencontrez les experts derrière notre contenu"
       index:
         title: "Accueil"
         sections:
+          shop_all_products:
+            title: "Tous les produits"
+            subtitle: "Découvrez notre catalogue complet de formations"
           hero_header_title:
             image: "https://res.cloudinary.com/dockcyr0z/image/upload/v1742209280/samples/maglev/rise%20up%20content/Holding_Note_with_Elements_FR_vcbnmu.png"
             title: "<b>Liste de lecture</b> Rise Up Content Le meilleur de l'e-Learning en une seule offre !"
@@ -107,8 +117,20 @@ fr:
               title: "Compétences techniques"
             skill_3:
               title: "Formations règlementaires"
+          navbar_constrained:
+            blocks:
+              product: "Produit"
+              product_1: "Produit 1"
+              product_2: "Produit 2"
+              team: "L’équipe"
           footer_01:
             catch_phrase: "Préparer les employés aux changements de carrière grâce à la montée en compétences"
+            blocks:
+              ressources: "Ressources"
+              conditions_generales: "Conditions générales"
+              politique_confidentialite: "Politique de confidentialité"
+              compte: "Compte"
+              deconnexion: "Déconnexion"
       contact:
         title: "Nous contacter"
         sections:
@@ -120,6 +142,7 @@ fr:
         title: "Sélectionner un compte"
         sections:
           select_account:
+            title: "Pour finaliser votre achat, veuillez choisir le type de compte que vous souhaitez créer"
             individual_account_title: "Créer un compte individuel"
             individual_account_body: "Le compte individuel vous permet de consulter le catalogue et d'acheter des contenus pour vous vous-même."
             team_account_title: "Créer un compte entreprise"

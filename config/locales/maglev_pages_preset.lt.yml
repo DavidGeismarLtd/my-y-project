@@ -3,11 +3,21 @@ lt:
     pages:
       new_organization:
         title: "Nauja organizacija"
+        sections:
+          new_organization:
+            body: "Sukurkite savo organizaciją, kad galėtumėte valdyti savo komandos mokymosi kelionę."
       authors:
         title: "Autoriai"
+        sections:
+          author_simple:
+            title: "Mūsų autoriai"
+            subtitle: "Susipažinkite su ekspertais, kuriančiais mūsų turinį"
       index:
         title: "Pradžia"
         sections:
+          shop_all_products:
+            title: "Visi produktai"
+            subtitle: "Discover our complete catalog of courses"
           hero_header_title:
             image: "https://res.cloudinary.com/dockcyr0z/image/upload/v1742209280/samples/maglev/rise%20up%20content/Holding_Note_with_Elements_EN_whcpgk.png"
             title: "Rise Up Content <b>grojaraštis</b> Geriausias e-mokymasis viename pasiūlyme!"
@@ -107,8 +117,20 @@ lt:
               title: "Kietieji įgūdžiai"
             skill_3:
               title: "Reguliavimo kursai"
+          navbar_constrained:
+            blocks:
+              product: "Produktas"
+              product_1: "Produktas 1"
+              product_2: "Produktas 2"
+              team: "Komanda"
           footer_01:
             catch_phrase: "Paruošti darbuotojus karjeros pokyčiams per kvalifikacijos kėlimą"
+            blocks:
+              ressources: "Ištekliai"
+              conditions_generales: "Sąlygos ir nuostatos"
+              politique_confidentialite: "Privatumo politika"
+              compte: "Paskyra"
+              deconnexion: "Atsijungti"
       contact:
         title: "Susisiekite su mumis"
         sections:
@@ -120,6 +142,7 @@ lt:
         title: "Pasirinkite paskyrą"
         sections:
           select_account:
+            title: "Please select the type of account you wish to create"
             individual_account_title: "Sukurti asmeninę paskyrą"
             individual_account_body: "Asmeninė paskyra leidžia jums peržiūrėti katalogą ir įsigyti mokymo kursus, skirtus mokytis savarankiškai."
             team_account_title: "Sukurti verslo paskyrą"

@@ -34,6 +34,15 @@ he:
               logo: "לוגו"
               mobile_logo: "לוגו למובייל"
               display_search: "הצג חיפוש"
+            blocks:
+              label: "תפריט"
+              menu_link:
+                label: "תווית"
+                link: "קישור"
+              child_link:
+                label: "תווית"
+                link: "קישור"
+                icon: "סמל"
           navbar_constrained:
             name: "סרגל ניווט מוגבל"
             settings:

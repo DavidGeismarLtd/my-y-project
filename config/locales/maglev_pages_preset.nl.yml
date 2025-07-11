@@ -3,11 +3,21 @@ nl:
     pages:
       new_organization:
         title: "Nieuwe organisatie"
+        sections:
+          new_organization:
+            body: "Creëer uw organisatie om de leerreis van uw team te beheren."
       authors:
         title: "Auteurs"
+        sections:
+          author_simple:
+            title: "Onze Auteurs"
+            subtitle: "Maak kennis met de experts achter onze inhoud"
       index:
         title: "Start"
         sections:
+          shop_all_products:
+            title: "Alle producten"
+            subtitle: "Ontdek onze volledige catalogus met cursussen"
           hero_header_title:
             image: "https://res.cloudinary.com/dockcyr0z/image/upload/v1742209280/samples/maglev/rise%20up%20content/Holding_Note_with_Elements_EN_whcpgk.png"
             title: "Een <b>afspeellijst</b> met inhoud van Rise Up De beste e-learning in één aanbieding!"
@@ -107,8 +117,20 @@ nl:
               title: "Beroepsspecifieke vaardigheden"
             skill_3:
               title: "Cursussen in regelgeving"
+          navbar_constrained:
+            blocks:
+              product: "Product"
+              product_1: "Product 1"
+              product_2: "Product 2"
+              team: "Team"
           footer_01:
             catch_phrase: "Werknemers voorbereiden op veranderingen in hun loopbaan door bijscholing"
+            blocks:
+              ressources: "Bronnen"
+              conditions_generales: "Algemene voorwaarden"
+              politique_confidentialite: "Privacybeleid"
+              compte: "Account"
+              deconnexion: "Afmelden"
       contact:
         title: "Contact opnemen"
         sections:
@@ -120,6 +142,7 @@ nl:
         title: "Account selecteren"
         sections:
           select_account:
+            title: "Selecteer het type account dat u wilt aanmaken"
             individual_account_title: "Persoonlijk account aanmaken"
             individual_account_body: "Met een persoonlijk account kunt u de catalogus raadplegen en trainingen kopen om uzelf te trainen."
             team_account_title: "Zakelijk account aanmaken"

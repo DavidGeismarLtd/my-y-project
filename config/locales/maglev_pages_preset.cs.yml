@@ -3,11 +3,21 @@ cs:
     pages:
       new_organization:
         title: "Nová organizace"
+        sections:
+          new_organization:
+            body: "Vytvořte svou organizaci pro správu e-learningové cesty vašeho týmu."
       authors:
         title: "Autoři"
+        sections:
+          author_simple:
+            title: "Naši autoři"
+            subtitle: "Seznamte se s odborníky, kteří stojí za naším obsahem"
       index:
         title: "Hlavní stránka"
         sections:
+          shop_all_products:
+            title: "Všechny produkty"
+            subtitle: "Discover our complete catalog of courses"
           hero_header_title:
             image: "https://res.cloudinary.com/dockcyr0z/image/upload/v1742209280/samples/maglev/rise%20up%20content/Holding_Note_with_Elements_EN_whcpgk.png"
             title: "Vytvořte <b>kulturu e-learningu</b>, která se neustále rozvíjí"
@@ -107,8 +117,20 @@ cs:
               title: "Tvrde dovednosti"
             skill_3:
               title: "Regulační školení"
+          navbar_constrained:
+            blocks:
+              product: "Produkt"
+              product_1: "Produkt 1"
+              product_2: "Produkt 2"
+              team: "Tým"
           footer_01:
             catch_phrase: "Příprava zaměstnanců na změnu kariéry prostřednictvím zdokonalování"
+            blocks:
+              ressources: "Zdroje"
+              conditions_generales: "Obchodní podmínky"
+              politique_confidentialite: "Zásady ochrany osobních údajů"
+              compte: "Účet"
+              deconnexion: "Odhlásit se"
       contact:
         title: "Kontaktujte nás"
         sections:
@@ -120,6 +142,7 @@ cs:
         title: "Vyberte účet"
         sections:
           select_account:
+            title: "Please select the type of account you wish to create"
             individual_account_title: "Vytvořit účet"
             individual_account_body: "Individuální účet vám umožňuje prohlížet si katalog a nakupovat kurzy pro vaše vlastní vzdělávání."
             team_account_title: "Vytvořit firemní účet"

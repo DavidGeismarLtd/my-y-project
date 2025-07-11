@@ -3,11 +3,21 @@ sl:
     pages:
       new_organization:
         title: "Nova organizacija"
+        sections:
+          new_organization:
+            body: "Ustvarite svojo organizacijo za upravljanje učne poti vaše ekipe."
       authors:
         title: "Avtorji"
+        sections:
+          author_simple:
+            title: "Naši avtorji"
+            subtitle: "Spoznajte strokovnjake, ki ustvarjajo našo vsebino"
       index:
         title: "Domov"
         sections:
+          shop_all_products:
+            title: "Vsi izdelki"
+            subtitle: "Discover our complete catalog of courses"
           hero_header_title:
             image: "https://res.cloudinary.com/dockcyr0z/image/upload/v1742209280/samples/maglev/rise%20up%20content/Holding_Note_with_Elements_EN_whcpgk.png"
             title: "Vsebina Rise Up <b>seznama predvajanja</b> Vaš najboljši e-učilni tečaj v eni ponudbi!"
@@ -107,8 +117,20 @@ sl:
               title: "Trde veščine"
             skill_3:
               title: "Regulatorni tečaji"
+          navbar_constrained:
+            blocks:
+              product: "Izdelek"
+              product_1: "Izdelek 1"
+              product_2: "Izdelek 2"
+              team: "Ekipa"
           footer_01:
             catch_phrase: "Priprava zaposlenih na karierne spremembe z izboljševanjem znanja in spretnosti"
+            blocks:
+              ressources: "Viri"
+              conditions_generales: "Pogoji poslovanja"
+              politique_confidentialite: "Politika zasebnosti"
+              compte: "Račun"
+              deconnexion: "Odjava"
       contact:
         title: "Kontaktirajte nas"
         sections:
@@ -120,6 +142,7 @@ sl:
         title: "Izberite račun"
         sections:
           select_account:
+            title: "Please select the type of account you wish to create"
             individual_account_title: "Ustvarite individualni račun"
             individual_account_body: "Individualni račun vam omogoča pregled kataloga in nakup tečajev za vaše usposabljanje."
             team_account_title: "Ustvarite poslovni račun"

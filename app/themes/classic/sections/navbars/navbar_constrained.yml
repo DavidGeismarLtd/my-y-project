@@ -89,9 +89,6 @@ blocks:
         type: icon
         default: "fas fa-fw fa-solid fa-phone"
 
-accept:
-  - menu_link
-
 blocks_label: "Menu"
 
 blocks_presentation: "tree"
@@ -138,6 +135,37 @@ sample:
     with_cart: true
     display_search: false
     with_currency: true
-    login_link:
+    side_link:
       text: "Log in"
       href: "#"
+  blocks:
+    - type: menu_link
+      settings:
+        label: "Product"
+        link: "#"
+      children:
+        - type: child_link
+          settings:
+            label: "Product 1"
+            link: "#"
+            icon: "fas fa-fw fa-solid fa-trophy"
+        - type: child_link
+          settings:
+            label: "Product 2"
+            link: "#"
+            icon: "fas fa-fw fa-solid fa-star"
+    - type: menu_link
+      settings:
+        label: "Team"
+        link: "#"
+      children:
+        - type: child_link
+          settings:
+            label: "About us"
+            link: "#"
+            icon: "fas fa-fw fa-solid fa-users"
+        - type: child_link
+          settings:
+            label: "Careers"
+            link: "#"
+            icon: "fas fa-fw fa-solid fa-briefcase"

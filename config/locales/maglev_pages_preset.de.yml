@@ -3,11 +3,21 @@ de:
     pages:
       new_organization:
         title: "Neue Organisation"
+        sections:
+          new_organization:
+            body: "Erstellen Sie Ihre Organisation, um die Lernreise Ihres Teams zu verwalten."
       authors:
         title: "Autoren"
+        sections:
+          author_simple:
+            title: "Unsere Autoren"
+            subtitle: "Lernen Sie die Experten hinter unseren Inhalten kennen"
       index:
         title: "Startseite"
         sections:
+          shop_all_products:
+            title: "Alle Produkte"
+            subtitle: "Entdecken Sie unseren kompletten Katalog von Trainings"
           hero_header_title:
             image: "https://res.cloudinary.com/dockcyr0z/image/upload/v1742209280/samples/maglev/rise%20up%20content/Holding_Note_with_Elements_EN_whcpgk.png"
             title: "Rise Up Inhalte <b>Wiedergabeliste</b> Das Beste vom e-Learning in einem Angebot!"
@@ -107,8 +117,20 @@ de:
               title: "Hard Skills"
             skill_3:
               title: "Schulungskurse"
+          navbar_constrained:
+            blocks:
+              product: "Produkt"
+              product_1: "Produkt 1"
+              product_2: "Produkt 2"
+              team: "Team"
           footer_01:
             catch_phrase: "Mitarbeiter durch Upskilling auf Berufswechsel vorbereiten"
+            blocks:
+              ressources: "Ressourcen"
+              conditions_generales: "Allgemeine Geschäftsbedingungen"
+              politique_confidentialite: "Datenschutzrichtlinie"
+              compte: "Konto"
+              deconnexion: "Abmelden"
       contact:
         title: "Kontakt"
         sections:
@@ -120,6 +142,7 @@ de:
         title: "Konto auswählen"
         sections:
           select_account:
+            title: "Bitte wählen Sie den Kontotyp aus, den Sie erstellen möchten"
             individual_account_title: "Erstellen Sie ein individuelles Konto"
             individual_account_body: "Mit dem individuellen Konto können Sie den Katalog einsehen und Trainingskurse kaufen, um sich weiterzubilden."
             team_account_title: "Ein Geschäftskonto erstellen"

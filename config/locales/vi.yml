@@ -1507,7 +1507,7 @@ vi:
         show_filters_on_homepage: Hiển thị bộ lọc trên trang chủ
         support_email: Email hỗ trợ
         support_phone_number: Số điện thoại hỗ trợ
-        email_recipient: Email nhận thông báo
+        email_recipient: Email người nhận thông báo
         active_fundings_filter: Bộ lọc tài trợ có thể thấy
         active_checkout_types_filter: Bộ lọc mô hình kinh doanh có thể thấy
         active_languages_filter: Bộ lọc ngôn ngữ có thể thấy

@@ -34,6 +34,15 @@ el:
               logo: "Λογότυπο"
               mobile_logo: "Λογότυπο κινητού"
               display_search: "Εμφάνιση αναζήτησης"
+            blocks:
+              label: "Μενού"
+              menu_link:
+                label: "Ετικέτα"
+                link: "Σύνδεσμος"
+              child_link:
+                label: "Ετικέτα"
+                link: "Σύνδεσμος"
+                icon: "Εικονίδιο"
           navbar_constrained:
             name: "Περιορισμένη γραμμή πλοήγησης"
             settings:

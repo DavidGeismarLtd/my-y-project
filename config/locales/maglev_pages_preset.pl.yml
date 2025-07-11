@@ -3,11 +3,21 @@ pl:
     pages:
       new_organization:
         title: "Nowa Organisation"
+        sections:
+          new_organization:
+            body: "Utwórz swoją organizację, aby zarządzać procesem uczenia się swojego zespołu."
       authors:
         title: "Autorzy"
+        sections:
+          author_simple:
+            title: "Autorzy"
+            subtitle: "Poznaj ekspertów odpowiedzialnych za naszą zawartość"
       index:
         title: "Dom"
         sections:
+          shop_all_products:
+            title: "Wszystkie produkty"
+            subtitle: "Odkryj nasz kompletny katalog szkoleń"
           hero_header_title:
             image: "https://res.cloudinary.com/dockcyr0z/image/upload/v1742209280/samples/maglev/rise%20up%20content/Holding_Note_with_Elements_EN_whcpgk.png"
             title: "Stwórz <b>kulturę uczenia się</b> ciągle"
@@ -107,8 +117,20 @@ pl:
               title: "Umiejętności twarde"
             skill_3:
               title: "Szkolenia regulacyjne"
+          navbar_constrained:
+            blocks:
+              product: "Produkt"
+              product_1: "Produkt 1"
+              product_2: "Produkt 2"
+              team: "Zespół"
           footer_01:
             catch_phrase: "Przygotowanie pracowników do zmian kariery poprzez podnoszenie umiejętności"
+            blocks:
+              ressources: "Materiały"
+              conditions_generales: "Regulamin"
+              politique_confidentialite: "Polityka prywatności"
+              compte: "Konto"
+              deconnexion: "Wyloguj się"
       contact:
         title: "Skontaktuj się z nami"
         sections:
@@ -120,6 +142,7 @@ pl:
         title: "Wybierz konto"
         sections:
           select_account:
+            title: "Please select the type of account you wish to create"
             individual_account_title: "Utwórz konto indywidualne"
             individual_account_body: "Konto indywidualne umożliwia zapoznanie się z katalogiem i zakup szkoleń do samodzielnego szkolenia."
             team_account_title: "Zadbaj o szkolenie Twoich zespołów"

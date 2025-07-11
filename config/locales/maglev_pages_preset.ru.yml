@@ -3,11 +3,21 @@ ru:
     pages:
       new_organization:
         title: "Новая организация"
+        sections:
+          new_organization:
+            body: "Создайте свою организацию, чтобы управлять процессом <текст_не_требует_перевода>обучения</текст_не_требует_перевода> вашей команды."
       authors:
         title: "Авторы"
+        sections:
+          author_simple:
+            title: "Наши авторы"
+            subtitle: "Познакомьтесь с экспертами, стоящими за нашим контентом"
       index:
         title: "Главная"
         sections:
+          shop_all_products:
+            title: "Все продукты"
+            subtitle: "Discover our complete catalog of courses"
           hero_header_title:
             image: "https://res.cloudinary.com/dockcyr0z/image/upload/v1742209280/samples/maglev/rise%20up%20content/Holding_Note_with_Elements_EN_whcpgk.png"
             title: "Создавайте <b>культуру обучения</b> непрерывно"
@@ -107,8 +117,20 @@ ru:
               title: "Технические навыки"
             skill_3:
               title: "Нормативные тренинги"
+          navbar_constrained:
+            blocks:
+              product: "Товар"
+              product_1: "Продукт 1"
+              product_2: "Продукт 2"
+              team: "Команда"
           footer_01:
             catch_phrase: "Подготовка сотрудников к смене профессии путем повышения квалификации"
+            blocks:
+              ressources: "Ресурсы"
+              conditions_generales: "Условия и положения"
+              politique_confidentialite: "Политика конфиденциальности"
+              compte: "Аккаунт"
+              deconnexion: "Выйти"
       contact:
         title: "Свяжитесь с нами"
         sections:
@@ -120,6 +142,7 @@ ru:
         title: "Выбрать аккаунт"
         sections:
           select_account:
+            title: "Please select the type of account you wish to create"
             individual_account_title: "Создать личный аккаунт"
             individual_account_body: "Индивидуальный аккаунт позволяет вам просматривать каталог и приобретать учебные курсы для самостоятельного обучения."
             team_account_title: "Создать бизнес-аккаунт"

@@ -3,11 +3,21 @@ tr:
     pages:
       new_organization:
         title: "Yeni Organizasyon"
+        sections:
+          new_organization:
+            body: "Ekibinizin eğitim yolculuğunu yönetmek için kuruluşunuzu oluşturun."
       authors:
         title: "Yazarlar"
+        sections:
+          author_simple:
+            title: "Yazarlarımız"
+            subtitle: "İçeriğimizin arkasındaki uzmanlarla tanışın"
       index:
         title: "Anasayfa"
         sections:
+          shop_all_products:
+            title: "Tüm Ürünler"
+            subtitle: "Discover our complete catalog of courses"
           hero_header_title:
             image: "https://res.cloudinary.com/dockcyr0z/image/upload/v1742209280/samples/maglev/rise%20up%20content/Holding_Note_with_Elements_EN_whcpgk.png"
             title: "Sürekli bir <b>eğitim kültürü</b> oluşturun"
@@ -107,8 +117,20 @@ tr:
               title: "Teknik beceriler"
             skill_3:
               title: "Düzenleyici Eğitimler"
+          navbar_constrained:
+            blocks:
+              product: "Ürün"
+              product_1: "Ürün 1"
+              product_2: "Ürün 2"
+              team: "Ekip"
           footer_01:
             catch_phrase: "Çalışanları beceri geliştirme yoluyla kariyer değişikliklerine hazırlama"
+            blocks:
+              ressources: "Kaynaklar"
+              conditions_generales: "Şartlar ve Koşullar"
+              politique_confidentialite: "Gizlilik Politikası"
+              compte: "Hesap"
+              deconnexion: "Çıkış Yap"
       contact:
         title: "Bize Ulaşın"
         sections:
@@ -120,6 +142,7 @@ tr:
         title: "Bir hesap seçin"
         sections:
           select_account:
+            title: "Please select the type of account you wish to create"
             individual_account_title: "Bireysel hesap oluştur"
             individual_account_body: "Bireysel hesap, kataloğa başvurmanıza ve kendinizi eğitmek için eğitim kursları satın almanıza olanak tanır."
             team_account_title: "Kurumsal hesap oluştur"

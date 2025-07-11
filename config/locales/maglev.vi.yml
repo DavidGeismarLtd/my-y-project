@@ -34,6 +34,15 @@ vi:
               logo: "Lô-gô"
               mobile_logo: "Logo trên mobile"
               display_search: "Hiển thị tìm kiếm"
+            blocks:
+              label: "Menu"
+              menu_link:
+                label: "Nhãn"
+                link: "Liên kết"
+              child_link:
+                label: "Nhãn"
+                link: "Liên kết"
+                icon: "Biểu tượng"
           navbar_constrained:
             name: "Thanh điều hướng giới hạn"
             settings:

@@ -703,7 +703,7 @@ ro:
       show_filters_on_homepage: Afișați filtrele pe pagina principală
       support_email: Email de asistență
       support_phone_number: Număr de telefon pentru asistență
-      email_recipient: Email destinatar pentru notificări
+      email_recipient: E-mailul destinatarului pentru notificări
       active_fundings_filter: Filtre de finanțare vizibile
       active_checkout_types_filter: Filtre de modele economice vizibile
       active_languages_filter: Filtre de limbi vizibile
@@ -1507,7 +1507,7 @@ ro:
         show_filters_on_homepage: Afișați filtrele pe pagina principală
         support_email: E-mail de asistență
         support_phone_number: Număr de telefon pentru asistență
-        email_recipient: E-mail destinatar pentru notificări
+        email_recipient: E-mailul destinatarului pentru notificări
         active_fundings_filter: Filtre de finanțare vizibile
         active_checkout_types_filter: Filtre de modele de afaceri vizibile
         active_languages_filter: Filtre de limbă vizibile
@@ -2317,7 +2317,7 @@ ro:
         show_filters_on_homepage: Afișare filtre pe pagina principală
         support_email: Email asistență
         support_phone_number: Număr de telefon asistență
-        email_recipient: Email destinatar pentru notificări
+        email_recipient: E-mailul destinatarului pentru notificări
         active_fundings_filter: Filtre de finanțare vizibile
         active_checkout_types_filter: Filtre pentru modele de afaceri vizibile
         active_languages_filter: Filtre de limbă vizibile
@@ -3401,7 +3401,7 @@ ro:
         show_filters_on_homepage: Afișați filtrele pe pagina principală
         support_email: Email de asistență
         support_phone_number: Număr de telefon pentru asistență
-        email_recipient: Email destinatar pentru notificări
+        email_recipient: E-mailul destinatarului pentru notificări
         active_fundings_filter: Filtre de finanțare vizibile
         active_checkout_types_filter: Filtre de modele economice vizibile
         active_languages_filter: Filtre de limbă vizibile

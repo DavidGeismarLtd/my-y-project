@@ -34,6 +34,15 @@ hu:
               logo: "Logó"
               mobile_logo: "Mobil logó"
               display_search: "Keresés megjelenítése"
+            blocks:
+              label: "Menü"
+              menu_link:
+                label: "Címke"
+                link: "Hivatkozás"
+              child_link:
+                label: "Címke"
+                link: "Hivatkozás"
+                icon: "Ikon"
           navbar_constrained:
             name: "Korlátozott navigációs sáv"
             settings:

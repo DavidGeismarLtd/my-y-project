@@ -106,3 +106,23 @@ settings:
 # In order to get a section with "meaning" content for the editors,
 # you can set the default content of a new instance of this section.
 # (it's also be useful when taking a screenshot of the section).
+sample:
+  settings:
+    title: "Data to enrich your online business"
+    subtitle: "Your business growth partner"
+    body: "Value your time and money"
+    image: "https://images.unsplash.com/photo-1498758536662-35b82cd15e29?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=2102&q=80"
+    image_contained: false
+    show_primary_cta: true
+    show_secondary_cta: true
+    primary_cta_link:
+      text: "Get Started"
+      href: "#"
+    secondary_cta_link:
+      text: "Learn More"
+      href: "#"
+    gradient_start: "#ffffff"
+    gradient_end: "#FFFFFF"
+    title_color: "#333333"
+    subtitle_color: "#333333"
+    body_color: "#333333"

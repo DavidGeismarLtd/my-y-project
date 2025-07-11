@@ -3,11 +3,21 @@ th:
     pages:
       new_organization:
         title: "องค์กรใหม่"
+        sections:
+          new_organization:
+            body: "สร้างองค์กรของคุณเพื่อจัดการเส้นทางการเรียนรู้ของทีมคุณ"
       authors:
         title: "ผู้สร้าง"
+        sections:
+          author_simple:
+            title: "ผู้สร้างของเรา"
+            subtitle: "พบกับผู้เชี่ยวชาญเบื้องหลังเนื้อหาของเรา"
       index:
         title: "หน้าหลัก"
         sections:
+          shop_all_products:
+            title: "ผลิตภัณฑ์ทั้งหมด"
+            subtitle: "Discover our complete catalog of courses"
           hero_header_title:
             image: "https://res.cloudinary.com/dockcyr0z/image/upload/v1742209280/samples/maglev/rise%20up%20content/Holding_Note_with_Elements_EN_whcpgk.png"
             title: "สร้าง<b>วัฒนธรรมการเรียนรู้</b>อย่างต่อเนื่อง"
@@ -107,8 +117,20 @@ th:
               title: "ทักษะด้านมั่นคง"
             skill_3:
               title: "หลักสูตรระเบียบข้อบังคับ"
+          navbar_constrained:
+            blocks:
+              product: "ผลิตภัณฑ์"
+              product_1: "ผลิตภัณฑ์ 1"
+              product_2: "ผลิตภัณฑ์ 2"
+              team: "ทีม"
           footer_01:
             catch_phrase: "เตรียมความพร้อมพนักงานสำหรับการเปลี่ยนแปลงอาชีพผ่านการยกระดับทักษะ"
+            blocks:
+              ressources: "ทรัพยากร"
+              conditions_generales: "ข้อกำหนดและเงื่อนไข"
+              politique_confidentialite: "นโยบายความเป็นส่วนตัว"
+              compte: "บัญชี"
+              deconnexion: "ออกจากระบบ"
       contact:
         title: "ติดต่อเรา"
         sections:
@@ -120,6 +142,7 @@ th:
         title: "เลือกบัญชี"
         sections:
           select_account:
+            title: "Please select the type of account you wish to create"
             individual_account_title: "สร้างบัญชี"
             individual_account_body: "บัญชีบุคคลทั่วไปช่วยให้คุณสามารถดู<font color=\"#15c\">แค็ตตาล็อก</font>และซื้อหลักสูตรฝึกอบรมเพื่อฝึกฝนตนเองได้"
             team_account_title: "สร้างบัญชีธุรกิจ"

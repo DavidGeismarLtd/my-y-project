@@ -703,7 +703,7 @@ hu:
       show_filters_on_homepage: Szűrők megjelenítése a főoldalon
       support_email: Támogatási e-mail cím
       support_phone_number: Támogatási telefonszám
-      email_recipient: Értesítések címzettjének e-mail címe
+      email_recipient: Értesítések fogadó e-mail címe
       active_fundings_filter: Látható finanszírozási szűrők
       active_checkout_types_filter: Látható üzleti modell szűrők
       active_languages_filter: Látható nyelvi szűrők
@@ -1507,7 +1507,7 @@ hu:
         show_filters_on_homepage: Szűrők megjelenítése a kezdőlapon
         support_email: Támogatási e-mail
         support_phone_number: Támogatási telefonszám
-        email_recipient: Értesítések címzettje
+        email_recipient: Értesítések fogadó e-mail címe
         active_fundings_filter: Látható finanszírozási szűrők
         active_checkout_types_filter: Látható üzleti modell szűrők
         active_languages_filter: Látható nyelv szűrők
@@ -2317,7 +2317,7 @@ hu:
         show_filters_on_homepage: Szűrők megjelenítése a főoldalon
         support_email: Támogatási email cím
         support_phone_number: Támogatási telefonszám
-        email_recipient: Értesítések címzettje
+        email_recipient: Értesítések fogadó e-mail címe
         active_fundings_filter: Látható finanszírozási szűrők
         active_checkout_types_filter: Látható üzleti modellek szűrők
         active_languages_filter: Látható nyelv szűrők
@@ -3343,7 +3343,7 @@ hu:
         show_filters_on_homepage: Szűrők megjelenítése a főoldalon
         support_email: Támogatási e-mail
         support_phone_number: Támogatási telefonszám
-        email_recipient: Értesítések címzettjének e-mail címe
+        email_recipient: Értesítések fogadó e-mail címe
         active_fundings_filter: Látható finanszírozási szűrők
         active_checkout_types_filter: Látható üzleti modellek szűrői
         active_languages_filter: Látható nyelv szűrők
