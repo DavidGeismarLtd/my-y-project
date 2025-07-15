@@ -98,6 +98,8 @@ Rails.application.routes.draw do
 
   scope "(:locale)", locale: /#{Language::SUPPORTED.join('|')}/, defaults: { maglev_layout: true } do
     namespace :rise_up do
+      resources :waiting_list_registrations, only: [:create]
+      
       resources :trainings, only: [] do
         member do
           get :preview

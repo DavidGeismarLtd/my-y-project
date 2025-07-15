@@ -46,6 +46,18 @@
         </div>
       </div>
     </div>
+    <% if product.allow_registration_on_rise_up_waiting_list && product.learning_item.is_a?(RiseUp::Training) %>
+      <%= button_tag(
+        type: 'submit',
+        class: 'btn btn-primary mr-2 icon-left add-to-cart-selectable-session',
+        id: 'select-session-submit-add-cart',
+        formaction: rise_up_waiting_list_registrations_path(product_id: product.id),
+        method: :post
+      ) do %>
+        <i class="fa-solid fa-cart-shopping"></i>
+        <%= I18n.t('ctas.cart.add') %>
+      <% end %>
+    <% end %>
     <!-- Modal footer -->
     <% if product.available_sessions.present? && !product.acquisition_mode_no_payment? %>
       <div class="min-w-full py-4 px-2 flex md:px-5 justify-end">

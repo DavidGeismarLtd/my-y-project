@@ -230,6 +230,9 @@ class ProductDashboard < Administrate::BaseDashboard
     main_video: Field::Mobility::String,
     yunoo_title: Field::Mobility::String,
     show_learning_item_content: Field::Boolean,
+    allow_registration_on_rise_up_waiting_list: Field::Boolean.with_options(
+      display_attribute_if: ->(_resource) { ActsAsTenant.current_tenant.lms_type_rise_up? }
+    ),
     price_recurring_interval: ImprovedSelectField.with_options(
       collection: Product.present_price_recurring_intervals,
       hide_attribute_if: ->(product) { !product.subscription_pricing? }
@@ -317,6 +320,7 @@ class ProductDashboard < Administrate::BaseDashboard
       three_sixty_learning_groups
       rise_up_sessions
       rise_up_session_groups
+      allow_registration_on_rise_up_waiting_list
       product_access_period_in_days
       activation_date
     ],
@@ -412,6 +416,7 @@ class ProductDashboard < Administrate::BaseDashboard
       rise_up_sessions
       rise_up_groups
       canvas_instructure_sections
+      allow_registration_on_rise_up_waiting_list
       product_access_period_in_days
       activation_date
     ],

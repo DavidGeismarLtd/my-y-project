@@ -30,6 +30,7 @@ export default class extends Controller {
     "allowRegistrationRequest",
     "quoteRequest",
     "invoiceRequest",
+    "allowRegistrationOnRiseUpWaitingList?"
   ]
   static values = {
     lmsType: String,
@@ -330,6 +331,19 @@ export default class extends Controller {
     this.sessionSelectionMode.selectize.on('change', () => this.handleDisplaySelectSessionsFields())
     this.learningItemSelector.selectize.on('change', () => this.handleDisplaySelectSessionsFields())
     this.handleDisplaySelectSessionsFields()
+    this.handleDisplayAllowRegistrationOnRiseUpWaitingList()
+  }
+
+  handleDisplayAllowRegistrationOnRiseUpWaitingList() {
+    // if sessionSelectionMode is not nil && learningItemSelector is a RiseUp::Training && lms is riseup
+    // then display allowRegistrationOnRiseUpWaitingListTarget
+    if (this.sessionSelectionMode && this.learningItemSelector) {
+      if (this.learningItemSelector.value.includes('RiseUp::Training') && this.lmsTypeValue == 'RiseUp') {
+        this.allowRegistrationOnRiseUpWaitingListTarget.classList.remove('hidden')
+      } else {
+        this.allowRegistrationOnRiseUpWaitingListTarget.classList.add('hidden')
+      }
+    }
   }
 
   handleDisplaySelectSessionsFields() {
