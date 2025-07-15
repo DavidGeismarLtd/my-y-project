@@ -264,6 +264,7 @@ de:
         active_fundings_filter: "Ermöglicht das Filtern von Trainings nach Förderung."
         active_categories_filter: "Ermöglicht das Filtern von Trainings nach Kategorie."
         show_filters_on_homepage: "Ermöglicht die Anzeige von Filtern auf der Startseite."
+        active_duration_filter: "Ermöglicht das Filtern von Trainings nach Dauer."
         enable_search: "Aktiviert die Suche im Katalog."
         google_map_api_key: "Aktiviert die automatische Adressvervollständigung in Ihren Formularen (z. B. für die Anmeldung)."
         maintenance_mode: "Ermöglicht das Versetzen der Website in den Wartungsmodus."
@@ -372,6 +373,10 @@ de:
         administrator:
           subject: "Sie wurden eingeladen, %{account_name} als Administrator beizutreten"
   common:
+    access_history:
+      statuses:
+        granted: Gewährt
+        revoked: Widerrufen
     entity:
       position: Position
       color: Farbe
@@ -659,6 +664,17 @@ de:
     global_config:
       stripe_checkout_allow_promo_code: Rabattgutschein zulassen
       global_config: Globale Konfiguration
+      active_duration_filter: Aktiver Dauerfilter
+      active_google_login: Aktiver Google-Login
+      active_facebook_login: Aktiver Facebook-Login
+      rise_up_sso_secret: Rise Up SSO-Geheimnis
+      rise_up_private_api_key: Rise Up privater API-Schlüssel
+      rise_up_public_api_key: Öffentlicher Rise Up API-Schlüssel
+      test_stripe_account_api_key: Test Stripe-Konto-API-Schlüssel
+      stripe_tax: Stripe-Steuer aktivieren
+      active_categories_filter: Aktiver Kategorienfilter
+      timezone: Zeitzone
+      email_recipients: E-Mail-Empfänger für Benachrichtigungen
       rise_up_base_url: Rise Up Basis-URL
       iban: IBAN
       bic: BIC
@@ -984,6 +1000,8 @@ de:
       user: Lernender
       session_id: Sitzung
       created_at: Datum
+      access_histories: Zugriffsverläufe
+      registration_request: Anmeldeanfrage
     faq_item:
       answer: Antwort
       question: Frage
@@ -1176,6 +1194,10 @@ de:
         approved_subject_to_payment: Genehmigt unter Vorbehalt der Zahlung
   helpers:
     label:
+      access_history:
+        statuses:
+          granted: Gewährt
+          revoked: Widerrufen
       entity:
         position: Position
         color: Farbe
@@ -1463,6 +1485,17 @@ de:
       global_config:
         stripe_checkout_allow_promo_code: Rabattgutschein zulassen
         global_config: Globale Konfiguration
+        active_duration_filter: Aktiver Dauer-Filter
+        active_google_login: Aktiver Google-Login
+        active_facebook_login: Aktiver Facebook-Login
+        rise_up_sso_secret: Rise Up SSO-Geheimnis
+        rise_up_private_api_key: Privater Rise Up API-Schlüssel
+        rise_up_public_api_key: Öffentlicher Rise Up API-Schlüssel
+        test_stripe_account_api_key: Test-API-Schlüssel für Stripe-Konto
+        stripe_tax: Stripe-Steuer aktivieren
+        active_categories_filter: Aktiver Kategorien-Filter
+        timezone: Zeitzone
+        email_recipients: E-Mail-Empfänger für Benachrichtigungen
         rise_up_base_url: Rise Up Basis-URL
         iban: IBAN
         bic: BIC
@@ -1788,6 +1821,8 @@ de:
         user: Lernender
         session_id: Sitzung
         created_at: Datum
+        access_histories: Zugriffsverläufe
+        registration_request: Anmeldeanfrage
       faq_item:
         answer: Antwort
         question: Frage
@@ -1986,6 +2021,10 @@ de:
             currency:
               invalid_currency_code: Währungscode ist ungültig
     attributes:
+      access_history:
+        statuses:
+          granted: Gewährt
+          revoked: Widerrufen
       entity:
         position: Position
         color: Farbe
@@ -2273,6 +2312,17 @@ de:
       global_config:
         stripe_checkout_allow_promo_code: Rabattgutschein zulassen
         global_config: Globale Konfiguration
+        active_duration_filter: Aktiver Dauer-Filter
+        active_google_login: Aktiver Google-Login
+        active_facebook_login: Aktiver Facebook-Login
+        rise_up_sso_secret: Rise Up SSO-Geheimnis
+        rise_up_private_api_key: Privater Rise Up API-Schlüssel
+        rise_up_public_api_key: Öffentlicher Rise Up API-Schlüssel
+        test_stripe_account_api_key: Test-API-Schlüssel für Stripe-Konto
+        stripe_tax: Stripe-Steuer aktivieren
+        active_categories_filter: Aktiver Kategorien-Filter
+        timezone: Zeitzone
+        email_recipients: E-Mail-Empfänger für Benachrichtigungen
         rise_up_base_url: Rise Up Basis-URL
         iban: IBAN
         bic: BIC
@@ -2598,6 +2648,8 @@ de:
         user: Lernender
         session_id: Sitzung
         created_at: Datum
+        access_histories: Zugriffsverläufe
+        registration_request: Anmeldeanfrage
       faq_item:
         answer: Antwort
         question: Frage
@@ -3012,6 +3064,10 @@ de:
         one: Angebot
         other: Angebote
     attributes:
+      access_history:
+        statuses:
+          granted: Gewährt
+          revoked: Widerrufen
       entity:
         position: Position
         color: Farbe
@@ -3299,6 +3355,17 @@ de:
       global_config:
         stripe_checkout_allow_promo_code: Rabattgutschein zulassen
         global_config: Globale Konfiguration
+        active_duration_filter: Aktiver Dauer-Filter
+        active_google_login: Aktiver Google-Login
+        active_facebook_login: Aktiver Facebook-Login
+        rise_up_sso_secret: Rise Up SSO-Geheimnis
+        rise_up_private_api_key: Privater Rise Up API-Schlüssel
+        rise_up_public_api_key: Öffentlicher Rise Up API-Schlüssel
+        test_stripe_account_api_key: Test-API-Schlüssel für Stripe-Konto
+        stripe_tax: Stripe aktivieren Steuer
+        active_categories_filter: Aktiver Kategorien-Filter
+        timezone: Zeitzone
+        email_recipients: E-Mail-Empfänger für Benachrichtigungen
         rise_up_base_url: Rise Up Basis-URL
         iban: IBAN
         bic: BIC
@@ -3624,6 +3691,8 @@ de:
         user: Lernender
         session_id: Sitzung
         created_at: Datum
+        access_histories: Zugriffsverläufe
+        registration_request: Anmeldeanfrage
       faq_item:
         answer: Antwort
         question: Frage
@@ -4076,6 +4145,9 @@ de:
   callback_form_submission:
     success: Ihre Nachricht wurde erfolgreich versendet, wir werden uns in Kürze bei Ihnen melden
   views:
+    sessions_modal:
+      allow_registration_on_rise_up_waiting_list:
+        info: "* Wenn keine Sitzung verfügbar ist oder keine der aktuellen Sitzungen Ihren Anforderungen entspricht, können Sie sich auf der Warteliste eintragen. Wir werden Sie benachrichtigen, wenn eine neue Sitzung verfügbar ist."
     riseup:
       training_preview: Dieses Training ausprobieren
     riseupcontent:
@@ -4532,6 +4604,7 @@ de:
           total_with_tax_and_discount: Summe (inklusive Steuern)
     privacy_policy: Datenschutzrichtlinie
     thank_you:
+      subtitle_rise_up_waiting_list_registration: Sie wurden erfolgreich auf der Warteliste registriert. Wir benachrichtigen Sie per E-Mail, wenn eine neue Sitzung verfügbar ist.
       subtitle_opportunity: Ihre Anfrage wurde gesendet. Wir werden uns so schnell wie möglich bei Ihnen melden.
       no_sso: Bitte überprüfen Sie Ihre E-Mails, um auf Ihr Training auf unserer Trainingsplattform zuzugreifen.
       no_lms: Sie werden in Kürze von einem Mitglied unseres Teams kontaktiert, das Ihnen Zugang zu Ihrem Training geben wird
@@ -4601,6 +4674,7 @@ de:
             individual_learner: Privatkonto (für Selbstlernende)
             team: Firmenkonto (zur Weiterbildung Ihres Teams)
           title_checkout_started_html:
+            rise_up_waiting_list: Um Ihre Anmeldung auf der Warteliste abzuschließen, <strong>erstellen Sie bitte ein Konto</strong>
             registration_request: Um Ihre Anmeldungsanfrage abzuschließen, <strong>erstellen Sie bitte ein Konto</strong>
             tiered_with_subscription: Um Ihr Abonnement abzuschließen, <strong>erstellen Sie bitte ein Konto</strong>
             subscription: Um Ihr Abonnement abzuschließen, <strong>erstellen Sie bitte ein Konto</strong>
@@ -4975,6 +5049,7 @@ de:
       font_href: Geben Sie den Link zu Ihrer Schriftart ein (z. B. https://fonts.googleapis.com/css2?family=Raleway)
       product_author_id: Autoren
   ctas:
+    register_on_rise_up_waiting_list: Auf der Warteliste eintragen
     cart:
       add: In den Warenkorb legen
       remove: Aus dem Warenkorb entfernen

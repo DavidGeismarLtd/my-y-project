@@ -142,7 +142,7 @@ pl:
         title: "Wybierz konto"
         sections:
           select_account:
-            title: "Please select the type of account you wish to create"
+            title: "Wybierz typ konta, które chcesz utworzyć"
             individual_account_title: "Utwórz konto indywidualne"
             individual_account_body: "Konto indywidualne umożliwia zapoznanie się z katalogiem i zakup szkoleń do samodzielnego szkolenia."
             team_account_title: "Zadbaj o szkolenie Twoich zespołów"

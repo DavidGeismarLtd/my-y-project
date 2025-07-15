@@ -142,7 +142,7 @@ vi:
         title: "Chọn tài khoản"
         sections:
           select_account:
-            title: "Please select the type of account you wish to create"
+            title: "Vui lòng chọn loại tài khoản bạn muốn tạo"
             individual_account_title: "Tạo một tài khoản cá nhân"
             individual_account_body: "Tài khoản cá nhân cho phép bạn tham khảo danh mục và mua các khóa đào tạo để tự rèn luyện."
             team_account_title: "Tạo một tài khoản doanh nghiệp"

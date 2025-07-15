@@ -358,7 +358,7 @@ fr:
                 description: "Description"
                 profile_picture: "Photo de profil"
                 author_name: "Nom de l'auteur"
-                author_function: "Fonction de l'auteur"
+                author_function: "Fonction auteur"
           stat_simple:
             name: "Statistique simple"
             settings:
@@ -372,8 +372,8 @@ fr:
             settings:
               with_large_padding: "Avec grand espacement"
               content: "Contenu"
-              avatar: "avatar"
-              full_name: "Nom et Prénom"
+              avatar: "Avatar"
+              full_name: "Nom et prénom"
               job_title: "Intitulé du poste"
           text_and_image_text_right_image_left:
             name: "Texte et image - texte à droite, image à gauche"

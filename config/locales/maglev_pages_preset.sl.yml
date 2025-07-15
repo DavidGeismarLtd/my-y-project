@@ -17,7 +17,7 @@ sl:
         sections:
           shop_all_products:
             title: "Vsi izdelki"
-            subtitle: "Discover our complete catalog of courses"
+            subtitle: "Odkrijte naš celoten katalog tečajev"
           hero_header_title:
             image: "https://res.cloudinary.com/dockcyr0z/image/upload/v1742209280/samples/maglev/rise%20up%20content/Holding_Note_with_Elements_EN_whcpgk.png"
             title: "Vsebina Rise Up <b>seznama predvajanja</b> Vaš najboljši e-učilni tečaj v eni ponudbi!"
@@ -142,7 +142,7 @@ sl:
         title: "Izberite račun"
         sections:
           select_account:
-            title: "Please select the type of account you wish to create"
+            title: "Izberite vrsto računa, ki ga želite ustvariti"
             individual_account_title: "Ustvarite individualni račun"
             individual_account_body: "Individualni račun vam omogoča pregled kataloga in nakup tečajev za vaše usposabljanje."
             team_account_title: "Ustvarite poslovni račun"

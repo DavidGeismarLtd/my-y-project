@@ -43,44 +43,50 @@
               </div>
             </div>
           </div>
+          <% if product.allow_registration_on_rise_up_waiting_list && product.learning_item.is_a?(RiseUp::Training) %>
+            <p class="flex items-center text-xs text-riseup-text-light-gray">
+              <%= I18n.t("views.sessions_modal.allow_registration_on_rise_up_waiting_list.info") %>
+            </p>
+          <% end %>
         </div>
       </div>
     </div>
-    <% if product.allow_registration_on_rise_up_waiting_list && product.learning_item.is_a?(RiseUp::Training) %>
-      <%= button_tag(
-        type: 'submit',
-        class: 'btn btn-primary mr-2 icon-left add-to-cart-selectable-session',
-        id: 'select-session-submit-add-cart',
-        formaction: rise_up_waiting_list_registrations_path(product_id: product.id),
-        method: :post
-      ) do %>
-        <i class="fa-solid fa-cart-shopping"></i>
-        <%= I18n.t('ctas.cart.add') %>
-      <% end %>
-    <% end %>
-    <!-- Modal footer -->
-    <% if product.available_sessions.present? && !product.acquisition_mode_no_payment? %>
-      <div class="min-w-full py-4 px-2 flex md:px-5 justify-end">
-        <% if should_show_add_to_cart(product) %>
+    <div class="min-w-full py-4 px-2 flex md:px-5 justify-end">
+      <!-- Modal footer -->
+      <% if product.allow_registration_on_rise_up_waiting_list && product.learning_item.is_a?(RiseUp::Training) %>
         <%= button_tag(
           type: 'submit',
-          class: 'btn btn-secondary mr-2 icon-left',
-          id: 'select-session-submit-buy-now'
-        ) do %>
-          <i class="fa-solid fa-cart-shopping-fast"></i>
-          <%= buy_cta_text(product) %>
-        <% end %>
-        <%= button_tag(
-          type: 'submit',
-          class: 'btn btn-primary mr-2 icon-left add-to-cart-selectable-session',
+          class: 'btn btn-secondary mr-2 icon-left add-to-cart-selectable-session',
           id: 'select-session-submit-add-cart',
-          formaction: add_to_cart_path,
-          method: :get
+          formaction: rise_up_waiting_list_registrations_path(product_id: product.id),
+          method: :post
         ) do %>
-          <i class="fa-solid fa-cart-shopping"></i>
-          <%= I18n.t('ctas.cart.add') %>
+          <i class="fa-solid fa-hourglass-start"></i>
+          <%= I18n.t('ctas.register_on_rise_up_waiting_list') %>
         <% end %>
       <% end %>
-    <% end %>
+      <% if product.available_sessions.present? && !product.acquisition_mode_no_payment? %>
+        <% if should_show_add_to_cart(product) %>
+          <%= button_tag(
+            type: 'submit',
+            class: 'btn btn-secondary mr-2 icon-left',
+            id: 'select-session-submit-buy-now'
+          ) do %>
+            <i class="fa-solid fa-cart-shopping-fast"></i>
+            <%= buy_cta_text(product) %>
+          <% end %>
+          <%= button_tag(
+            type: 'submit',
+            class: 'btn btn-primary mr-2 icon-left add-to-cart-selectable-session',
+            id: 'select-session-submit-add-cart',
+            formaction: add_to_cart_path,
+            method: :get
+          ) do %>
+            <i class="fa-solid fa-cart-shopping"></i>
+            <%= I18n.t('ctas.cart.add') %>
+          <% end %>
+        <% end %>
+      <% end %>
+    </div>
   <% end %>
 <% end %>

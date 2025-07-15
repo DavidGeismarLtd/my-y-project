@@ -17,7 +17,7 @@ ar:
         sections:
           shop_all_products:
             title: "جميع المنتجات"
-            subtitle: "Discover our complete catalog of courses"
+            subtitle: "اكتشف الكتالوج الكامل للدورات التدريبية التي نقدمها"
           hero_header_title:
             image: "https://res.cloudinary.com/dockcyr0z/image/upload/v1742209280/samples/maglev/rise%20up%20content/Holding_Note_with_Elements_EN_whcpgk.png"
             title: "إنشاء <b>ثقافة التعلم</b> بشكل مستمر"
@@ -142,7 +142,7 @@ ar:
         title: "حدد حسابًا"
         sections:
           select_account:
-            title: "Please select the type of account you wish to create"
+            title: "الرجاء تحديد نوع الحساب الذي ترغب في إنشائه"
             individual_account_title: "إنشاء حساب"
             individual_account_body: "تتيح لك الحسابات الفردية إمكانية الرجوع إلى الكتالوج وشراء الدورات التدريبية لتدريب نفسك."
             team_account_title: "إنشاء حساب تجاري"

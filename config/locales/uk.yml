@@ -264,6 +264,7 @@ uk:
         active_fundings_filter: "Дозволяє фільтрувати курси за джерелом фінансування."
         active_categories_filter: "Дозволяє фільтрувати тренінги за категорією."
         show_filters_on_homepage: "Дозволяє відображати фільтри на головній сторінці."
+        active_duration_filter: "Дозволяє фільтрувати Тренінги за тривалістю."
         enable_search: "Активує пошук у каталозі."
         google_map_api_key: "Дозволяє налаштувати автозаповнення адреси у ваших формах (наприклад, для реєстрації)."
         maintenance_mode: "Дозволяє встановити сайт у режим технічного обслуговування."
@@ -372,6 +373,10 @@ uk:
         administrator:
           subject: "Вас запросили приєднатися до %{account_name} як адміністратор"
   common:
+    access_history:
+      statuses:
+        granted: Надано
+        revoked: Анульовано
     entity:
       position: Посада
       color: Колір
@@ -659,6 +664,17 @@ uk:
     global_config:
       stripe_checkout_allow_promo_code: Дозволити купон на знижку
       global_config: Глобальна конфігурація
+      active_duration_filter: Активний фільтр тривалості
+      active_google_login: Активний вхід через Google
+      active_facebook_login: Активний вхід через Facebook
+      rise_up_sso_secret: Секрет Rise Up SSO
+      rise_up_private_api_key: Приватний API-ключ Rise Up
+      rise_up_public_api_key: Відкритий ключ API Rise Up
+      test_stripe_account_api_key: Ключ API тестового облікового запису Stripe
+      stripe_tax: Активувати податок Stripe
+      active_categories_filter: Активний фільтр категорій
+      timezone: Часовий пояс
+      email_recipients: Одержувачі ел. адрес для сповіщень
       rise_up_base_url: Базова URL-адреса Rise Up
       iban: IBAN
       bic: BIC
@@ -984,6 +1000,8 @@ uk:
       user: Учень
       session_id: Заняття
       created_at: Дата
+      access_histories: Історії доступу
+      registration_request: Запит на реєстрацію
     faq_item:
       answer: Відповідь
       question: Питання
@@ -1176,6 +1194,10 @@ uk:
         approved_subject_to_payment: Схвалено, очікується оплата
   helpers:
     label:
+      access_history:
+        statuses:
+          granted: Надано
+          revoked: Скасовано
       entity:
         position: Посада
         color: Колір
@@ -1463,6 +1485,17 @@ uk:
       global_config:
         stripe_checkout_allow_promo_code: Дозволити дисконтний купон
         global_config: Глобальна конфігурація
+        active_duration_filter: Активний фільтр тривалості
+        active_google_login: Активний вхід через Google
+        active_facebook_login: Активний вхід через Facebook
+        rise_up_sso_secret: Секрет Rise Up SSO
+        rise_up_private_api_key: Приватний ключ API Rise Up
+        rise_up_public_api_key: Відкритий ключ API Rise Up
+        test_stripe_account_api_key: Ключ API тестового облікового запису Stripe
+        stripe_tax: Активувати податок Stripe
+        active_categories_filter: Активний фільтр категорій
+        timezone: Часовий пояс
+        email_recipients: Одержувачі ел. адрес для сповіщень
         rise_up_base_url: Базова URL-адреса Rise Up
         iban: IBAN
         bic: BIC
@@ -1788,6 +1821,8 @@ uk:
         user: Учень
         session_id: Заняття
         created_at: Дата
+        access_histories: Історії доступу
+        registration_request: Запит на реєстрацію
       faq_item:
         answer: Відповідь
         question: Питання
@@ -1986,6 +2021,10 @@ uk:
             currency:
               invalid_currency_code: Недійсний код валюти
     attributes:
+      access_history:
+        statuses:
+          granted: Надано
+          revoked: Скасовано
       entity:
         position: Посада
         color: Колір
@@ -2273,6 +2312,17 @@ uk:
       global_config:
         stripe_checkout_allow_promo_code: Дозволити купон на знижку
         global_config: Глобальна конфігурація
+        active_duration_filter: Активний фільтр тривалості
+        active_google_login: Активний вхід через Google
+        active_facebook_login: Активний вхід через Facebook
+        rise_up_sso_secret: Секрет Rise Up SSO
+        rise_up_private_api_key: Приватний ключ API Rise Up
+        rise_up_public_api_key: Відкритий ключ API Rise Up
+        test_stripe_account_api_key: Ключ API тестового облікового запису Stripe
+        stripe_tax: Активувати податок Stripe
+        active_categories_filter: Активний фільтр категорій
+        timezone: Часовий пояс
+        email_recipients: Одержувачі ел. адрес для сповіщень
         rise_up_base_url: Rise Up base url
         iban: IBAN
         bic: BIC
@@ -2598,6 +2648,8 @@ uk:
         user: Учень
         session_id: Заняття
         created_at: Дата
+        access_histories: Історії доступу
+        registration_request: Запит на реєстрацію
       faq_item:
         answer: Відповідь
         question: Питання
@@ -3128,6 +3180,10 @@ uk:
         many: Комерційних пропозицій
         other: Комерційні пропозиції
     attributes:
+      access_history:
+        statuses:
+          granted: Надано
+          revoked: Скасовано
       entity:
         position: Посада
         color: Колір
@@ -3415,6 +3471,17 @@ uk:
       global_config:
         stripe_checkout_allow_promo_code: Дозволити купон на знижку
         global_config: Глобальна конфігурація
+        active_duration_filter: Активний фільтр тривалості
+        active_google_login: Активний вхід через Google
+        active_facebook_login: Активний вхід через Facebook
+        rise_up_sso_secret: Секрет Rise Up SSO
+        rise_up_private_api_key: Приватний ключ API Rise Up
+        rise_up_public_api_key: Відкритий ключ API Rise Up
+        test_stripe_account_api_key: Ключ API тестового облікового запису Stripe
+        stripe_tax: Активувати податок Stripe
+        active_categories_filter: Активний фільтр категорій
+        timezone: Часовий пояс
+        email_recipients: Одержувачі ел. адрес для сповіщень
         rise_up_base_url: Rise Up base url
         iban: IBAN
         bic: BIC
@@ -3740,6 +3807,8 @@ uk:
         user: Учень
         session_id: Заняття
         created_at: Дата
+        access_histories: Історії доступу
+        registration_request: Запит на реєстрацію
       faq_item:
         answer: Відповідь
         question: Питання
@@ -4192,6 +4261,9 @@ uk:
   callback_form_submission:
     success: Ваш запит прийнято, ми зв'яжемося з вами найближчим часом
   views:
+    sessions_modal:
+      allow_registration_on_rise_up_waiting_list:
+        info: "* Якщо немає доступних занять або жодне з поточних занять вам не підходить, ви можете зареєструватися в списку очікування. Ми повідомимо вас, коли з’явиться нове заняття."
     riseup:
       training_preview: Переглянути цей тренінг
     riseupcontent:
@@ -4654,6 +4726,7 @@ uk:
           total_with_tax_and_discount: Всього (включаючи податки)
     privacy_policy: Політика конфіденційности
     thank_you:
+      subtitle_rise_up_waiting_list_registration: Ви успішно зареєстровані в списку очікування. Ми повідомимо вас електронною поштою, коли з’явиться нове заняття.
       subtitle_opportunity: Ваш запит надіслано. Ми зв'яжемося з вами якнайшвидше.
       no_sso: Будь ласка, перевірте свою електронну пошту, щоб отримати доступ до навчання на нашій платформі.
       no_lms: Невдовзі з вами зв'яжеться член нашої команди, який надасть вам доступ до вашого навчання
@@ -4723,6 +4796,7 @@ uk:
             individual_learner: Індивідуальний обліковий запис (для самостійного навчання)
             team: Корпоративний обліковий запис (для навчання вашої команди)
           title_checkout_started_html:
+            rise_up_waiting_list: Щоб завершити вашу реєстрацію в списку очікування, будь ласка, <strong>Створіть обліковий запис</strong>
             registration_request: Щоб завершити ваш запит на реєстрацію, будь ласка, <strong>створіть обліковий запис</strong>
             tiered_with_subscription: Щоб завершити оформлення підписки, будь ласка, <strong>створіть обліковий запис</strong>
             subscription: Щоб завершити оформлення підписки, будь ласка, <strong>створіть обліковий запис</strong>
@@ -5099,6 +5173,7 @@ uk:
       font_href: Введіть посилання на ваш шрифт (наприклад, https://fonts.googleapis.com/css2?family=Raleway)
       product_author_id: Автори
   ctas:
+    register_on_rise_up_waiting_list: Зареєструватися в списку очікування
     cart:
       add: Додати до каталогу
       remove: Видалити з кошика

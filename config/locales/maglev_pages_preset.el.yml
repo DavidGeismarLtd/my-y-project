@@ -142,7 +142,7 @@ el:
         title: "Επιλέξτε λογαριασμό"
         sections:
           select_account:
-            title: "Please select the type of account you wish to create"
+            title: "Παρακαλώ επιλέξτε τον τύπο λογαριασμού που επιθυμείτε να δημιουργήσετε"
             individual_account_title: "Δημιουργία ατομικού λογαριασμού"
             individual_account_body: "Ο ατομικός λογαριασμός σας επιτρέπει να συμβουλεύεστε τον κατάλογο και να αγοράζετε εκπαιδευτικά μαθήματα για να εκπαιδεύετε τον εαυτό σας."
             team_account_title: "Δημιουργία λογαριασμού επιχείρησης"

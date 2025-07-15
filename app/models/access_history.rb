@@ -36,7 +36,7 @@ class AccessHistory < ApplicationRecord
   validates :status, presence: true, inclusion: { in: %w[granted revoked] }
   # validate rationale values
   validates :rationale, presence: true,
-                        inclusion: { in: %w[credit_expiration credit_swap item_purchased learner_assigned_by_organization subscription_paused subscription_canceled willfull_revocation registration_request_approved] }
+                        inclusion: { in: %w[credit_expiration credit_swap item_purchased learner_assigned_by_organization subscription_paused subscription_canceled willfull_revocation registration_request_approved rise_up_waiting_list_registration] }
   enum status: { granted: 'granted', revoked: 'revoked' }, _prefix: :status
   # others might include purchase_successfull, subscription_paused, subscription_resumed, subscription_canceled, subscription_expired
   enum rationale: {
@@ -49,6 +49,7 @@ class AccessHistory < ApplicationRecord
     willfull_revocation: 'willfull_revocation',
     forced_revocation: 'forced_revocation',
     registration_request_approved: 'registration_request_approved',
+    rise_up_waiting_list_registration: 'rise_up_waiting_list_registration'
   }
 
   present_select_options(:status)

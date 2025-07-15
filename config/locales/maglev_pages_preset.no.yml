@@ -17,7 +17,7 @@
         sections:
           shop_all_products:
             title: "Alle produkter"
-            subtitle: "Discover our complete catalog of courses"
+            subtitle: "Oppdag vår komplette katalog av kurs"
           hero_header_title:
             image: "https://res.cloudinary.com/dockcyr0z/image/upload/v1742209280/samples/maglev/rise%20up%20content/Holding_Note_with_Elements_EN_whcpgk.png"
             title: "Opprett en <b>læringskultur</b> kontinuerlig"
@@ -142,7 +142,7 @@
         title: "Velg en konto"
         sections:
           select_account:
-            title: "Please select the type of account you wish to create"
+            title: "Velg kontotypen du ønsker å opprette"
             individual_account_title: "Opprett en enkelt konto"
             individual_account_body: "Den enkelte kontoen lar deg se i katalogen og kjøpe opplæringskurs for å trene selv."
             team_account_title: "Opprett en bedriftskonto"

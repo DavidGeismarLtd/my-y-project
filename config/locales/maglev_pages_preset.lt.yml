@@ -17,7 +17,7 @@ lt:
         sections:
           shop_all_products:
             title: "Visi produktai"
-            subtitle: "Discover our complete catalog of courses"
+            subtitle: "Atraskite visą mūsų kursų katalogą"
           hero_header_title:
             image: "https://res.cloudinary.com/dockcyr0z/image/upload/v1742209280/samples/maglev/rise%20up%20content/Holding_Note_with_Elements_EN_whcpgk.png"
             title: "Rise Up Content <b>grojaraštis</b> Geriausias e-mokymasis viename pasiūlyme!"
@@ -142,7 +142,7 @@ lt:
         title: "Pasirinkite paskyrą"
         sections:
           select_account:
-            title: "Please select the type of account you wish to create"
+            title: "Pasirinkite paskyros tipą, kurį norite sukurti"
             individual_account_title: "Sukurti asmeninę paskyrą"
             individual_account_body: "Asmeninė paskyra leidžia jums peržiūrėti katalogą ir įsigyti mokymo kursus, skirtus mokytis savarankiškai."
             team_account_title: "Sukurti verslo paskyrą"

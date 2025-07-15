@@ -17,7 +17,7 @@ cs:
         sections:
           shop_all_products:
             title: "Všechny produkty"
-            subtitle: "Discover our complete catalog of courses"
+            subtitle: "Prozkoumejte náš kompletní katalog školení"
           hero_header_title:
             image: "https://res.cloudinary.com/dockcyr0z/image/upload/v1742209280/samples/maglev/rise%20up%20content/Holding_Note_with_Elements_EN_whcpgk.png"
             title: "Vytvořte <b>kulturu e-learningu</b>, která se neustále rozvíjí"
@@ -142,7 +142,7 @@ cs:
         title: "Vyberte účet"
         sections:
           select_account:
-            title: "Please select the type of account you wish to create"
+            title: "Vyberte typ účtu, který chcete vytvořit"
             individual_account_title: "Vytvořit účet"
             individual_account_body: "Individuální účet vám umožňuje prohlížet si katalog a nakupovat kurzy pro vaše vlastní vzdělávání."
             team_account_title: "Vytvořit firemní účet"

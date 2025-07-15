@@ -17,7 +17,7 @@ th:
         sections:
           shop_all_products:
             title: "ผลิตภัณฑ์ทั้งหมด"
-            subtitle: "Discover our complete catalog of courses"
+            subtitle: "ค้นพบแค็ตตาล็อกหลักสูตรทั้งหมดของเรา"
           hero_header_title:
             image: "https://res.cloudinary.com/dockcyr0z/image/upload/v1742209280/samples/maglev/rise%20up%20content/Holding_Note_with_Elements_EN_whcpgk.png"
             title: "สร้าง<b>วัฒนธรรมการเรียนรู้</b>อย่างต่อเนื่อง"
@@ -142,7 +142,7 @@ th:
         title: "เลือกบัญชี"
         sections:
           select_account:
-            title: "Please select the type of account you wish to create"
+            title: "โปรดเลือประเภทบัญชีที่คุณต้องการสร้าง"
             individual_account_title: "สร้างบัญชี"
             individual_account_body: "บัญชีบุคคลทั่วไปช่วยให้คุณสามารถดู<font color=\"#15c\">แค็ตตาล็อก</font>และซื้อหลักสูตรฝึกอบรมเพื่อฝึกฝนตนเองได้"
             team_account_title: "สร้างบัญชีธุรกิจ"

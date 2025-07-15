@@ -231,7 +231,7 @@ class ProductDashboard < Administrate::BaseDashboard
     yunoo_title: Field::Mobility::String,
     show_learning_item_content: Field::Boolean,
     allow_registration_on_rise_up_waiting_list: Field::Boolean.with_options(
-      display_attribute_if: ->(_resource) { ActsAsTenant.current_tenant.lms_type_rise_up? }
+      hide_attribute_if: ->(product) { !ActsAsTenant.current_tenant.lms_type_rise_up? || product.sessions_selection_mode.nil? || !product.learning_item.is_a?(RiseUp::Training) || ActsAsTenant.current_tenant.b2b_only?}
     ),
     price_recurring_interval: ImprovedSelectField.with_options(
       collection: Product.present_price_recurring_intervals,

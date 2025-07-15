@@ -17,7 +17,7 @@ ro:
         sections:
           shop_all_products:
             title: "Toate produsele"
-            subtitle: "Discover our complete catalog of courses"
+            subtitle: "Descoperiți catalogul nostru complet de cursuri"
           hero_header_title:
             image: "https://res.cloudinary.com/dockcyr0z/image/upload/v1742209280/samples/maglev/rise%20up%20content/Holding_Note_with_Elements_EN_whcpgk.png"
             title: "Creați o <b>cultură a învățării</b> continuu"
@@ -142,7 +142,7 @@ ro:
         title: "Selectați un cont"
         sections:
           select_account:
-            title: "Please select the type of account you wish to create"
+            title: "Vă rugăm să selectați tipul de cont pe care doriți să îl creați"
             individual_account_title: "Creați un cont individual"
             individual_account_body: "Contul individual vă permite să consultați catalogul și să cumpărați cursuri de training pentru a vă instrui."
             team_account_title: "Creați un cont de afaceri"

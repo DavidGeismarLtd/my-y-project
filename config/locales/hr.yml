@@ -264,6 +264,7 @@ hr:
         active_fundings_filter: "Omogućuje filtriranje tečajeva po financiranju."
         active_categories_filter: "Omogućuje filtriranje tečajeva po kategoriji."
         show_filters_on_homepage: "Omogućuje prikaz filtera na početnoj stranici."
+        active_duration_filter: "Omogućuje filtriranje tečajeva prema trajanju."
         enable_search: "Omogućuje pretraživanje u katalogu."
         google_map_api_key: "Omogućuje automatsko dovršavanje adrese u vašim obrascima (npr. za registraciju)."
         maintenance_mode: "Omogućuje postavljanje web mjesta u način održavanja."
@@ -372,6 +373,10 @@ hr:
         administrator:
           subject: "Pozvani ste da se pridružite %{account_name} kao administrator"
   common:
+    access_history:
+      statuses:
+        granted: Odobreno
+        revoked: Opozvano
     entity:
       position: Pozicija
       color: Boja
@@ -659,6 +664,17 @@ hr:
     global_config:
       stripe_checkout_allow_promo_code: Dopusti kupon za popust
       global_config: Globalna konfiguracija
+      active_duration_filter: Filter aktivnog trajanja
+      active_google_login: Aktivna Google prijava
+      active_facebook_login: Aktivna Facebook prijava
+      rise_up_sso_secret: Rise Up SSO tajni ključ
+      rise_up_private_api_key: Privatni API ključ za Rise Up
+      rise_up_public_api_key: Rise Up javni API ključ
+      test_stripe_account_api_key: Testni API ključ za Stripe račun
+      stripe_tax: Aktiviraj Stripe porez
+      active_categories_filter: Aktivni filter kategorija
+      timezone: Vremenska zona
+      email_recipients: Primatelji e-pošte za obavijesti
       rise_up_base_url: Rise Up osnovni URL
       iban: IBAN
       bic: BIC
@@ -984,6 +1000,8 @@ hr:
       user: Polaznik
       session_id: Sesija
       created_at: Datum
+      access_histories: Povijesti pristupa
+      registration_request: Zahtjev za registraciju
     faq_item:
       answer: Odgovor
       question: Pitanje
@@ -1176,6 +1194,10 @@ hr:
         approved_subject_to_payment: Odobreno uz plaćanje
   helpers:
     label:
+      access_history:
+        statuses:
+          granted: Odobreno
+          revoked: Opozvano
       entity:
         position: Pozicija
         color: Boja
@@ -1463,6 +1485,17 @@ hr:
       global_config:
         stripe_checkout_allow_promo_code: Dopusti kupon za popust
         global_config: Globalna konfiguracija
+        active_duration_filter: Aktivni filter trajanja
+        active_google_login: Aktivna Google prijava
+        active_facebook_login: Aktivna Facebook prijava
+        rise_up_sso_secret: Rise Up SSO tajni ključ
+        rise_up_private_api_key: Rise Up privatni API ključ
+        rise_up_public_api_key: Rise Up javni API ključ
+        test_stripe_account_api_key: Testni API ključ za Stripe račun
+        stripe_tax: Aktiviraj Stripe porez
+        active_categories_filter: Aktivni filter kategorija
+        timezone: Vremenska zona
+        email_recipients: Primatelji e-pošte za obavijesti
         rise_up_base_url: Rise Up osnovni URL
         iban: IBAN
         bic: BIC
@@ -1788,6 +1821,8 @@ hr:
         user: Polaznik
         session_id: Sesija
         created_at: Datum
+        access_histories: Povijesti pristupa
+        registration_request: Zahtjev za registraciju
       faq_item:
         answer: Odgovor
         question: Pitanje
@@ -1986,6 +2021,10 @@ hr:
             currency:
               invalid_currency_code: Kôd valute nije važeći
     attributes:
+      access_history:
+        statuses:
+          granted: Odobreno
+          revoked: Opozvano
       entity:
         position: Pozicija
         color: Boja
@@ -2273,6 +2312,17 @@ hr:
       global_config:
         stripe_checkout_allow_promo_code: Dopusti kupon za popust
         global_config: Globalna konfiguracija
+        active_duration_filter: Aktivni filter trajanja
+        active_google_login: Aktivna Google prijava
+        active_facebook_login: Aktivna Facebook prijava
+        rise_up_sso_secret: Rise Up SSO tajni ključ
+        rise_up_private_api_key: Rise Up privatni API ključ
+        rise_up_public_api_key: Rise Up javni API ključ
+        test_stripe_account_api_key: Testni API ključ za Stripe račun
+        stripe_tax: Aktiviraj Stripe porez
+        active_categories_filter: Aktivni filter kategorija
+        timezone: Vremenska zona
+        email_recipients: Primatelji e-pošte za obavijesti
         rise_up_base_url: Rise Up osnovni URL
         iban: IBAN
         bic: BIC
@@ -2598,6 +2648,8 @@ hr:
         user: Polaznik
         session_id: Sesija
         created_at: Datum
+        access_histories: Povijesti pristupa
+        registration_request: Zahtjev za registraciju
       faq_item:
         answer: Odgovor
         question: Pitanje
@@ -3070,6 +3122,10 @@ hr:
         few: Ponude
         other: Ponude
     attributes:
+      access_history:
+        statuses:
+          granted: Odobreno
+          revoked: Opozvano
       entity:
         position: Pozicija
         color: Boja
@@ -3357,6 +3413,17 @@ hr:
       global_config:
         stripe_checkout_allow_promo_code: Dopusti kupon za popust
         global_config: Globalna konfiguracija
+        active_duration_filter: Aktivni filter trajanja
+        active_google_login: Aktivna Google prijava
+        active_facebook_login: Aktivna Facebook prijava
+        rise_up_sso_secret: Rise Up SSO tajni ključ
+        rise_up_private_api_key: Rise Up privatni API ključ
+        rise_up_public_api_key: Rise Up javni API ključ
+        test_stripe_account_api_key: Testni API ključ za Stripe račun
+        stripe_tax: Aktiviraj Stripe porez
+        active_categories_filter: Aktivni filter kategorija
+        timezone: Vremenska zona
+        email_recipients: Primatelji e-pošte za obavijesti
         rise_up_base_url: Rise Up osnovni URL
         iban: IBAN
         bic: BIC
@@ -3682,6 +3749,8 @@ hr:
         user: Polaznik
         session_id: Sesija
         created_at: Datum
+        access_histories: Povijesti pristupa
+        registration_request: Zahtjev za registraciju
       faq_item:
         answer: Odgovor
         question: Pitanje
@@ -4134,6 +4203,9 @@ hr:
   callback_form_submission:
     success: Vaša je poruka uspješno poslana, uskoro ćemo vam se javiti
   views:
+    sessions_modal:
+      allow_registration_on_rise_up_waiting_list:
+        info: "* Ako nijedan termin nije dostupan ili nijedan od trenutnih termina ne odgovara vašim potrebama, možete se prijaviti na listu čekanja. Obavijestit ćemo vas kada novi termin bude dostupan."
     riseup:
       training_preview: Isprobajte ovaj tečaj
     riseupcontent:
@@ -4593,6 +4665,7 @@ hr:
           total_with_tax_and_discount: Ukupno (s PDV-om)
     privacy_policy: Pravila privatnosti
     thank_you:
+      subtitle_rise_up_waiting_list_registration: Uspješno ste registrirani na listi čekanja. Obavijestit ćemo vas putem e-pošte kada novi termin bude dostupan.
       subtitle_opportunity: Vaš zahtjev je poslan. Javit ćemo vam se u najkraćem mogućem roku.
       no_sso: Provjerite svoju e-poštu kako biste pristupili svojoj obuci na našoj platformi za obuku.
       no_lms: Uskoro će vas kontaktirati član našeg tima koji će vam dati pristup vašoj obuci
@@ -4662,6 +4735,7 @@ hr:
             individual_learner: Individualni račun (za vlastitu obuku)
             team: Kolektivni račun (za obuku vašeg tima)
           title_checkout_started_html:
+            rise_up_waiting_list: Da biste dovršili svoju registraciju na listi čekanja, molimo vas da <strong>Izradite račun</strong>
             registration_request: Za dovršetak zahtjeva za registraciju, molimo vas da <strong>izradite račun</strong>
             tiered_with_subscription: Za dovršetak pretplate, molimo vas da <strong>izradite račun</strong>
             subscription: Za dovršetak pretplate, molimo vas da <strong>izradite račun</strong>
@@ -5037,6 +5111,7 @@ hr:
       font_href: Unesite poveznicu na vaš font (npr. https://fonts.googleapis.com/css2?family=Raleway)
       product_author_id: Autori
   ctas:
+    register_on_rise_up_waiting_list: Registrirajte se na listu čekanja
     cart:
       add: Dodaj u košaricu
       remove: Ukloni iz košarice

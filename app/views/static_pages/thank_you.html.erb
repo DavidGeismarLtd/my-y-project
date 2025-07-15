@@ -19,6 +19,8 @@
           <%= I18n.t("views.thank_you.subtitle_registration_request.#{@registration_request.status}") %>
         <% elsif @opportunity %>
           <%= I18n.t('views.thank_you.subtitle_opportunity') %>
+        <% elsif params[:rationale] == "rise_up_waiting_list_registration" %>
+          <%= I18n.t('views.thank_you.subtitle_rise_up_waiting_list_registration') %>
         <% else %>
           <%= I18n.t('views.thank_you.subtitle') %>
         <% end %>
@@ -26,7 +28,7 @@
     <% end %>
   </section>
 
-<% unless  @registration_request || @opportunity %>
+<% unless  @registration_request || @opportunity || params[:rationale] == "rise_up_waiting_list_registration" %>
   <div class="p-6 bg-white border border-riseup-inputs-border-default rounded-lg mb-4">
     <div class="flex flex-col sm:flex-row items-baseline sm:items-center">
       <div class="flex flex-col mr-4">

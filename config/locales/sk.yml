@@ -264,6 +264,7 @@ sk:
         active_fundings_filter: "Umožňuje filtrovať kurzy podľa financovania."
         active_categories_filter: "Umožňuje filtrovať kurzy podľa kategórie."
         show_filters_on_homepage: "Umožňuje zobraziť filtre na domovskej stránke."
+        active_duration_filter: "Umožňuje filtrovanie kurzov podľa trvania."
         enable_search: "Zapína vyhľadávanie v katalógu."
         google_map_api_key: "Umožňuje automatické dopĺňanie adries vo vašich formulároch (napr. pri registrácii)."
         maintenance_mode: "Umožňuje nastaviť web do režimu údržby."
@@ -372,6 +373,10 @@ sk:
         administrator:
           subject: "Boli ste pozvaní, aby ste sa pridali k %{account_name} ako správca"
   common:
+    access_history:
+      statuses:
+        granted: Udelený
+        revoked: Zrušený
     entity:
       position: Pozícia
       color: Farba
@@ -659,6 +664,17 @@ sk:
     global_config:
       stripe_checkout_allow_promo_code: Povoliť zľavový kupón
       global_config: Globálna konfigurácia
+      active_duration_filter: Aktívny filter trvania
+      active_google_login: Aktívne prihlásenie cez Google
+      active_facebook_login: Aktívne prihlásenie cez Facebook
+      rise_up_sso_secret: Tajný kľúč Rise Up SSO
+      rise_up_private_api_key: Súkromný API kľúč Rise Up
+      rise_up_public_api_key: Verejný API kľúč Rise Up
+      test_stripe_account_api_key: Testovací API kľúč účtu Stripe
+      stripe_tax: Aktivovať Stripe daň
+      active_categories_filter: Aktívny filter kategórií
+      timezone: Časové pásmo
+      email_recipients: Príjemcovia e-mailov pre upozornenia
       rise_up_base_url: Základná URL adresa Rise Up
       iban: IBAN
       bic: BIC
@@ -984,6 +1000,8 @@ sk:
       user: Študent
       session_id: Relácia
       created_at: Dátum
+      access_histories: História prístupov
+      registration_request: Žiadosť o registráciu
     faq_item:
       answer: Odpoveď
       question: Otázka
@@ -1176,6 +1194,10 @@ sk:
         approved_subject_to_payment: Schválené s podmienkou platby
   helpers:
     label:
+      access_history:
+        statuses:
+          granted: Udelený
+          revoked: Zrušený
       entity:
         position: Pozícia
         color: Farba
@@ -1463,6 +1485,17 @@ sk:
       global_config:
         stripe_checkout_allow_promo_code: Povoliť zľavový kupón
         global_config: Globálna konfigurácia
+        active_duration_filter: Aktívny filter trvania
+        active_google_login: Aktívne prihlásenie cez Google
+        active_facebook_login: Aktívne prihlásenie cez Facebook
+        rise_up_sso_secret: Tajný kľúč Rise Up SSO
+        rise_up_private_api_key: Súkromný API kľúč Rise Up
+        rise_up_public_api_key: Verejný API kľúč Rise Up
+        test_stripe_account_api_key: Testovací API kľúč účtu Stripe
+        stripe_tax: Aktivovať Stripe daň
+        active_categories_filter: Aktívny filter kategórií
+        timezone: Časové pásmo
+        email_recipients: Príjemcovia e-mailov pre upozornenia
         rise_up_base_url: Základná URL adresa Rise Up
         iban: IBAN
         bic: BIC
@@ -1788,6 +1821,8 @@ sk:
         user: Študent
         session_id: Sedenie
         created_at: Dátum
+        access_histories: História prístupov
+        registration_request: Žiadosť o registráciu
       faq_item:
         answer: Odpoveď
         question: Otázka
@@ -1986,6 +2021,10 @@ sk:
             currency:
               invalid_currency_code: Kód meny je neplatný
     attributes:
+      access_history:
+        statuses:
+          granted: Udelený
+          revoked: Zrušený
       entity:
         position: Pozícia
         color: Farba
@@ -2273,6 +2312,17 @@ sk:
       global_config:
         stripe_checkout_allow_promo_code: Povoliť zľavový kupón
         global_config: Globálna konfigurácia
+        active_duration_filter: Aktívny filter trvania
+        active_google_login: Aktívne prihlásenie cez Google
+        active_facebook_login: Aktívne prihlásenie cez Facebook
+        rise_up_sso_secret: Tajný kľúč Rise Up SSO
+        rise_up_private_api_key: Súkromný API kľúč Rise Up
+        rise_up_public_api_key: Verejný API kľúč Rise Up
+        test_stripe_account_api_key: Testovací API kľúč účtu Stripe
+        stripe_tax: Aktivovať Stripe daň
+        active_categories_filter: Aktívny filter kategórií
+        timezone: Časové pásmo
+        email_recipients: Príjemcovia e-mailov pre upozornenia
         rise_up_base_url: Základná URL adresa Rise Up
         iban: IBAN
         bic: BIC
@@ -2598,6 +2648,8 @@ sk:
         user: Študent
         session_id: Relácia
         created_at: Dátum
+        access_histories: História prístupov
+        registration_request: Žiadosť o registráciu
       faq_item:
         answer: Odpoveď
         question: Otázka
@@ -3128,6 +3180,10 @@ sk:
         many: Cenové ponuky
         other: Cenové ponuky
     attributes:
+      access_history:
+        statuses:
+          granted: Udelený
+          revoked: Zrušený
       entity:
         position: Pozícia
         color: Farba
@@ -3415,6 +3471,17 @@ sk:
       global_config:
         stripe_checkout_allow_promo_code: Povoliť zľavový kupón
         global_config: Globálna konfigurácia
+        active_duration_filter: Aktívny filter trvania
+        active_google_login: Aktívne prihlásenie cez Google
+        active_facebook_login: Aktívne prihlásenie cez Facebook
+        rise_up_sso_secret: Tajný kľúč Rise Up SSO
+        rise_up_private_api_key: Súkromný API kľúč Rise Up
+        rise_up_public_api_key: Verejný API kľúč Rise Up
+        test_stripe_account_api_key: Testovací API kľúč účtu Stripe
+        stripe_tax: Aktivovať Stripe daň
+        active_categories_filter: Aktívny filter kategórií
+        timezone: Časové pásmo
+        email_recipients: Príjemcovia e-mailov pre upozornenia
         rise_up_base_url: Základná URL adresa Rise Up
         iban: IBAN
         bic: BIC
@@ -3740,6 +3807,8 @@ sk:
         user: Študent
         session_id: Relácia
         created_at: Dátum
+        access_histories: História prístupov
+        registration_request: Žiadosť o registráciu
       faq_item:
         answer: Odpoveď
         question: Otázka
@@ -4192,6 +4261,9 @@ sk:
   callback_form_submission:
     success: Vaša správa bola úspešne odoslaná, čoskoro sa vám ozveme
   views:
+    sessions_modal:
+      allow_registration_on_rise_up_waiting_list:
+        info: "* Ak nie je k dispozícii žiadna relácia, alebo žiadna z aktuálnych relácií nevyhovuje vašim potrebám, môžete sa zaregistrovať do zoznamu čakateľov. Budeme vás informovať, keď bude k dispozícii nová relácia."
     riseup:
       training_preview: Otestujte tento kurz
     riseupcontent:
@@ -4654,6 +4726,7 @@ sk:
           total_with_tax_and_discount: Celkom (s DPH)
     privacy_policy: Zásady ochrany osobných údajov
     thank_you:
+      subtitle_rise_up_waiting_list_registration: Boli ste úspešne zaregistrovaný/á do zoznamu čakateľov. Keď bude k dispozícii nová relácia, budeme vás informovať e-mailom.
       subtitle_opportunity: Vaša žiadosť bola odoslaná. Čoskoro sa vám ozveme.
       no_sso: Skontrolujte si e-mail, aby ste sa dostali k školeniu na našej vzdelávacej platforme.
       no_lms: Člen nášho tímu vás bude čoskoro kontaktovať a poskytne vám prístup k vášmu školeniu
@@ -4723,6 +4796,7 @@ sk:
             individual_learner: Individuálny účet (pre vaše vlastné školenie)
             team: Kolektívny účet (pre školenie vášho tímu)
           title_checkout_started_html:
+            rise_up_waiting_list: Na dokončenie vašej registrácie v zozname čakateľov si, prosím, <strong>vytvorte účet</strong>
             registration_request: Ak chcete dokončiť svoju žiadosť o registráciu, prosím, <strong>vytvorte si účet</strong>
             tiered_with_subscription: Ak chcete dokončiť svoje predplatné, prosím, <strong>vytvorte si účet</strong>
             subscription: Ak chcete dokončiť svoje predplatné, prosím, <strong>vytvorte si účet</strong>
@@ -5099,6 +5173,7 @@ sk:
       font_href: Zadajte odkaz na svoje písmo (napr. https://fonts.googleapis.com/css2?family=Raleway)
       product_author_id: Autori
   ctas:
+    register_on_rise_up_waiting_list: Zaregistrovať sa do zoznamu čakateľov
     cart:
       add: Pridať do košíka
       remove: Odstrániť z košíka
