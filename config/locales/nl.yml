@@ -264,6 +264,7 @@ nl:
         active_fundings_filter: "Maakt filtering van cursussen op financiering mogelijk."
         active_categories_filter: "Hiermee kunt u cursussen filteren op categorie."
         show_filters_on_homepage: "Maakt het weergeven van filters op de startpagina mogelijk."
+        active_duration_filter: "Maakt filtering van cursussen op duur mogelijk."
         enable_search: "Maakt zoeken in de catalogus mogelijk."
         google_map_api_key: "Maakt automatische aanvulling van adressen in uw formulieren mogelijk (bijvoorbeeld bij registratie)."
         maintenance_mode: "Stelt u in staat de site in onderhoudsmodus te zetten."
@@ -372,6 +373,10 @@ nl:
         administrator:
           subject: "U bent uitgenodigd voor %{account_name} als beheerder"
   common:
+    access_history:
+      statuses:
+        granted: Verleend
+        revoked: Intrekken
     entity:
       position: Positie
       color: Kleur
@@ -659,6 +664,17 @@ nl:
     global_config:
       stripe_checkout_allow_promo_code: Kortingsbon toestaan
       global_config: Algemene configuratie
+      active_duration_filter: Actief filter voor duur
+      active_google_login: Actief Google-inloggen
+      active_facebook_login: Actief Facebook-inloggen
+      rise_up_sso_secret: Rise Up SSO-geheim
+      rise_up_private_api_key: Rise Up privé-API-sleutel
+      rise_up_public_api_key: Rise Up publieke API-sleutel
+      test_stripe_account_api_key: Test Stripe-account API-sleutel
+      stripe_tax: Stripe-belasting activeren
+      active_categories_filter: Actief filter voor categorieën
+      timezone: Tijdzone
+      email_recipients: E-mailontvangers voor meldingen
       rise_up_base_url: Basis-URL Rise Up
       iban: IBAN
       bic: BIC
@@ -984,6 +1000,8 @@ nl:
       user: Cursist
       session_id: Sessie
       created_at: Datum
+      access_histories: Toegangsgeschiedenis
+      registration_request: Registratieverzoek
     faq_item:
       answer: Antwoord
       question: Vraag
@@ -1032,7 +1050,7 @@ nl:
       last_name: Achternaam
       access_control_list: Machtigingen
     product:
-      show_learning_item_content: Inhoud van cursus tonen
+      show_learning_item_content: Cursusinhoud weergeven
       position: Positie
       registration_form_url: URL van registratieformulier
       product_access_period_in_days: Toegangsperiode in dagen
@@ -1176,6 +1194,10 @@ nl:
         approved_subject_to_payment: Goedgekeurd onder voorbehoud van betaling
   helpers:
     label:
+      access_history:
+        statuses:
+          granted: Verleend
+          revoked: Ingetrokken
       entity:
         position: Positie
         color: Kleur
@@ -1463,6 +1485,17 @@ nl:
       global_config:
         stripe_checkout_allow_promo_code: Kortingsbon toestaan
         global_config: Algemene configuratie
+        active_duration_filter: Actieve duurfilter
+        active_google_login: Actief Google-inloggen
+        active_facebook_login: Actief Facebook-inloggen
+        rise_up_sso_secret: Rise Up SSO-geheim
+        rise_up_private_api_key: Rise Up private API-sleutel
+        rise_up_public_api_key: Rise Up publieke API-sleutel
+        test_stripe_account_api_key: Test Stripe-account API-sleutel
+        stripe_tax: Stripe-belasting activeren
+        active_categories_filter: Actieve categorieënfilter
+        timezone: Tijdzone
+        email_recipients: E-mailontvangers voor meldingen
         rise_up_base_url: Basis-URL Rise Up
         iban: IBAN
         bic: BIC
@@ -1788,6 +1821,8 @@ nl:
         user: Cursist
         session_id: Sessie
         created_at: Datum
+        access_histories: Toegangsgeschiedenis
+        registration_request: Registratieverzoek
       faq_item:
         answer: Antwoord
         question: Vraag
@@ -1836,7 +1871,7 @@ nl:
         last_name: Achternaam
         access_control_list: Machtigingen
       product:
-        show_learning_item_content: Inhoud van cursus tonen
+        show_learning_item_content: Cursusinhoud weergeven
         position: Positie
         registration_form_url: URL van registratieformulier
         product_access_period_in_days: Toegangsperiode in dagen
@@ -1986,6 +2021,10 @@ nl:
             currency:
               invalid_currency_code: Valutacode is ongeldig
     attributes:
+      access_history:
+        statuses:
+          granted: Toegewezen
+          revoked: Ingetrokken
       entity:
         position: Positie
         color: Kleur
@@ -2273,6 +2312,17 @@ nl:
       global_config:
         stripe_checkout_allow_promo_code: Kortingsbon toestaan
         global_config: Algemene configuratie
+        active_duration_filter: Actieve duurfilter
+        active_google_login: Actief Google-inloggen
+        active_facebook_login: Actief Facebook-inloggen
+        rise_up_sso_secret: Rise Up SSO-geheim
+        rise_up_private_api_key: Rise Up private API-sleutel
+        rise_up_public_api_key: Rise Up publieke API-sleutel
+        test_stripe_account_api_key: Test Stripe-account API-sleutel
+        stripe_tax: Stripe-belasting activeren
+        active_categories_filter: Actieve categorieënfilter
+        timezone: Tijdzone
+        email_recipients: E-mailontvangers voor meldingen
         rise_up_base_url: Basis-URL Rise Up
         iban: IBAN
         bic: BIC
@@ -2598,6 +2648,8 @@ nl:
         user: Cursist
         session_id: Sessie
         created_at: Datum
+        access_histories: Toegangsgeschiedenis
+        registration_request: Registratieverzoek
       faq_item:
         answer: Antwoord
         question: Vraag
@@ -2646,7 +2698,7 @@ nl:
         last_name: Achternaam
         access_control_list: Machtigingen
       product:
-        show_learning_item_content: Inhoud van cursus tonen
+        show_learning_item_content: Cursusinhoud weergeven
         position: Positie
         registration_form_url: URL van registratieformulier
         product_access_period_in_days: Toegangsperiode in dagen
@@ -3012,6 +3064,10 @@ nl:
         one: Offerte
         other: Offerte
     attributes:
+      access_history:
+        statuses:
+          granted: Toegewezen
+          revoked: Ingetrokken
       entity:
         position: Positie
         color: Kleur
@@ -3299,6 +3355,17 @@ nl:
       global_config:
         stripe_checkout_allow_promo_code: Kortingsbon toestaan
         global_config: Algemene configuratie
+        active_duration_filter: Actieve duurfilter
+        active_google_login: Actief Google-inloggen
+        active_facebook_login: Actief Facebook-inloggen
+        rise_up_sso_secret: Rise Up SSO-geheim
+        rise_up_private_api_key: Rise Up private API-sleutel
+        rise_up_public_api_key: Rise Up publieke API-sleutel
+        test_stripe_account_api_key: Test Stripe-account API-sleutel
+        stripe_tax: Stripe-belasting activeren
+        active_categories_filter: Actieve categorieënfilter
+        timezone: Tijdzone
+        email_recipients: E-mailontvangers voor meldingen
         rise_up_base_url: Basis-URL Rise Up
         iban: IBAN
         bic: BIC
@@ -3624,6 +3691,8 @@ nl:
         user: Cursist
         session_id: Sessie
         created_at: Datum
+        access_histories: Toegangsgeschiedenis
+        registration_request: Registratieverzoek
       faq_item:
         answer: Antwoord
         question: Vraag
@@ -3672,7 +3741,7 @@ nl:
         last_name: Achternaam
         access_control_list: Machtigingen
       product:
-        show_learning_item_content: Inhoud van cursus tonen
+        show_learning_item_content: Cursusinhoud weergeven
         position: Positie
         registration_form_url: URL van registratieformulier
         product_access_period_in_days: Toegangsperiode in dagen
@@ -4076,6 +4145,9 @@ nl:
   callback_form_submission:
     success: Uw bericht is verzonden. We nemen zo snel mogelijk contact met u op
   views:
+    sessions_modal:
+      allow_registration_on_rise_up_waiting_list:
+        info: "* Als er geen sessie beschikbaar is, of als geen van de huidige sessies aan uw behoeften voldoet, kunt u zich registreren op de wachtlijst. We zullen u informeren zodra er een nieuwe sessie beschikbaar is."
     riseup:
       training_preview: Deze cursus testen
     riseupcontent:
@@ -4532,6 +4604,7 @@ nl:
           total_with_tax_and_discount: Totaal (inclusief belasting)
     privacy_policy: Privacybeleid
     thank_you:
+      subtitle_rise_up_waiting_list_registration: U bent succesvol geregistreerd op de wachtlijst. We zullen u per e-mail informeren zodra een nieuwe sessie beschikbaar is.
       subtitle_opportunity: Uw aanvraag is verzonden. We zullen zo snel mogelijk bij u terugkomen.
       no_sso: Controleer uw e-mail om toegang te krijgen tot uw training op ons trainingsplatform.
       no_lms: Binnenkort neemt een lid van ons team contact met u op om u toegang tot uw training te geven
@@ -4601,6 +4674,7 @@ nl:
             individual_learner: Persoonlijk account (om uzelf te trainen)
             team: Collectief account (om uw team te trainen)
           title_checkout_started_html:
+            rise_up_waiting_list: Om uw registratie op de wachtlijst te voltooien, <strong>maak dan een account aan</strong>
             registration_request: <strong>Maak een account aan</strong> om uw registratieverzoek af te ronden
             tiered_with_subscription: <strong>Maak een account aan</strong> om uw abonnement af te ronden
             subscription: <strong>Maak een account aan</strong> om uw abonnement af te ronden
@@ -4975,6 +5049,7 @@ nl:
       font_href: Voer de link naar uw lettertype in (bijv. https://fonts.googleapis.com/css2?family=Raleway)
       product_author_id: Auteurs
   ctas:
+    register_on_rise_up_waiting_list: Registreren op de wachtlijst
     cart:
       add: Toevoegen aan winkelwagen
       remove: Verwijderen uit winkelwagen

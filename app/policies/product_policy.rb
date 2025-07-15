@@ -24,4 +24,13 @@ class ProductPolicy < AdministrationPolicy
   def detach_course_program_pdf?
     current_account_owner_or_manager_has_access_to?(:edit)
   end
+
+  def allow_registration_on_rise_up_waiting_list?
+    # feature only for individual learners
+    return false if user.account.b2b_only?
+
+    return false if user.account_owner? || user.manager? || user.organization_manager?
+    
+    record&.allow_registration_on_rise_up_waiting_list && record&.learning_item.is_a?(RiseUp::Training)
+  end
 end

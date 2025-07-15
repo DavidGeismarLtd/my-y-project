@@ -264,6 +264,7 @@ pl:
         active_fundings_filter: "Pozwala na filtrowanie kursów według finansowania."
         active_categories_filter: "Umożliwia filtrowanie course według kategorii."
         show_filters_on_homepage: "Pozwala na wyświetlanie filtrów na stronie głównej."
+        active_duration_filter: "Umożliwia filtrowanie szkoleń według długości trwania."
         enable_search: "Umożliwia wyszukiwanie w katalogu."
         google_map_api_key: "Umożliwia automatyczne uzupełnianie adresów w formularzach (np. podczas rejestracji)."
         maintenance_mode: "Pozwala na ustawienie strony w tryb konserwacji."
@@ -372,6 +373,10 @@ pl:
         administrator:
           subject: "Zostałeś(-aś) zaproszony(-a) do dołączenia do %{account_name} jako administrator"
   common:
+    access_history:
+      statuses:
+        granted: Przyznany
+        revoked: Cofnięty
     entity:
       position: Pozycja
       color: Kolor
@@ -659,6 +664,17 @@ pl:
     global_config:
       stripe_checkout_allow_promo_code: Zezwól na kod rabatowy
       global_config: Konfiguracja globalna
+      active_duration_filter: Filtr aktywnej długości trwania
+      active_google_login: Aktywny login Google
+      active_facebook_login: Aktywny login Facebook
+      rise_up_sso_secret: Sekret SSO Rise Up
+      rise_up_private_api_key: Prywatny klucz API Rise Up
+      rise_up_public_api_key: Publiczny klucz API Rise Up
+      test_stripe_account_api_key: Testowy klucz API konta Stripe
+      stripe_tax: Aktywuj podatek Stripe
+      active_categories_filter: Aktywny filtr kategorii
+      timezone: Strefa czasowa
+      email_recipients: Odbiorcy powiadomień e-mail
       rise_up_base_url: Rise Up baza url
       iban: IBAN
       bic: BIC
@@ -984,6 +1000,8 @@ pl:
       user: Uczeń
       session_id: Sesja
       created_at: Data
+      access_histories: Historie dostępu
+      registration_request: Żądanie rejestracji
     faq_item:
       answer: Odpowiedz
       question: Pytanie
@@ -1176,6 +1194,10 @@ pl:
         approved_subject_to_payment: Zatwierdzony pod warunkiem płatności
   helpers:
     label:
+      access_history:
+        statuses:
+          granted: Przyznany
+          revoked: Cofnięty
       entity:
         position: Pozycja
         color: Kolor
@@ -1463,6 +1485,17 @@ pl:
       global_config:
         stripe_checkout_allow_promo_code: Zezwól na kupon rabatowy
         global_config: Konfiguracja globalna
+        active_duration_filter: Aktywny filtr czasu trwania
+        active_google_login: Aktywny login Google
+        active_facebook_login: Aktywny login Facebook
+        rise_up_sso_secret: Sekret SSO Rise Up
+        rise_up_private_api_key: Prywatny klucz API Rise Up
+        rise_up_public_api_key: Publiczny klucz API Rise Up
+        test_stripe_account_api_key: Testowy klucz API konta Stripe
+        stripe_tax: Aktywuj podatek Stripe
+        active_categories_filter: Aktywny filtr kategorii
+        timezone: Strefa czasowa
+        email_recipients: Odbiorcy powiadomień e-mail
         rise_up_base_url: Rise Up baza url
         iban: IBAN
         bic: BIC
@@ -1788,6 +1821,8 @@ pl:
         user: Uczeń
         session_id: Sesja
         created_at: Data
+        access_histories: Historie dostępu
+        registration_request: Żądanie rejestracji
       faq_item:
         answer: Odpowiedz
         question: Pytanie
@@ -1986,6 +2021,10 @@ pl:
             currency:
               invalid_currency_code: Kod waluty jest nieprawidłowy
     attributes:
+      access_history:
+        statuses:
+          granted: Przyznany
+          revoked: Cofnięty
       entity:
         position: Pozycja
         color: Kolor
@@ -2273,6 +2312,17 @@ pl:
       global_config:
         stripe_checkout_allow_promo_code: Zezwól na kod rabatowy
         global_config: Konfiguracja globalna
+        active_duration_filter: Aktywny filtr czasu trwania
+        active_google_login: Aktywny login Google
+        active_facebook_login: Aktywny login Facebook
+        rise_up_sso_secret: Sekret SSO Rise Up
+        rise_up_private_api_key: Prywatny klucz API Rise Up
+        rise_up_public_api_key: Publiczny klucz API Rise Up
+        test_stripe_account_api_key: Testowy klucz API konta Stripe
+        stripe_tax: Aktywuj podatek Stripe
+        active_categories_filter: Aktywny filtr kategorii
+        timezone: Strefa czasowa
+        email_recipients: Odbiorcy powiadomień e-mail
         rise_up_base_url: Rise Up baza url
         iban: IBAN
         bic: BIC
@@ -2598,6 +2648,8 @@ pl:
         user: Uczeń
         session_id: Sesja
         created_at: Data
+        access_histories: Historie dostępu
+        registration_request: Żądanie rejestracji
       faq_item:
         answer: Odpowiedz
         question: Pytanie
@@ -3128,6 +3180,10 @@ pl:
         many: Wyceny
         other: Wyceny
     attributes:
+      access_history:
+        statuses:
+          granted: Przyznany
+          revoked: Cofnięty
       entity:
         position: Pozycja
         color: Kolor
@@ -3415,6 +3471,17 @@ pl:
       global_config:
         stripe_checkout_allow_promo_code: Zezwól na kod rabatowy
         global_config: Konfiguracja globalna
+        active_duration_filter: Aktywny filtr czasu trwania
+        active_google_login: Aktywny login Google
+        active_facebook_login: Aktywny login Facebook
+        rise_up_sso_secret: Sekret SSO Rise Up
+        rise_up_private_api_key: Prywatny klucz API Rise Up
+        rise_up_public_api_key: Publiczny klucz API Rise Up
+        test_stripe_account_api_key: Testowy klucz API konta Stripe
+        stripe_tax: Aktywuj podatek Stripe
+        active_categories_filter: Aktywny filtr kategorii
+        timezone: Strefa czasowa
+        email_recipients: Odbiorcy powiadomień e-mail
         rise_up_base_url: Rise Up baza url
         iban: IBAN
         bic: BIC
@@ -3740,6 +3807,8 @@ pl:
         user: Uczeń
         session_id: Sesja
         created_at: Data
+        access_histories: Historie dostępu
+        registration_request: Żądanie rejestracji
       faq_item:
         answer: Odpowiedz
         question: Pytanie
@@ -4192,6 +4261,9 @@ pl:
   callback_form_submission:
     success: Twoja wiadomość została pomyślnie wysłana, wkrótce do Ciebie wrócimy
   views:
+    sessions_modal:
+      allow_registration_on_rise_up_waiting_list:
+        info: "* Jeśli nie ma dostępnej sesji lub żadna z aktualnych sesji nie odpowiada Twoim potrzebom, możesz zarejestrować się na liście oczekujących. Powiadomimy Cię, gdy pojawi się nowa sesja."
     riseup:
       training_preview: Podgląd tej klasy
     riseupcontent:
@@ -4654,6 +4726,7 @@ pl:
           total_with_tax_and_discount: Łącznie (w tym podatek)
     privacy_policy: Polityka prywatności
     thank_you:
+      subtitle_rise_up_waiting_list_registration: Zostałeś pomyślnie zarejestrowany na liście oczekujących. Powiadomimy Cię e-mailem, gdy pojawi się nowa sesja.
       subtitle_opportunity: Twoje żądanie zostało wysłane. Wrócimy do Ciebie tak szybko, jak to możliwe.
       no_sso: Proszę sprawdzić swój email, aby uzyskać dostęp do szkoleń na naszej platformie szkoleniowej.
       no_lms: You will be contacted shortly by a member of our team who will give you access to your training
@@ -4723,6 +4796,7 @@ pl:
             individual_learner: Compte individuel (pour vous formez vous-même)
             team: Compte collectif (pour former votre équipe)
           title_checkout_started_html:
+            rise_up_waiting_list: Aby zakończyć rejestrację na liście oczekujących, <strong>Utwórz konto</strong>
             registration_request: Aby sfinalizować wniosek o rejestrację, <strong>Utwórz konto</strong>
             tiered_with_subscription: Aby sfinalizować zakup, <strong>Utwórz konto</strong>
             subscription: Aby sfinalizować zakup, <strong>Utwórz konto</strong>
@@ -5099,6 +5173,7 @@ pl:
       font_href: Wprowadź link do swojego fontu (np. https://fonts.googleapis.com/css2?family=Raleway)
       product_author_id: Autorzy
   ctas:
+    register_on_rise_up_waiting_list: Zarejestruj się na liście oczekujących
     cart:
       add: Dodaj do koszyka
       remove: Usuń z koszyka

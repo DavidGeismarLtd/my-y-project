@@ -264,6 +264,7 @@ vi:
         active_fundings_filter: "Cho phép lọc các khóa học theo nguồn tài trợ."
         active_categories_filter: "Cho phép lọc khoá học theo danh mục."
         show_filters_on_homepage: "Cho phép hiển thị bộ lọc trên trang chủ."
+        active_duration_filter: "Cho phép lọc khoá học theo thời lượng."
         enable_search: "Kích hoạt tìm kiếm trong danh mục."
         google_map_api_key: "Cho phép hoàn thành tự động địa chỉ trong các biểu mẫu của bạn (ví dụ: đăng ký)."
         maintenance_mode: "Cho phép đặt trang web ở chế độ bảo trì."
@@ -372,6 +373,10 @@ vi:
         administrator:
           subject: "Bạn được mời tham gia %{account_name} với tư cách là quản trị viên"
   common:
+    access_history:
+      statuses:
+        granted: Đã cấp quyền
+        revoked: Đã thu hồi
     entity:
       position: Vị trí
       color: Màu sắc
@@ -659,6 +664,17 @@ vi:
     global_config:
       stripe_checkout_allow_promo_code: Cho phép mã giảm giá
       global_config: Cấu hình toàn cầu
+      active_duration_filter: Bộ lọc thời lượng hoạt động
+      active_google_login: Kích hoạt đăng nhập Google
+      active_facebook_login: Kích hoạt đăng nhập Facebook
+      rise_up_sso_secret: Mật khẩu SSO Rise Up
+      rise_up_private_api_key: Khóa API riêng của Rise Up
+      rise_up_public_api_key: Khóa API công khai Rise Up
+      test_stripe_account_api_key: Khóa API tài khoản thử nghiệm Stripe
+      stripe_tax: Kích hoạt thuế Stripe
+      active_categories_filter: Kích hoạt bộ lọc danh mục
+      timezone: Múi giờ
+      email_recipients: Email nhận thông báo
       rise_up_base_url: Rise Up URL cơ bản
       iban: IBAN
       bic: BIC
@@ -984,6 +1000,8 @@ vi:
       user: Người học
       session_id: Lớp học
       created_at: Ngày
+      access_histories: Lịch sử truy cập
+      registration_request: Yêu cầu đăng ký
     faq_item:
       answer: Đáp án
       question: Câu hỏi
@@ -1176,6 +1194,10 @@ vi:
         approved_subject_to_payment: Được phê duyệt tùy thuộc vào thanh toán
   helpers:
     label:
+      access_history:
+        statuses:
+          granted: Đã cấp quyền
+          revoked: Đã thu hồi
       entity:
         position: Vị trí
         color: Màu sắc
@@ -1463,6 +1485,17 @@ vi:
       global_config:
         stripe_checkout_allow_promo_code: Cho phép mã giảm giá
         global_config: Cấu hình toàn cầu
+        active_duration_filter: Kích hoạt bộ lọc thời lượng
+        active_google_login: Kích hoạt đăng nhập Google
+        active_facebook_login: Kích hoạt đăng nhập Facebook
+        rise_up_sso_secret: Mật khẩu SSO Rise Up
+        rise_up_private_api_key: Khóa API riêng Rise Up
+        rise_up_public_api_key: Khóa API công khai Rise Up
+        test_stripe_account_api_key: Khóa API tài khoản Stripe thử nghiệm
+        stripe_tax: Kích hoạt thuế Stripe
+        active_categories_filter: Kích hoạt bộ lọc danh mục
+        timezone: Múi giờ
+        email_recipients: Email nhận thông báo
         rise_up_base_url: Rise Up URL cơ bản
         iban: IBAN
         bic: BIC
@@ -1788,6 +1821,8 @@ vi:
         user: Người học
         session_id: Lớp học
         created_at: Ngày
+        access_histories: Lịch sử truy cập
+        registration_request: Yêu cầu đăng ký
       faq_item:
         answer: Đáp án
         question: Câu hỏi
@@ -1986,6 +2021,10 @@ vi:
             currency:
               invalid_currency_code: Mã tiền tệ không hợp lệ
     attributes:
+      access_history:
+        statuses:
+          granted: Đã cấp quyền
+          revoked: Đã thu hồi
       entity:
         position: Vị trí
         color: Màu sắc
@@ -2273,6 +2312,17 @@ vi:
       global_config:
         stripe_checkout_allow_promo_code: Cho phép mã giảm giá
         global_config: Cấu hình toàn cầu
+        active_duration_filter: Kích hoạt bộ lọc thời lượng
+        active_google_login: Kích hoạt đăng nhập Google
+        active_facebook_login: Kích hoạt đăng nhập Facebook
+        rise_up_sso_secret: Mật khẩu SSO Rise Up
+        rise_up_private_api_key: Khóa API riêng Rise Up
+        rise_up_public_api_key: Khóa API công khai Rise Up
+        test_stripe_account_api_key: Khóa API tài khoản Stripe thử nghiệm
+        stripe_tax: Kích hoạt thuế Stripe
+        active_categories_filter: Kích hoạt bộ lọc danh mục
+        timezone: Múi giờ
+        email_recipients: Email nhận thông báo
         rise_up_base_url: Rise Up URL cơ bản
         iban: IBAN
         bic: BIC
@@ -2598,6 +2648,8 @@ vi:
         user: Người học
         session_id: Lớp học
         created_at: Ngày
+        access_histories: Lịch sử truy cập
+        registration_request: Yêu cầu đăng ký
       faq_item:
         answer: Đáp án
         question: Câu hỏi
@@ -2954,6 +3006,10 @@ vi:
       quote:
         other: Báo giá
     attributes:
+      access_history:
+        statuses:
+          granted: Đã cấp quyền
+          revoked: Đã thu hồi
       entity:
         position: Vị trí
         color: Màu sắc
@@ -3241,6 +3297,17 @@ vi:
       global_config:
         stripe_checkout_allow_promo_code: Cho phép mã giảm giá
         global_config: Cấu hình toàn cầu
+        active_duration_filter: Kích hoạt bộ lọc thời lượng
+        active_google_login: Kích hoạt đăng nhập Google
+        active_facebook_login: Kích hoạt đăng nhập Facebook
+        rise_up_sso_secret: Mật khẩu SSO Rise Up
+        rise_up_private_api_key: Khóa API riêng Rise Up
+        rise_up_public_api_key: Khóa API công khai Rise Up
+        test_stripe_account_api_key: Khóa API tài khoản Stripe thử nghiệm
+        stripe_tax: Kích hoạt thuế Stripe
+        active_categories_filter: Kích hoạt bộ lọc danh mục
+        timezone: Múi giờ
+        email_recipients: Email nhận thông báo
         rise_up_base_url: Rise Up URL cơ bản
         iban: IBAN
         bic: BIC
@@ -3566,6 +3633,8 @@ vi:
         user: Người học
         session_id: Lớp học
         created_at: Ngày
+        access_histories: Lịch sử truy cập
+        registration_request: Yêu cầu đăng ký
       faq_item:
         answer: Đáp án
         question: Câu hỏi
@@ -4016,6 +4085,9 @@ vi:
   callback_form_submission:
     success: Your message was successfully sent, we will come back to you shortly
   views:
+    sessions_modal:
+      allow_registration_on_rise_up_waiting_list:
+        info: "* Nếu không có phiên nào hiện có hoặc không phiên nào phù hợp với nhu cầu của bạn, bạn có thể đăng ký vào danh sách chờ. Chúng tôi sẽ thông báo cho bạn khi có phiên mới."
     riseup:
       training_preview: Xem trước training này
     riseupcontent:
@@ -4469,6 +4541,7 @@ vi:
           total_with_tax_and_discount: Tổng (bao gồm thuế)
     privacy_policy: Chính sách bảo mật
     thank_you:
+      subtitle_rise_up_waiting_list_registration: Bạn đã đăng ký thành công vào danh sách chờ. Chúng tôi sẽ thông báo qua email khi có phiên mới.
       subtitle_opportunity: Yêu cầu của bạn đã được gửi đi. Chúng tôi sẽ liên hệ lại với bạn sớm nhất có thể.
       no_sso: Vui lòng kiểm tra email của bạn để truy cập khóa đào tạo trên nền tảng đào tạo của chúng tôi.
       no_lms: Bạn sẽ sớm được liên lạc bởi một thành viên trong nhóm của chúng tôi, người sẽ cung cấp quyền truy cập cho bạn vào khóa đào tạo của bạn
@@ -4538,6 +4611,7 @@ vi:
             individual_learner: Tài khoản cá nhân (dành cho việc tự đào tạo)
             team: Tài khoản tập thể (để đào tạo nhóm của bạn)
           title_checkout_started_html:
+            rise_up_waiting_list: Để hoàn tất đăng ký của bạn vào danh sách chờ, vui lòng <strong>Tạo tài khoản</strong>
             registration_request: Để hoàn tất yêu cầu đăng ký của bạn, vui lòng <strong>Tạo một tài khoản</strong>
             tiered_with_subscription: Để hoàn thành đăng ký của bạn, vui lòng <strong>Tạo một tài khoản</strong>
             subscription: Để hoàn tất đăng ký, vui lòng <strong>Tạo một tài khoản</strong>
@@ -4911,6 +4985,7 @@ vi:
       font_href: Nhập liên kết đến font của bạn (ví dụ, https://fonts.googleapis.com/css2?family=Raleway)
       product_author_id: Tác giả
   ctas:
+    register_on_rise_up_waiting_list: Đăng ký vào danh sách chờ
     cart:
       add: Thêm vào giỏ hàng
       remove: Xóa khỏi giỏ hàng

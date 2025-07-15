@@ -30,8 +30,10 @@ export default class extends Controller {
     "allowRegistrationRequest",
     "quoteRequest",
     "invoiceRequest",
+    "allowRegistrationOnRiseUpWaitingList"
   ]
   static values = {
+    b2bOnly: Boolean,
     lmsType: String,
     paymentProcessor: String,
     invoicingService: String,
@@ -51,6 +53,7 @@ export default class extends Controller {
     this.handleCheckoutTypeUI()
     this.handleCustomSessionsSelectionFieldsUI()
     this.handleSessionSelectionModeUI()
+    this.handleAllowRegistrationOnRiseUpWaitingUI()
     this.invoiceRequestCheckbox = document.getElementById('product_invoice_request')
     if (this.hasAllowOnlinePaymentTarget) {
       this.allowOnlinePaymentCheckbox = document.getElementById('product_allow_online_payment')
@@ -330,6 +333,29 @@ export default class extends Controller {
     this.sessionSelectionMode.selectize.on('change', () => this.handleDisplaySelectSessionsFields())
     this.learningItemSelector.selectize.on('change', () => this.handleDisplaySelectSessionsFields())
     this.handleDisplaySelectSessionsFields()
+  }
+
+  handleAllowRegistrationOnRiseUpWaitingUI() {
+    this.learningItemSelector.selectize.on('change', () => this.handleDisplayAllowRegistrationOnRiseUpWaitingList())
+    this.sessionSelectionMode.selectize.on('change', () => this.handleDisplayAllowRegistrationOnRiseUpWaitingList())
+  }
+
+  handleDisplayAllowRegistrationOnRiseUpWaitingList() {
+    if (this.sessionSelectionMode && this.learningItemSelector) {
+      if (this.shouldDisplayAllowRegistrationOnRiseUpWaitingList()) {
+        this.allowRegistrationOnRiseUpWaitingListTarget.classList.remove('hidden')
+      } else {
+        this.allowRegistrationOnRiseUpWaitingListTarget.classList.add('hidden')
+      }
+    }
+  }
+
+  shouldDisplayAllowRegistrationOnRiseUpWaitingList() {
+    // if sessionSelectionMode is not nil && learningItemSelector is a RiseUp::Training && lms is riseup
+    // then display allowRegistrationOnRiseUpWaitingListTarget
+    return this.learningItemSelector.value.includes('RiseUp::Training') 
+      && this.lmsTypeValue == 'RiseUp'
+      && this.sessionSelectionMode.value != null
   }
 
   handleDisplaySelectSessionsFields() {

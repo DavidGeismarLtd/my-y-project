@@ -251,7 +251,7 @@ en:
         publication_status: "The languages in which the product will be published."
         catalogs: "The catalogs in which this product will be displayed."
       global_config:
-        email_recipients: "Email recipients for notifications (account creation, purchases, etc.) max 3 emails."
+        email_recipients: "Email recipients for notifications (account creation, purchases, etc.) max 3 emails. Please separate emails with a comma."
         live_stripe_webhook_signature: "The signature of the webhook sent by Stripe to verify the authenticity of the request in live mode."
         test_stripe_webhook_signature: "The signature of the webhook sent by Stripe to verify the authenticity of the request in test mode."
         timezone: "Timezone - Your learners will be created in the LMS with this timezone."
@@ -264,6 +264,9 @@ en:
         active_fundings_filter: "Allows filtering courses by funding."
         active_categories_filter: "Allows filtering courses by category."
         show_filters_on_homepage: "Allows displaying filters on the homepage."
+        active_duration_filter: "Allows filtering courses by duration."
+        active_categories_filter: "Allows filtering courses by categories."
+        timezone: "The timezone in which your learners will be created in the LMS."
         enable_search: "Enables search in the catalog."
         google_map_api_key: "Enables address auto-completion in your forms (e.g., for registration)."
         maintenance_mode: "Allows setting the site to maintenance mode."
@@ -372,6 +375,10 @@ en:
         administrator:
           subject: "You were invited to join %{account_name} as an admin"
   common: &commons
+    access_history:
+      statuses:
+        granted: Granted
+        revoked: Revoked
     entity:
       position: Position
       color: Color
@@ -665,6 +672,17 @@ en:
     global_config:
       stripe_checkout_allow_promo_code: Allow discount coupon
       global_config: Global configuration
+      active_duration_filter: Active duration filter
+      active_google_login: Active Google login
+      active_facebook_login: Active Facebook login
+      rise_up_sso_secret: Rise Up SSO secret
+      rise_up_private_api_key: Rise Up private API key
+      rise_up_public_api_key: Rise Up public API key
+      test_stripe_account_api_key: Test Stripe account API key
+      stripe_tax: Activate Stripe tax
+      active_categories_filter: Active categories filter
+      timezone: Timezone
+      email_recipients: Email recipients for notifications 
       rise_up_base_url: Rise Up base url
       iban: IBAN
       bic: BIC
@@ -990,6 +1008,8 @@ en:
       user: Learner
       session_id: Session
       created_at: Date
+      access_histories: Access histories
+      registration_request: Registration request
     faq_item:
       answer: Answer
       question: Question
@@ -1698,6 +1718,9 @@ en:
   callback_form_submission:
     success: Your message was successfully sent, we will come back to you shortly
   views:
+    sessions_modal:
+      allow_registration_on_rise_up_waiting_list: 
+        info: "* If there's no session available, or none of the current sessions fit your needs, you can register on the waiting list. We will notify you when a new session is available."
     riseup:
       training_preview: Test this course
     riseupcontent:
@@ -2156,6 +2179,7 @@ en:
           total_with_tax_and_discount: Total (including tax)
     privacy_policy: Privacy policy
     thank_you:
+      subtitle_rise_up_waiting_list_registration: You were successfully registered on the waiting list. We will notify you by email when a new session is available.
       subtitle_opportunity: Your request has been sent. We will come back to you as soon as possible.
       no_sso: Please check your email to access your training on our training platform.
       no_lms: You will be contacted shortly by a member of our team who will give you access to your training
@@ -2225,6 +2249,7 @@ en:
             individual_learner: Individual account (for you train yourself)
             team: Collective account (to train your team)
           title_checkout_started_html:
+            rise_up_waiting_list: To complete your registration on the waiting list, please <strong>Create an account</strong>
             registration_request: To complete your registration request, please <strong>Create an account</strong>
             tiered_with_subscription: To complete your subscription, please <strong>Create an account</strong>
             subscription: To complete your subscription, please <strong>Create an account</strong>
@@ -2599,6 +2624,7 @@ en:
       font_href: Enter the link to your font (e.g., https://fonts.googleapis.com/css2?family=Raleway)
       product_author_id: Authors
   ctas:
+    register_on_rise_up_waiting_list: Register on the waiting list
     cart:
       add: Add to cart
       remove: Remove from cart

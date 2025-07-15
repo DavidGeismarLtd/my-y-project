@@ -17,7 +17,7 @@ ja:
         sections:
           shop_all_products:
             title: "すべての製品"
-            subtitle: "Discover our complete catalog of courses"
+            subtitle: "当社のコースの完全なカタログをご覧ください"
           hero_header_title:
             image: "https://res.cloudinary.com/dockcyr0z/image/upload/v1742209280/samples/maglev/rise%20up%20content/Holding_Note_with_Elements_EN_whcpgk.png"
             title: "<b>eラーニング文化</b>を継続的に創造する"
@@ -142,7 +142,7 @@ ja:
         title: "アカウントを選択"
         sections:
           select_account:
-            title: "Please select the type of account you wish to create"
+            title: "作成したいアカウントの種類を選択してください"
             individual_account_title: "個人アカウントを作成する"
             individual_account_body: "個人アカウントでは、カタログを閲覧したり、トレーニングコースを購入して、自分でトレーニングしたりできます。"
             team_account_title: "法人アカウントを作成する"

@@ -17,7 +17,7 @@ hu:
         sections:
           shop_all_products:
             title: "Összes termék"
-            subtitle: "Discover our complete catalog of courses"
+            subtitle: "Fedezze fel teljes kurzuskatalógusunkat"
           hero_header_title:
             image: "https://res.cloudinary.com/dockcyr0z/image/upload/v1742209280/samples/maglev/rise%20up%20content/Holding_Note_with_Elements_EN_whcpgk.png"
             title: "Rise Up Content <b>lejátszási lista</b> A legjobb e-learning egy ajánlatban!"
@@ -142,7 +142,7 @@ hu:
         title: "Fiók kiválasztása"
         sections:
           select_account:
-            title: "Please select the type of account you wish to create"
+            title: "Kérjük, válassza ki a létrehozni kívánt fiók típusát"
             individual_account_title: "Egyéni fiók létrehozása"
             individual_account_body: "Az egyéni fiók lehetővé teszi a katalógus megtekintését és képzési tanfolyamok vásárlását saját képzésére."
             team_account_title: "Vállalati fiók létrehozása"

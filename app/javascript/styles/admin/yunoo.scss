@@ -1,7 +1,7 @@
 /* errors */
 .yunoo {
   .hidden {
-    display: none;
+    display: none !important;
   }
   
   .field-unit--error input {

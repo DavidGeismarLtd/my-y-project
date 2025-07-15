@@ -17,7 +17,7 @@ bg:
         sections:
           shop_all_products:
             title: "Всички продукти"
-            subtitle: "Discover our complete catalog of courses"
+            subtitle: "Разгледайте пълния ни каталог от обучения"
           hero_header_title:
             image: "https://res.cloudinary.com/dockcyr0z/image/upload/v1742209280/samples/maglev/rise%20up%20content/Holding_Note_with_Elements_EN_whcpgk.png"
             title: "Създаване на <b>култура на обучение</b> непрекъснато"
@@ -142,7 +142,7 @@ bg:
         title: "Изберете акаунт"
         sections:
           select_account:
-            title: "Please select the type of account you wish to create"
+            title: "Моля, изберете типа акаунт, който желаете да създадете"
             individual_account_title: "Създаване на индивидуален профил"
             individual_account_body: "Индивидуалният профил ви позволява да разглеждате каталога и да купувате обучителни курсове, за да се обучавате."
             team_account_title: "Създаване на бизнес профил"

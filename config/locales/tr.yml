@@ -264,6 +264,7 @@ tr:
         active_fundings_filter: "Eğitimlerin fon sağlayıcıya göre filtrelenmesini sağlar."
         active_categories_filter: "Eğitimleri kategoriye göre filtrelemeye izin verir."
         show_filters_on_homepage: "Ana sayfada filtrelerin görüntülenmesini sağlar."
+        active_duration_filter: "Süreye göre eğitimleri filtrelemeye olanak tanır."
         enable_search: "Katalogda aramayı etkinleştirir."
         google_map_api_key: "Formlarınızda adreslerin otomatik tamamlanmasını sağlar (örneğin, kayıt için)."
         maintenance_mode: "Sitenin bakım moduna alınmasını sağlar."
@@ -372,6 +373,10 @@ tr:
         administrator:
           subject: "Yönetici olarak %{account_name} adresine katılmaya davet edildiniz"
   common:
+    access_history:
+      statuses:
+        granted: Verildi
+        revoked: İptal Edildi
     entity:
       position: Pozisyon
       color: Renk
@@ -659,6 +664,17 @@ tr:
     global_config:
       stripe_checkout_allow_promo_code: İndirim kuponuna izin ver
       global_config: Genel yapılandırma
+      active_duration_filter: Aktif süre filtresi
+      active_google_login: Aktif Google girişi
+      active_facebook_login: Aktif Facebook girişi
+      rise_up_sso_secret: Rise Up SSO gizli anahtarı
+      rise_up_private_api_key: Rise Up özel API anahtarı
+      rise_up_public_api_key: Rise Up genel API anahtarı
+      test_stripe_account_api_key: Test Stripe hesap API anahtarı
+      stripe_tax: Stripe vergisini etkinleştir
+      active_categories_filter: Aktif kategori filtresi
+      timezone: Saat dilimi
+      email_recipients: Bildirimler için e-posta alıcıları
       rise_up_base_url: Rise Up Temel URL'si
       iban: IBAN
       bic: BIC
@@ -984,6 +1000,8 @@ tr:
       user: Öğrenci
       session_id: Oturum
       created_at: Tarih
+      access_histories: Erişim geçmişleri
+      registration_request: Kayıt isteği
     faq_item:
       answer: Cevap
       question: Soru
@@ -1176,6 +1194,10 @@ tr:
         approved_subject_to_payment: Ödeme şartına bağlı olarak onaylandı
   helpers:
     label:
+      access_history:
+        statuses:
+          granted: Verildi
+          revoked: İptal edildi
       entity:
         position: Pozisyon
         color: Renk
@@ -1463,6 +1485,17 @@ tr:
       global_config:
         stripe_checkout_allow_promo_code: İndirim kuponuna izin ver
         global_config: Genel yapılandırma
+        active_duration_filter: Aktif süre filtresi
+        active_google_login: Aktif Google girişi
+        active_facebook_login: Aktif Facebook girişi
+        rise_up_sso_secret: Rise Up SSO gizli anahtarı
+        rise_up_private_api_key: Rise Up özel API anahtarı
+        rise_up_public_api_key: Rise Up genel API anahtarı
+        test_stripe_account_api_key: Test Stripe hesap API anahtarı
+        stripe_tax: Stripe vergisini etkinleştir
+        active_categories_filter: Aktif kategori filtresi
+        timezone: Saat dilimi
+        email_recipients: Bildirimler için e-posta alıcıları
         rise_up_base_url: Rise Up Temel URL'si
         iban: IBAN
         bic: BIC
@@ -1788,6 +1821,8 @@ tr:
         user: Öğrenci
         session_id: Oturum
         created_at: Tarih
+        access_histories: Erişim geçmişleri
+        registration_request: Kayıt isteği
       faq_item:
         answer: Cevap
         question: Soru
@@ -1986,6 +2021,10 @@ tr:
             currency:
               invalid_currency_code: Para Birimi Kodu geçersiz
     attributes:
+      access_history:
+        statuses:
+          granted: Verildi
+          revoked: İptal edildi
       entity:
         position: Pozisyon
         color: Renk
@@ -2273,6 +2312,17 @@ tr:
       global_config:
         stripe_checkout_allow_promo_code: İndirim kuponuna izin ver
         global_config: Genel yapılandırma
+        active_duration_filter: Aktif süre filtresi
+        active_google_login: Aktif Google girişi
+        active_facebook_login: Aktif Facebook girişi
+        rise_up_sso_secret: Rise Up SSO gizli anahtarı
+        rise_up_private_api_key: Rise Up özel API anahtarı
+        rise_up_public_api_key: Rise Up genel API anahtarı
+        test_stripe_account_api_key: Test Stripe hesap API anahtarı
+        stripe_tax: Stripe vergisini etkinleştir
+        active_categories_filter: Aktif kategori filtresi
+        timezone: Saat dilimi
+        email_recipients: Bildirimler için e-posta alıcıları
         rise_up_base_url: Rise Up temel URL'si
         iban: IBAN
         bic: BIC
@@ -2598,6 +2648,8 @@ tr:
         user: Öğrenci
         session_id: Oturum
         created_at: Tarih
+        access_histories: Erişim geçmişleri
+        registration_request: Kayıt isteği
       faq_item:
         answer: Cevap
         question: Soru
@@ -3012,6 +3064,10 @@ tr:
         one: Teklif
         other: Teklifler
     attributes:
+      access_history:
+        statuses:
+          granted: Verildi
+          revoked: İptal edildi
       entity:
         position: Pozisyon
         color: Renk
@@ -3299,6 +3355,17 @@ tr:
       global_config:
         stripe_checkout_allow_promo_code: İndirim kuponuna izin ver
         global_config: Genel yapılandırma
+        active_duration_filter: Aktif süre filtresi
+        active_google_login: Aktif Google girişi
+        active_facebook_login: Aktif Facebook girişi
+        rise_up_sso_secret: Rise Up SSO gizli anahtarı
+        rise_up_private_api_key: Rise Up özel API anahtarı
+        rise_up_public_api_key: Rise Up genel API anahtarı
+        test_stripe_account_api_key: Test Stripe hesap API anahtarı
+        stripe_tax: Stripe vergisini etkinleştir
+        active_categories_filter: Aktif kategori filtresi
+        timezone: Saat dilimi
+        email_recipients: Bildirimler için e-posta alıcıları
         rise_up_base_url: Rise Up temel URL'si
         iban: IBAN
         bic: BIC
@@ -3624,6 +3691,8 @@ tr:
         user: Öğrenci
         session_id: Oturum
         created_at: Tarih
+        access_histories: Erişim geçmişleri
+        registration_request: Kayıt isteği
       faq_item:
         answer: Cevap
         question: Soru
@@ -4076,6 +4145,9 @@ tr:
   callback_form_submission:
     success: Mesajınız başarıyla gönderildi, en kısa sürede size geri döneceğiz.
   views:
+    sessions_modal:
+      allow_registration_on_rise_up_waiting_list:
+        info: "* Kullanılabilir bir oturum yoksa veya mevcut oturumlardan hiçbiri ihtiyaçlarınıza uymuyorsa, bekleme listesine kayıt olabilirsiniz. Yeni bir oturum mevcut olduğunda sizi bilgilendireceğiz."
     riseup:
       training_preview: Bu eğitimi önizleme
     riseupcontent:
@@ -4532,6 +4604,7 @@ tr:
           total_with_tax_and_discount: Vergiler dahil toplam
     privacy_policy: Gizlilik politikası
     thank_you:
+      subtitle_rise_up_waiting_list_registration: Bekleme listesine başarıyla kaydoldunuz. Yeni bir oturum mevcut olduğunda size e-posta ile bildirimde bulunacağız.
       subtitle_opportunity: İsteğiniz gönderildi. En kısa sürede size geri döneceğiz.
       no_sso: Lütfen eğitim platformumuzdaki eğitiminize erişmek için e-postanızı kontrol edin.
       no_lms: Eğitiminize erişim sağlamanız için ekibimizden biriyle kısa süre içinde sizinle iletişime geçilecektir.
@@ -4601,6 +4674,7 @@ tr:
             individual_learner: Bireysel hesap (kendinizi eğitmeniz için)
             team: Kurumsal hesap (ekibinizi eğitmek için)
           title_checkout_started_html:
+            rise_up_waiting_list: Bekleme listesindeki kaydınızı tamamlamak için lütfen <strong>Hesap oluşturun</strong>
             registration_request: Kayıt talebinizi tamamlamak için lütfen <strong>Hesap oluştur</strong>
             tiered_with_subscription: Aboneliğinizi tamamlamak için lütfen <strong>Hesap oluştur</strong>
             subscription: Aboneliğinizi tamamlamak için lütfen <strong>Hesap oluştur</strong>
@@ -4975,6 +5049,7 @@ tr:
       font_href: Yazı tipinizin bağlantısını girin (ör. https://fonts.googleapis.com/css2?family=Raleway)
       product_author_id: Yazarlar
   ctas:
+    register_on_rise_up_waiting_list: Bekleme listesine kaydolun
     cart:
       add: Sepete ekle
       remove: Sepetten çıkar

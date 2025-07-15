@@ -19,13 +19,14 @@
           <%= I18n.t("views.thank_you.subtitle_registration_request.#{@registration_request.status}") %>
         <% elsif @opportunity %>
           <%= I18n.t('views.thank_you.subtitle_opportunity') %>
+        <% elsif params[:rationale] == "rise_up_waiting_list_registration" %>
+          <%= I18n.t('views.thank_you.subtitle_rise_up_waiting_list_registration') %>
         <% else %>
           <%= I18n.t('views.thank_you.subtitle') %>
         <% end %>
       </h2>
     <% end %>
   </section>
-
 <% unless  @registration_request || @opportunity %>
   <div class="p-6 bg-white border border-riseup-inputs-border-default rounded-lg mb-4">
     <div class="flex flex-col sm:flex-row items-baseline sm:items-center">
@@ -55,7 +56,7 @@
             <%= turbo_frame_tag "registration_created_#{@reference}" do %>
               <%= render "link_to_learning_item", registration: @registration %>
             <% end %>
-          <% elsif current_user&.customer? && current_tenant.has_lms? && @free_product && @registration %>
+          <% elsif current_user&.customer? && current_tenant.has_lms? && (@free_product || @product) && @registration %>
               <%= render "link_to_learning_item", registration: @registration %>
           <% end %>
         <% end %>

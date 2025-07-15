@@ -264,6 +264,7 @@ th:
         active_fundings_filter: "อนุญาตให้กรองหลักสูตรตามเงินทุน"
         active_categories_filter: "อนุญาตให้กรอง courses ตามหมวดหมู่"
         show_filters_on_homepage: "อนุญาตให้แสดงตัวกรองบนหน้าแรก"
+        active_duration_filter: "อนุญาตให้กรองหลักสูตรตามระยะเวลาได้"
         enable_search: "เปิดใช้งานการค้นหาในแค็ตตาล็อก"
         google_map_api_key: "เปิดใช้งานการป้อนข้อมูลที่อยู่ให้สมบูรณ์แบบอัตโนมัติในแบบฟอร์มของคุณ (เช่น สำหรับการลงทะเบียน)"
         maintenance_mode: "อนุญาตให้ตั้งค่าเว็บไซต์เป็นโหมดบำรุงรักษา"
@@ -372,6 +373,10 @@ th:
         administrator:
           subject: "คุณได้รับเชิญให้เข้าร่วม %{account_name} ในฐานะผู้ดูแลระบบ"
   common:
+    access_history:
+      statuses:
+        granted: ได้รับสิทธิ์
+        revoked: ถูกเพิกถอน
     entity:
       position: ตำแหน่ง
       color: สี
@@ -659,6 +664,17 @@ th:
     global_config:
       stripe_checkout_allow_promo_code: อนุญาตคูปองส่วนลด
       global_config: การกำหนดค่าส่วนกลาง
+      active_duration_filter: ตัวกรองระยะเวลาใช้งาน
+      active_google_login: การ		เข้าสู่ระบบ Google ที่เปิดใช้งาน
+      active_facebook_login: การ		เข้าสู่ระบบ Facebook ที่เปิดใช้งาน
+      rise_up_sso_secret: รหัสลับ Rise Up SSO
+      rise_up_private_api_key: คีย์ API ส่วนตัวของ Rise Up
+      rise_up_public_api_key: คีย์ API สาธารณะของ Rise Up
+      test_stripe_account_api_key: ทดสอบคีย์ API บัญชี Stripe
+      stripe_tax: เปิดใช้งานภาษี Stripe
+      active_categories_filter: ตัวกรองหมวดหมู่ที่เปิดใช้งาน
+      timezone: เขตเวลา
+      email_recipients: ผู้รับ		อีเมลสำหรับการแจ้งเตือน
       rise_up_base_url: Rise Up URL พื้นฐาน
       iban: เลขที่บัญชี IBAN
       bic: รหัส BIC
@@ -984,6 +1000,8 @@ th:
       user: ผู้เรียน
       session_id: เซสชัน
       created_at: วันที่
+      access_histories: ประวัติการเข้าถึง
+      registration_request: คำขอ		การลงทะเบียน
     faq_item:
       answer: คำตอบ
       question: คำถาม
@@ -1176,6 +1194,10 @@ th:
         approved_subject_to_payment: อนุมัติแล้วขึ้นอยู่กับการชำระเงิน
   helpers:
     label:
+      access_history:
+        statuses:
+          granted: ได้รับอนุมัติ
+          revoked: เพิกถอนแล้ว
       entity:
         position: ตำแหน่ง
         color: สี
@@ -1463,6 +1485,17 @@ th:
       global_config:
         stripe_checkout_allow_promo_code: อนุญาตคูปองส่วนลด
         global_config: การกำหนดค่าส่วนกลาง
+        active_duration_filter: ตัวกรองระยะเวลาที่เปิดใช้งาน
+        active_google_login: การ		เข้าสู่ระบบ Google ที่เปิดใช้งาน
+        active_facebook_login: การ		เข้าสู่ระบบ Facebook ที่เปิดใช้งาน
+        rise_up_sso_secret: รหัสลับ Rise Up SSO
+        rise_up_private_api_key: คีย์ API ส่วนตัวของ Rise Up
+        rise_up_public_api_key: คีย์ API สาธารณะของ Rise Up
+        test_stripe_account_api_key: ทดสอบคีย์ API บัญชี Stripe
+        stripe_tax: เปิดใช้งานภาษี Stripe
+        active_categories_filter: ตัวกรองหมวดหมู่ที่เปิดใช้งาน
+        timezone: เขตเวลา
+        email_recipients: ผู้รับ		อีเมลสำหรับการแจ้งเตือน
         rise_up_base_url: Rise Up base url
         iban: IBAN
         bic: BIC
@@ -1788,6 +1821,8 @@ th:
         user: ผู้เรียน
         session_id: เซสชัน
         created_at: วันที่
+        access_histories: ประวัติการเข้าถึง
+        registration_request: คำขอ		การลงทะเบียน
       faq_item:
         answer: คำตอบ
         question: คำถาม
@@ -1986,6 +2021,10 @@ th:
             currency:
               invalid_currency_code: รหัสสกุลเงินไม่ถูกต้อง
     attributes:
+      access_history:
+        statuses:
+          granted: ได้รับอนุมัติ
+          revoked: เพิกถอนแล้ว
       entity:
         position: ตำแหน่ง
         color: สี
@@ -2273,6 +2312,17 @@ th:
       global_config:
         stripe_checkout_allow_promo_code: อนุญาตคูปองส่วนลด
         global_config: การกำหนดค่าส่วนกลาง
+        active_duration_filter: ตัวกรองระยะเวลาที่เปิดใช้งาน
+        active_google_login: การ		เข้าสู่ระบบ Google ที่เปิดใช้งาน
+        active_facebook_login: การ		เข้าสู่ระบบ Facebook ที่เปิดใช้งาน
+        rise_up_sso_secret: รหัสลับ Rise Up SSO
+        rise_up_private_api_key: คีย์ API ส่วนตัวของ Rise Up
+        rise_up_public_api_key: คีย์ API สาธารณะของ Rise Up
+        test_stripe_account_api_key: ทดสอบคีย์ API บัญชี Stripe
+        stripe_tax: เปิดใช้งานภาษี Stripe
+        active_categories_filter: ตัวกรองหมวดหมู่ที่เปิดใช้งาน
+        timezone: เขตเวลา
+        email_recipients: ผู้รับ		อีเมลสำหรับการแจ้งเตือน
         rise_up_base_url: Rise Up base url
         iban: IBAN
         bic: BIC
@@ -2598,6 +2648,8 @@ th:
         user: ผู้เรียน
         session_id: เซสชัน
         created_at: วันที่
+        access_histories: ประวัติการเข้าถึง
+        registration_request: คำขอ		การลงทะเบียน
       faq_item:
         answer: คำตอบ
         question: คำถาม
@@ -2954,6 +3006,10 @@ th:
       quote:
         other: ใบเสนอราคา
     attributes:
+      access_history:
+        statuses:
+          granted: ได้รับอนุมัติ
+          revoked: เพิกถอนแล้ว
       entity:
         position: ตำแหน่ง
         color: สี
@@ -3241,6 +3297,17 @@ th:
       global_config:
         stripe_checkout_allow_promo_code: อนุญาตคูปองส่วนลด
         global_config: การกำหนดค่าส่วนกลาง
+        active_duration_filter: ตัวกรองระยะเวลาที่เปิดใช้งาน
+        active_google_login: การ		เข้าสู่ระบบ Google ที่เปิดใช้งาน
+        active_facebook_login: การ		เข้าสู่ระบบ Facebook ที่เปิดใช้งาน
+        rise_up_sso_secret: รหัสลับ Rise Up SSO
+        rise_up_private_api_key: คีย์ API ส่วนตัวของ Rise Up
+        rise_up_public_api_key: คีย์ API สาธารณะของ Rise Up
+        test_stripe_account_api_key: ทดสอบคีย์ API บัญชี Stripe
+        stripe_tax: เปิดใช้งานภาษี Stripe
+        active_categories_filter: ตัวกรองหมวดหมู่ที่เปิดใช้งาน
+        timezone: เขตเวลา
+        email_recipients: ผู้รับ		อีเมลสำหรับการแจ้งเตือน
         rise_up_base_url: Rise Up base url
         iban: IBAN
         bic: BIC
@@ -3566,6 +3633,8 @@ th:
         user: ผู้เรียน
         session_id: เซสชัน
         created_at: วันที่
+        access_histories: ประวัติการเข้าถึง
+        registration_request: คำขอ		การลงทะเบียน
       faq_item:
         answer: คำตอบ
         question: คำถาม
@@ -4018,6 +4087,9 @@ th:
   callback_form_submission:
     success: ข้อความของคุณถูกส่งเรียบร้อยแล้ว เราจะติดต่อกลับหาคุณในเร็วๆ นี้
   views:
+    sessions_modal:
+      allow_registration_on_rise_up_waiting_list:
+        info: "* หากไม่มีเซสชัน หรือไม่มีเซสชันปัจจุบันใดตรงกับความต้องการของคุณ คุณสามารถลงทะเบียนในรายชื่อรอได้ เราจะแจ้งให้คุณทราบเมื่อมีเซสชันใหม่"
     riseup:
       training_preview: ดูตัวอย่าง training นี้
     riseupcontent:
@@ -4471,6 +4543,7 @@ th:
           total_with_tax_and_discount: ยอดรวม (รวมภาษี)
     privacy_policy: นโยบายความเป็นส่วนตัว
     thank_you:
+      subtitle_rise_up_waiting_list_registration: คุณได้รับการลงทะเบียนในรายชื่อรอเรียบร้อยแล้ว เราจะแจ้งให้คุณทราบทางอีเมลเมื่อมีเซสชันใหม่
       subtitle_opportunity: ส่งคำขอของคุณแล้ว เราจะติดต่อกลับโดยเร็วที่สุด
       no_sso: กรุณาตรวจสอบอีเมลของคุณเพื่อเข้าถึงการฝึกอบรมบนแพลตฟอร์มการฝึกอบรมของเรา
       no_lms: คุณจะได้รับการติดต่อจากสมาชิกในทีมของเราในไม่ช้านี้ ซึ่งจะให้สิทธิ์คุณในการเข้าถึงการฝึกอบรมของคุณ
@@ -4540,6 +4613,7 @@ th:
             individual_learner: บัญชีบุคคล (สำหรับการฝึกอบรมด้วยตนเอง)
             team: Collective account (to train your team)
           title_checkout_started_html:
+            rise_up_waiting_list: เพื่อทำการลงทะเบียนของคุณในรายชื่อรอให้เสร็จสมบูรณ์ โปรด <strong>สร้างบัญชี</strong>
             registration_request: หากต้องการดำเนินการคำขอลงทะเบียนของคุณให้เสร็จสิ้น โปรด<strong>สร้างบัญชี</strong>
             tiered_with_subscription: To complete your subscription, please <strong>Create an account</strong>
             subscription: To complete your subscription, please <strong>Create an account</strong>
@@ -4913,6 +4987,7 @@ th:
       font_href: ป้อนลิงก์ไปยังแบบอักษรของคุณ (เช่น https://fonts.googleapis.com/css2?family=Raleway)
       product_author_id: ผู้สร้าง
   ctas:
+    register_on_rise_up_waiting_list: ลงทะเบียนในรายชื่อรอ
     cart:
       add: เพิ่มเข้าแค็ตตาล็อก
       remove: ลบออกจากรายการโปรด

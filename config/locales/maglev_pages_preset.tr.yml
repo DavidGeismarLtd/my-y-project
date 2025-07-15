@@ -17,7 +17,7 @@ tr:
         sections:
           shop_all_products:
             title: "Tüm Ürünler"
-            subtitle: "Discover our complete catalog of courses"
+            subtitle: "Eğitimlerden oluşan eksiksiz kataloğumuzu keşfedin"
           hero_header_title:
             image: "https://res.cloudinary.com/dockcyr0z/image/upload/v1742209280/samples/maglev/rise%20up%20content/Holding_Note_with_Elements_EN_whcpgk.png"
             title: "Sürekli bir <b>eğitim kültürü</b> oluşturun"
@@ -142,7 +142,7 @@ tr:
         title: "Bir hesap seçin"
         sections:
           select_account:
-            title: "Please select the type of account you wish to create"
+            title: "Lütfen oluşturmak istediğiniz hesap türünü seçin"
             individual_account_title: "Bireysel hesap oluştur"
             individual_account_body: "Bireysel hesap, kataloğa başvurmanıza ve kendinizi eğitmek için eğitim kursları satın almanıza olanak tanır."
             team_account_title: "Kurumsal hesap oluştur"

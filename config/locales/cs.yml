@@ -264,6 +264,7 @@ cs:
         active_fundings_filter: "Umožňuje filtrování kurzů podle financování."
         active_categories_filter: "Umožňuje filtrovat kurzy podle kategorie."
         show_filters_on_homepage: "Umožňuje zobrazení filtrů na domovské stránce."
+        active_duration_filter: "Umožňuje filtrovat školení podle trvání."
         enable_search: "Umožňuje vyhledávání v katalogu."
         google_map_api_key: "Umožňuje automatické doplňování adres ve vašich formulářích (např. při registraci)."
         maintenance_mode: "Umožňuje nastavit web do režimu údržby."
@@ -372,6 +373,10 @@ cs:
         administrator:
           subject: "Byl(a) jste pozván(a), abyste se připojil(a) k %{account_name} jako správce."
   common:
+    access_history:
+      statuses:
+        granted: Uděleno
+        revoked: Zrušeno
     entity:
       position: Pozice
       color: Barva
@@ -659,6 +664,17 @@ cs:
     global_config:
       stripe_checkout_allow_promo_code: Povolit slevový kupón
       global_config: Globální konfigurace
+      active_duration_filter: Aktivní filtr trvání
+      active_google_login: Aktivní přihlášení přes Google
+      active_facebook_login: Aktivní přihlášení přes Facebook
+      rise_up_sso_secret: Tajný klíč Rise Up SSO
+      rise_up_private_api_key: Soukromý klíč API Rise Up
+      rise_up_public_api_key: Veřejný klíč API Rise Up
+      test_stripe_account_api_key: Klíč API testovacího účtu Stripe
+      stripe_tax: Aktivovat daň Stripe
+      active_categories_filter: Aktivní filtr kategorií
+      timezone: Časové pásmo
+      email_recipients: E-mailoví příjemci oznámení
       rise_up_base_url: Základní adresa URL Rise Up
       iban: IBAN
       bic: BIC
@@ -984,6 +1000,8 @@ cs:
       user: Student
       session_id: Hodina
       created_at: Datum
+      access_histories: Historie přístupů
+      registration_request: Žádost o registraci
     faq_item:
       answer: Odpověď
       question: Otázka
@@ -1176,6 +1194,10 @@ cs:
         approved_subject_to_payment: Schváleno podmíněně zaplacením
   helpers:
     label:
+      access_history:
+        statuses:
+          granted: Uděleno
+          revoked: Zrušeno
       entity:
         position: Pozice
         color: Barva
@@ -1463,6 +1485,17 @@ cs:
       global_config:
         stripe_checkout_allow_promo_code: Povolit slevový kupón
         global_config: Globální konfigurace
+        active_duration_filter: Aktivní filtr trvání
+        active_google_login: Aktivní přihlášení přes Google
+        active_facebook_login: Aktivní přihlášení přes Facebook
+        rise_up_sso_secret: Tajný klíč Rise Up SSO
+        rise_up_private_api_key: Soukromý klíč API Rise Up
+        rise_up_public_api_key: Veřejný klíč API Rise Up
+        test_stripe_account_api_key: Klíč API testovacího účtu Stripe
+        stripe_tax: Aktivovat daň Stripe
+        active_categories_filter: Aktivní filtr kategorií
+        timezone: Časové pásmo
+        email_recipients: E-mailoví příjemci oznámení
         rise_up_base_url: Základní adresa URL Rise Up
         iban: IBAN
         bic: BIC
@@ -1788,6 +1821,8 @@ cs:
         user: Student
         session_id: Hodina
         created_at: Datum
+        access_histories: Historie přístupů
+        registration_request: Žádost o registraci
       faq_item:
         answer: Odpověď
         question: Otázka
@@ -1986,6 +2021,10 @@ cs:
             currency:
               invalid_currency_code: Kód měny je neplatný
     attributes:
+      access_history:
+        statuses:
+          granted: Uděleno
+          revoked: Zrušeno
       entity:
         position: Pozice
         color: Barva
@@ -2273,6 +2312,17 @@ cs:
       global_config:
         stripe_checkout_allow_promo_code: Povolit slevový kupón
         global_config: Globální konfigurace
+        active_duration_filter: Aktivní filtr trvání
+        active_google_login: Aktivní přihlášení přes Google
+        active_facebook_login: Aktivní přihlášení přes Facebook
+        rise_up_sso_secret: Tajný klíč Rise Up SSO
+        rise_up_private_api_key: Soukromý klíč API Rise Up
+        rise_up_public_api_key: Veřejný klíč API Rise Up
+        test_stripe_account_api_key: Klíč API testovacího účtu Stripe
+        stripe_tax: Aktivovat daň Stripe
+        active_categories_filter: Aktivní filtr kategorií
+        timezone: Časové pásmo
+        email_recipients: E-mailoví příjemci oznámení
         rise_up_base_url: Základní adresa URL Rise Up
         iban: IBAN
         bic: BIC
@@ -2598,6 +2648,8 @@ cs:
         user: Student
         session_id: Hodina
         created_at: Datum
+        access_histories: Historie přístupů
+        registration_request: Žádost o registraci
       faq_item:
         answer: Odpověď
         question: Otázka
@@ -3128,6 +3180,10 @@ cs:
         many: Poptávky
         other: Poptávky
     attributes:
+      access_history:
+        statuses:
+          granted: Uděleno
+          revoked: Zrušeno
       entity:
         position: Pozice
         color: Barva
@@ -3415,6 +3471,17 @@ cs:
       global_config:
         stripe_checkout_allow_promo_code: Povolit slevový kupón
         global_config: Globální konfigurace
+        active_duration_filter: Aktivní filtr trvání
+        active_google_login: Aktivní přihlášení přes Google
+        active_facebook_login: Aktivní přihlášení přes Facebook
+        rise_up_sso_secret: Tajný klíč Rise Up SSO
+        rise_up_private_api_key: Soukromý klíč API Rise Up
+        rise_up_public_api_key: Veřejný klíč API Rise Up
+        test_stripe_account_api_key: Klíč API testovacího účtu Stripe
+        stripe_tax: Aktivovat daň Stripe
+        active_categories_filter: Aktivní filtr kategorií
+        timezone: Časové pásmo
+        email_recipients: E-mailoví příjemci oznámení
         rise_up_base_url: Základní adresa URL Rise Up
         iban: IBAN
         bic: BIC
@@ -3740,6 +3807,8 @@ cs:
         user: Student
         session_id: Hodina
         created_at: Datum
+        access_histories: Historie přístupů
+        registration_request: Žádost o registraci
       faq_item:
         answer: Odpověď
         question: Otázka
@@ -4192,6 +4261,9 @@ cs:
   callback_form_submission:
     success: Vaše zpráva byla úspěšně odeslána, brzy se vám ozveme
   views:
+    sessions_modal:
+      allow_registration_on_rise_up_waiting_list:
+        info: "* Pokud není k dispozici žádná hodina nebo žádná z aktuálních hodin nevyhovuje vašim potřebám, můžete se zaregistrovat na čekací listinu. Oznámíme vám, až bude k dispozici nová hodina."
     riseup:
       training_preview: Náhled tohoto školení
     riseupcontent:
@@ -4654,6 +4726,7 @@ cs:
           total_with_tax_and_discount: <b>Celkem (včetně DPH)</b>
     privacy_policy: Zásady ochrany osobních údajů
     thank_you:
+      subtitle_rise_up_waiting_list_registration: Byli jste úspěšně zaregistrováni na čekací listinu. Až bude k dispozici nová hodina, budeme vás informovat e-mailem.
       subtitle_opportunity: Váš požadavek byl odeslán. Ozveme se vám co nejdříve.
       no_sso: Pro přístup ke školení na naší platformě pro školení se podívejte do e-mailu.
       no_lms: V nejbližší době vás bude kontaktovat člen našeho týmu, který vám poskytne přístup k vašemu školení
@@ -4723,6 +4796,7 @@ cs:
             individual_learner: Individuální účet (pro vaše vlastní vzdělávání)
             team: Firemní účet (pro vzdělávání vašeho týmu)
           title_checkout_started_html:
+            rise_up_waiting_list: Pro dokončení vaší registrace na čekací listině, prosím, <strong>Vytvořte si účet</strong>
             registration_request: Pro dokončení vaší žádosti o registraci prosím <strong>Vytvořit účet</strong>
             tiered_with_subscription: Dokončete předplatné prosím <strong>Vytvořit účet</strong>
             subscription: Dokončete předplatné prosím <strong>Vytvořit účet</strong>
@@ -5099,6 +5173,7 @@ cs:
       font_href: Zadejte odkaz na vaše písmo (např. https://fonts.googleapis.com/css2?family=Raleway)
       product_author_id: Autoři
   ctas:
+    register_on_rise_up_waiting_list: Registrovat se na čekací listinu
     cart:
       add: Přidat do košíku
       remove: Odebrat z košíku

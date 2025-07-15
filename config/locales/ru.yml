@@ -264,6 +264,7 @@ ru:
         active_fundings_filter: "Позволяет фильтровать курсы по финансированию."
         active_categories_filter: "Позволяет фильтровать тренинги по категории."
         show_filters_on_homepage: "Позволяет отображать фильтры на главной странице."
+        active_duration_filter: "Разрешает фильтрацию тренингов по продолжительности."
         enable_search: "Включает поиск по каталогу."
         google_map_api_key: "Включает автозаполнение адреса в формах (например, при регистрации)."
         maintenance_mode: "Позволяет перевести сайт в режим обслуживания."
@@ -372,6 +373,10 @@ ru:
         administrator:
           subject: "Вы были приглашены присоединиться к %{account_name} в качестве администратора"
   common:
+    access_history:
+      statuses:
+        granted: Предоставлено
+        revoked: Отозвано
     entity:
       position: Должность
       color: Цвет
@@ -659,6 +664,17 @@ ru:
     global_config:
       stripe_checkout_allow_promo_code: Разрешить купон на скидку
       global_config: Глобальная конфигурация
+      active_duration_filter: Активный фильтр продолжительности
+      active_google_login: Активный вход через Google
+      active_facebook_login: Активный вход через Facebook
+      rise_up_sso_secret: Секретный ключ Rise Up SSO
+      rise_up_private_api_key: Приватный ключ API Rise Up
+      rise_up_public_api_key: Открытый ключ API Rise Up
+      test_stripe_account_api_key: Ключ API тестовой учетной записи Stripe
+      stripe_tax: Активировать налог Stripe
+      active_categories_filter: Активный фильтр категорий
+      timezone: Часовой пояс
+      email_recipients: Получатели эл. почты для уведомлений
       rise_up_base_url: Базовый URL Rise Up
       iban: IBAN
       bic: БИК
@@ -984,6 +1000,8 @@ ru:
       user: Учащийся
       session_id: Занятие
       created_at: Дата
+      access_histories: История доступов
+      registration_request: Запрос на регистрацию
     faq_item:
       answer: Ответ
       question: Вопрос
@@ -1176,6 +1194,10 @@ ru:
         approved_subject_to_payment: Одобрено при условии оплаты
   helpers:
     label:
+      access_history:
+        statuses:
+          granted: Предоставлено
+          revoked: Отозвано
       entity:
         position: Должность
         color: Цвет
@@ -1463,6 +1485,17 @@ ru:
       global_config:
         stripe_checkout_allow_promo_code: Разрешить купон на скидку
         global_config: Глобальная конфигурация
+        active_duration_filter: Активный фильтр продолжительности
+        active_google_login: Активный вход через Google
+        active_facebook_login: Активный вход через Facebook
+        rise_up_sso_secret: Секретный ключ Rise Up SSO
+        rise_up_private_api_key: Приватный ключ API Rise Up
+        rise_up_public_api_key: Открытый ключ API Rise Up
+        test_stripe_account_api_key: Ключ API тестовой учетной записи Stripe
+        stripe_tax: Активировать налог Stripe
+        active_categories_filter: Активный фильтр категорий
+        timezone: Часовой пояс
+        email_recipients: Получатели эл. почты для уведомлений
         rise_up_base_url: Базовый URL Rise Up
         iban: IBAN
         bic: БИК
@@ -1788,6 +1821,8 @@ ru:
         user: Учащийся
         session_id: Занятие
         created_at: Дата
+        access_histories: История доступов
+        registration_request: Запрос на регистрацию
       faq_item:
         answer: Ответ
         question: Вопрос
@@ -1986,6 +2021,10 @@ ru:
             currency:
               invalid_currency_code: Неверный код валюты
     attributes:
+      access_history:
+        statuses:
+          granted: Предоставлено
+          revoked: Отозвано
       entity:
         position: Должность
         color: Цвет
@@ -2273,6 +2312,17 @@ ru:
       global_config:
         stripe_checkout_allow_promo_code: Разрешить купон на скидку
         global_config: Глобальная конфигурация
+        active_duration_filter: Активный фильтр продолжительности
+        active_google_login: Активный вход через Google
+        active_facebook_login: Активный вход через Facebook
+        rise_up_sso_secret: Секретный ключ Rise Up SSO
+        rise_up_private_api_key: Приватный ключ API Rise Up
+        rise_up_public_api_key: Открытый ключ API Rise Up
+        test_stripe_account_api_key: Ключ API тестовой учетной записи Stripe
+        stripe_tax: Активировать налог Stripe
+        active_categories_filter: Активный фильтр категорий
+        timezone: Часовой пояс
+        email_recipients: Получатели эл. почты для уведомлений
         rise_up_base_url: Базовый URL-адрес Rise Up
         iban: IBAN
         bic: BIC
@@ -2598,6 +2648,8 @@ ru:
         user: Учащийся
         session_id: Занятие
         created_at: Дата
+        access_histories: История доступов
+        registration_request: Запрос на регистрацию
       faq_item:
         answer: Ответ
         question: Вопрос
@@ -3128,6 +3180,10 @@ ru:
         many: Коммерческих предложений
         other: Коммерческие предложения
     attributes:
+      access_history:
+        statuses:
+          granted: Предоставлено
+          revoked: Отозвано
       entity:
         position: Должность
         color: Цвет
@@ -3415,6 +3471,17 @@ ru:
       global_config:
         stripe_checkout_allow_promo_code: Разрешить купон на скидку
         global_config: Глобальная конфигурация
+        active_duration_filter: Активный фильтр продолжительности
+        active_google_login: Активный вход через Google
+        active_facebook_login: Активный вход через Facebook
+        rise_up_sso_secret: Секретный ключ Rise Up SSO
+        rise_up_private_api_key: Приватный ключ API Rise Up
+        rise_up_public_api_key: Открытый ключ API Rise Up
+        test_stripe_account_api_key: Ключ API тестовой учетной записи Stripe
+        stripe_tax: Активировать налог Stripe
+        active_categories_filter: Активный фильтр категорий
+        timezone: Часовой пояс
+        email_recipients: Получатели эл. почты для уведомлений
         rise_up_base_url: Базовый URL-адрес Rise Up
         iban: IBAN
         bic: BIC
@@ -3740,6 +3807,8 @@ ru:
         user: Учащийся
         session_id: Занятие
         created_at: Дата
+        access_histories: История доступов
+        registration_request: Запрос на регистрацию
       faq_item:
         answer: Ответ
         question: Вопрос
@@ -4192,6 +4261,9 @@ ru:
   callback_form_submission:
     success: Your message was successfully sent, we will come back to you shortly
   views:
+    sessions_modal:
+      allow_registration_on_rise_up_waiting_list:
+        info: "* Если нет доступных занятий или ни одно из текущих занятий не соответствует вашим потребностям, вы можете зарегистрироваться в списке ожидания. Мы уведомим вас, когда появится новое занятие."
     riseup:
       training_preview: Предварительный просмотр этого training
     riseupcontent:
@@ -4654,6 +4726,7 @@ ru:
           total_with_tax_and_discount: Всего (с учетом налогов)
     privacy_policy: Политика конфиденциальности
     thank_you:
+      subtitle_rise_up_waiting_list_registration: Вы были успешно зарегистрированы в списке ожидания. Мы уведомим вас по эл. почте, когда появится новое занятие.
       subtitle_opportunity: Ваш запрос отправлен. Мы свяжемся с вами в ближайшее время.
       no_sso: Проверьте свою электронную почту, чтобы получить доступ к тренингу на нашей платформе.
       no_lms: В ближайшее время с вами свяжется сотрудник нашей команды, который предоставит вам доступ к тренингу
@@ -4723,6 +4796,7 @@ ru:
             individual_learner: Индивидуальный аккаунт (для самостоятельного обучения)
             team: Корпоративный аккаунт (для обучения вашей команды)
           title_checkout_started_html:
+            rise_up_waiting_list: Чтобы завершить вашу регистрацию в списке ожидания, пожалуйста, <strong>создайте учетную запись</strong>
             registration_request: Чтобы завершить запрос на регистрацию, <strong>Создайте аккаунт</strong>
             tiered_with_subscription: Чтобы завершить подписку, <strong>Создайте аккаунт</strong>
             subscription: Чтобы завершить подписку, <strong>Создайте аккаунт</strong>
@@ -5099,6 +5173,7 @@ ru:
       font_href: Введите ссылку на ваш шрифт (например, https://fonts.googleapis.com/css2?family=Raleway)
       product_author_id: Авторы
   ctas:
+    register_on_rise_up_waiting_list: Зарегистрироваться в списке ожидания
     cart:
       add: Добавить в корзину
       remove: Убрать из корзины

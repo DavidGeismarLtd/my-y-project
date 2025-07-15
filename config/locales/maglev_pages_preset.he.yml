@@ -142,7 +142,7 @@ he:
         title: "בחר חשבון"
         sections:
           select_account:
-            title: "Please select the type of account you wish to create"
+            title: "אנא בחר את סוג החשבון שברצונך ליצור"
             individual_account_title: "צור חשבון אישי"
             individual_account_body: "החשבון האישי מאפשר לך לעיין בקטלוג ולקנות קורסי הכשרה ללמידה עצמית."
             team_account_title: "צור חשבון עסקי"

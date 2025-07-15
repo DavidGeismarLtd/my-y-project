@@ -264,6 +264,7 @@ ja:
         active_fundings_filter: "資金調達別にコースをフィルタリングできます。"
         active_categories_filter: "カテゴリーでトレーニングをフィルターできます。"
         show_filters_on_homepage: "ホームページにフィルターを表示できます。"
+        active_duration_filter: "コースを期間で絞り込むことができます。"
         enable_search: "カタログでの検索が可能になります。"
         google_map_api_key: "（登録など）<b>(</b>フォームでの住所の自動補完が可能になります。"
         maintenance_mode: "サイトをメンテナンスモードに設定できます。"
@@ -372,6 +373,10 @@ ja:
         administrator:
           subject: "%{account_name}の管理者として招待されました"
   common:
+    access_history:
+      statuses:
+        granted: 許可
+        revoked: 取り消し
     entity:
       position: 役職
       color: 色
@@ -659,6 +664,17 @@ ja:
     global_config:
       stripe_checkout_allow_promo_code: 割引クーポンを許可する
       global_config: グローバル構成
+      active_duration_filter: 有効期間フィルター
+      active_google_login: 有効なGoogleログイン
+      active_facebook_login: 有効なFacebookログイン
+      rise_up_sso_secret: Rise Up SSOシークレット
+      rise_up_private_api_key: Rise UpプライベートAPIキー
+      rise_up_public_api_key: Rise Up公開APIキー
+      test_stripe_account_api_key: テストStripeアカウントAPIキー
+      stripe_tax: Stripe税を有効化
+      active_categories_filter: 有効なカテゴリーフィルター
+      timezone: タイムゾーン
+      email_recipients: 通知のメール受信者
       rise_up_base_url: Rise Up ベースURL
       iban: IBAN
       bic: BIC
@@ -984,6 +1000,8 @@ ja:
       user: 学習者
       session_id: セッション
       created_at: 日付
+      access_histories: アクセス履歴
+      registration_request: 件の登録リクエスト
     faq_item:
       answer: 回答
       question: 質問
@@ -1176,6 +1194,10 @@ ja:
         approved_subject_to_payment: 支払い後に承認
   helpers:
     label:
+      access_history:
+        statuses:
+          granted: 許可
+          revoked: 取り消し
       entity:
         position: 役職
         color: 色
@@ -1463,6 +1485,17 @@ ja:
       global_config:
         stripe_checkout_allow_promo_code: 割引クーポンの使用を許可する
         global_config: グローバル構成
+        active_duration_filter: 有効期間フィルター
+        active_google_login: 有効なGoogleログイン
+        active_facebook_login: 有効なFacebookログイン
+        rise_up_sso_secret: Rise Up SSOシークレット
+        rise_up_private_api_key: Rise UpプライベートAPIキー
+        rise_up_public_api_key: Rise Up公開APIキー
+        test_stripe_account_api_key: テストStripeアカウントAPIキー
+        stripe_tax: Stripe税を有効化
+        active_categories_filter: 有効なカテゴリーフィルター
+        timezone: タイムゾーン
+        email_recipients: 通知のメール受信者
         rise_up_base_url: Rise Up ベースURL
         iban: IBAN
         bic: BIC
@@ -1788,6 +1821,8 @@ ja:
         user: 学習者
         session_id: セッション
         created_at: 日付
+        access_histories: アクセス履歴
+        registration_request: 件の登録リクエスト
       faq_item:
         answer: 回答
         question: 質問
@@ -1986,6 +2021,10 @@ ja:
             currency:
               invalid_currency_code: 通貨コードが無効です
     attributes:
+      access_history:
+        statuses:
+          granted: 許可
+          revoked: 取り消し
       entity:
         position: 役職
         color: 色
@@ -2273,6 +2312,17 @@ ja:
       global_config:
         stripe_checkout_allow_promo_code: 割引クーポンを許可する
         global_config: グローバル構成
+        active_duration_filter: 有効期間フィルター
+        active_google_login: 有効なGoogleログイン
+        active_facebook_login: 有効なFacebookログイン
+        rise_up_sso_secret: Rise Up SSOシークレット
+        rise_up_private_api_key: Rise UpプライベートAPIキー
+        rise_up_public_api_key: Rise Up公開APIキー
+        test_stripe_account_api_key: テストStripeアカウントAPIキー
+        stripe_tax: Stripe税を有効化
+        active_categories_filter: 有効なカテゴリーフィルター
+        timezone: タイムゾーン
+        email_recipients: 通知のメール受信者
         rise_up_base_url: Rise Up ベースURL
         iban: IBAN
         bic: BIC
@@ -2598,6 +2648,8 @@ ja:
         user: 学習者
         session_id: セッション
         created_at: 日付
+        access_histories: アクセス履歴
+        registration_request: 件の登録リクエスト
       faq_item:
         answer: 回答
         question: 質問
@@ -2954,6 +3006,10 @@ ja:
       quote:
         other: 見積もり
     attributes:
+      access_history:
+        statuses:
+          granted: 許可
+          revoked: 取り消し
       entity:
         position: 役職
         color: 色
@@ -3241,6 +3297,17 @@ ja:
       global_config:
         stripe_checkout_allow_promo_code: 割引クーポンを許可する
         global_config: グローバル設定
+        active_duration_filter: 有効期間フィルター
+        active_google_login: 有効なGoogleログイン
+        active_facebook_login: 有効なFacebookログイン
+        rise_up_sso_secret: Rise Up SSOシークレット
+        rise_up_private_api_key: Rise UpプライベートAPIキー
+        rise_up_public_api_key: Rise Up公開APIキー
+        test_stripe_account_api_key: テストStripeアカウントAPIキー
+        stripe_tax: Stripe税を有効化
+        active_categories_filter: 有効なカテゴリーフィルター
+        timezone: タイムゾーン
+        email_recipients: 通知のメール受信者
         rise_up_base_url: Rise Up ベースURL
         iban: IBAN
         bic: BIC
@@ -3566,6 +3633,8 @@ ja:
         user: 学習者
         session_id: セッション
         created_at: 日付
+        access_histories: アクセス履歴
+        registration_request: 件の登録リクエスト
       faq_item:
         answer: 回答
         question: 質問
@@ -4018,6 +4087,9 @@ ja:
   callback_form_submission:
     success: メッセージが正常に送信されました。まもなくご連絡いたします。
   views:
+    sessions_modal:
+      allow_registration_on_rise_up_waiting_list:
+        info: "セッションがない場合、または現在のセッションがニーズに合わない場合は、順番待ちリストに登録できます。新しいセッションが利用可能になったときにお知らせします。"
     riseup:
       training_preview: このtrainingをプレビューする
     riseupcontent:
@@ -4471,6 +4543,7 @@ ja:
           total_with_tax_and_discount: 税込合計<b>)</b>
     privacy_policy: プライバシーポリシー
     thank_you:
+      subtitle_rise_up_waiting_list_registration: 順番待ちリストに正常に登録されました。新しいセッションが利用可能になったら、メールでお知らせします。
       subtitle_opportunity: リクエストは送信されました。できるだけ早くご連絡いたします。
       no_sso: トレーニングプラットフォームでトレーニングにアクセスするには、メールをご確認ください。
       no_lms: トレーニングへのアクセスをご案内する担当者からまもなくご連絡いたします。
@@ -4540,6 +4613,7 @@ ja:
             individual_learner: 個人アカウント（自己学習用）
             team: 団体アカウント (チームトレーニング用)
           title_checkout_started_html:
+            rise_up_waiting_list: 順番待ちリストへの登録を完了するには、<strong>アカウントを作成してください</strong>
             registration_request: 登録リクエストを完了するには、<strong>アカウントを作成</strong>してください
             tiered_with_subscription: サブスクリプションを完了するには、<strong>アカウントを作成</strong>してください
             subscription: サブスクリプションを完了するには、<strong>アカウントを作成</strong>してください
@@ -4913,6 +4987,7 @@ ja:
       font_href: フォントへのリンクを入力してください（例：<https://fonts.googleapis.com/css2?family=Raleway>）
       product_author_id: 作成者
   ctas:
+    register_on_rise_up_waiting_list: 順番待ちリストに登録する
     cart:
       add: カートに追加する
       remove: カートから削除
