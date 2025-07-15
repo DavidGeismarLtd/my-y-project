@@ -45,6 +45,12 @@ class StaticPagesController < ApplicationController
       @opportunity = Opportunity.find(params[:opportunity_id])
     end
 
+    if params[:product_id]
+      @product = Product.find(params[:product_id])
+      @registration = Registration.find_by(product_id: @product.id, user_id: current_user.id)
+      @accessible_learning_item = @registration.learning_item if @registration
+    end
+
     if (params[:trxref] || params[:reference]) && current_tenant.payment_processor_paystack?
       @payment_transaction = PaymentTransaction.where("paystack_data ->> 'reference' = '#{params[:reference]}'")&.first
       @registration = @payment_transaction&.registrations&.last

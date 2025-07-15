@@ -19,7 +19,7 @@ module RiseUp
         rationale: 'rise_up_waiting_list_registration',
       )
       flash[:notice] = t('rise_up.waiting_list_registrations.create.success')
-      redirect_to thank_you_path(rationale: "rise_up_waiting_list_registration")
+      redirect_to thank_you_path(rationale: "rise_up_waiting_list_registration", product_id: @product.id)
     end
 
     private
