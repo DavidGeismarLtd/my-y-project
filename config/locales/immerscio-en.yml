@@ -1,0 +1,18 @@
+en:
+  immerscio:
+    activemodel:
+      attributes:
+        registration_request:
+          to_contact_first_name: "Contact First Name"
+          to_contact_last_name: "Contact Last Name"
+          to_contact_email: "Contact Email"
+          to_contact_phone: "Contact Phone"
+          to_company_name: "Company Name"
+          to_tax_number: "Tax Number"
+          to_line_1: "Address Line 1"
+          to_line_2: "Address Line 2"
+          to_city: "City"
+          to_country: "Country"
+          to_postal_code: "Postal Code"
+          billing_email: "Billing Email"
+          preferred_language: "Preferred Language"

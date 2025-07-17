@@ -1,4 +1,5 @@
 <%= form_with(
+    builder: AccountFormBuilder,
     model: registration_request, 
     url: main_app.registration_requests_path, 
     method: :post, 
@@ -53,7 +54,7 @@
               <%= form.label :to_contact_first_name %>
             </div>
             <div class="mt-1 field-unit__field">
-              <%= form.text_field "data[to_contact_first_name]", value: @registration_request.data["to_contact_first_name"] || billing_detail.contact_first_name || current_user.first_name, class: "w-full" %>
+              <%= form.text_field "data[to_contact_first_name]", value: @registration_request.data["to_contact_first_name"] || billing_detail.contact_first_name || current_user.first_name, class: "w-full", required: true %>
             </div>
           </div>
         </div>
@@ -64,7 +65,7 @@
               <%= form.label :to_contact_last_name %>
             </div>
             <div class="mt-1 field-unit__field">
-              <%= form.text_field "data[to_contact_last_name]", value: @registration_request.data["to_contact_last_name"] ||  billing_detail.contact_last_name, class: "w-full" %>
+              <%= form.text_field "data[to_contact_last_name]", value: @registration_request.data["to_contact_last_name"] ||  billing_detail.contact_last_name, class: "w-full", required: true %>
             </div>
           </div>
         </div>
@@ -96,7 +97,7 @@
               <%= form.label :to_company_name %>
             </div>
             <div class="mt-1 field-unit__field">
-              <%= form.text_field "data[to_company_name]", value: @registration_request.data["to_company_name"]  ||  billing_detail.company_name, class: "w-full" %>
+              <%= form.text_field "data[to_company_name]", value: @registration_request.data["to_company_name"]  ||  billing_detail.company_name, class: "w-full", required: true %>
             </div>
           </div>
         </div>
@@ -119,7 +120,7 @@
               <%= form.label :to_billing_email%>
             </div>
             <div class="mt-1 field-unit__field">
-              <%= form.text_field "data[to_billing_email]", value: @registration_request.data["to_billing_email"], class: "w-full" %>
+              <%= form.text_field "data[to_billing_email]", value: @registration_request.data["to_billing_email"], class: "w-full", required: true %>
             </div>
           </div>
         </div>
@@ -131,7 +132,7 @@
               <%= form.label :preferred_language %>
             </div>
             <div class="mt-1 field-unit__field">
-              <%= form.select "data[preferred_language]", options_for_select(["fr", "en"], selected: @registration_request.data["preferred_language"]), { class: "w-full" } %>
+              <%= form.select "data[preferred_language]", options_for_select(["fr", "en"], selected: @registration_request.data["preferred_language"]), { class: "w-full" }, required: true %>
             </div>
           </div>
         </div>

@@ -535,6 +535,17 @@ class Account < ApplicationRecord
       stripe_checkout_custom_fields_company_configuration.present?
   end
 
+  def t(key, **options)
+    locale      = options.delete(:locale) || I18n.locale
+    account_key = key
+    # check for e.g. "acme_corp.welcome_html"
+    if I18n.exists?(account_key, locale: locale, scope: name)
+      I18n.t(account_key, **options.merge(scope: name, locale: locale))
+    else
+      I18n.t(key, **options.merge(locale: locale))
+    end
+  end
+
   private
 
   def reset_cache
