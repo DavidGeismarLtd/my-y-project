@@ -126,7 +126,7 @@
               <%= form.label :to_contact_last_name %>
             </div>
             <div class="mt-1 field-unit__field">
-              <%= form.text_field "data[to_contact_last_name]", value: @registration_request.data["to_contact_last_name"] ||  billing_detail.contact_first_name, class: "w-full" %>
+              <%= form.text_field "data[to_contact_last_name]", value: @registration_request.data["to_contact_last_name"] ||  billing_detail.contact_last_name || current_user.last_name, class: "w-full" %>
             </div>
           </div>
         </div>
@@ -137,7 +137,7 @@
               <%= form.label :to_contact_email %>
             </div>
             <div class="mt-1 field-unit__field">
-              <%= form.email_field "data[to_contat_email]", value: @registration_request.data["to_contact_email"] || billing_detail.contact_email, class: "w-full" %>
+              <%= form.email_field "data[to_contat_email]", value: @registration_request.data["to_contact_email"] || billing_detail.contact_email || current_user.email, class: "w-full" %>
             </div>
           </div>
         </div>
