@@ -1,9 +1,9 @@
 <%= maglev_section.wrapper_tag.section class: "stat-simple bg-white py-12", style: "background-image: linear-gradient(to right, #{section.settings.gradient_start}, #{section.settings.gradient_end});" do %>
   <div class="mx-auto max-w-7xl px-6 lg:px-8">
-    <dl class="grid grid-cols-1 gap-x-8 gap-y-16 text-center lg:grid-cols-3">
+    <dl class="flex flex-wrap justify-center gap-x-8 gap-y-16 text-center">
       <% maglev_section.blocks.each do |maglev_block| %>
-        <%= maglev_block.wrapper_tag.div class: "mx-auto flex max-w-xs flex-col gap-y-4" do %>
-          <div class="mx-auto flex max-w-xs flex-col gap-y-4">
+        <%= maglev_block.wrapper_tag.div class: "flex w-80 flex-col gap-y-4" do %>
+          <div class="flex flex-col gap-y-4">
             <%= maglev_block.setting_tag :icon, class: 'stat-icon text-3xl', style: "color: #{maglev_block.settings.icon_color}" %>
             <%= maglev_block.setting_tag :title, html_tag: 'div', class: "text-base leading-7", style: "color: #{maglev_block.settings.title_color}" %>
             <%= maglev_block.setting_tag :description, html_tag: 'div', class: "order-first text-3xl font-semibold tracking-tight sm:text-5xl", style: "color: #{maglev_block.settings.description_color}" %>
