@@ -56,6 +56,17 @@ blocks:
         id: link
         type: link
         default: "#"
+  - name: "Social Media"
+    type: social_media
+    settings:
+      - label: "Icon"
+        id: icon
+        type: image
+        default: null
+      - label: "URL"
+        id: url
+        type: link
+        default: "#"
 
 # By default, in the editor UI, blocks will be listed below the "Content" title.
 # The title can be changed with the following property:
@@ -96,3 +107,15 @@ sample:
           settings:
             label: "Déconnexion"
             link: "/sign_out"
+    - type: social_media
+      settings:
+        icon: null
+        url: "https://facebook.com"
+    - type: social_media
+      settings:
+        icon: null
+        url: "https://twitter.com"
+    - type: social_media
+      settings:
+        icon: null
+        url: "https://linkedin.com"
