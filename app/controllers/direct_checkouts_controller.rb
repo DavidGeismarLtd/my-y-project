@@ -1,7 +1,6 @@
 # booking system
 #
 class DirectCheckoutsController < ApplicationController
-  skip_before_action :authenticate_user!
   skip_before_action :reset_direct_checkout_session
   include CheckoutSupport
   include IdentifyUserSupport

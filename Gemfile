@@ -2,7 +2,7 @@ source 'https://rubygems.org'
 
 ruby '~> 3.2.0'
 
-gem 'rails', '~> 7.0.4'
+gem 'rails', '~> 7.2.0'
 gem 'wicked'
 gem 'hotwire-rails'
 gem 'sass-rails', '>= 6'
@@ -17,7 +17,7 @@ gem 'redis'
 gem 'mobility', '~> 1.2.9'
 gem 'cloudinary', "~> 1.23.0"
 gem 'mobility-ransack', '~> 1.2.1'
-gem 'ransack', '3.2.1'
+gem 'ransack', github: 'activerecord-hackery/ransack', branch: 'main'
 gem 'devise', github: 'heartcombo/devise'
 gem 'money-rails', '~> 1.15.0'
 gem 'moodle_rb', git: 'https://github.com/DavidGeismarLtd/moodle-rb.git', branch: 'develop'
@@ -53,7 +53,7 @@ gem 'stripe', "~> 8.0.0"
 gem 'paystack', git: 'https://github.com/YunooEdTech/paystack.git', branch: 'master'
 gem 'trix-rails', "~> 2.4.0", require: 'trix'
 gem 'acts_as_tenant', "~> 0.5.3"
-gem 'lockbox', "~> 1.1.1"
+gem 'lockbox'
 gem 'active_storage_validations', "~> 1.0.3"
 gem 'countries', "~> 5.2.0"
 gem 'friendly_id', '~> 5.4.2'
@@ -105,7 +105,7 @@ group :development, :test do
   gem 'selenium-webdriver', '~> 4.14'
   gem 'dotenv-rails', "~> 2.8.1"
   gem 'pry-byebug', "~> 3.10.1"
-  gem 'rspec-rails', "~> 6.0.1"
+  gem 'rspec-rails', '~> 7.1'
   gem 'annotate', "~> 3.2.0"
   gem 'letter_opener', "~> 1.8.1"
   gem 'active_record_query_trace', "~> 1.8"
@@ -123,7 +123,7 @@ group :development do
   gem 'listen', '~> 3.7.1'
   # might need to comment that to run tes in parallel
   # gem 'web-console', '~> 4.2.0'
-  gem 'bullet', "~> 7.0.4"
+  gem 'bullet', '~> 7.2.0'
   gem 'better_errors', '~> 2.9.1'
   gem 'binding_of_caller', "~> 1.0.0"
   gem 'rubocop', "~> 1.39.0"
