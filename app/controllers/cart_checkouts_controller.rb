@@ -1,5 +1,4 @@
 class CartCheckoutsController < ApplicationController
-  skip_before_action :authenticate_user!
   include CheckoutSupport
   include IdentifyUserSupport
 
