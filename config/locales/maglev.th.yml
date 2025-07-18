@@ -2,6 +2,41 @@ th:
   maglev:
     themes:
       classic:
+        categories:
+          accounts:
+            name: "บัญชี"
+          authors:
+            name: "ผู้สร้าง"
+          categories:
+            name: "หมวดหมู่"
+          contacts:
+            name: "ติดต่อ"
+          contents:
+            name: "เนื้อหา"
+          ctas:
+            name: "กระตุ้นการตัดสินใจ"
+          features:
+            name: "คุณลักษณะ"
+          footers:
+            name: "Footers"
+          headers:
+            name: "Headers"
+          heroes:
+            name: "Heroes"
+          highlights:
+            name: "Highlights"
+          logo_clouds:
+            name: "Logo Clouds"
+          navbars:
+            name: "Navigation Bars"
+          news:
+            name: "ข่าว"
+          shop:
+            name: "Shop"
+          stats:
+            name: "สถิติ"
+          testimonials:
+            name: "Testimonials"
         style:
           settings:
             primary_font: "ฟอนต์หลัก"

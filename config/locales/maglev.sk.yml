@@ -2,6 +2,41 @@ sk:
   maglev:
     themes:
       classic:
+        categories:
+          accounts:
+            name: "Účty"
+          authors:
+            name: "Autori"
+          categories:
+            name: "Categories"
+          contacts:
+            name: "Kontakty"
+          contents:
+            name: "Obsah"
+          ctas:
+            name: "Výzvy na akciu"
+          features:
+            name: "Funkcie"
+          footers:
+            name: "Footers"
+          headers:
+            name: "Headers"
+          heroes:
+            name: "Heroes"
+          highlights:
+            name: "Highlights"
+          logo_clouds:
+            name: "Logo Clouds"
+          navbars:
+            name: "Navigation Bars"
+          news:
+            name: "News"
+          shop:
+            name: "Shop"
+          stats:
+            name: "Statistics"
+          testimonials:
+            name: "Testimonials"
         style:
           settings:
             primary_font: "Primárne písmo"

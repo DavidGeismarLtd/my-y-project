@@ -2,6 +2,41 @@ ko:
   maglev:
     themes:
       classic:
+        categories:
+          accounts:
+            name: "계정"
+          authors:
+            name: "작성자"
+          categories:
+            name: "카테고리"
+          contacts:
+            name: "연락처"
+          contents:
+            name: "내용"
+          ctas:
+            name: "실행 유도 문구"
+          features:
+            name: "기능"
+          footers:
+            name: "Footers"
+          headers:
+            name: "Headers"
+          heroes:
+            name: "Heroes"
+          highlights:
+            name: "Highlights"
+          logo_clouds:
+            name: "Logo Clouds"
+          navbars:
+            name: "Navigation Bars"
+          news:
+            name: "뉴스"
+          shop:
+            name: "Shop"
+          stats:
+            name: "통계"
+          testimonials:
+            name: "Testimonials"
         style:
           settings:
             primary_font: "기본 글꼴"

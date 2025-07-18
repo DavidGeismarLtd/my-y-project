@@ -2,6 +2,41 @@ pl:
   maglev:
     themes:
       classic:
+        categories:
+          accounts:
+            name: "Konta"
+          authors:
+            name: "Autorzy"
+          categories:
+            name: "Kategorie"
+          contacts:
+            name: "Kontakty"
+          contents:
+            name: "Zawartość"
+          ctas:
+            name: "Wezwania do działania"
+          features:
+            name: "Funkcje"
+          footers:
+            name: "Footers"
+          headers:
+            name: "Headers"
+          heroes:
+            name: "Heroes"
+          highlights:
+            name: "Highlights"
+          logo_clouds:
+            name: "Logo Clouds"
+          navbars:
+            name: "Navigation Bars"
+          news:
+            name: "Aktualności"
+          shop:
+            name: "Shop"
+          stats:
+            name: "Statystyki"
+          testimonials:
+            name: "Testimonials"
         style:
           settings:
             primary_font: "Podstawowa czcionka"

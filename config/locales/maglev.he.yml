@@ -2,6 +2,41 @@ he:
   maglev:
     themes:
       classic:
+        categories:
+          accounts:
+            name: "חשבונות"
+          authors:
+            name: "מחברים"
+          categories:
+            name: "קטגוריות"
+          contacts:
+            name: "אנשי קשר"
+          contents:
+            name: "תכנים"
+          ctas:
+            name: "קריאות לפעולה"
+          features:
+            name: "תכונות"
+          footers:
+            name: "תחתיות"
+          headers:
+            name: "כותרות עליונות"
+          heroes:
+            name: "גיבורים"
+          highlights:
+            name: "Highlights"
+          logo_clouds:
+            name: "Logo Clouds"
+          navbars:
+            name: "Navigation Bars"
+          news:
+            name: "News"
+          shop:
+            name: "Shop"
+          stats:
+            name: "Statistics"
+          testimonials:
+            name: "Testimonials"
         style:
           settings:
             primary_font: "font ראשי"
