@@ -1,7 +1,7 @@
 <%# cache([moodle_course.account, moodle_course, I18n.locale]) do %>
 <% if moodle_course.display_in_catalog %>
   <%= link_to(
-      main_app.moodle_course_path(locale: I18n.locale, course),
+      main_app.moodle_course_path(I18n.locale, course),
       class: 'h-full flex flex-col hover:border-riseup-inputs-border-darker border border-riseup-inputs-border-default rounded-lg w-full bg-white overflow-hidden z-30 relative small-card transition'
     ) do %>
       <div class="relative">
