@@ -1,6 +1,7 @@
 class CartCheckoutsController < ApplicationController
   skip_before_action :authenticate_user!
   include CheckoutSupport
+  include IdentifyUserSupport
 
   def create
     authorize :checkout, :create?
@@ -24,10 +25,12 @@ class CartCheckoutsController < ApplicationController
 
   private
 
-  def identify_user_path
-    return select_account_path(checkout_type: 'direct') if current_tenant.has_enterprise_features
+  def checkout_type
+    'cart'
+  end
 
-    new_user_registration_path(I18n.locale, checkout_type: 'cart')
+  def checkout_mode
+    nil
   end
 
   def cart

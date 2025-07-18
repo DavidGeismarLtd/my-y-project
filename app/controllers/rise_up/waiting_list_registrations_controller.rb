@@ -25,6 +25,7 @@ module RiseUp
     private
 
 
+    # solely for B2C users
     def identify_user_path
       new_user_registration_path(identify_user_path_params)
     end

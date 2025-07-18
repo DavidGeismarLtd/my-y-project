@@ -4,6 +4,7 @@ class DirectCheckoutsController < ApplicationController
   skip_before_action :authenticate_user!
   skip_before_action :reset_direct_checkout_session
   include CheckoutSupport
+  include IdentifyUserSupport
   rescue_from Learning360::ApiResponseError, with: :handle_360_api_error
 
   def create
@@ -49,14 +50,16 @@ class DirectCheckoutsController < ApplicationController
     redirect_to_payment_processor_checkout
   end
 
-  def identify_user_path
-    return select_account_path(identify_user_path_params) if current_tenant.has_enterprise_features
-
-    new_user_registration_path(identify_user_path_params)
+  def checkout_type
+    'direct'
   end
 
-  def identify_user_path_params
-    { checkout_type: 'direct', checkout_mode: current_product.acquisition_mode }
+  def checkout_mode
+    current_product.acquisition_mode
+  end
+
+  def checkout_mode
+    current_product.acquisition_mode
   end
 
   def subscribe_user_to_free_product_and_redirect_to_thank_you_page
