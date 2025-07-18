@@ -2,6 +2,41 @@ ar:
   maglev:
     themes:
       classic:
+        categories:
+          accounts:
+            name: "الحسابات"
+          authors:
+            name: "المؤلفون"
+          categories:
+            name: "الفئات"
+          contacts:
+            name: "جهات الاتصال"
+          contents:
+            name: "المحتويات"
+          ctas:
+            name: "دعوة إلى اتخاذ إجراء"
+          features:
+            name: "المزايا"
+          footers:
+            name: "Footers"
+          headers:
+            name: "Headers"
+          heroes:
+            name: "Heroes"
+          highlights:
+            name: "Highlights"
+          logo_clouds:
+            name: "Logo Clouds"
+          navbars:
+            name: "Navigation Bars"
+          news:
+            name: "الأخبار"
+          shop:
+            name: "Shop"
+          stats:
+            name: "الإحصاءات"
+          testimonials:
+            name: "Testimonials"
         style:
           settings:
             primary_font: "الخط الأساسي"

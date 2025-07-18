@@ -2,6 +2,41 @@ ja:
   maglev:
     themes:
       classic:
+        categories:
+          accounts:
+            name: "アカウント"
+          authors:
+            name: "作成者"
+          categories:
+            name: "カテゴリ"
+          contacts:
+            name: "連絡先"
+          contents:
+            name: "コンテンツ"
+          ctas:
+            name: "行動喚起"
+          features:
+            name: "特性"
+          footers:
+            name: "Footers"
+          headers:
+            name: "Headers"
+          heroes:
+            name: "Heroes"
+          highlights:
+            name: "Highlights"
+          logo_clouds:
+            name: "Logo Clouds"
+          navbars:
+            name: "Navigation Bars"
+          news:
+            name: "ニュース"
+          shop:
+            name: "Shop"
+          stats:
+            name: "統計情報"
+          testimonials:
+            name: "Testimonials"
         style:
           settings:
             primary_font: "プライマリフォント"

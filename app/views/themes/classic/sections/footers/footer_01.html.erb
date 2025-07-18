@@ -13,10 +13,31 @@
       <div class="text-sm" style="color: <%= section.settings.text_color %>;">
         <%= maglev_section.setting_tag :catch_phrase, style: "color: #{section.settings.text_color}" %>
       </div>
+
+      <!-- Social Media Icons -->
+      <% social_media_blocks = maglev_section.blocks.select { |block| block.type == 'social_media' } %>
+      <% if social_media_blocks.any? %>
+        <div class="flex gap-3 mt-4 justify-center md:justify-start">
+          <% social_media_blocks.each do |maglev_block| %>
+            <%= maglev_block.wrapper_tag.div do %>
+              <%= maglev_block.setting_tag :url, class: 'block hover:opacity-80 transition-opacity' do %>
+                <% if maglev_block.settings.icon.present? %>
+                  <%= maglev_block.setting_tag :icon, class: 'w-8 h-8 object-contain' %>
+                <% else %>
+                  <div class="w-8 h-8 bg-gray-300 rounded flex items-center justify-center">
+                    <span class="text-xs text-gray-600">?</span>
+                  </div>
+                <% end %>
+              <% end %>
+            <% end %>
+          <% end %>
+        </div>
+      <% end %>
     </div>
     <div class="z-1 flex flex-wrap items-center text-center md:text-left md:gap-14 md:ml-auto md:items-start">
-      <% if maglev_section.blocks.any? %>
-        <% maglev_section.blocks.each do |maglev_block| %>
+      <% menu_blocks = maglev_section.blocks.select { |block| block.type == 'menu_link' } %>
+      <% if menu_blocks.any? %>
+        <% menu_blocks.each do |maglev_block| %>
           <div class="flex flex-col w-full mb-6 md:mb-0 md:w-auto md:min-w-[128px]">
             <% if maglev_block.children? %>
               <!-- Parent menu item with children -->

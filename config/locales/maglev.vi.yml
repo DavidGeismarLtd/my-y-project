@@ -2,6 +2,41 @@ vi:
   maglev:
     themes:
       classic:
+        categories:
+          accounts:
+            name: "Tài khoản"
+          authors:
+            name: "Tác giả"
+          categories:
+            name: "Chuyên mục"
+          contacts:
+            name: "Liên hệ"
+          contents:
+            name: "Nội dung"
+          ctas:
+            name: "Lời kêu gọi hành động"
+          features:
+            name: "Tính năng"
+          footers:
+            name: "Footers"
+          headers:
+            name: "Headers"
+          heroes:
+            name: "Heroes"
+          highlights:
+            name: "Highlights"
+          logo_clouds:
+            name: "Logo Clouds"
+          navbars:
+            name: "Navigation Bars"
+          news:
+            name: "Tin tức"
+          shop:
+            name: "Shop"
+          stats:
+            name: "Thống kê"
+          testimonials:
+            name: "Testimonials"
         style:
           settings:
             primary_font: "Phông chữ chính"

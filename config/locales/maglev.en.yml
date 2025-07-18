@@ -2,6 +2,41 @@ en:
   maglev:
     themes:
       classic:
+        categories:
+          accounts:
+            name: "Accounts"
+          authors:
+            name: "Authors"
+          categories:
+            name: "Categories"
+          contacts:
+            name: "Contacts"
+          contents:
+            name: "Contents"
+          ctas:
+            name: "Call to Actions"
+          features:
+            name: "Features"
+          footers:
+            name: "Footers"
+          headers:
+            name: "Headers"
+          heroes:
+            name: "Heroes"
+          highlights:
+            name: "Highlights"
+          logo_clouds:
+            name: "Logo Clouds"
+          navbars:
+            name: "Navigation Bars"
+          news:
+            name: "News"
+          shop:
+            name: "Shop"
+          stats:
+            name: "Statistics"
+          testimonials:
+            name: "Testimonials"
         style:
           settings:
             primary_font: "Primary Font"
@@ -109,6 +144,15 @@ en:
               text_color: "Text color"
               catch_phrase: "Catch phrase"
               logo: "Logo"
+            blocks:
+              menu_link: "Menu Link"
+              social_media: "Social Media"
+              menu_link_settings:
+                label: "Label"
+                link: "URL"
+              social_media_settings:
+                icon: "Icon"
+                url: "URL"
           hero_split_with_image:
             name: "Split with image"
             settings:

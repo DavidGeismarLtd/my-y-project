@@ -2,6 +2,41 @@ nl:
   maglev:
     themes:
       classic:
+        categories:
+          accounts:
+            name: "Accounts"
+          authors:
+            name: "Auteurs"
+          categories:
+            name: "Categorieën"
+          contacts:
+            name: "Contacten"
+          contents:
+            name: "Inhoud"
+          ctas:
+            name: "Oproepen tot actie"
+          features:
+            name: "Functies"
+          footers:
+            name: "Voetteksten"
+          headers:
+            name: "Kopteksten"
+          heroes:
+            name: "Helden"
+          highlights:
+            name: "Eenvoudige markering"
+          logo_clouds:
+            name: "Logo-wolken"
+          navbars:
+            name: "Navigatiebalken"
+          news:
+            name: "Nieuws"
+          shop:
+            name: "Winkel"
+          stats:
+            name: "Statistieken"
+          testimonials:
+            name: "Klantverhalen"
         style:
           settings:
             primary_font: "Primair lettertype"

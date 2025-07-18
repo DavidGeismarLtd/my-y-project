@@ -2,6 +2,41 @@ bg:
   maglev:
     themes:
       classic:
+        categories:
+          accounts:
+            name: "Профили"
+          authors:
+            name: "Автори"
+          categories:
+            name: "Категории"
+          contacts:
+            name: "Контакти"
+          contents:
+            name: "Съдържание"
+          ctas:
+            name: "Призив за действие"
+          features:
+            name: "Функции"
+          footers:
+            name: "Footers"
+          headers:
+            name: "Headers"
+          heroes:
+            name: "Heroes"
+          highlights:
+            name: "Highlights"
+          logo_clouds:
+            name: "Logo Clouds"
+          navbars:
+            name: "Navigation Bars"
+          news:
+            name: "Новини"
+          shop:
+            name: "Shop"
+          stats:
+            name: "Статистика"
+          testimonials:
+            name: "Testimonials"
         style:
           settings:
             primary_font: "Основен шрифт"

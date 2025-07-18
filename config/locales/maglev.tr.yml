@@ -2,6 +2,41 @@ tr:
   maglev:
     themes:
       classic:
+        categories:
+          accounts:
+            name: "Hesaplar"
+          authors:
+            name: "Yazarlar"
+          categories:
+            name: "Kategoriler"
+          contacts:
+            name: "Kişiler"
+          contents:
+            name: "İçerikler"
+          ctas:
+            name: "Harekete Geçirme İfadeleri"
+          features:
+            name: "Özellikler"
+          footers:
+            name: "Footers"
+          headers:
+            name: "Headers"
+          heroes:
+            name: "Heroes"
+          highlights:
+            name: "Highlights"
+          logo_clouds:
+            name: "Logo Clouds"
+          navbars:
+            name: "Navigation Bars"
+          news:
+            name: "Haber"
+          shop:
+            name: "Shop"
+          stats:
+            name: "İstatistikler"
+          testimonials:
+            name: "Testimonials"
         style:
           settings:
             primary_font: "Birincil Yazı Tipi"

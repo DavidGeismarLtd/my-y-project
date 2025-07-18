@@ -2,6 +2,41 @@ el:
   maglev:
     themes:
       classic:
+        categories:
+          accounts:
+            name: "Λογαριασμοί"
+          authors:
+            name: "Συγγραφείς"
+          categories:
+            name: "Κατηγορίες"
+          contacts:
+            name: "Επαφές"
+          contents:
+            name: "Περιεχόμενο"
+          ctas:
+            name: "Προτροπές για Δράση"
+          features:
+            name: "Χαρακτηριστικά"
+          footers:
+            name: "Υποσέλιδα"
+          headers:
+            name: "Κεφαλίδες"
+          heroes:
+            name: "Κεντρικά Μέρη"
+          highlights:
+            name: "Επισημάνσεις"
+          logo_clouds:
+            name: "Σύννεφα Λογοτύπων"
+          navbars:
+            name: "Γραμμές Περιήγησης"
+          news:
+            name: "Νέα"
+          shop:
+            name: "Κατάστημα"
+          stats:
+            name: "Στατιστικά"
+          testimonials:
+            name: "Μαρτυρίες"
         style:
           settings:
             primary_font: "Βασική γραμματοσειρά"
