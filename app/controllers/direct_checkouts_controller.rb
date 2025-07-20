@@ -9,6 +9,8 @@ class DirectCheckoutsController < ApplicationController
   def create
     authorize :checkout, :create?
     session["direct_buy_#{current_tenant.id}"] = checkout_params.to_a
+    # log session details for debugging
+    Rails.logger.info "Creating CheckoutService for user: #{current_user&.email}, checkout_type: #{checkout_type}, session: #{session["direct_buy_#{current_tenant.id}"].inspect}"
     case checkout.current_step
     when :sign_up
       # force storing location for after_sign_in_pat cause here request can be post (checkout with session)
@@ -46,6 +48,10 @@ class DirectCheckoutsController < ApplicationController
 
   def update_session_and_redirect_to_payment_processor_checkout
     session["direct_buy_#{current_tenant.id}"] = checkout_params.to_a
+    # log checkout_params for debugging
+    Rails.logger.info "Checkout params for user: #{current_user&.email}, checkout_type: #{checkout_type}, params: #{checkout_params.inspect}"
+    # log session details for debugging
+    Rails.logger.info "Updating session for user: #{current_user&.email}, checkout_type: #{checkout_type}, session: #{session["direct_buy_#{current_tenant.id}"].inspect}"
     redirect_to_payment_processor_checkout
   end
 

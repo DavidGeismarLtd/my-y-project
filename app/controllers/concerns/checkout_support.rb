@@ -77,6 +77,8 @@ module CheckoutSupport
   end
 
   def checkout
+    # log session details for debugging
+    Rails.logger.info "Creating CheckoutService for user: #{current_user&.email}, checkout_type: #{checkout_type}, session: #{session.inspect}"
     @checkout ||= CheckoutService.new(
       user: current_user,
       checkout_type:,
