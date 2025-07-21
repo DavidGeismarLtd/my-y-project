@@ -5,6 +5,8 @@ module RiseUp
       skip_before_action :verify_authenticity_token
 
       def process
+        # log params for debugging
+        Rails.logger.info("Processing RiseUp Course Webhook: #{params.inspect}")
         case params[:event_type]
         when 'course_created', 'course_updated'
           upsert
