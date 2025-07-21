@@ -1,0 +1,45 @@
+module Webhooks
+  class CoursesController < ApplicationController
+    skip_before_action :authenticate_user!
+    skip_before_action :verify_authenticity_token
+
+    def process
+      case params[:event_type]
+      when 'course_created', 'course_updated'
+        upsert
+      when 'course_deleted', 'course_archived'
+        destroy
+      else
+        render json: { error: 'Unknown event type' }, status: :bad_request
+      end
+    end
+
+
+    def upsert
+      RiseUp::Training.upsert_from_rise_up(lms_course_object, current_tenant)
+
+      render json: { message: 'Course upserted successfully' }, status: :ok
+    end
+
+
+    def archive
+      course = RiseUp::Training.find_by(lms_id: params[:content][:id])
+
+      if course
+        course.update(lifecycle: 'archived')
+        render json: { message: 'Course archived successfully' }, status: :ok
+      else
+        render json: { error: 'Course not found' }, status: :not_found
+      end
+    end
+
+
+
+    private
+    
+    def lms_course_object
+      @lms_course_object ||= RiseUp::Training.new(
+        params[:content]
+      )
+
+  end
