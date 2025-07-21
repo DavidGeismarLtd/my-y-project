@@ -41,9 +41,11 @@ module RiseUp
       private
       
       def lms_course_object
-        @lms_course_object ||= RiseUp::Training.new(
-          params[:content]
-        )
+        @lms_course_object ||= RiseUp::Training.new(course_params)
+      end
+
+      def course_params
+        params.require(:content).permit(:id, :title, :language, :reference, :edu_duration, :created_date, :updated_date, :deleted_date, skills: [], keywords: [], categories: [])
       end
     end
   end

@@ -64,9 +64,11 @@
         private
         
         def lms_course_registration_object
-          @lms_course_registration_object ||= RiseUp::CourseRegistration.new(
-            params[:content]
-          )
+          @lms_course_registration_object ||= RiseUp::CourseRegistration.new(course_registration_params)
+        end
+
+        def course_registraticourse_registration_paramson_params
+          {}
         end
       end
     end
