@@ -41,12 +41,14 @@ module RiseUp
       private
       
       def lms_course_object
+        raw_params = course_params.to_h
+        raw_params[:scopes] ||= []  # Set default only if not present
         Rails.logger.info("Incoming course_params: #{course_params.inspect}")
-        @lms_course_object ||= RiseUp::ApiResource::Training.new(course_params.to_h)
+        @lms_course_object ||= RiseUp::ApiResource::Training.new(raw_params)
       end
 
       def course_params
-        params.require(:content).permit(:id, :title, :language, :reference, :edu_duration, :created_date, :updated_date, :deleted_date, skills: [], keywords: [], categories: [])
+        params.require(:content).permit(:id, :title, :language, :reference, :edu_duration, :created_date, :updated_date, :deleted_date, skills: [], keywords: [], categories: [], scopes: [])
       end
     end
   end
