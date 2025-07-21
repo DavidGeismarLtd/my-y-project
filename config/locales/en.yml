@@ -1499,6 +1499,10 @@ en:
   path:
     programs: courses
   mailers:
+    account_mailer::
+      failure_lms_account_sync:
+        subject: "LMS Account Sync Failed"
+        message: "The LMS account sync failed for account %{account_name} with error: %{error}."
     opportunity_mailer:
       new_opportunity_created:
         subject: "New opportunity"

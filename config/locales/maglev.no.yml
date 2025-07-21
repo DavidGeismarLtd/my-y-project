@@ -18,25 +18,25 @@
           features:
             name: "Funksjoner"
           footers:
-            name: "Footers"
+            name: "Bunntekster"
           headers:
-            name: "Headers"
+            name: "Overskrifter"
           heroes:
-            name: "Heroes"
+            name: "Helter"
           highlights:
-            name: "Highlights"
+            name: "Høydepunkter"
           logo_clouds:
-            name: "Logo Clouds"
+            name: "Logoskyer"
           navbars:
-            name: "Navigation Bars"
+            name: "Navigasjonslinjer"
           news:
             name: "Nyheter"
           shop:
-            name: "Shop"
+            name: "Butikk"
           stats:
             name: "Statistikk"
           testimonials:
-            name: "Testimonials"
+            name: "Uttalelser"
         style:
           settings:
             primary_font: "Primær skrifttype"
@@ -144,6 +144,15 @@
               text_color: "Tekstfarge"
               catch_phrase: "Catchphrase"
               logo: "Logo"
+            blocks:
+              menu_link: "Menu Link"
+              social_media: "Social Media"
+              menu_link_settings:
+                label: "Label"
+                link: "URL"
+              social_media_settings:
+                icon: "Icon"
+                url: "URL"
           hero_split_with_image:
             name: "Delt med bilde"
             settings:

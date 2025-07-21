@@ -84,7 +84,7 @@ de:
               with_cart: "Mit Warenkorb"
               logo: "Logo"
               mobile_logo: "Handy-Logo"
-              display_search: "Daten anzeigen nach Suche"
+              display_search: "Suche anzeigen"
               with_currency: "Mit Währung"
               login_link: "Login-Link"
             blocks:
@@ -144,6 +144,15 @@ de:
               text_color: "Textfarbe"
               catch_phrase: "Slogan"
               logo: "Logo"
+            blocks:
+              menu_link: "Menü-Link"
+              social_media: "Soziale Medien"
+              menu_link_settings:
+                label: "Bezeichnung"
+                link: "URL"
+              social_media_settings:
+                icon: "Symbol"
+                url: "URL"
           hero_split_with_image:
             name: "Aufgeteilt mit Bild"
             settings:

@@ -18,25 +18,25 @@ pl:
           features:
             name: "Funkcje"
           footers:
-            name: "Footers"
+            name: "Stopki"
           headers:
-            name: "Headers"
+            name: "Nagłówki"
           heroes:
-            name: "Heroes"
+            name: "Bohaterowie"
           highlights:
-            name: "Highlights"
+            name: "Wyróżnienia"
           logo_clouds:
-            name: "Logo Clouds"
+            name: "Chmury logotypów"
           navbars:
-            name: "Navigation Bars"
+            name: "Paski nawigacji"
           news:
             name: "Aktualności"
           shop:
-            name: "Shop"
+            name: "Sklep"
           stats:
             name: "Statystyki"
           testimonials:
-            name: "Testimonials"
+            name: "Referencje"
         style:
           settings:
             primary_font: "Podstawowa czcionka"
@@ -144,6 +144,15 @@ pl:
               text_color: "Kolor tekstu"
               catch_phrase: "Hasło przewodnie"
               logo: "Logo"
+            blocks:
+              menu_link: "Menu Link"
+              social_media: "Social Media"
+              menu_link_settings:
+                label: "Label"
+                link: "URL"
+              social_media_settings:
+                icon: "Icon"
+                url: "URL"
           hero_split_with_image:
             name: "Podział z obrazem"
             settings:

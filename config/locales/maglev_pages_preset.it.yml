@@ -10,8 +10,8 @@ it:
         title: "Autori"
         sections:
           author_simple:
-            title: "I nostri Autori"
-            subtitle: "Incontra gli esperti dietro i nostri contenuti"
+            title: "I nostri autori"
+            subtitle: "Incontra gli esperti che creano i nostri contenuti"
       index:
         title: "Home"
         sections:
@@ -130,7 +130,7 @@ it:
               conditions_generales: "Termini e Condizioni"
               politique_confidentialite: "Informativa sulla privacy"
               compte: "Account"
-              deconnexion: "Disconnettiti"
+              deconnexion: "Disconnetti"
       contact:
         title: "Contattaci"
         sections:

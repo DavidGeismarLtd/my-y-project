@@ -251,7 +251,7 @@ de:
         publication_status: "Die Sprachen, in denen das Produkt veröffentlicht wird."
         catalogs: "Die Kataloge, in denen dieses Produkt angezeigt wird."
       global_config:
-        email_recipients: "E-Mail-Empfänger f\r\n	ür Benachrichtigungen (Kontoerstellung, K\r\n	\n\n	\n\n	\naufe, usw.), max. 3 E-Mails."
+        email_recipients: "E-Mail-Empfänger für Benachrichtigungen (Kontoerstellung, Käufe, usw.), max. 3 E-Mails."
         live_stripe_webhook_signature: "Die Signatur des Webhooks, der von Stripe gesendet wurde, um die Echtheit der Anfrage im Live-Modus zu überprüfen."
         test_stripe_webhook_signature: "Die Signatur des Webhooks, der von Stripe gesendet wurde, um die Echtheit der Anfrage im Testmodus zu überprüfen."
         timezone: "Zeitzone – Ihre Lernenden werden im LMS mit dieser Zeitzone erstellt."
@@ -664,15 +664,15 @@ de:
     global_config:
       stripe_checkout_allow_promo_code: Rabattgutschein zulassen
       global_config: Globale Konfiguration
-      active_duration_filter: Aktiver Dauerfilter
+      active_duration_filter: Aktiver Dauer-Filter
       active_google_login: Aktiver Google-Login
       active_facebook_login: Aktiver Facebook-Login
       rise_up_sso_secret: Rise Up SSO-Geheimnis
       rise_up_private_api_key: Rise Up privater API-Schlüssel
-      rise_up_public_api_key: Öffentlicher Rise Up API-Schlüssel
+      rise_up_public_api_key: Rise Up öffentlicher API-Schlüssel
       test_stripe_account_api_key: Test Stripe-Konto-API-Schlüssel
       stripe_tax: Stripe-Steuer aktivieren
-      active_categories_filter: Aktiver Kategorienfilter
+      active_categories_filter: Aktiver Kategorien-Filter
       timezone: Zeitzone
       email_recipients: E-Mail-Empfänger für Benachrichtigungen
       rise_up_base_url: Rise Up Basis-URL
@@ -1486,12 +1486,12 @@ de:
         stripe_checkout_allow_promo_code: Rabattgutschein zulassen
         global_config: Globale Konfiguration
         active_duration_filter: Aktiver Dauer-Filter
-        active_google_login: Aktiver Google-Login
-        active_facebook_login: Aktiver Facebook-Login
+        active_google_login: Aktive Google-Anmeldung
+        active_facebook_login: Aktive Facebook-Anmeldung
         rise_up_sso_secret: Rise Up SSO-Geheimnis
-        rise_up_private_api_key: Privater Rise Up API-Schlüssel
-        rise_up_public_api_key: Öffentlicher Rise Up API-Schlüssel
-        test_stripe_account_api_key: Test-API-Schlüssel für Stripe-Konto
+        rise_up_private_api_key: Rise Up privater API-Schlüssel
+        rise_up_public_api_key: Rise Up öffentlicher API-Schlüssel
+        test_stripe_account_api_key: Test Stripe-Konto-API-Schlüssel
         stripe_tax: Stripe-Steuer aktivieren
         active_categories_filter: Aktiver Kategorien-Filter
         timezone: Zeitzone
@@ -2313,12 +2313,12 @@ de:
         stripe_checkout_allow_promo_code: Rabattgutschein zulassen
         global_config: Globale Konfiguration
         active_duration_filter: Aktiver Dauer-Filter
-        active_google_login: Aktiver Google-Login
-        active_facebook_login: Aktiver Facebook-Login
+        active_google_login: Aktive Google-Anmeldung
+        active_facebook_login: Aktive Facebook-Anmeldung
         rise_up_sso_secret: Rise Up SSO-Geheimnis
-        rise_up_private_api_key: Privater Rise Up API-Schlüssel
-        rise_up_public_api_key: Öffentlicher Rise Up API-Schlüssel
-        test_stripe_account_api_key: Test-API-Schlüssel für Stripe-Konto
+        rise_up_private_api_key: Rise Up privater API-Schlüssel
+        rise_up_public_api_key: Rise Up öffentlicher API-Schlüssel
+        test_stripe_account_api_key: Test Stripe-Konto-API-Schlüssel
         stripe_tax: Stripe-Steuer aktivieren
         active_categories_filter: Aktiver Kategorien-Filter
         timezone: Zeitzone
@@ -3356,13 +3356,13 @@ de:
         stripe_checkout_allow_promo_code: Rabattgutschein zulassen
         global_config: Globale Konfiguration
         active_duration_filter: Aktiver Dauer-Filter
-        active_google_login: Aktiver Google-Login
-        active_facebook_login: Aktiver Facebook-Login
+        active_google_login: Aktive Google-Anmeldung
+        active_facebook_login: Aktive Facebook-Anmeldung
         rise_up_sso_secret: Rise Up SSO-Geheimnis
-        rise_up_private_api_key: Privater Rise Up API-Schlüssel
-        rise_up_public_api_key: Öffentlicher Rise Up API-Schlüssel
-        test_stripe_account_api_key: Test-API-Schlüssel für Stripe-Konto
-        stripe_tax: Stripe aktivieren Steuer
+        rise_up_private_api_key: Rise Up privater API-Schlüssel
+        rise_up_public_api_key: Rise Up öffentlicher API-Schlüssel
+        test_stripe_account_api_key: Test Stripe-Konto-API-Schlüssel
+        stripe_tax: Stripe-Steuer aktivieren
         active_categories_filter: Aktiver Kategorien-Filter
         timezone: Zeitzone
         email_recipients: E-Mail-Empfänger für Benachrichtigungen
@@ -3937,6 +3937,10 @@ de:
   path:
     programs: Trainings
   mailers:
+    "account_mailer:":
+      failure_lms_account_sync:
+        subject: "LMS-Kontosynchronisierung fehlgeschlagen"
+        message: "Die LMS-Kontosynchronisierung für das Konto %{account_name} ist mit folgendem Fehler fehlgeschlagen: %{error}."
     opportunity_mailer:
       new_opportunity_created:
         subject: "Neue Gelegenheit"
@@ -3997,8 +4001,8 @@ de:
         button_text: "Rechnung bezahlen"
     organization:
       organization_credit_created:
-        subject: "Ihnen wurden einige Plätze zur Nutzung auf unserer Training-Plattform zugewiesen"
-        content_html: "Ihnen wurden %{organization_credit_count} plätze zur Nutzung auf unserer Training-Plattform zugewiesen. Sie können diese jetzt Ihren Teammitgliedern zuweisen. Bitte besuchen Sie Ihr Organisations-Dashboard, um es sich anzusehen: <a href=\"%{organization_dashboard_url}\">Organisations-Dashboard</a>"
+        subject: "Ihnen wurden einige Plätze zur Nutzung auf unserer Trainingsplattform zugewiesen"
+        content_html: "Ihnen wurden %{organization_credit_count} Plätze zur Nutzung auf unserer Trainingsplattform zugewiesen. Sie können diese nun Ihren Teammitgliedern zuordnen. Bitte besuchen Sie Ihr Organisations-Dashboard, um dies einzusehen: <a href=\"%{organization_dashboard_url}\">Organisations-Dashboard</a>"
       notify_organization_manager_revocation_done:
         subject: Wir haben mit Ihrem Abonnement verknüpfte Anmeldungen widerrufen
         content_html: "Sie haben die Anmeldungen, die mit dem Abonnement %{subscription_name} verbunden sind, nicht rechtzeitig widerrufen. Wir haben daher die notwendigen Widerrufungen für Sie vorgenommen. Hier sind die Anmeldungen, die widerrufen wurden:"
@@ -4147,7 +4151,7 @@ de:
   views:
     sessions_modal:
       allow_registration_on_rise_up_waiting_list:
-        info: "* Wenn keine Sitzung verfügbar ist oder keine der aktuellen Sitzungen Ihren Anforderungen entspricht, können Sie sich auf der Warteliste eintragen. Wir werden Sie benachrichtigen, wenn eine neue Sitzung verfügbar ist."
+        info: "* Wenn keine Sitzung verfügbar ist oder keine der aktuellen Sitzungen Ihren Anforderungen entspricht, können Sie sich auf der Warteliste eintragen. Wir benachrichtigen Sie, wenn eine neue Sitzung verfügbar ist."
     riseup:
       training_preview: Dieses Training ausprobieren
     riseupcontent:
@@ -4604,7 +4608,7 @@ de:
           total_with_tax_and_discount: Summe (inklusive Steuern)
     privacy_policy: Datenschutzrichtlinie
     thank_you:
-      subtitle_rise_up_waiting_list_registration: Sie wurden erfolgreich auf der Warteliste registriert. Wir benachrichtigen Sie per E-Mail, wenn eine neue Sitzung verfügbar ist.
+      subtitle_rise_up_waiting_list_registration: Sie wurden erfolgreich auf der Warteliste registriert. Wir werden Sie per E-Mail benachrichtigen, wenn eine neue Sitzung verfügbar ist.
       subtitle_opportunity: Ihre Anfrage wurde gesendet. Wir werden uns so schnell wie möglich bei Ihnen melden.
       no_sso: Bitte überprüfen Sie Ihre E-Mails, um auf Ihr Training auf unserer Trainingsplattform zuzugreifen.
       no_lms: Sie werden in Kürze von einem Mitglied unseres Teams kontaktiert, das Ihnen Zugang zu Ihrem Training geben wird
@@ -5049,7 +5053,7 @@ de:
       font_href: Geben Sie den Link zu Ihrer Schriftart ein (z. B. https://fonts.googleapis.com/css2?family=Raleway)
       product_author_id: Autoren
   ctas:
-    register_on_rise_up_waiting_list: Auf der Warteliste eintragen
+    register_on_rise_up_waiting_list: Auf der Warteliste registrieren
     cart:
       add: In den Warenkorb legen
       remove: Aus dem Warenkorb entfernen

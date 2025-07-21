@@ -376,7 +376,7 @@
     access_history:
       statuses:
         granted: Innvilget
-        revoked: Tilbaketrukket
+        revoked: Opphevet
     entity:
       position: Posisjon
       color: Farge
@@ -664,17 +664,17 @@
     global_config:
       stripe_checkout_allow_promo_code: Tillat rabattkupong
       global_config: Global konfigurasjon
-      active_duration_filter: Aktivt varighetsfilter
-      active_google_login: Aktiv Google-pålogging
-      active_facebook_login: Aktiv Facebook-pålogging
-      rise_up_sso_secret: Rise Up SSO-hemmelighet
-      rise_up_private_api_key: Rise Up privat API-nøkkel
-      rise_up_public_api_key: Rise Up offentlig API-nøkkel
-      test_stripe_account_api_key: API-nøkkel for Stripe-konto for prøve
-      stripe_tax: Aktiver Stripe-skatt
-      active_categories_filter: Aktivt filter for kategorier
+      active_duration_filter: Active duration filter
+      active_google_login: Active Google login
+      active_facebook_login: Active Facebook login
+      rise_up_sso_secret: Rise Up SSO secret
+      rise_up_private_api_key: Rise Up private API key
+      rise_up_public_api_key: Rise Up public API key
+      test_stripe_account_api_key: Test Stripe account API key
+      stripe_tax: Activate Stripe tax
+      active_categories_filter: Active categories filter
       timezone: Tidssone
-      email_recipients: E-postmottakere for varsler
+      email_recipients: Email recipients for notifications
       rise_up_base_url: Gjør opp grunn-url
       iban: IBAN
       bic: BIC
@@ -1000,8 +1000,8 @@
       user: Kursdeltager
       session_id: Økt
       created_at: Dato
-      access_histories: Tilgangshistorikker
-      registration_request: Registreringsforespørsel
+      access_histories: Access histories
+      registration_request: Registration request
     faq_item:
       answer: Svar
       question: Spørsmål
@@ -1196,8 +1196,8 @@
     label:
       access_history:
         statuses:
-          granted: Innvilget
-          revoked: Tilbakekalt
+          granted: Granted
+          revoked: Revoked
       entity:
         position: Posisjon
         color: Farge
@@ -1485,17 +1485,17 @@
       global_config:
         stripe_checkout_allow_promo_code: Tillat rabattkupong
         global_config: Global konfigurasjon
-        active_duration_filter: Aktivt filter for varighet
-        active_google_login: Aktiv Google-pålogging
-        active_facebook_login: Aktiv Facebook-pålogging
-        rise_up_sso_secret: Rise Up SSO-hemmelighet
-        rise_up_private_api_key: Rise Up privat API-nøkkel
-        rise_up_public_api_key: Rise Up offentlig API-nøkkel
-        test_stripe_account_api_key: API-nøkkel for Stripe-konto for prøve
-        stripe_tax: Aktiver Stripe-skatt
-        active_categories_filter: Aktivt filter for kategorier
+        active_duration_filter: Active duration filter
+        active_google_login: Active Google login
+        active_facebook_login: Active Facebook login
+        rise_up_sso_secret: Rise Up SSO secret
+        rise_up_private_api_key: Rise Up private API key
+        rise_up_public_api_key: Rise Up public API key
+        test_stripe_account_api_key: Test Stripe account API key
+        stripe_tax: Activate Stripe tax
+        active_categories_filter: Active categories filter
         timezone: Tidssone
-        email_recipients: E-postmottakere for varsler
+        email_recipients: Email recipients for notifications
         rise_up_base_url: Gjør opp grunn-url
         iban: IBAN
         bic: BIC
@@ -1821,8 +1821,8 @@
         user: Kursdeltager
         session_id: Økt
         created_at: Dato
-        access_histories: Tilgangshistorikker
-        registration_request: Registreringsforespørsel
+        access_histories: Access histories
+        registration_request: Registration request
       faq_item:
         answer: Svar
         question: Spørsmål
@@ -2023,8 +2023,8 @@
     attributes:
       access_history:
         statuses:
-          granted: Innvilget
-          revoked: Tilbakekalt
+          granted: Granted
+          revoked: Revoked
       entity:
         position: Posisjon
         color: Farge
@@ -2312,17 +2312,17 @@
       global_config:
         stripe_checkout_allow_promo_code: Tillat rabattkupong
         global_config: Global konfigurasjon
-        active_duration_filter: Aktivt filter for varighet
-        active_google_login: Aktiv Google-pålogging
-        active_facebook_login: Aktiv Facebook-pålogging
-        rise_up_sso_secret: Rise Up SSO-hemmelighet
-        rise_up_private_api_key: Rise Up privat API-nøkkel
-        rise_up_public_api_key: Rise Up offentlig API-nøkkel
-        test_stripe_account_api_key: API-nøkkel for Stripe-konto for prøve
-        stripe_tax: Aktiver Stripe-skatt
-        active_categories_filter: Aktivt filter for kategorier
+        active_duration_filter: Active duration filter
+        active_google_login: Active Google login
+        active_facebook_login: Active Facebook login
+        rise_up_sso_secret: Rise Up SSO secret
+        rise_up_private_api_key: Rise Up private API key
+        rise_up_public_api_key: Rise Up public API key
+        test_stripe_account_api_key: Test Stripe account API key
+        stripe_tax: Activate Stripe tax
+        active_categories_filter: Active categories filter
         timezone: Tidssone
-        email_recipients: E-postmottakere for varsler
+        email_recipients: Email recipients for notifications
         rise_up_base_url: Gjør opp grunn-url
         iban: IBAN
         bic: BIC
@@ -2648,8 +2648,8 @@
         user: Kursdeltager
         session_id: Økt
         created_at: Dato
-        access_histories: Tilgangshistorikker
-        registration_request: Registreringsforespørsel
+        access_histories: Access histories
+        registration_request: Registration request
       faq_item:
         answer: Svar
         question: Spørsmål
@@ -3066,8 +3066,8 @@
     attributes:
       access_history:
         statuses:
-          granted: Innvilget
-          revoked: Tilbakekalt
+          granted: Granted
+          revoked: Revoked
       entity:
         position: Posisjon
         color: Farge
@@ -3355,17 +3355,17 @@
       global_config:
         stripe_checkout_allow_promo_code: Tillat rabattkupong
         global_config: Global konfigurasjon
-        active_duration_filter: Aktivt filter for varighet
-        active_google_login: Aktiv Google-pålogging
-        active_facebook_login: Aktiv Facebook-pålogging
-        rise_up_sso_secret: Rise Up SSO-hemmelighet
-        rise_up_private_api_key: Rise Up privat API-nøkkel
-        rise_up_public_api_key: Rise Up offentlig API-nøkkel
-        test_stripe_account_api_key: API-nøkkel for Stripe-konto for prøve
-        stripe_tax: Aktiver Stripe-skatt
-        active_categories_filter: Aktivt filter for kategorier
+        active_duration_filter: Active duration filter
+        active_google_login: Active Google login
+        active_facebook_login: Active Facebook login
+        rise_up_sso_secret: Rise Up SSO secret
+        rise_up_private_api_key: Rise Up private API key
+        rise_up_public_api_key: Rise Up public API key
+        test_stripe_account_api_key: Test Stripe account API key
+        stripe_tax: Activate Stripe tax
+        active_categories_filter: Active categories filter
         timezone: Tidssone
-        email_recipients: E-postmottakere for varsler
+        email_recipients: Email recipients for notifications
         rise_up_base_url: Gjør opp grunn-url
         iban: IBAN
         bic: BIC
@@ -3691,8 +3691,8 @@
         user: Kursdeltager
         session_id: Økt
         created_at: Dato
-        access_histories: Tilgangshistorikker
-        registration_request: Registreringsforespørsel
+        access_histories: Access histories
+        registration_request: Registration request
       faq_item:
         answer: Svar
         question: Spørsmål
@@ -3937,6 +3937,10 @@
   path:
     programs: kurs
   mailers:
+    "account_mailer:":
+      failure_lms_account_sync:
+        subject: "LMS Account Sync Failed"
+        message: "The LMS account sync failed for account %{account_name} with error: %{error}."
     opportunity_mailer:
       new_opportunity_created:
         subject: "Ny salgsmulighet"
@@ -4147,7 +4151,7 @@
   views:
     sessions_modal:
       allow_registration_on_rise_up_waiting_list:
-        info: "* Hvis det ikke er noen økten tilgjengelig, eller ingen av de nåværende øktene passer dine behov, kan du registrere deg på venteliste. Vi vil varsle deg når en ny økten er tilgjengelig."
+        info: "* If there's no session available, or none of the current sessions fit your needs, you can register on the waiting list. We will notify you when a new session is available."
     riseup:
       training_preview: Forhåndsvis denne treningen
     riseupcontent:
@@ -4604,7 +4608,7 @@
           total_with_tax_and_discount: Totalt (inkludert mva)
     privacy_policy: Retningslinjer for personvern
     thank_you:
-      subtitle_rise_up_waiting_list_registration: Du ble vellykket registrert på venteliste. Vi vil varsle deg på e-post når en ny økten er tilgjengelig.
+      subtitle_rise_up_waiting_list_registration: You were successfully registered on the waiting list. We will notify you by email when a new session is available.
       subtitle_opportunity: Din forespørsel har blitt sendt. Vi vil komme tilbake til deg så snart som mulig.
       no_sso: Sjekk e-posten din for å få tilgang til trening på vår opplæringsplattform.
       no_lms: Du vil bli kontaktet kort tid av et medlem av vårt team som vil gi deg tilgang til din trening
@@ -4674,7 +4678,7 @@
             individual_learner: Individuell konto (for du trener din)
             team: Samlekonto (for å trene laget ditt)
           title_checkout_started_html:
-            rise_up_waiting_list: For å fullføre din registrering på ventelisten, vennligst <strong>Opprett en konto</strong>
+            rise_up_waiting_list: To complete your registration on the waiting list, please <strong>Create an account</strong>
             registration_request: For å fullføre forespørselen om registrering, vennligst <strong>Opprett en konto</strong>
             tiered_with_subscription: For å fullføre abonneringen din, vennligst <strong>Opprett en konto</strong>
             subscription: For å fullføre abonneringen din, vennligst <strong>Opprett en konto</strong>
@@ -5049,7 +5053,7 @@
       font_href: 'Angi lenken til skriften (f.eks.: https://fonts.googleapis.com/csss2?family=Raleway)'
       product_author_id: Forfattere
   ctas:
-    register_on_rise_up_waiting_list: Registrer deg på venteliste
+    register_on_rise_up_waiting_list: Register on the waiting list
     cart:
       add: Legg i handlevogn
       remove: Fjern fra handlevogn

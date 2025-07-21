@@ -264,7 +264,7 @@ ar:
         active_fundings_filter: "يسمح بتصفية الدورات حسب التمويل."
         active_categories_filter: "يسمح بتصفية الدورات التدريبية حسب الفئة."
         show_filters_on_homepage: "يسمح بعرض عوامل التصفية على الصفحة الرئيسية."
-        active_duration_filter: "يسمح بـ تصفية الدورات التدريبية حسب المدة."
+        active_duration_filter: "يسمح بتصفية الدورات التدريبية حسب المدة."
         enable_search: "تمكين البحث في الكتالوج."
         google_map_api_key: "يُتيح الإكمال التلقائي للعناوين في نماذجك (على سبيل المثال، للتسجيل)."
         maintenance_mode: "يسمح بضبط الموقع على وضع الصيانة."
@@ -665,16 +665,16 @@ ar:
       stripe_checkout_allow_promo_code: السماح بقسائم الخصم
       global_config: التكوين العام
       active_duration_filter: تصفية المدة النشطة
-      active_google_login: تسجيل الدخول النشط في جوجل
-      active_facebook_login: تسجيل الدخول النشط في فيسبوك
-      rise_up_sso_secret: كلمة مرور Rise Up SSO
-      rise_up_private_api_key: مفتاح واجهة برمجة التطبيقات الخاصة بـ Rise Up
-      rise_up_public_api_key: مفتاح واجهة برمجة التطبيقات العامة لـ Rise Up
-      test_stripe_account_api_key: مفتاح واجهة برمجة التطبيقات لحساب Stripe التجريبي
+      active_google_login: تسجيل الدخول النشط في Google
+      active_facebook_login: تسجيل الدخول النشط في Facebook
+      rise_up_sso_secret: Rise Up السر الخاص بتسجيل الدخول الموحد (SSO)
+      rise_up_private_api_key: Rise Up مفتاح واجهة برمجة التطبيقات (API) الخاص
+      rise_up_public_api_key: Rise Up مفتاح واجهة برمجة التطبيقات (API) العام
+      test_stripe_account_api_key: مفتاح واجهة برمجة تطبيقات حساب Stripe التجريبي
       stripe_tax: تفعيل ضريبة Stripe
-      active_categories_filter: تفعيل "تصفية" الفئات
+      active_categories_filter: تصفية الفئات النشطة
       timezone: المنطقة الزمنية
-      email_recipients: متلقو "البريد الإلكتروني" للإشعارات
+      email_recipients: مستلمو البريد الإلكتروني للإشعارات
       rise_up_base_url: عنوان URL أساسي لـ Rise Up
       iban: IBAN
       bic: BIC
@@ -1001,7 +1001,7 @@ ar:
       session_id: المحاضرة
       created_at: التاريخ
       access_histories: سجلات الوصول
-      registration_request: '"طلب" التسجيل'
+      registration_request: طلب التسجيل
     faq_item:
       answer: إجابة
       question: سؤال
@@ -1485,17 +1485,17 @@ ar:
       global_config:
         stripe_checkout_allow_promo_code: السماح بكوبون الخصم
         global_config: التكوين العام
-        active_duration_filter: تفعيل "تصفية" المدة
-        active_google_login: تسجيل الدخول النشط في جوجل
-        active_facebook_login: تسجيل الدخول النشط في فيسبوك
-        rise_up_sso_secret: كلمة مرور Rise Up SSO
-        rise_up_private_api_key: مفتاح واجهة برمجة التطبيقات الخاص لـ Rise Up
-        rise_up_public_api_key: مفتاح واجهة برمجة التطبيقات العامة لـ Rise Up
-        test_stripe_account_api_key: مفتاح واجهة برمجة التطبيقات لحساب Stripe التجريبي
+        active_duration_filter: تصفية المدة النشطة
+        active_google_login: تسجيل الدخول النشط في Google
+        active_facebook_login: تسجيل الدخول النشط في Facebook
+        rise_up_sso_secret: Rise Up السر الخاص بتسجيل الدخول الموحد (SSO)
+        rise_up_private_api_key: Rise Up مفتاح واجهة برمجة التطبيقات (API) الخاص
+        rise_up_public_api_key: Rise Up مفتاح واجهة برمجة التطبيقات (API) العام
+        test_stripe_account_api_key: مفتاح واجهة برمجة تطبيقات حساب Stripe التجريبي
         stripe_tax: تفعيل ضريبة Stripe
-        active_categories_filter: تفعيل "تصفية" الفئات
+        active_categories_filter: تصفية الفئات النشطة
         timezone: المنطقة الزمنية
-        email_recipients: متلقو "البريد الإلكتروني" للإشعارات
+        email_recipients: مستلمو البريد الإلكتروني للإشعارات
         rise_up_base_url: عنوان URL أساسي لـ Rise Up
         iban: IBAN
         bic: BIC
@@ -1822,7 +1822,7 @@ ar:
         session_id: المحاضرة
         created_at: التاريخ
         access_histories: سجلات الوصول
-        registration_request: '"طلب" التسجيل'
+        registration_request: طلب التسجيل
       faq_item:
         answer: إجابة
         question: سؤال
@@ -2312,17 +2312,17 @@ ar:
       global_config:
         stripe_checkout_allow_promo_code: السماح بقسائم الخصم
         global_config: التكوين العام
-        active_duration_filter: تفعيل "تصفية" المدة
-        active_google_login: تسجيل الدخول النشط في جوجل
-        active_facebook_login: تسجيل الدخول النشط في فيسبوك
-        rise_up_sso_secret: كلمة مرور Rise Up SSO
-        rise_up_private_api_key: مفتاح واجهة برمجة التطبيقات الخاص لـ Rise Up
-        rise_up_public_api_key: مفتاح واجهة برمجة التطبيقات العامة لـ Rise Up
-        test_stripe_account_api_key: مفتاح واجهة برمجة التطبيقات لحساب Stripe التجريبي
+        active_duration_filter: تصفية المدة النشطة
+        active_google_login: تسجيل الدخول النشط في Google
+        active_facebook_login: تسجيل الدخول النشط في Facebook
+        rise_up_sso_secret: Rise Up السر الخاص بتسجيل الدخول الموحد (SSO)
+        rise_up_private_api_key: Rise Up مفتاح واجهة برمجة التطبيقات (API) الخاص
+        rise_up_public_api_key: Rise Up مفتاح واجهة برمجة التطبيقات (API) العام
+        test_stripe_account_api_key: مفتاح واجهة برمجة تطبيقات حساب Stripe التجريبي
         stripe_tax: تفعيل ضريبة Stripe
-        active_categories_filter: تفعيل "تصفية" الفئات
+        active_categories_filter: تصفية الفئات النشطة
         timezone: المنطقة الزمنية
-        email_recipients: متلقو "البريد الإلكتروني" للإشعارات
+        email_recipients: مستلمو البريد الإلكتروني للإشعارات
         rise_up_base_url: عنوان URL أساسي لـ Rise Up
         iban: IBAN
         bic: BIC
@@ -2649,7 +2649,7 @@ ar:
         session_id: المحاضرة
         created_at: التاريخ
         access_histories: سجلات الوصول
-        registration_request: '"طلب" التسجيل'
+        registration_request: طلب التسجيل
       faq_item:
         answer: إجابة
         question: سؤال
@@ -3587,17 +3587,17 @@ ar:
       global_config:
         stripe_checkout_allow_promo_code: السماح بقسائم الخصم
         global_config: التكوين العام
-        active_duration_filter: تفعيل "تصفية" المدة
-        active_google_login: تسجيل الدخول النشط في جوجل
-        active_facebook_login: تسجيل الدخول النشط في فيسبوك
-        rise_up_sso_secret: كلمة مرور Rise Up SSO
-        rise_up_private_api_key: مفتاح واجهة برمجة التطبيقات الخاص لـ Rise Up
-        rise_up_public_api_key: مفتاح واجهة برمجة التطبيقات العامة لـ Rise Up
-        test_stripe_account_api_key: مفتاح واجهة برمجة التطبيقات لحساب Stripe التجريبي
+        active_duration_filter: تصفية المدة النشطة
+        active_google_login: تسجيل الدخول النشط في Google
+        active_facebook_login: تسجيل الدخول النشط في Facebook
+        rise_up_sso_secret: Rise Up السر الخاص بتسجيل الدخول الموحد (SSO)
+        rise_up_private_api_key: Rise Up مفتاح واجهة برمجة التطبيقات (API) الخاص
+        rise_up_public_api_key: Rise Up مفتاح واجهة برمجة التطبيقات (API) العام
+        test_stripe_account_api_key: مفتاح واجهة برمجة تطبيقات حساب Stripe التجريبي
         stripe_tax: تفعيل ضريبة Stripe
-        active_categories_filter: تفعيل "تصفية" الفئات
+        active_categories_filter: تصفية الفئات النشطة
         timezone: المنطقة الزمنية
-        email_recipients: متلقو "البريد الإلكتروني" للإشعارات
+        email_recipients: مستلمو البريد الإلكتروني للإشعارات
         rise_up_base_url: عنوان URL أساسي لـ Rise Up
         iban: IBAN
         bic: رمز BIC
@@ -3924,7 +3924,7 @@ ar:
         session_id: المحاضرة
         created_at: التاريخ
         access_histories: سجلات الوصول
-        registration_request: '"طلب" التسجيل'
+        registration_request: طلب التسجيل
       faq_item:
         answer: إجابة
         question: سؤال
@@ -4169,6 +4169,10 @@ ar:
   path:
     programs: التدريب
   mailers:
+    "account_mailer:":
+      failure_lms_account_sync:
+        subject: "فشل مزامنة حساب LMS"
+        message: "فشلت مزامنة حساب LMS للحساب %{account_name} مع الخطأ: %{error}."
     opportunity_mailer:
       new_opportunity_created:
         subject: "فرصة جديدة"
@@ -4377,7 +4381,7 @@ ar:
   views:
     sessions_modal:
       allow_registration_on_rise_up_waiting_list:
-        info: "* إذا لم تكن هناك محاضرة متاحة، أو لم تكن أي من المحاضرة الحالية مناسبة لاحتياجاتك، فيمكنك التسجيل في قائمة الانتظار. سنقوم بإعلامك عندما تكون محاضرة جديدة متاحة."
+        info: "* إذا لم تكن هناك محاضرة متاحة، أو لم تكن أي من المحاضرات الحالية مناسبة لاحتياجاتك، فيمكنك التسجيل في قائمة الانتظار. وسوف نخطرك عندما تكون هناك محاضرة جديدة متاحة."
     riseup:
       training_preview: استعراض هذا التدريب
     riseupcontent:
@@ -4846,7 +4850,7 @@ ar:
           total_with_tax_and_discount: الإجمالي شامل الضرائب)
     privacy_policy: سياسة الخصوصية
     thank_you:
-      subtitle_rise_up_waiting_list_registration: لقد تم تسجيلك بنجاح في قائمة الانتظار. سنقوم بإعلامك عبر "البريد الإلكتروني" عندما تكون محاضرة جديدة متاحة.
+      subtitle_rise_up_waiting_list_registration: تم تسجيلك بنجاح في قائمة الانتظار. سنخطرك عن طريق البريد الإلكتروني عندما تكون هناك محاضرة جديدة متاحة.
       subtitle_opportunity: تم إرسال طلبك. سنعود إليك في أقرب وقت ممكن.
       no_sso: يرجى التحقق من بريدك الإلكتروني للوصول إلى تدريبك على منصة التدريب الخاصة بنا.
       no_lms: سيتصل بك قريبًا أحد أعضاء فريقنا لمنحك إمكانية الوصول إلى تدريبك
@@ -4916,7 +4920,7 @@ ar:
             individual_learner: حساب فردي (لتدريب نفسك)
             team: حساب جماعي (لتدريب فريقك)
           title_checkout_started_html:
-            rise_up_waiting_list: لإكمال عملية تسجيل في قائمة الانتظار، يرجى <strong>إنشاء حساب</strong>
+            rise_up_waiting_list: لإكمال عملية التسجيل في قائمة الانتظار، يرجى <strong>إنشاء حساب</strong>
             registration_request: لإكمال طلب التسجيل، الرجاء <strong>إنشاء حساب</strong>
             tiered_with_subscription: لإكمال اشتراكك، الرجاء <strong>إنشاء حساب</strong>
             subscription: لإكمال اشتراكك، الرجاء <strong>إنشاء حساب</strong>
@@ -5295,7 +5299,7 @@ ar:
       font_href: أدخل الرابط إلى خطك (على سبيل المثال، https://fonts.googleapis.com/css2?family=Raleway)
       product_author_id: المؤلفون
   ctas:
-    register_on_rise_up_waiting_list: التسجيل في قائمة الانتظار
+    register_on_rise_up_waiting_list: سجل في قائمة الانتظار
     cart:
       add: إضافة إلى الكتالوج
       remove: إزالة من سلة التسوق

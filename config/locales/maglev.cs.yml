@@ -18,25 +18,25 @@ cs:
           features:
             name: "Funkce"
           footers:
-            name: "Footers"
+            name: "Zápatí"
           headers:
-            name: "Headers"
+            name: "Záhlaví"
           heroes:
-            name: "Heroes"
+            name: "Úvodní obrázky"
           highlights:
-            name: "Highlights"
+            name: "Hlavní body"
           logo_clouds:
-            name: "Logo Clouds"
+            name: "Loga cloudů"
           navbars:
-            name: "Navigation Bars"
+            name: "Navigační panely"
           news:
             name: "Novinky"
           shop:
-            name: "Shop"
+            name: "Obchod"
           stats:
             name: "Statistiky"
           testimonials:
-            name: "Testimonials"
+            name: "Reference"
         style:
           settings:
             primary_font: "Primární písmo"
@@ -144,6 +144,15 @@ cs:
               text_color: "Barva textu"
               catch_phrase: "Slogan"
               logo: "Logo"
+            blocks:
+              menu_link: "Menu Link"
+              social_media: "Social Media"
+              menu_link_settings:
+                label: "Label"
+                link: "URL"
+              social_media_settings:
+                icon: "Icon"
+                url: "URL"
           hero_split_with_image:
             name: "Rozdělení s obrázkem"
             settings:

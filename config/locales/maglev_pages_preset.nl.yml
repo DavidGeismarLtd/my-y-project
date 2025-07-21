@@ -10,8 +10,8 @@ nl:
         title: "Auteurs"
         sections:
           author_simple:
-            title: "Onze Auteurs"
-            subtitle: "Maak kennis met de experts achter onze inhoud"
+            title: "Onze auteurs"
+            subtitle: "Maak kennis met de experts achter onze content"
       index:
         title: "Start"
         sections:
@@ -130,7 +130,7 @@ nl:
               conditions_generales: "Algemene voorwaarden"
               politique_confidentialite: "Privacybeleid"
               compte: "Account"
-              deconnexion: "Afmelden"
+              deconnexion: "Uitloggen"
       contact:
         title: "Contact opnemen"
         sections:

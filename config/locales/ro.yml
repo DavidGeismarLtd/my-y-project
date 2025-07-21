@@ -664,14 +664,14 @@ ro:
     global_config:
       stripe_checkout_allow_promo_code: Permite cupon de reducere
       global_config: Configurație globală
-      active_duration_filter: Filtru de durată activ
-      active_google_login: Conectare Google activă
-      active_facebook_login: Conectare Facebook activă
-      rise_up_sso_secret: Cheie secretă SSO Rise Up
+      active_duration_filter: Filtru durată activă
+      active_google_login: Autentificare Google activă
+      active_facebook_login: Autentificare Facebook activă
+      rise_up_sso_secret: Secret SSO Rise Up
       rise_up_private_api_key: Cheie API privată Rise Up
       rise_up_public_api_key: Cheie API publică Rise Up
       test_stripe_account_api_key: Cheie API cont Stripe de test
-      stripe_tax: Activează taxa Stripe
+      stripe_tax: Activare taxă Stripe
       active_categories_filter: Filtru categorii active
       timezone: Fus orar
       email_recipients: Destinatari e-mail pentru notificări
@@ -1486,13 +1486,13 @@ ro:
         stripe_checkout_allow_promo_code: Permite cupon de reducere
         global_config: Configurație globală
         active_duration_filter: Filtru durată activă
-        active_google_login: Conectare Google activă
-        active_facebook_login: Conectare Facebook activă
-        rise_up_sso_secret: Cheie secretă SSO Rise Up
+        active_google_login: Autentificare Google activă
+        active_facebook_login: Autentificare Facebook activă
+        rise_up_sso_secret: Secret SSO Rise Up
         rise_up_private_api_key: Cheie API privată Rise Up
         rise_up_public_api_key: Cheie API publică Rise Up
         test_stripe_account_api_key: Cheie API cont Stripe de test
-        stripe_tax: Activează taxa Stripe
+        stripe_tax: Activare taxă Stripe
         active_categories_filter: Filtru categorii active
         timezone: Fus orar
         email_recipients: Destinatari e-mail pentru notificări
@@ -2313,13 +2313,13 @@ ro:
         stripe_checkout_allow_promo_code: Permite cupon de reducere
         global_config: Configurație globală
         active_duration_filter: Filtru durată activă
-        active_google_login: Conectare Google activă
-        active_facebook_login: Conectare Facebook activă
-        rise_up_sso_secret: Cheie secretă SSO Rise Up
+        active_google_login: Autentificare Google activă
+        active_facebook_login: Autentificare Facebook activă
+        rise_up_sso_secret: Secret SSO Rise Up
         rise_up_private_api_key: Cheie API privată Rise Up
         rise_up_public_api_key: Cheie API publică Rise Up
         test_stripe_account_api_key: Cheie API cont Stripe de test
-        stripe_tax: Activează taxa Stripe
+        stripe_tax: Activare taxă Stripe
         active_categories_filter: Filtru categorii active
         timezone: Fus orar
         email_recipients: Destinatari e-mail pentru notificări
@@ -3414,13 +3414,13 @@ ro:
         stripe_checkout_allow_promo_code: Permite cupon de reducere
         global_config: Configurație globală
         active_duration_filter: Filtru durată activă
-        active_google_login: Conectare Google activă
-        active_facebook_login: Conectare Facebook activă
-        rise_up_sso_secret: Cheie secretă SSO Rise Up
+        active_google_login: Autentificare Google activă
+        active_facebook_login: Autentificare Facebook activă
+        rise_up_sso_secret: Secret SSO Rise Up
         rise_up_private_api_key: Cheie API privată Rise Up
         rise_up_public_api_key: Cheie API publică Rise Up
         test_stripe_account_api_key: Cheie API cont Stripe de test
-        stripe_tax: Activează taxa Stripe
+        stripe_tax: Activare taxă Stripe
         active_categories_filter: Filtru categorii active
         timezone: Fus orar
         email_recipients: Destinatari e-mail pentru notificări
@@ -3995,6 +3995,10 @@ ro:
   path:
     programs: cursuri
   mailers:
+    "account_mailer:":
+      failure_lms_account_sync:
+        subject: "Sincronizarea contului LMS a eșuat"
+        message: "Sincronizarea contului LMS a eșuat pentru contul %{account_name} cu eroarea: %{error}."
     opportunity_mailer:
       new_opportunity_created:
         subject: "Oportunitate nouă"
@@ -4205,7 +4209,7 @@ ro:
   views:
     sessions_modal:
       allow_registration_on_rise_up_waiting_list:
-        info: "* Dacă nu există nicio sesiune disponibilă sau nicio sesiune curentă nu se potrivește nevoilor tale, te poți înregistra pe lista de așteptare. Vă vom notifica când este disponibilă o nouă sesiune."
+        info: "* Dacă nu este disponibilă nicio sesiune sau nicio sesiune curentă nu se potrivește nevoilor dvs., vă puteți înregistra pe lista de așteptare. Vă vom notifica când este disponibilă o nouă sesiune."
     riseup:
       training_preview: Previzualizează această instruire
     riseupcontent:

@@ -251,7 +251,7 @@ nl:
         publication_status: "De talen waarin het product zal worden gepubliceerd."
         catalogs: "De catalogi waarin dit product wordt weergegeven."
       global_config:
-        email_recipients: "Ontvangers van e-mail voor meldingen (accountaanmaak, aankopen, enz.) maximaal 3 e-mails."
+        email_recipients: "E-mailontvangers voor meldingen (accountaanmaak, aankopen, enz.) maximaal 3 e-mails."
         live_stripe_webhook_signature: "De handtekening van de webhook van Stripe om de authenticiteit van de aanvraag in live modus te verifiëren."
         test_stripe_webhook_signature: "De handtekening van de webhook van Stripe om de authenticiteit van de aanvraag in testmodus te verifiëren."
         timezone: "Tijdzone - Uw cursisten worden in de LMS aangemaakt met deze tijdzone."
@@ -375,8 +375,8 @@ nl:
   common:
     access_history:
       statuses:
-        granted: Verleend
-        revoked: Intrekken
+        granted: Toegewezen
+        revoked: Intrekking
     entity:
       position: Positie
       color: Kleur
@@ -664,14 +664,14 @@ nl:
     global_config:
       stripe_checkout_allow_promo_code: Kortingsbon toestaan
       global_config: Algemene configuratie
-      active_duration_filter: Actief filter voor duur
-      active_google_login: Actief Google-inloggen
-      active_facebook_login: Actief Facebook-inloggen
+      active_duration_filter: Actieve duurfilter
+      active_google_login: Actief Google-login
+      active_facebook_login: Actief Facebook-login
       rise_up_sso_secret: Rise Up SSO-geheim
-      rise_up_private_api_key: Rise Up privé-API-sleutel
+      rise_up_private_api_key: Rise Up private API-sleutel
       rise_up_public_api_key: Rise Up publieke API-sleutel
-      test_stripe_account_api_key: Test Stripe-account API-sleutel
-      stripe_tax: Stripe-belasting activeren
+      test_stripe_account_api_key: Test Stripe account API-sleutel
+      stripe_tax: Stripe belasting activeren
       active_categories_filter: Actief filter voor categorieën
       timezone: Tijdzone
       email_recipients: E-mailontvangers voor meldingen
@@ -719,7 +719,7 @@ nl:
       show_filters_on_homepage: Filters tonen op startpagina
       support_email: E-mailadres ondersteuning
       support_phone_number: Telefoonnummer voor ondersteuning
-      email_recipient: E-mailadres voor ontvangen van meldingen
+      email_recipient: E-mailadres ontvanger voor meldingen
       active_fundings_filter: Zichtbare filters voor financieringen
       active_checkout_types_filter: Zichtbare filters voor bedrijfsmodellen
       active_languages_filter: Zichtbare filters voor talen
@@ -1196,8 +1196,8 @@ nl:
     label:
       access_history:
         statuses:
-          granted: Verleend
-          revoked: Ingetrokken
+          granted: Toegewezen
+          revoked: Intrekken
       entity:
         position: Positie
         color: Kleur
@@ -1485,15 +1485,15 @@ nl:
       global_config:
         stripe_checkout_allow_promo_code: Kortingsbon toestaan
         global_config: Algemene configuratie
-        active_duration_filter: Actieve duurfilter
+        active_duration_filter: Actief filter voor duur
         active_google_login: Actief Google-inloggen
         active_facebook_login: Actief Facebook-inloggen
-        rise_up_sso_secret: Rise Up SSO-geheim
+        rise_up_sso_secret: Rise Up SSO geheim
         rise_up_private_api_key: Rise Up private API-sleutel
         rise_up_public_api_key: Rise Up publieke API-sleutel
-        test_stripe_account_api_key: Test Stripe-account API-sleutel
-        stripe_tax: Stripe-belasting activeren
-        active_categories_filter: Actieve categorieënfilter
+        test_stripe_account_api_key: Test Stripe account API-sleutel
+        stripe_tax: Stripe belasting activeren
+        active_categories_filter: Actief filter voor categorieën
         timezone: Tijdzone
         email_recipients: E-mailontvangers voor meldingen
         rise_up_base_url: Basis-URL Rise Up
@@ -1540,7 +1540,7 @@ nl:
         show_filters_on_homepage: Filters tonen op startpagina
         support_email: E-mailadres ondersteuning
         support_phone_number: Telefoonnummer voor ondersteuning
-        email_recipient: E-mailadres voor ontvangen van meldingen
+        email_recipient: E-mailadres ontvanger voor meldingen
         active_fundings_filter: Zichtbare filters voor financieringen
         active_checkout_types_filter: Zichtbare filters voor bedrijfsmodellen
         active_languages_filter: Zichtbare filters voor talen
@@ -2024,7 +2024,7 @@ nl:
       access_history:
         statuses:
           granted: Toegewezen
-          revoked: Ingetrokken
+          revoked: Intrekken
       entity:
         position: Positie
         color: Kleur
@@ -2312,15 +2312,15 @@ nl:
       global_config:
         stripe_checkout_allow_promo_code: Kortingsbon toestaan
         global_config: Algemene configuratie
-        active_duration_filter: Actieve duurfilter
+        active_duration_filter: Actief filter voor duur
         active_google_login: Actief Google-inloggen
         active_facebook_login: Actief Facebook-inloggen
-        rise_up_sso_secret: Rise Up SSO-geheim
+        rise_up_sso_secret: Rise Up SSO geheim
         rise_up_private_api_key: Rise Up private API-sleutel
         rise_up_public_api_key: Rise Up publieke API-sleutel
-        test_stripe_account_api_key: Test Stripe-account API-sleutel
-        stripe_tax: Stripe-belasting activeren
-        active_categories_filter: Actieve categorieënfilter
+        test_stripe_account_api_key: Test Stripe account API-sleutel
+        stripe_tax: Stripe belasting activeren
+        active_categories_filter: Actief filter voor categorieën
         timezone: Tijdzone
         email_recipients: E-mailontvangers voor meldingen
         rise_up_base_url: Basis-URL Rise Up
@@ -2367,7 +2367,7 @@ nl:
         show_filters_on_homepage: Filters tonen op startpagina
         support_email: E-mailadres ondersteuning
         support_phone_number: Telefoonnummer voor ondersteuning
-        email_recipient: E-mailadres voor ontvangen van meldingen
+        email_recipient: E-mailadres ontvanger voor meldingen
         active_fundings_filter: Zichtbare filters voor financieringen
         active_checkout_types_filter: Zichtbare filters voor bedrijfsmodellen
         active_languages_filter: Zichtbare filters voor talen
@@ -3067,7 +3067,7 @@ nl:
       access_history:
         statuses:
           granted: Toegewezen
-          revoked: Ingetrokken
+          revoked: Intrekken
       entity:
         position: Positie
         color: Kleur
@@ -3355,15 +3355,15 @@ nl:
       global_config:
         stripe_checkout_allow_promo_code: Kortingsbon toestaan
         global_config: Algemene configuratie
-        active_duration_filter: Actieve duurfilter
+        active_duration_filter: Actief filter voor duur
         active_google_login: Actief Google-inloggen
         active_facebook_login: Actief Facebook-inloggen
-        rise_up_sso_secret: Rise Up SSO-geheim
+        rise_up_sso_secret: Rise Up SSO geheim
         rise_up_private_api_key: Rise Up private API-sleutel
         rise_up_public_api_key: Rise Up publieke API-sleutel
-        test_stripe_account_api_key: Test Stripe-account API-sleutel
-        stripe_tax: Stripe-belasting activeren
-        active_categories_filter: Actieve categorieënfilter
+        test_stripe_account_api_key: Test Stripe account API-sleutel
+        stripe_tax: Stripe belasting activeren
+        active_categories_filter: Actief filter voor categorieën
         timezone: Tijdzone
         email_recipients: E-mailontvangers voor meldingen
         rise_up_base_url: Basis-URL Rise Up
@@ -3410,7 +3410,7 @@ nl:
         show_filters_on_homepage: Filters tonen op startpagina
         support_email: E-mailadres ondersteuning
         support_phone_number: Telefoonnummer voor ondersteuning
-        email_recipient: E-mailadres voor ontvangen van meldingen
+        email_recipient: E-mailadres ontvanger voor meldingen
         active_fundings_filter: Zichtbare filters voor financieringen
         active_checkout_types_filter: Zichtbare filters voor bedrijfsmodellen
         active_languages_filter: Zichtbare filters voor talen
@@ -3937,6 +3937,10 @@ nl:
   path:
     programs: cursussen
   mailers:
+    "account_mailer:":
+      failure_lms_account_sync:
+        subject: "LMS-account synchronisatie mislukt"
+        message: "De LMS-account synchronisatie is mislukt voor account %{account_name} met foutmelding: %{error}."
     opportunity_mailer:
       new_opportunity_created:
         subject: "Nieuwe mogelijkheid"
@@ -3997,8 +4001,8 @@ nl:
         button_text: "Factuur betalen"
     organization:
       organization_credit_created:
-        subject: "U heeft enkele plaatsen toegewezen gekregen om te gebruiken op ons training platform"
-        content_html: "U heeft %{organization_credit_count} plaatsen toegewezen gekregen om te gebruiken op ons training platform. U kunt ze nu toewijzen aan uw teamleden. Bezoek uw organisatie-dashboard om dit te bekijken: <a href=\"%{organization_dashboard_url}\">Organisatie Dashboard</a>"
+        subject: "U heeft enkele plaatsen toegewezen gekregen om te gebruiken op ons trainingplatform"
+        content_html: "U heeft %{organization_credit_count} plaatsen toegewezen gekregen om te gebruiken op ons trainingplatform. U kunt ze nu toewijzen aan uw teamleden. Ga naar uw organisatiedashboard om het te bekijken: <a href=\"%{organization_dashboard_url}\">Organisatiedashboard</a>"
       notify_organization_manager_revocation_done:
         subject: We hebben aan uw abonnement gekoppelde registraties opgezegd
         content_html: "U heeft de registraties die zijn gekoppeld aan het abonnement %{subscription_name} niet tijdig opgezegd. We hebben daarom de noodzakelijke opzeggingen voor u verricht. Die zijn de registraties die zijn opgezegd:"
@@ -4147,7 +4151,7 @@ nl:
   views:
     sessions_modal:
       allow_registration_on_rise_up_waiting_list:
-        info: "* Als er geen sessie beschikbaar is, of als geen van de huidige sessies aan uw behoeften voldoet, kunt u zich registreren op de wachtlijst. We zullen u informeren zodra er een nieuwe sessie beschikbaar is."
+        info: "* Als er geen sessie beschikbaar is, of geen enkele van de huidige sessies aan uw behoeften voldoet, kunt u zich registreren op de wachtlijst. We informeren u wanneer er een nieuwe sessie beschikbaar is."
     riseup:
       training_preview: Deze cursus testen
     riseupcontent:
@@ -4604,7 +4608,7 @@ nl:
           total_with_tax_and_discount: Totaal (inclusief belasting)
     privacy_policy: Privacybeleid
     thank_you:
-      subtitle_rise_up_waiting_list_registration: U bent succesvol geregistreerd op de wachtlijst. We zullen u per e-mail informeren zodra een nieuwe sessie beschikbaar is.
+      subtitle_rise_up_waiting_list_registration: U bent succesvol geregistreerd op de wachtlijst. We zullen u per e-mail op de hoogte stellen wanneer een nieuwe sessie beschikbaar is.
       subtitle_opportunity: Uw aanvraag is verzonden. We zullen zo snel mogelijk bij u terugkomen.
       no_sso: Controleer uw e-mail om toegang te krijgen tot uw training op ons trainingsplatform.
       no_lms: Binnenkort neemt een lid van ons team contact met u op om u toegang tot uw training te geven
@@ -4674,7 +4678,7 @@ nl:
             individual_learner: Persoonlijk account (om uzelf te trainen)
             team: Collectief account (om uw team te trainen)
           title_checkout_started_html:
-            rise_up_waiting_list: Om uw registratie op de wachtlijst te voltooien, <strong>maak dan een account aan</strong>
+            rise_up_waiting_list: Om uw registratie op de wachtlijst te voltooien, <strong>maak een account aan</strong>
             registration_request: <strong>Maak een account aan</strong> om uw registratieverzoek af te ronden
             tiered_with_subscription: <strong>Maak een account aan</strong> om uw abonnement af te ronden
             subscription: <strong>Maak een account aan</strong> om uw abonnement af te ronden

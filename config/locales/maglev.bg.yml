@@ -18,25 +18,25 @@ bg:
           features:
             name: "Функции"
           footers:
-            name: "Footers"
+            name: "Долни колонтитули"
           headers:
-            name: "Headers"
+            name: "Заглавки"
           heroes:
-            name: "Heroes"
+            name: "Герои"
           highlights:
-            name: "Highlights"
+            name: "Акценти"
           logo_clouds:
-            name: "Logo Clouds"
+            name: "Лого облаци"
           navbars:
-            name: "Navigation Bars"
+            name: "Навигационни ленти"
           news:
             name: "Новини"
           shop:
-            name: "Shop"
+            name: "Магазин"
           stats:
             name: "Статистика"
           testimonials:
-            name: "Testimonials"
+            name: "Отзиви"
         style:
           settings:
             primary_font: "Основен шрифт"
@@ -144,6 +144,15 @@ bg:
               text_color: "Цвят на текста"
               catch_phrase: "Лозунг"
               logo: "Лого"
+            blocks:
+              menu_link: "Menu Link"
+              social_media: "Social Media"
+              menu_link_settings:
+                label: "Label"
+                link: "URL"
+              social_media_settings:
+                icon: "Icon"
+                url: "URL"
           hero_split_with_image:
             name: "Разделяне с изображение"
             settings:

@@ -77,7 +77,7 @@ fr:
               child_link:
                 label: "Étiquette"
                 link: "Lien"
-                icon: "Icone"
+                icon: "Icône"
           navbar_constrained:
             name: "Barre de navigation restreinte"
             settings:
@@ -144,6 +144,15 @@ fr:
               text_color: "Couleur du texte"
               catch_phrase: "Phrase d'accroche"
               logo: "Logo"
+            blocks:
+              menu_link: "Lien du menu"
+              social_media: "Réseaux sociaux"
+              menu_link_settings:
+                label: "Étiquette"
+                link: "URL"
+              social_media_settings:
+                icon: "Icone"
+                url: "URL"
           hero_split_with_image:
             name: "Séparation avec image"
             settings:

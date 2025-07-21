@@ -18,25 +18,25 @@ tr:
           features:
             name: "Özellikler"
           footers:
-            name: "Footers"
+            name: "Altbilgiler"
           headers:
-            name: "Headers"
+            name: "Üstbilgiler"
           heroes:
-            name: "Heroes"
+            name: "Kahramanlar"
           highlights:
-            name: "Highlights"
+            name: "Önemli Noktalar"
           logo_clouds:
-            name: "Logo Clouds"
+            name: "Logo Bulutları"
           navbars:
-            name: "Navigation Bars"
+            name: "Gezinti Çubukları"
           news:
             name: "Haber"
           shop:
-            name: "Shop"
+            name: "Mağaza"
           stats:
             name: "İstatistikler"
           testimonials:
-            name: "Testimonials"
+            name: "Referanslar"
         style:
           settings:
             primary_font: "Birincil Yazı Tipi"
@@ -144,6 +144,15 @@ tr:
               text_color: "Metin rengi"
               catch_phrase: "Slogan"
               logo: "Logo"
+            blocks:
+              menu_link: "Menu Link"
+              social_media: "Social Media"
+              menu_link_settings:
+                label: "Label"
+                link: "URL"
+              social_media_settings:
+                icon: "Icon"
+                url: "URL"
           hero_split_with_image:
             name: "Resim ile bölünmüş"
             settings:

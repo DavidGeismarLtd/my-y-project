@@ -18,25 +18,25 @@ ar:
           features:
             name: "المزايا"
           footers:
-            name: "Footers"
+            name: "تذييلات"
           headers:
-            name: "Headers"
+            name: "رؤوس"
           heroes:
-            name: "Heroes"
+            name: "الأبطال"
           highlights:
-            name: "Highlights"
+            name: "أبرز الملامح"
           logo_clouds:
-            name: "Logo Clouds"
+            name: "سُحب الشعارات"
           navbars:
-            name: "Navigation Bars"
+            name: "أشرطة التنقل"
           news:
             name: "الأخبار"
           shop:
-            name: "Shop"
+            name: "متجر"
           stats:
             name: "الإحصاءات"
           testimonials:
-            name: "Testimonials"
+            name: "الشهادات"
         style:
           settings:
             primary_font: "الخط الأساسي"
@@ -144,6 +144,15 @@ ar:
               text_color: "لون النص"
               catch_phrase: "عبارة عامة"
               logo: "شعار"
+            blocks:
+              menu_link: "Menu Link"
+              social_media: "Social Media"
+              menu_link_settings:
+                label: "Label"
+                link: "URL"
+              social_media_settings:
+                icon: "Icon"
+                url: "URL"
           hero_split_with_image:
             name: "تقسيم مع صورة"
             settings:
