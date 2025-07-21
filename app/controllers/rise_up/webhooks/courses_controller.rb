@@ -41,7 +41,8 @@ module RiseUp
       private
       
       def lms_course_object
-        @lms_course_object ||= RiseUp::Training.new(course_params)
+        Rails.logger.info("Incoming course_params: #{course_params.inspect}")
+        @lms_course_object ||= RiseUp::ApiResource::Training.new(course_params.to_h)
       end
 
       def course_params

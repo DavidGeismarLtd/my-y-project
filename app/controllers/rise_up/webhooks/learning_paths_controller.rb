@@ -39,7 +39,7 @@ module RiseUp
       private
       
       def lms_learning_path_object
-        @lms_learning_path_object ||= RiseUp::ApiResource::LearningPath.new(
+        @lms_learning_path_object ||= RiseUp::ApiResource::TrainingPath.new(
           learning_path_params
         )
       end
