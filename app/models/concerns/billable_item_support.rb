@@ -66,7 +66,6 @@ module BillableItemSupport
       last_name: to_last_name,
       line_1: to_line_1,
       line_2: to_line_2,
-      company_name: to_company_name,
       phone: to_phone,
       postal_code: to_postal_code,
       tax_number: to_tax_number,
