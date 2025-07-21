@@ -14,8 +14,8 @@ module LearningManagementSystems
        
         def call
           {
-            yunoo_title: lms_learning_path["title"],
-            description: Nokogiri::HTML(lms_learning_path["description"]).text.strip,
+            "yunoo_title_#{account.default_language_code}": lms_learning_path["title"],
+            "description_#{account.default_language_code}": Nokogiri::HTML(lms_learning_path["description"]).text.strip,
           }
         end
       end
