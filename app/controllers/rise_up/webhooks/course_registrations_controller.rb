@@ -64,10 +64,10 @@
         private
         
         def lms_course_registration_object
-          @lms_course_registration_object ||= RiseUp::CourseRegistration.new(course_registration_params)
+          @lms_course_registration_object ||= RiseUp::ApiResource::CourseRegistration.new(course_registration_params)
         end
 
-        def course_registraticourse_registration_paramson_params
+        def course_registration_params
           {}
         end
       end

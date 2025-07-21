@@ -39,9 +39,13 @@ module RiseUp
       private
       
       def lms_learning_path_object
-        @lms_learning_path_object ||= RiseUp::LearningPath.new(
-          params[:content]
+        @lms_learning_path_object ||= RiseUp::ApiResource::LearningPath.new(
+          learning_path_params
         )
+      end
+
+      def learning_path_params
+        params.require(:content).permit(:id, :title, :language, :reference, :edu_duration, :created_date, :updated_date, :deleted_date, skills: [], keywords: [], categories: [])
       end
     end
   end
