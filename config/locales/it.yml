@@ -264,7 +264,7 @@ it:
         active_fundings_filter: "Consente di filtrare i corsi per finanziamento."
         active_categories_filter: "Consente di filtrare i corsi per categoria."
         show_filters_on_homepage: "Consente di visualizzare i filtri nella homepage."
-        active_duration_filter: "Consente di applicare un filtro ai corsi per durata."
+        active_duration_filter: "Consente di applicare un filtro ai corsi in base alla durata."
         enable_search: "Abilita la ricerca nel catalogo."
         google_map_api_key: "Abilita il completamento automatico degli indirizzi nei tuoi moduli (ad esempio, per la registrazione)."
         maintenance_mode: "Consente di impostare il sito in modalità di manutenzione."
@@ -665,14 +665,14 @@ it:
       stripe_checkout_allow_promo_code: Accetta buono sconto
       global_config: Configurazione globale
       active_duration_filter: Filtro durata attivo
-      active_google_login: accesso Google Attivo
-      active_facebook_login: accesso Facebook Attivo
-      rise_up_sso_secret: Chiave segreta Rise Up SSO
-      rise_up_private_api_key: Chiave API privata di Rise Up
+      active_google_login: Accesso Google attivo
+      active_facebook_login: Accesso Facebook attivo
+      rise_up_sso_secret: Segreto SSO Rise Up
+      rise_up_private_api_key: Chiave API privata Rise Up
       rise_up_public_api_key: Chiave API pubblica Rise Up
       test_stripe_account_api_key: Chiave API account Stripe di test
-      stripe_tax: Attiva la tassa Stripe
-      active_categories_filter: Filtro categorie attivo
+      stripe_tax: Attiva l'imposta Stripe
+      active_categories_filter: filtro Categorie attive
       timezone: Fuso orario
       email_recipients: Destinatari email per le notifiche
       rise_up_base_url: URL base Rise Up
@@ -719,7 +719,7 @@ it:
       show_filters_on_homepage: Mostra filtri su homepage
       support_email: E-mail assistenza
       support_phone_number: Numero di telefono assistenza
-      email_recipient: E-mail destinatario per notifiche
+      email_recipient: E-mail destinatario per le notifiche
       active_fundings_filter: Filtri finanziamenti visibili
       active_checkout_types_filter: Filtri modelli di business visibili
       active_languages_filter: Filtri lingua visibili
@@ -1485,15 +1485,15 @@ it:
       global_config:
         stripe_checkout_allow_promo_code: Accetta buono sconto
         global_config: Configurazione globale
-        active_duration_filter: filtro durata Attivo
-        active_google_login: accesso Google Attivo
-        active_facebook_login: accesso Facebook Attivo
-        rise_up_sso_secret: Chiave segreta Rise Up SSO
+        active_duration_filter: filtro Durata attiva
+        active_google_login: accesso Google attivo
+        active_facebook_login: accesso Facebook attivo
+        rise_up_sso_secret: Segreto SSO Rise Up
         rise_up_private_api_key: Chiave API privata Rise Up
         rise_up_public_api_key: Chiave API pubblica Rise Up
         test_stripe_account_api_key: Chiave API account Stripe di test
-        stripe_tax: Attiva la tassazione Stripe
-        active_categories_filter: filtro categorie Attivo
+        stripe_tax: Attiva l'imposta Stripe
+        active_categories_filter: filtro Categorie attive
         timezone: Fuso orario
         email_recipients: Destinatari email per le notifiche
         rise_up_base_url: URL base Rise Up
@@ -1540,7 +1540,7 @@ it:
         show_filters_on_homepage: Mostra filtri su homepage
         support_email: E-mail assistenza
         support_phone_number: Numero di telefono assistenza
-        email_recipient: E-mail destinatario per notifiche
+        email_recipient: E-mail destinatario per le notifiche
         active_fundings_filter: Filtri finanziamenti visibili
         active_checkout_types_filter: Filtri modelli di business visibili
         active_languages_filter: Filtri lingua visibili
@@ -2312,15 +2312,15 @@ it:
       global_config:
         stripe_checkout_allow_promo_code: Accetta buono sconto
         global_config: Configurazione globale
-        active_duration_filter: filtro durata Attivo
-        active_google_login: accesso Google Attivo
-        active_facebook_login: accesso Facebook Attivo
-        rise_up_sso_secret: Chiave segreta Rise Up SSO
+        active_duration_filter: filtro Durata attiva
+        active_google_login: accesso Google attivo
+        active_facebook_login: accesso Facebook attivo
+        rise_up_sso_secret: Segreto SSO Rise Up
         rise_up_private_api_key: Chiave API privata Rise Up
         rise_up_public_api_key: Chiave API pubblica Rise Up
         test_stripe_account_api_key: Chiave API account Stripe di test
-        stripe_tax: Attiva la tassazione Stripe
-        active_categories_filter: filtro categorie Attivo
+        stripe_tax: Attiva l'imposta Stripe
+        active_categories_filter: filtro Categorie attive
         timezone: Fuso orario
         email_recipients: Destinatari email per le notifiche
         rise_up_base_url: URL base Rise Up
@@ -2367,7 +2367,7 @@ it:
         show_filters_on_homepage: Mostra filtri su homepage
         support_email: E-mail assistenza
         support_phone_number: Numero di telefono assistenza
-        email_recipient: E-mail destinatario per notifiche
+        email_recipient: E-mail destinatario per le notifiche
         active_fundings_filter: Filtri finanziamenti visibili
         active_checkout_types_filter: Filtri modelli di business visibili
         active_languages_filter: Filtri lingua visibili
@@ -3355,15 +3355,15 @@ it:
       global_config:
         stripe_checkout_allow_promo_code: Accetta buono sconto
         global_config: Configurazione globale
-        active_duration_filter: filtro durata Attivo
-        active_google_login: accesso Google Attivo
-        active_facebook_login: accesso Facebook Attivo
-        rise_up_sso_secret: Chiave segreta Rise Up SSO
+        active_duration_filter: filtro Durata attiva
+        active_google_login: accesso Google attivo
+        active_facebook_login: accesso Facebook attivo
+        rise_up_sso_secret: Segreto SSO Rise Up
         rise_up_private_api_key: Chiave API privata Rise Up
         rise_up_public_api_key: Chiave API pubblica Rise Up
         test_stripe_account_api_key: Chiave API account Stripe di test
-        stripe_tax: Attiva la tassazione Stripe
-        active_categories_filter: filtro categorie Attivo
+        stripe_tax: Attiva l'imposta Stripe
+        active_categories_filter: filtro Categorie attive
         timezone: Fuso orario
         email_recipients: Destinatari email per le notifiche
         rise_up_base_url: URL base Rise Up
@@ -3410,7 +3410,7 @@ it:
         show_filters_on_homepage: Mostra filtri su homepage
         support_email: E-mail assistenza
         support_phone_number: Numero di telefono assistenza
-        email_recipient: E-mail destinatario per notifiche
+        email_recipient: E-mail destinatario per le notifiche
         active_fundings_filter: Filtri finanziamenti visibili
         active_checkout_types_filter: Filtri modelli di business visibili
         active_languages_filter: Filtri lingua visibili
@@ -3937,6 +3937,10 @@ it:
   path:
     programs: corsi
   mailers:
+    "account_mailer:":
+      failure_lms_account_sync:
+        subject: "Sincronizzazione account LMS non riuscita"
+        message: "La sincronizzazione dell'account LMS non è riuscita per l'account %{account_name} con errore: %{error}."
     opportunity_mailer:
       new_opportunity_created:
         subject: "Nuova opportunità"
@@ -3997,8 +4001,8 @@ it:
         button_text: "Paga fattura"
     organization:
       organization_credit_created:
-        subject: "Ti sono stati assegnati dei posti da utilizzare sulla nostra piattaforma di formazione"
-        content_html: "Ti sono stati assegnati %{organization_credit_count} posti da utilizzare sulla nostra piattaforma di formazione. Ora puoi assegnarli ai membri del tuo team. Visita il tuo pannello di controllo dell'organizzazione per verificarlo: <a href=\"%{organization_dashboard_url}\">Pannello di controllo dell'organizzazione</a>"
+        subject: "Ti sono stati assegnati dei posti da utilizzare nella nostra piattaforma di formazione"
+        content_html: "Ti sono stati assegnati %{organization_credit_count} posti da utilizzare nella nostra piattaforma di formazione. Ora puoi assegnarli ai membri del tuo team. Visita il pannello di controllo della tua organizzazione per verificarlo: <a href=\"%{organization_dashboard_url}\">Pannello di controllo dell'organizzazione</a>"
       notify_organization_manager_revocation_done:
         subject: Abbiamo revocato le registrazioni collegate al tuo abbonamento
         content_html: "Non hai revocato le registrazioni collegate all'abbonamento %{subscription_name} in tempo. Abbiamo quindi proceduto con le revoche necessarie per conto tuo. Ecco le registrazioni che sono state revocate:"
@@ -4604,7 +4608,7 @@ it:
           total_with_tax_and_discount: Totale (tasse incluse)
     privacy_policy: Informativa sulla privacy
     thank_you:
-      subtitle_rise_up_waiting_list_registration: Ti sei registrato correttamente sulla lista d'attesa. Ti avviseremo tramite email quando sarà disponibile una nuova sessione.
+      subtitle_rise_up_waiting_list_registration: La tua registrazione sulla lista d'attesa è avvenuta correttamente. Ti avviseremo tramite email quando sarà disponibile una nuova sessione.
       subtitle_opportunity: La tua richiesta è stata inviata. Torneremo da te il prima possibile.
       no_sso: Controlla la tua e-mail per accedere alla tua formazione sulla nostra piattaforma di formazione.
       no_lms: Sarai contattato a breve da un membro del nostro team che ti darà accesso alla tua formazione
@@ -4674,7 +4678,7 @@ it:
             individual_learner: Account individuale (per la tua formazione personale)
             team: Account collettivo (per la formazione in team)
           title_checkout_started_html:
-            rise_up_waiting_list: Per completare la tua registrazione nella lista d'attesa, <strong>Crea un account</strong>
+            rise_up_waiting_list: Per completare la registrazione sulla lista d'attesa, <strong>Crea un account</strong>
             registration_request: Per completare la tua richiesta di registrazione, <strong>Crea un account</strong>
             tiered_with_subscription: Per completare il tuo abbonamento, <strong>Crea un account</strong>
             subscription: Per completare il tuo abbonamento, <strong>Crea un account</strong>
@@ -5049,7 +5053,7 @@ it:
       font_href: Inserisci il link al tuo font (ad esempio, https://fonts.googleapis.com/css2?family=Raleway)
       product_author_id: Autori
   ctas:
-    register_on_rise_up_waiting_list: Registra sulla lista d'attesa
+    register_on_rise_up_waiting_list: Registrati sulla lista d'attesa
     cart:
       add: Aggiungi al carrello
       remove: Rimuovi dal carrello

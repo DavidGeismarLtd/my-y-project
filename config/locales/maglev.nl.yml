@@ -72,10 +72,10 @@ nl:
             blocks:
               label: "Menu"
               menu_link:
-                label: "Etiket"
+                label: "Label"
                 link: "Link"
               child_link:
-                label: "Etiket"
+                label: "Label"
                 link: "Link"
                 icon: "Pictogram"
           navbar_constrained:
@@ -84,7 +84,7 @@ nl:
               with_cart: "Met winkelwagen"
               logo: "Logo"
               mobile_logo: "Mobiel logo"
-              display_search: "Zoekopdracht weergeven"
+              display_search: "Zoeken weergeven"
               with_currency: "Met valuta"
               login_link: "Inloglink"
             blocks:
@@ -144,6 +144,15 @@ nl:
               text_color: "Tekstkleur"
               catch_phrase: "Slogan"
               logo: "Logo"
+            blocks:
+              menu_link: "Menulink"
+              social_media: "Sociale media"
+              menu_link_settings:
+                label: "Label"
+                link: "URL"
+              social_media_settings:
+                icon: "Pictogram"
+                url: "URL"
           hero_split_with_image:
             name: "Gesplitst met afbeelding"
             settings:

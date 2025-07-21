@@ -8,7 +8,7 @@ sl:
           authors:
             name: "Avtorji"
           categories:
-            name: "Categories"
+            name: "Kategorije"
           contacts:
             name: "Stiki"
           contents:
@@ -18,25 +18,25 @@ sl:
           features:
             name: "Funkcije"
           footers:
-            name: "Footers"
+            name: "Peta"
           headers:
-            name: "Headers"
+            name: "Glave"
           heroes:
-            name: "Heroes"
+            name: "Glavni deli"
           highlights:
-            name: "Highlights"
+            name: "Poudarki"
           logo_clouds:
-            name: "Logo Clouds"
+            name: "Logotipi v oblaku"
           navbars:
-            name: "Navigation Bars"
+            name: "Vrstice za krmarjenje"
           news:
-            name: "News"
+            name: "Novice"
           shop:
-            name: "Shop"
+            name: "Trgovina"
           stats:
-            name: "Statistics"
+            name: "Statistika"
           testimonials:
-            name: "Testimonials"
+            name: "Pričevanja"
         style:
           settings:
             primary_font: "Primarna pisava"
@@ -144,6 +144,15 @@ sl:
               text_color: "Barva besedila"
               catch_phrase: "Slogan"
               logo: "Logotip"
+            blocks:
+              menu_link: "Menu Link"
+              social_media: "Social Media"
+              menu_link_settings:
+                label: "Label"
+                link: "URL"
+              social_media_settings:
+                icon: "Icon"
+                url: "URL"
           hero_split_with_image:
             name: "Razdeljeno s sliko"
             settings:

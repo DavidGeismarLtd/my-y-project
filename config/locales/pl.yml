@@ -264,7 +264,7 @@ pl:
         active_fundings_filter: "Pozwala na filtrowanie kursów według finansowania."
         active_categories_filter: "Umożliwia filtrowanie course według kategorii."
         show_filters_on_homepage: "Pozwala na wyświetlanie filtrów na stronie głównej."
-        active_duration_filter: "Umożliwia filtrowanie szkoleń według długości trwania."
+        active_duration_filter: "Pozwala na filtrowanie szkoleń według czasu trwania."
         enable_search: "Umożliwia wyszukiwanie w katalogu."
         google_map_api_key: "Umożliwia automatyczne uzupełnianie adresów w formularzach (np. podczas rejestracji)."
         maintenance_mode: "Pozwala na ustawienie strony w tryb konserwacji."
@@ -664,17 +664,17 @@ pl:
     global_config:
       stripe_checkout_allow_promo_code: Zezwól na kod rabatowy
       global_config: Konfiguracja globalna
-      active_duration_filter: Filtr aktywnej długości trwania
-      active_google_login: Aktywny login Google
-      active_facebook_login: Aktywny login Facebook
-      rise_up_sso_secret: Sekret SSO Rise Up
+      active_duration_filter: Filtr aktywnego czasu trwania
+      active_google_login: Aktywne logowanie Google
+      active_facebook_login: Aktywne logowanie Facebook
+      rise_up_sso_secret: Tajne hasło SSO Rise Up
       rise_up_private_api_key: Prywatny klucz API Rise Up
       rise_up_public_api_key: Publiczny klucz API Rise Up
       test_stripe_account_api_key: Testowy klucz API konta Stripe
-      stripe_tax: Aktywuj podatek Stripe
-      active_categories_filter: Aktywny filtr kategorii
+      stripe_tax: Activate Stripe tax
+      active_categories_filter: Filtr aktywnych kategorii
       timezone: Strefa czasowa
-      email_recipients: Odbiorcy powiadomień e-mail
+      email_recipients: Adresaci e-mail powiadomień
       rise_up_base_url: Rise Up baza url
       iban: IBAN
       bic: BIC
@@ -1000,8 +1000,8 @@ pl:
       user: Uczeń
       session_id: Sesja
       created_at: Data
-      access_histories: Historie dostępu
-      registration_request: Żądanie rejestracji
+      access_histories: Access histories
+      registration_request: Registration request
     faq_item:
       answer: Odpowiedz
       question: Pytanie
@@ -1196,8 +1196,8 @@ pl:
     label:
       access_history:
         statuses:
-          granted: Przyznany
-          revoked: Cofnięty
+          granted: Granted
+          revoked: Odebrany
       entity:
         position: Pozycja
         color: Kolor
@@ -1485,17 +1485,17 @@ pl:
       global_config:
         stripe_checkout_allow_promo_code: Zezwól na kupon rabatowy
         global_config: Konfiguracja globalna
-        active_duration_filter: Aktywny filtr czasu trwania
-        active_google_login: Aktywny login Google
-        active_facebook_login: Aktywny login Facebook
-        rise_up_sso_secret: Sekret SSO Rise Up
-        rise_up_private_api_key: Prywatny klucz API Rise Up
-        rise_up_public_api_key: Publiczny klucz API Rise Up
-        test_stripe_account_api_key: Testowy klucz API konta Stripe
-        stripe_tax: Aktywuj podatek Stripe
-        active_categories_filter: Aktywny filtr kategorii
+        active_duration_filter: Active duration filter
+        active_google_login: Aktywne logowanie Google
+        active_facebook_login: Aktywne logowanie Facebook
+        rise_up_sso_secret: Rise Up SSO secret
+        rise_up_private_api_key: Rise Up private API key
+        rise_up_public_api_key: Rise Up public API key
+        test_stripe_account_api_key: Test Stripe account API key
+        stripe_tax: Activate Stripe tax
+        active_categories_filter: Active categories filter
         timezone: Strefa czasowa
-        email_recipients: Odbiorcy powiadomień e-mail
+        email_recipients: Email recipients for notifications
         rise_up_base_url: Rise Up baza url
         iban: IBAN
         bic: BIC
@@ -1821,8 +1821,8 @@ pl:
         user: Uczeń
         session_id: Sesja
         created_at: Data
-        access_histories: Historie dostępu
-        registration_request: Żądanie rejestracji
+        access_histories: Access histories
+        registration_request: Registration request
       faq_item:
         answer: Odpowiedz
         question: Pytanie
@@ -2023,8 +2023,8 @@ pl:
     attributes:
       access_history:
         statuses:
-          granted: Przyznany
-          revoked: Cofnięty
+          granted: Granted
+          revoked: Revoked
       entity:
         position: Pozycja
         color: Kolor
@@ -2312,17 +2312,17 @@ pl:
       global_config:
         stripe_checkout_allow_promo_code: Zezwól na kod rabatowy
         global_config: Konfiguracja globalna
-        active_duration_filter: Aktywny filtr czasu trwania
-        active_google_login: Aktywny login Google
-        active_facebook_login: Aktywny login Facebook
-        rise_up_sso_secret: Sekret SSO Rise Up
-        rise_up_private_api_key: Prywatny klucz API Rise Up
-        rise_up_public_api_key: Publiczny klucz API Rise Up
-        test_stripe_account_api_key: Testowy klucz API konta Stripe
-        stripe_tax: Aktywuj podatek Stripe
-        active_categories_filter: Aktywny filtr kategorii
+        active_duration_filter: Active duration filter
+        active_google_login: Active Google login
+        active_facebook_login: Active Facebook login
+        rise_up_sso_secret: Rise Up SSO secret
+        rise_up_private_api_key: Rise Up private API key
+        rise_up_public_api_key: Rise Up public API key
+        test_stripe_account_api_key: Test Stripe account API key
+        stripe_tax: Activate Stripe tax
+        active_categories_filter: Active categories filter
         timezone: Strefa czasowa
-        email_recipients: Odbiorcy powiadomień e-mail
+        email_recipients: Email recipients for notifications
         rise_up_base_url: Rise Up baza url
         iban: IBAN
         bic: BIC
@@ -2648,8 +2648,8 @@ pl:
         user: Uczeń
         session_id: Sesja
         created_at: Data
-        access_histories: Historie dostępu
-        registration_request: Żądanie rejestracji
+        access_histories: Access histories
+        registration_request: Registration request
       faq_item:
         answer: Odpowiedz
         question: Pytanie
@@ -3182,8 +3182,8 @@ pl:
     attributes:
       access_history:
         statuses:
-          granted: Przyznany
-          revoked: Cofnięty
+          granted: Granted
+          revoked: Revoked
       entity:
         position: Pozycja
         color: Kolor
@@ -3471,17 +3471,17 @@ pl:
       global_config:
         stripe_checkout_allow_promo_code: Zezwól na kod rabatowy
         global_config: Konfiguracja globalna
-        active_duration_filter: Aktywny filtr czasu trwania
-        active_google_login: Aktywny login Google
-        active_facebook_login: Aktywny login Facebook
-        rise_up_sso_secret: Sekret SSO Rise Up
-        rise_up_private_api_key: Prywatny klucz API Rise Up
-        rise_up_public_api_key: Publiczny klucz API Rise Up
-        test_stripe_account_api_key: Testowy klucz API konta Stripe
-        stripe_tax: Aktywuj podatek Stripe
-        active_categories_filter: Aktywny filtr kategorii
+        active_duration_filter: Active duration filter
+        active_google_login: Active Google login
+        active_facebook_login: Active Facebook login
+        rise_up_sso_secret: Rise Up SSO secret
+        rise_up_private_api_key: Rise Up private API key
+        rise_up_public_api_key: Rise Up public API key
+        test_stripe_account_api_key: Test Stripe account API key
+        stripe_tax: Activate Stripe tax
+        active_categories_filter: Active categories filter
         timezone: Strefa czasowa
-        email_recipients: Odbiorcy powiadomień e-mail
+        email_recipients: Email recipients for notifications
         rise_up_base_url: Rise Up baza url
         iban: IBAN
         bic: BIC
@@ -3807,8 +3807,8 @@ pl:
         user: Uczeń
         session_id: Sesja
         created_at: Data
-        access_histories: Historie dostępu
-        registration_request: Żądanie rejestracji
+        access_histories: Access histories
+        registration_request: Registration request
       faq_item:
         answer: Odpowiedz
         question: Pytanie
@@ -4053,6 +4053,10 @@ pl:
   path:
     programs: szkolenia
   mailers:
+    "account_mailer:":
+      failure_lms_account_sync:
+        subject: "LMS Account Sync Failed"
+        message: "The LMS account sync failed for account %{account_name} with error: %{error}."
     opportunity_mailer:
       new_opportunity_created:
         subject: "Nowa możliwość"
@@ -4263,7 +4267,7 @@ pl:
   views:
     sessions_modal:
       allow_registration_on_rise_up_waiting_list:
-        info: "* Jeśli nie ma dostępnej sesji lub żadna z aktualnych sesji nie odpowiada Twoim potrzebom, możesz zarejestrować się na liście oczekujących. Powiadomimy Cię, gdy pojawi się nowa sesja."
+        info: "* If there's no session available, or none of the current sessions fit your needs, you can register on the waiting list. We will notify you when a new session is available."
     riseup:
       training_preview: Podgląd tej klasy
     riseupcontent:
@@ -4726,7 +4730,7 @@ pl:
           total_with_tax_and_discount: Łącznie (w tym podatek)
     privacy_policy: Polityka prywatności
     thank_you:
-      subtitle_rise_up_waiting_list_registration: Zostałeś pomyślnie zarejestrowany na liście oczekujących. Powiadomimy Cię e-mailem, gdy pojawi się nowa sesja.
+      subtitle_rise_up_waiting_list_registration: You were successfully registered on the waiting list. We will notify you by email when a new session is available.
       subtitle_opportunity: Twoje żądanie zostało wysłane. Wrócimy do Ciebie tak szybko, jak to możliwe.
       no_sso: Proszę sprawdzić swój email, aby uzyskać dostęp do szkoleń na naszej platformie szkoleniowej.
       no_lms: You will be contacted shortly by a member of our team who will give you access to your training
@@ -4796,7 +4800,7 @@ pl:
             individual_learner: Compte individuel (pour vous formez vous-même)
             team: Compte collectif (pour former votre équipe)
           title_checkout_started_html:
-            rise_up_waiting_list: Aby zakończyć rejestrację na liście oczekujących, <strong>Utwórz konto</strong>
+            rise_up_waiting_list: To complete your registration on the waiting list, please <strong>Create an account</strong>
             registration_request: Aby sfinalizować wniosek o rejestrację, <strong>Utwórz konto</strong>
             tiered_with_subscription: Aby sfinalizować zakup, <strong>Utwórz konto</strong>
             subscription: Aby sfinalizować zakup, <strong>Utwórz konto</strong>
@@ -5173,7 +5177,7 @@ pl:
       font_href: Wprowadź link do swojego fontu (np. https://fonts.googleapis.com/css2?family=Raleway)
       product_author_id: Autorzy
   ctas:
-    register_on_rise_up_waiting_list: Zarejestruj się na liście oczekujących
+    register_on_rise_up_waiting_list: Register on the waiting list
     cart:
       add: Dodaj do koszyka
       remove: Usuń z koszyka

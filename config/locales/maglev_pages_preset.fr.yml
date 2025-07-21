@@ -10,7 +10,7 @@ fr:
         title: "Auteurs"
         sections:
           author_simple:
-            title: "Nos Auteurs"
+            title: "Nos auteurs"
             subtitle: "Rencontrez les experts derrière notre contenu"
       index:
         title: "Accueil"

@@ -254,7 +254,7 @@ fr:
         email_recipients: "Destinataires des notifications par e-mail (création de compte, achats, etc.), maximum 3 e-mails."
         live_stripe_webhook_signature: "La signature du webhook envoyé par Stripe pour vérifier l'authenticité de la demande en mode direct."
         test_stripe_webhook_signature: "La signature du webhook envoyé par Stripe pour vérifier l'authenticité de la demande en mode test."
-        timezone: "Fuseau horaire - Vos apprenants seront crées dans le LMS avec ce fuseau horaire"
+        timezone: "Fuseau horaire - Vos apprenants seront crées dans le LMS avec ce fuseau horaire."
         email_recipient: "Email de réception des notifications (création de comptes, achats, etc)"
         backoffice_language: "Langue du backoffice"
         activate_authors_module: "Une page dédiée aux auteurs sera créée dans le catalogue"
@@ -264,7 +264,7 @@ fr:
         active_fundings_filter: "permet de filtrer les contenus par financement"
         active_categories_filter: "Permet de filtrer les contenus par catégorie."
         show_filters_on_homepage: "permet d'afficher les filtres sur la page d'accueil"
-        active_duration_filter: "Permet de filtrer les formations par durée."
+        active_duration_filter: "permet de filtrer les formations par durée"
         enable_search: "permet d'activer la recherche dans le catalogue"
         google_map_api_key: "Permet d'activer l'auto-complétion des adresses dans vos formulaires (inscription par exemple)"
         maintenance_mode: "Permet de mettre le site en mode maintenance"
@@ -664,17 +664,17 @@ fr:
     global_config:
       stripe_checkout_allow_promo_code: Autoriser le code promotionnel
       global_config: Configuration globale
-      active_duration_filter: Filtre de durée actif
-      active_google_login: Activer la connexion Google
-      active_facebook_login: Activer la connexion Facebook
+      active_duration_filter: Filtre de durée active
+      active_google_login: Connexion Google active
+      active_facebook_login: Connexion Facebook active
       rise_up_sso_secret: Secret SSO Rise Up
       rise_up_private_api_key: Clé API privée Rise Up
       rise_up_public_api_key: Clé API publique Rise Up
       test_stripe_account_api_key: Clé API du compte Test Stripe
-      stripe_tax: Activer la taxe Stripe
-      active_categories_filter: Filtre de catégories actif
+      stripe_tax: Activer Stripe tax
+      active_categories_filter: Filtre des catégories actives
       timezone: Fuseau horaire
-      email_recipients: Destinataires e-mail des notifications
+      email_recipients: Destinataires des notifications par e-mail
       rise_up_base_url: URL de base Rise Up
       iban: IBAN
       bic: BIC
@@ -719,7 +719,7 @@ fr:
       show_filters_on_homepage: Activer les filtres sur la page d'accueil
       support_email: Email de support
       support_phone_number: Numéro de tel de support
-      email_recipient: Email réceptionnaire des notifications
+      email_recipient: E-mail réceptionnaire des notifications
       active_fundings_filter: Filtres de financement visibles
       active_checkout_types_filter: Fitres de modèle économique visibles
       active_languages_filter: Filtres de langues visibles
@@ -1486,16 +1486,16 @@ fr:
         stripe_checkout_allow_promo_code: Autoriser le code promotionnel
         global_config: Configuration globale
         active_duration_filter: Filtre de durée active
-        active_google_login: Activer la connexion Google
-        active_facebook_login: Activer la connexion Facebook
+        active_google_login: Connexion Google active
+        active_facebook_login: Connexion Facebook active
         rise_up_sso_secret: Secret SSO Rise Up
         rise_up_private_api_key: Clé API privée Rise Up
         rise_up_public_api_key: Clé API publique Rise Up
-        test_stripe_account_api_key: Clé API du compte Stripe de test
-        stripe_tax: Activer la taxe Stripe
+        test_stripe_account_api_key: Clé API du compte Test Stripe
+        stripe_tax: Activer Stripe tax
         active_categories_filter: Filtre des catégories actives
         timezone: Fuseau horaire
-        email_recipients: Destinataires e-mail des notifications
+        email_recipients: Destinataires des notifications par e-mail
         rise_up_base_url: URL de base Rise Up
         iban: IBAN
         bic: BIC
@@ -1540,7 +1540,7 @@ fr:
         show_filters_on_homepage: Activer les filtres sur la page d'accueil
         support_email: Email de support
         support_phone_number: Numéro de tel de support
-        email_recipient: Email réceptionnaire des notifications
+        email_recipient: E-mail réceptionnaire des notifications
         active_fundings_filter: Filtres de financement visibles
         active_checkout_types_filter: Fitres de modèle économique visibles
         active_languages_filter: Filtres de langues visibles
@@ -2313,16 +2313,16 @@ fr:
         stripe_checkout_allow_promo_code: Autoriser le code promotionnel
         global_config: Configuration globale
         active_duration_filter: Filtre de durée active
-        active_google_login: Activer la connexion Google
-        active_facebook_login: Activer la connexion Facebook
+        active_google_login: Connexion Google active
+        active_facebook_login: Connexion Facebook active
         rise_up_sso_secret: Secret SSO Rise Up
         rise_up_private_api_key: Clé API privée Rise Up
         rise_up_public_api_key: Clé API publique Rise Up
-        test_stripe_account_api_key: Clé API du compte Stripe de test
-        stripe_tax: Activer la taxe Stripe
+        test_stripe_account_api_key: Clé API du compte Test Stripe
+        stripe_tax: Activer Stripe tax
         active_categories_filter: Filtre des catégories actives
         timezone: Fuseau horaire
-        email_recipients: Destinataires e-mail des notifications
+        email_recipients: Destinataires des notifications par e-mail
         rise_up_base_url: URL de base Rise Up
         iban: IBAN
         bic: BIC
@@ -2367,7 +2367,7 @@ fr:
         show_filters_on_homepage: Activer les filtres sur la page d'accueil
         support_email: Email de support
         support_phone_number: Numéro de tel de support
-        email_recipient: Email réceptionnaire des notifications
+        email_recipient: E-mail réceptionnaire des notifications
         active_fundings_filter: Filtres de financement visibles
         active_checkout_types_filter: Fitres de modèle économique visibles
         active_languages_filter: Filtres de langues visibles
@@ -3356,16 +3356,16 @@ fr:
         stripe_checkout_allow_promo_code: Autoriser le code promotionnel
         global_config: Configuration globale
         active_duration_filter: Filtre de durée active
-        active_google_login: Activer la connexion Google
-        active_facebook_login: Activer la connexion Facebook
+        active_google_login: Connexion Google active
+        active_facebook_login: Connexion Facebook active
         rise_up_sso_secret: Secret SSO Rise Up
         rise_up_private_api_key: Clé API privée Rise Up
         rise_up_public_api_key: Clé API publique Rise Up
-        test_stripe_account_api_key: Clé API du compte Stripe de test
-        stripe_tax: Activer la taxe Stripe
+        test_stripe_account_api_key: Clé API du compte Test Stripe
+        stripe_tax: Activer Stripe tax
         active_categories_filter: Filtre des catégories actives
         timezone: Fuseau horaire
-        email_recipients: Destinataires e-mail des notifications
+        email_recipients: Destinataires des notifications par e-mail
         rise_up_base_url: URL de base Rise Up
         iban: IBAN
         bic: BIC
@@ -3410,7 +3410,7 @@ fr:
         show_filters_on_homepage: Activer les filtres sur la page d'accueil
         support_email: Email de support
         support_phone_number: Numéro de tel de support
-        email_recipient: Email réceptionnaire des notifications
+        email_recipient: E-mail réceptionnaire des notifications
         active_fundings_filter: Filtres de financement visibles
         active_checkout_types_filter: Fitres de modèle économique visibles
         active_languages_filter: Filtres de langues visibles
@@ -3937,6 +3937,10 @@ fr:
   path:
     programs: formations
   mailers:
+    "account_mailer:":
+      failure_lms_account_sync:
+        subject: "Synchronisation du compte LMS échouée"
+        message: "La synchronisation du compte LMS a échoué pour le compte %{account_name} avec l'erreur : %{error}."
     opportunity_mailer:
       new_opportunity_created:
         subject: "Nouvelle opportunité"
@@ -4138,7 +4142,7 @@ fr:
   views:
     sessions_modal:
       allow_registration_on_rise_up_waiting_list:
-        info: "* S’il n’y a pas de session disponible, ou si aucune des sessions actuelles ne correspond à vos besoins, vous pouvez vous inscrire sur la liste d’attente. Nous vous informerons par notification lorsqu’une nouvelle session sera disponible."
+        info: "* S'il n'y a pas de session disponible, ou si aucune des sessions actuelles ne correspond à vos besoins, vous pouvez vous inscrire sur la liste d'attente. Nous vous informerons lorsqu'une nouvelle session sera disponible."
     riseup:
       training_preview: Essayer ce contenu
     riseupcontent:
@@ -4595,7 +4599,7 @@ fr:
           total_with_tax_and_discount: Total (TTC)
     privacy_policy: Politique de confidentialité
     thank_you:
-      subtitle_rise_up_waiting_list_registration: Vous avez été inscrit avec succès sur la liste d’attente. Nous vous informerons par e-mail lorsqu’une nouvelle session sera disponible.
+      subtitle_rise_up_waiting_list_registration: Vous avez été inscrit avec succès sur la liste d'attente. Nous vous informerons par e-mail lorsqu'une nouvelle session sera disponible.
       subtitle_opportunity: Votre demande a été envoyée. Nous vous recontacterons au plus vite.
       no_sso: Le suivi de votre cours se déroule sur notre espace e-learning. Veuillez vérifier vos emails pour accéder à votre contenu.
       no_lms: Vous allez être recontacté rapidement par un membre de notre équipe qui vous donnera accès à votre contenu
@@ -5040,7 +5044,7 @@ fr:
       font_href: Entrez le lien vers votre police (par exemple, https://fonts.googleapis.com/css2?family=Raleway)
       product_author_id: Auteurs
   ctas:
-    register_on_rise_up_waiting_list: Inscrire sur la liste d’attente
+    register_on_rise_up_waiting_list: Inscrire sur la liste d'attente
     cart:
       add: Ajouter au panier
       remove: Enlever du panier

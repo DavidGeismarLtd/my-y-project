@@ -18,25 +18,25 @@ th:
           features:
             name: "คุณลักษณะ"
           footers:
-            name: "Footers"
+            name: "ส่วนท้าย"
           headers:
-            name: "Headers"
+            name: "ส่วนหัว"
           heroes:
-            name: "Heroes"
+            name: "ฮีโร่"
           highlights:
-            name: "Highlights"
+            name: "ไฮไลท์"
           logo_clouds:
-            name: "Logo Clouds"
+            name: "กลุ่มโลโก้"
           navbars:
-            name: "Navigation Bars"
+            name: "แถบนำทาง"
           news:
             name: "ข่าว"
           shop:
-            name: "Shop"
+            name: "ร้านค้า"
           stats:
             name: "สถิติ"
           testimonials:
-            name: "Testimonials"
+            name: "คำนิยม"
         style:
           settings:
             primary_font: "ฟอนต์หลัก"
@@ -144,6 +144,15 @@ th:
               text_color: "สีข้อความ"
               catch_phrase: "สโลแกน"
               logo: "โลโก้"
+            blocks:
+              menu_link: "Menu Link"
+              social_media: "Social Media"
+              menu_link_settings:
+                label: "Label"
+                link: "URL"
+              social_media_settings:
+                icon: "Icon"
+                url: "URL"
           hero_split_with_image:
             name: "แยกส่วนด้วยรูปภาพ"
             settings:

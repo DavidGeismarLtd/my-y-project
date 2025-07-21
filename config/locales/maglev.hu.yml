@@ -8,7 +8,7 @@ hu:
           authors:
             name: "Szerzők"
           categories:
-            name: "Categories"
+            name: "Kategóriák"
           contacts:
             name: "Kapcsolatok"
           contents:
@@ -18,25 +18,25 @@ hu:
           features:
             name: "Funkciók"
           footers:
-            name: "Footers"
+            name: "Láblécek"
           headers:
-            name: "Headers"
+            name: "Fejlécek"
           heroes:
-            name: "Heroes"
+            name: "Kiemelt elemek"
           highlights:
-            name: "Highlights"
+            name: "Főbb pontok"
           logo_clouds:
-            name: "Logo Clouds"
+            name: "Logófelhők"
           navbars:
-            name: "Navigation Bars"
+            name: "Navigációs sávok"
           news:
-            name: "News"
+            name: "Hírek"
           shop:
-            name: "Shop"
+            name: "Bolt"
           stats:
-            name: "Statistics"
+            name: "Statisztikák"
           testimonials:
-            name: "Testimonials"
+            name: "Vélemények"
         style:
           settings:
             primary_font: "Elsődleges betűtípus"
@@ -144,6 +144,15 @@ hu:
               text_color: "Szöveg színe"
               catch_phrase: "Szlogen"
               logo: "Logó"
+            blocks:
+              menu_link: "Menu Link"
+              social_media: "Social Media"
+              menu_link_settings:
+                label: "Label"
+                link: "URL"
+              social_media_settings:
+                icon: "Icon"
+                url: "URL"
           hero_split_with_image:
             name: "Megosztás képpel"
             settings:

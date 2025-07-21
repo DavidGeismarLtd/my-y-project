@@ -14,6 +14,13 @@ module Lms
       begin
         LmsType.namespace_for(lms_type)::SyncService.call(account: self)
       rescue StandardError => e
+        # send email if syncronization failrue
+        AccountMailer.with(
+          email: email,
+          human_name: human_name,
+          subdomain: @account.subdomain,
+          lms_type: @account.lms_type
+        ).failure_lms_account_sync.deliver_later
         update(lms_sync_status: 'failed')
         raise e
       end

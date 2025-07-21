@@ -8,7 +8,7 @@ lt:
           authors:
             name: "Autoriai"
           categories:
-            name: "Categories"
+            name: "Kategorijos"
           contacts:
             name: "Kontaktai"
           contents:
@@ -18,25 +18,25 @@ lt:
           features:
             name: "Funkcijos"
           footers:
-            name: "Footers"
+            name: "Poraštės"
           headers:
-            name: "Headers"
+            name: "Antraštės"
           heroes:
-            name: "Heroes"
+            name: "Pagrindiniai elementai"
           highlights:
-            name: "Highlights"
+            name: "Svarbiausi dalykai"
           logo_clouds:
-            name: "Logo Clouds"
+            name: "Logotipų debesys"
           navbars:
-            name: "Navigation Bars"
+            name: "Navigacijos juostos"
           news:
-            name: "News"
+            name: "Naujienos"
           shop:
-            name: "Shop"
+            name: "Parduotuvė"
           stats:
-            name: "Statistics"
+            name: "Statistika"
           testimonials:
-            name: "Testimonials"
+            name: "Atsiliepimai"
         style:
           settings:
             primary_font: "Pagrindinis šriftas"
@@ -144,6 +144,15 @@ lt:
               text_color: "Teksto spalva"
               catch_phrase: "Šūkis"
               logo: "Logotipas"
+            blocks:
+              menu_link: "Menu Link"
+              social_media: "Social Media"
+              menu_link_settings:
+                label: "Label"
+                link: "URL"
+              social_media_settings:
+                icon: "Icon"
+                url: "URL"
           hero_split_with_image:
             name: "Padalinta su vaizdu"
             settings:

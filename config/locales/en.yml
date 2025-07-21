@@ -1499,6 +1499,10 @@ en:
   path:
     programs: courses
   mailers:
+    account_mailer::
+      failure_lms_account_sync:
+        subject: "LMS Account Sync Failed"
+        message: "The LMS account sync failed for account %{account_name} with error: %{error}."
     opportunity_mailer:
       new_opportunity_created:
         subject: "New opportunity"
@@ -1784,6 +1788,9 @@ en:
         get_back: Back
         title: Registration Request
         description: Please fill out the form below to request a registration
+        finalize_registration_request:
+          title: "Finalize your request"
+          description: "We'll come back to you shortly."
         company_or_individual:
           title: "Are you a company or an individual?"
         personal_informations:

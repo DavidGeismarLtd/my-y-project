@@ -24,19 +24,19 @@ he:
           heroes:
             name: "גיבורים"
           highlights:
-            name: "Highlights"
+            name: "הדגשות"
           logo_clouds:
-            name: "Logo Clouds"
+            name: "ענני לוגו"
           navbars:
-            name: "Navigation Bars"
+            name: "סרגלי ניווט"
           news:
-            name: "News"
+            name: "חדשות"
           shop:
-            name: "Shop"
+            name: "חנויות"
           stats:
-            name: "Statistics"
+            name: "סטטיסטיקות"
           testimonials:
-            name: "Testimonials"
+            name: "המלצות"
         style:
           settings:
             primary_font: "font ראשי"
@@ -144,6 +144,15 @@ he:
               text_color: "צבע טקסט"
               catch_phrase: "כותרת קליטה"
               logo: "לוגו"
+            blocks:
+              menu_link: "Menu Link"
+              social_media: "Social Media"
+              menu_link_settings:
+                label: "Label"
+                link: "URL"
+              social_media_settings:
+                icon: "Icon"
+                url: "URL"
           hero_split_with_image:
             name: "חלוקה עם תמונה"
             settings:

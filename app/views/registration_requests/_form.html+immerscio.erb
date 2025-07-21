@@ -26,11 +26,6 @@
 
   <div class="space-y-12 container">
     <div class="grid grid-cols-1 gap-x-8 gap-y-10 border-b border-gray-900/10 pb-12 md:grid-cols-3">
-      <div>
-        <h2 class="text-base font-semibold leading-7"><%= t 'views.registration_requests.new.company_or_individual.title' %></h2>
-        <p class="mt-1 text-sm leading-6 text-gray-600"></p>
-      </div>
-
       <div class="grid max-w-2xl grid-cols-1 gap-x-6 gap-y-8 sm:grid-cols-6 md:col-span-2">
         <% registration_request.line_items.each do |line_item| %>
           <%= form.fields_for :line_items, line_item do |line_item_form| %>
@@ -117,7 +112,7 @@
         <div class="col-span-3">
           <div class="field-unit">
             <div class="field-unit__label">
-              <%= form.label :to_billing_email%>
+              <%= form.label :to_billing_email %>
             </div>
             <div class="mt-1 field-unit__field">
               <%= form.text_field "data[to_billing_email]", value: @registration_request.data["to_billing_email"], class: "w-full", required: true %>

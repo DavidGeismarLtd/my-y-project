@@ -119,9 +119,7 @@ namespace :accounts do
 
   desc 'sync all accounts'
   task sync_accounts: :environment do
-    Benchmark.measure do
-      Account.auto_sync.each(&:synchronise_remote_resources!)
-    end
+    Account.auto_sync.each(&:synchronise_remote_resources!)
   end
 
   task :sync_account_with_lms, %i[account_name] => [:environment] do |_task, args|

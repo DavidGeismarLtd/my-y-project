@@ -8,7 +8,7 @@ ro:
           authors:
             name: "Autori"
           categories:
-            name: "Categories"
+            name: "Categorii"
           contacts:
             name: "Contacte"
           contents:
@@ -18,25 +18,25 @@ ro:
           features:
             name: "Caracteristici"
           footers:
-            name: "Footers"
+            name: "Subsoluri"
           headers:
-            name: "Headers"
+            name: "Antete"
           heroes:
-            name: "Heroes"
+            name: "Eroi"
           highlights:
-            name: "Highlights"
+            name: "Repere"
           logo_clouds:
-            name: "Logo Clouds"
+            name: "Cloud-uri de logo-uri"
           navbars:
-            name: "Navigation Bars"
+            name: "Bare de navigare"
           news:
-            name: "News"
+            name: "Știri"
           shop:
-            name: "Shop"
+            name: "Magazin"
           stats:
-            name: "Statistics"
+            name: "Statistici"
           testimonials:
-            name: "Testimonials"
+            name: "Mărturii"
         style:
           settings:
             primary_font: "Font principal"
@@ -144,6 +144,15 @@ ro:
               text_color: "Culoare text"
               catch_phrase: "Slogan"
               logo: "Siglă"
+            blocks:
+              menu_link: "Menu Link"
+              social_media: "Social Media"
+              menu_link_settings:
+                label: "Label"
+                link: "URL"
+              social_media_settings:
+                icon: "Icon"
+                url: "URL"
           hero_split_with_image:
             name: "Împarte cu imagine"
             settings:

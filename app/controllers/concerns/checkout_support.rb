@@ -77,6 +77,8 @@ module CheckoutSupport
   end
 
   def checkout
+    # log session details for debugging
+    Rails.logger.info "Creating CheckoutService for user: #{current_user&.email}, checkout_type: #{checkout_type}, session: #{session.inspect}"
     @checkout ||= CheckoutService.new(
       user: current_user,
       checkout_type:,
@@ -86,8 +88,7 @@ module CheckoutSupport
   end
 
   def checkout_type
-    return :direct_buy if params[:controller] == 'direct_checkouts'
-
-    :cart
+    # this method should be implemented in the including controller
+    raise NotImplementedError, 'You must implement the checkout_type method in your controller'
   end
 end

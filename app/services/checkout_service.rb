@@ -11,6 +11,8 @@ class CheckoutService
     self.checkout_type = checkout_type
     self.account = account
     self.session = session
+    # log session details for debugging
+    Rails.logger.info "Initializing CheckoutService for user: #{user&.email}, checkout_type: #{checkout_type}, session: #{session.inspect}"
   end
 
   def current_step
@@ -22,6 +24,8 @@ class CheckoutService
   end
 
   def stripe_session
+    # log session details for debugging
+    Rails.logger.info "Creating Stripe session for user: #{user&.email}, account: #{account.id}, checkout_type: #{session["#{checkout_type}_#{account.id}"]}, session: #{session.inspect}"
     Stripe::CreateCheckoutSessionService.call(
       user:,
       cart: session["#{checkout_type}_#{account.id}"].map(&:symbolize_keys),

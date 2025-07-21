@@ -6,7 +6,7 @@ class AccountFormBuilder < ActionView::Helpers::FormBuilder
   #     scope: "#{account.name}.activemodel.attributes.#{model_name.i18n_key}"
   # - Falls back to the normal human attribute name
   def label(method, text = nil, **options, &block)
-    account = @template.current_account
+    account = @template.current_tenant
     if account
       i18n_key = :"activemodel.attributes.#{object.model_name.i18n_key}.#{method}"
       if I18n.exists?(i18n_key, scope: account.name)

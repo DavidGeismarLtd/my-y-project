@@ -13,8 +13,6 @@
 #  default_price_without_tax_cents            :integer          default(0)
 #  display_image                              :boolean          default(TRUE), not null
 #  display_price_kind                         :string           default("price_without_tax")
-#  display_price_with_tax                     :boolean          default(FALSE)
-#  display_price_without_tax                  :boolean          default(FALSE)
 #  duration_in_minutes                        :integer          default(0)
 #  funding                                    :string
 #  invoice_request                            :boolean          default(FALSE)

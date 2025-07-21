@@ -51,6 +51,13 @@ Rails.application.routes.draw do
   draw(:api)
   draw(:ssls)
 
+  namespace :rise_up do
+    namespace :webhooks do
+      # only one method accessible by POST #process
+      post 'courses/process', to: 'courses#process'
+    end
+  end
+  
   namespace :stripe_webhooks do
     resources :events, only: [:create]
   end
@@ -68,6 +75,9 @@ Rails.application.routes.draw do
       masquerades: 'devise_users/masquerades'
     }
   )
+
+
+
 
   post 'swap-registration/:registration_id', to: 'registrations#swap', as: :swap_registration
   post 'registrations/:registration_id/statistics', to: 'registrations#statistics', as: :registration_statistics

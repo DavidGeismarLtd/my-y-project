@@ -13,7 +13,7 @@ class CartCheckoutsController < ApplicationController
       redirect_to identify_user_path
     when :ready_to_checkout
       if cart.valid?
-        session["cart_#{current_tenant.id}"] = session_cart_params
+        session["#{checkout_type}_#{current_tenant.id}"] = session_cart_params
       else
         flash[:error] = cart.errors.full_message.join(', ')
         return redirect_to cart_path
