@@ -22,17 +22,37 @@ class GlobalConfigDashboard < Administrate::BaseDashboard
       display_attribute_if: ->(_resource) { ActsAsTenant.current_tenant.payment_processor_stripe? }
     ),
     billing_details_city: Field::String,
-    billing_details_company_name: Field::String,
-    billing_details_company_number: Field::String,
-    billing_details_country: Field::String,
-    billing_details_current_increment: Field::Number,
-    billing_details_email: Field::String,
-    billing_details_invoice_prefix: Field::String,
-    billing_details_line_1: Field::String,
-    billing_details_line_2: Field::String,
+    billing_details_company_name: Field::String.with_options(
+      display_attribute_if: ->(_resource) { ActsAsTenant.current_tenant.invoicing_service_yunoo? }
+    ),
+    billing_details_company_number: Field::String.with_options(
+      display_attribute_if: ->(_resource) { ActsAsTenant.current_tenant.invoicing_service_yunoo? }
+    ),
+    billing_details_country: Field::String.with_options(
+      display_attribute_if: ->(_resource) { ActsAsTenant.current_tenant.invoicing_service_yunoo? }
+    ),
+    billing_details_current_increment: Field::Number.with_options(
+      display_attribute_if: ->(_resource) { ActsAsTenant.current_tenant.invoicing_service_yunoo? }
+    ),
+    billing_details_email: Field::String.with_options(
+      display_attribute_if: ->(_resource) { ActsAsTenant.current_tenant.invoicing_service_yunoo? }
+    ),
+    billing_details_invoice_prefix: Field::String.with_options(
+      display_attribute_if: ->(_resource) { ActsAsTenant.current_tenant.invoicing_service_yunoo? }
+    ),
+    billing_details_line_1: Field::String.with_options(
+      display_attribute_if: ->(_resource) { ActsAsTenant.current_tenant.invoicing_service_yunoo? }
+    ),
+    billing_details_line_2: Field::String.with_options(
+      display_attribute_if: ->(_resource) { ActsAsTenant.current_tenant.invoicing_service_yunoo? }
+    ),
+    billing_details_tax_number: Field::String.with_options(
+      display_attribute_if: ->(_resource) { ActsAsTenant.current_tenant.invoicing_service_yunoo? }
+    ),
+    billing_details_zip_code: Field::String.with_options(
+      display_attribute_if: ->(_resource) { ActsAsTenant.current_tenant.invoicing_service_yunoo? }
+    ),
     billing_details_send_invoice_after_checkout: Field::Boolean,
-    billing_details_tax_number: Field::String,
-    billing_details_zip_code: Field::String,
     iban: Field::String,
     bic: Field::String,
     bank_account_name: Field::String,
