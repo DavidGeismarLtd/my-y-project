@@ -38,6 +38,40 @@ settings:
     type: image
     default: "https://placehold.co/1200x332/png"
 
+  - label: "Image fit"
+    id: image_fit
+    type: select
+    select_options:
+      - label: "Cover"
+        value: "cover"
+      - label: "Contain"
+        value: "contain"
+    default: "cover"
+
+  - label: "Image alignment"
+    id: image_alignment
+    type: select
+    select_options:
+      - label: "Center"
+        value: "center"
+      - label: "Top"
+        value: "top"
+      - label: "Bottom"
+        value: "bottom"
+      - label: "Left"
+        value: "left"
+      - label: "Right"
+        value: "right"
+      - label: "Top Left"
+        value: "top-left"
+      - label: "Top Right"
+        value: "top-right"
+      - label: "Bottom Left"
+        value: "bottom-left"
+      - label: "Bottom Right"
+        value: "bottom-right"
+    default: "center"
+
 # Definition of the blocks.
 # You can define as many types of blocks as you want.
 blocks: []
@@ -57,4 +91,6 @@ blocks: []
 sample:
   settings:
     image: "https://images.unsplash.com/photo-1557804506-669a67965ba0?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.1.0"
+    image_fit: "cover"
+    image_alignment: "center"
   blocks: []

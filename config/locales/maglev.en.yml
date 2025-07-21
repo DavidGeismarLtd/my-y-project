@@ -69,6 +69,8 @@ en:
               logo: "Logo"
               mobile_logo: "Mobile logo"
               display_search: "Display search"
+              hide_login: "Hide login"
+              sticky_navbar: "Sticky navbar"
             blocks:
               label: "Menu"
               menu_link:
@@ -87,6 +89,8 @@ en:
               display_search: "Display search"
               with_currency: "With currency"
               login_link: "Login Link"
+              hide_login: "Hide login"
+              sticky_navbar: "Sticky navbar"
             blocks:
               label: "Nav links"
               menu_link:
@@ -218,7 +222,7 @@ en:
               gradient_opacity: "Gradient opacity"
               video_url: "Video URL"
           text_and_image:
-            name: "Text And Image"
+            name: "Text And Media"
             settings:
               gradient_start: "Gradient start"
               gradient_end: "Gradient end"
@@ -227,6 +231,7 @@ en:
               subtitle: "Subtitle"
               text: "Description"
               image: "Image"
+              size: "Size"
               show_primary_cta: "Show primary CTA"
               primary_cta_link: "Primary CTA link"
               title_color: "Title color"
@@ -238,15 +243,19 @@ en:
               gradient_start: "Gradient start"
               gradient_end: "Gradient end"
               title: "Title"
+              center_text: "Center text"
               text: "Text"
               title_color: "Title color"
               text_color: "Text color"
+              size: "Size"
           full_width_image:
             name: "Full width image"
             settings:
               gradient_start: "Gradient start"
               gradient_end: "Gradient end"
               image: "Image"
+              image_fit: "Image fit"
+              image_alignment: "Image alignment"
           new_organization:
             name: "New organization"
             settings:

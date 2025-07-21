@@ -43,6 +43,18 @@ settings:
     advanced: true
     default: false
 
+  - label: "Hide login"
+    id: hide_login
+    type: checkbox
+    advanced: true
+    default: false
+
+  - label: "Sticky navbar"
+    id: sticky_navbar
+    type: checkbox
+    advanced: true
+    default: false
+
 # Definition of the blocks.
 # You can define as many types of blocks as you want.
 blocks:
@@ -122,3 +134,5 @@ sample:
     mobile_logo: null
     with_cart: true
     display_search: true
+    hide_login: false
+    sticky_navbar: false

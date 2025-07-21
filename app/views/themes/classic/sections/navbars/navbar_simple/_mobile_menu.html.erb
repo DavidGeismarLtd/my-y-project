@@ -64,7 +64,7 @@
     </div>
   <% end %>
 
-  <% unless current_user %>
+  <% unless current_user || maglev_section.settings.hide_login.true? %>
     <%= link_to(
         I18n.t('menu.login'),
         main_app.new_user_session_path,

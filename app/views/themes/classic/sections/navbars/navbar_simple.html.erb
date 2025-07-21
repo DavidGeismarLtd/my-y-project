@@ -1,4 +1,7 @@
-<%= maglev_section.wrapper_tag.div class: 'flex flex-col' do %>
+<%= maglev_section.wrapper_tag.div class: "flex flex-col", data: {
+  controller: "#{'sticky-navbar' if maglev_section.settings.sticky_navbar.true?}",
+  sticky_navbar_enabled_value: maglev_section.settings.sticky_navbar.true?,
+  sticky_navbar_navbar_target: ""
+} do %>
   <%= render 'themes/classic/sections/navbars/navbar_simple/header', maglev_section: maglev_section %>
-  <%= render 'themes/classic/sections/navbars/navbar_simple/mobile_menu', maglev_section: maglev_section %>
 <% end %>
