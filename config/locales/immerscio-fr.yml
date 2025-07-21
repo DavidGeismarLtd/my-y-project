@@ -13,4 +13,4 @@ fr:
           to_country: "Pays"
           to_postal_code: "Code postal"
           billing_email: "Email du contact pour la facturation"
-          preferred_language: "Langue (liste déroulante avec choix anglais et français)"
+          preferred_language: "Langue"
