@@ -19,6 +19,8 @@ module LearningManagementSystems
         ::LearningManagementSystems::Moodle::DataMappings::CourseService.call(learning_item:)
       when 'RiseUp::Training'
         ::LearningManagementSystems::RiseUp::DataMappings::TrainingService.call(learning_item:)
+      when 'RiseUp::TrainingPath'
+        ::LearningManagementSystems::RiseUp::DataMappings::TrainingPathService.call(learning_item:)
       when 'RiseUp::Group'
         ::LearningManagementSystems::RiseUp::DataMappings::GroupService.call(learning_item:)
       when 'CanvasInstructure::Group'
