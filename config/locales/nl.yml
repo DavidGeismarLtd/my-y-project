@@ -3940,7 +3940,7 @@ nl:
     "account_mailer:":
       failure_lms_account_sync:
         subject: "LMS-account synchronisatie mislukt"
-        message: "De LMS-account synchronisatie is mislukt voor account %{account_name} met foutmelding: %{error}."
+        message: "De LMS-account synchronisatie voor account %{account_name} is mislukt met fout: %{error}."
     opportunity_mailer:
       new_opportunity_created:
         subject: "Nieuwe mogelijkheid"
@@ -4213,6 +4213,9 @@ nl:
         title: Registratieverzoek
         description: Vul onderstaand formulier in om een registratie aan te vragen
         get_back: Terug
+        finalize_registration_request:
+          title: "Uw verzoek afronden"
+          description: "We nemen spoedig contact met u op."
         company_or_individual:
           title: "Bent u een bedrijf of een particulier?"
         personal_informations:

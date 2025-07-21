@@ -664,17 +664,17 @@ hu:
     global_config:
       stripe_checkout_allow_promo_code: Kedvezménykupon engedélyezése
       global_config: Globális konfiguráció
-      active_duration_filter: Active duration filter
-      active_google_login: Active Google login
-      active_facebook_login: Active Facebook login
-      rise_up_sso_secret: Rise Up SSO secret
-      rise_up_private_api_key: Rise Up private API key
-      rise_up_public_api_key: Rise Up public API key
-      test_stripe_account_api_key: Test Stripe account API key
-      stripe_tax: Activate Stripe tax
-      active_categories_filter: Active categories filter
-      timezone: Timezone
-      email_recipients: Email recipients for notifications
+      active_duration_filter: Aktív időtartam szűrő
+      active_google_login: Aktív Google bejelentkezés
+      active_facebook_login: Aktív Facebook bejelentkezés
+      rise_up_sso_secret: Rise Up SSO titok
+      rise_up_private_api_key: Rise Up privát API kulcs
+      rise_up_public_api_key: Rise Up nyilvános API kulcs
+      test_stripe_account_api_key: Teszt Stripe fiók API-kulcs
+      stripe_tax: Stripe adó aktiválása
+      active_categories_filter: Aktív kategóriák szűrő
+      timezone: Időzóna
+      email_recipients: E-mail értesítési címzettek
       rise_up_base_url: Rise Up alap URL
       iban: IBAN
       bic: BIC
@@ -1000,8 +1000,8 @@ hu:
       user: Tanuló
       session_id: Ülés
       created_at: Dátum
-      access_histories: Access histories
-      registration_request: Registration request
+      access_histories: Hozzáférés történetek
+      registration_request: Regisztrációs kérés
     faq_item:
       answer: Válasz
       question: Kérdés
@@ -1196,8 +1196,8 @@ hu:
     label:
       access_history:
         statuses:
-          granted: Granted
-          revoked: Revoked
+          granted: Engedélyezve
+          revoked: Visszavonva
       entity:
         position: Pozíció
         color: Szín
@@ -1485,17 +1485,17 @@ hu:
       global_config:
         stripe_checkout_allow_promo_code: Kedvezménykupon engedélyezése
         global_config: Globális konfiguráció
-        active_duration_filter: Active duration filter
-        active_google_login: Active Google login
-        active_facebook_login: Active Facebook login
-        rise_up_sso_secret: Rise Up SSO secret
-        rise_up_private_api_key: Rise Up private API key
-        rise_up_public_api_key: Rise Up public API key
-        test_stripe_account_api_key: Test Stripe account API key
-        stripe_tax: Activate Stripe tax
-        active_categories_filter: Active categories filter
-        timezone: Timezone
-        email_recipients: Email recipients for notifications
+        active_duration_filter: Aktív időtartam szűrő
+        active_google_login: Aktív Google bejelentkezés
+        active_facebook_login: Aktív Facebook bejelentkezés
+        rise_up_sso_secret: Rise Up SSO titok
+        rise_up_private_api_key: Rise Up privát API kulcs
+        rise_up_public_api_key: Rise Up nyilvános API kulcs
+        test_stripe_account_api_key: Teszt Stripe fiók API-kulcs
+        stripe_tax: Stripe adó aktiválása
+        active_categories_filter: Aktív kategóriák szűrő
+        timezone: Időzóna
+        email_recipients: E-mail értesítési címzettek
         rise_up_base_url: Rise Up alap URL
         iban: IBAN
         bic: BIC
@@ -1821,8 +1821,8 @@ hu:
         user: Tanuló
         session_id: Ülés
         created_at: Dátum
-        access_histories: Access histories
-        registration_request: Registration request
+        access_histories: Hozzáférés történetek
+        registration_request: Regisztrációs kérés
       faq_item:
         answer: Válasz
         question: Kérdés
@@ -2023,8 +2023,8 @@ hu:
     attributes:
       access_history:
         statuses:
-          granted: Granted
-          revoked: Revoked
+          granted: Engedélyezve
+          revoked: Visszavonva
       entity:
         position: Pozíció
         color: Szín
@@ -2312,17 +2312,17 @@ hu:
       global_config:
         stripe_checkout_allow_promo_code: Kedvezménykupon engedélyezése
         global_config: Globális konfiguráció
-        active_duration_filter: Active duration filter
-        active_google_login: Active Google login
-        active_facebook_login: Active Facebook login
-        rise_up_sso_secret: Rise Up SSO secret
-        rise_up_private_api_key: Rise Up private API key
-        rise_up_public_api_key: Rise Up public API key
-        test_stripe_account_api_key: Test Stripe account API key
-        stripe_tax: Activate Stripe tax
-        active_categories_filter: Active categories filter
-        timezone: Timezone
-        email_recipients: Email recipients for notifications
+        active_duration_filter: Aktív időtartam szűrő
+        active_google_login: Aktív Google bejelentkezés
+        active_facebook_login: Aktív Facebook bejelentkezés
+        rise_up_sso_secret: Rise Up SSO titok
+        rise_up_private_api_key: Rise Up privát API kulcs
+        rise_up_public_api_key: Rise Up nyilvános API kulcs
+        test_stripe_account_api_key: Teszt Stripe fiók API-kulcs
+        stripe_tax: Stripe adó aktiválása
+        active_categories_filter: Aktív kategóriák szűrő
+        timezone: Időzóna
+        email_recipients: E-mail értesítési címzettek
         rise_up_base_url: Rise Up alap URL
         iban: IBAN
         bic: BIC
@@ -2648,8 +2648,8 @@ hu:
         user: Tanuló
         session_id: Időpont
         created_at: Dátum
-        access_histories: Access histories
-        registration_request: Registration request
+        access_histories: Hozzáférés történetek
+        registration_request: Regisztrációs kérés
       faq_item:
         answer: Válasz
         question: Kérdés
@@ -3066,8 +3066,8 @@ hu:
     attributes:
       access_history:
         statuses:
-          granted: Granted
-          revoked: Revoked
+          granted: Engedélyezve
+          revoked: Visszavonva
       entity:
         position: Pozíció
         color: Szín
@@ -3355,17 +3355,17 @@ hu:
       global_config:
         stripe_checkout_allow_promo_code: Kedvezménykupon engedélyezése
         global_config: Globális konfiguráció
-        active_duration_filter: Active duration filter
-        active_google_login: Active Google login
-        active_facebook_login: Active Facebook login
-        rise_up_sso_secret: Rise Up SSO secret
-        rise_up_private_api_key: Rise Up private API key
-        rise_up_public_api_key: Rise Up public API key
-        test_stripe_account_api_key: Test Stripe account API key
-        stripe_tax: Activate Stripe tax
-        active_categories_filter: Active categories filter
-        timezone: Timezone
-        email_recipients: Email recipients for notifications
+        active_duration_filter: Aktív időtartam szűrő
+        active_google_login: Aktív Google bejelentkezés
+        active_facebook_login: Aktív Facebook bejelentkezés
+        rise_up_sso_secret: Rise Up SSO titok
+        rise_up_private_api_key: Rise Up privát API kulcs
+        rise_up_public_api_key: Rise Up nyilvános API kulcs
+        test_stripe_account_api_key: Teszt Stripe fiók API-kulcs
+        stripe_tax: Stripe adó aktiválása
+        active_categories_filter: Aktív kategóriák szűrő
+        timezone: Időzóna
+        email_recipients: E-mail értesítési címzettek
         rise_up_base_url: Rise Up alap URL
         iban: IBAN
         bic: BIC
@@ -3691,8 +3691,8 @@ hu:
         user: Tanuló
         session_id: Képzési időszak
         created_at: Dátum
-        access_histories: Access histories
-        registration_request: Registration request
+        access_histories: Hozzáférés történetek
+        registration_request: Regisztrációs kérés
       faq_item:
         answer: Válasz
         question: Kérdés
@@ -4151,7 +4151,7 @@ hu:
   views:
     sessions_modal:
       allow_registration_on_rise_up_waiting_list:
-        info: "* If there's no session available, or none of the current sessions fit your needs, you can register on the waiting list. We will notify you when a new session is available."
+        info: "* Ha nem áll rendelkezésre foglalkozás, vagy a jelenlegi foglalkozások közül egyik sem felel meg az igényeinek, regisztrálhat a várólistára. Értesítjük, ha új foglalkozás elérhető."
     riseup:
       training_preview: Teszteld ezt a tanfolyamot
     riseupcontent:
@@ -4213,6 +4213,9 @@ hu:
         title: Regisztrációs kérelem
         description: Kérjük, töltsd ki az alábbi űrlapot a regisztráció kéréséhez.
         get_back: Vissza
+        finalize_registration_request:
+          title: "Finalize your request"
+          description: "We'll come back to you shortly."
         company_or_individual:
           title: "Vállalat vagy magánszemély vagy?"
         personal_informations:
@@ -4608,7 +4611,7 @@ hu:
           total_with_tax_and_discount: Összesen (ÁFÁ-val és kedvezménnyel)
     privacy_policy: Adatvédelmi irányelvek
     thank_you:
-      subtitle_rise_up_waiting_list_registration: You were successfully registered on the waiting list. We will notify you by email when a new session is available.
+      subtitle_rise_up_waiting_list_registration: Sikeresen regisztrált a várólistára. E-mailben értesítjük, ha új foglalkozás elérhető.
       subtitle_opportunity: Kérését elküldtük. A lehető leghamarabb válaszolunk.
       no_sso: Kérjük, ellenőrizze az e-mailjeit, hogy hozzáférhessen a képzéshez a képzési platformunkon.
       no_lms: Hamarosan felveszi Önnel a kapcsolatot csapatunk egyik tagja, aki hozzáférést biztosít a képzéshez.
@@ -4678,7 +4681,7 @@ hu:
             individual_learner: Egyéni fiók (saját képzéshez)
             team: Csoportos fiók (csapatának képzéséhez)
           title_checkout_started_html:
-            rise_up_waiting_list: To complete your registration on the waiting list, please <strong>Create an account</strong>
+            rise_up_waiting_list: A várólistára való regisztráció befejezéséhez, kérjük, <strong>Hozzon létre egy fiókot</strong>
             registration_request: A regisztrációs kérelem befejezéséhez kérjük, <strong>Hozzon létre egy fiókot</strong>
             tiered_with_subscription: Az előfizetés befejezéséhez kérjük, <strong>Hozzon létre egy fiókot</strong>
             subscription: Az előfizetés befejezéséhez kérjük, <strong>Hozzon létre egy fiókot</strong>
@@ -5053,7 +5056,7 @@ hu:
       font_href: Adja meg a betűtípus hivatkozását (pl. https://fonts.googleapis.com/css2?family=Raleway)
       product_author_id: Szerzők
   ctas:
-    register_on_rise_up_waiting_list: Register on the waiting list
+    register_on_rise_up_waiting_list: Regisztráció a várólistára
     cart:
       add: Kosárba
       remove: Eltávolítás a kosárból

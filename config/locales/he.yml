@@ -671,7 +671,7 @@ he:
       rise_up_private_api_key: מפתח API פרטי של רייז אפ
       rise_up_public_api_key: מפתח API ציבורי של רייז אפ
       test_stripe_account_api_key: מפתח API של חשבון Stripe במבחן
-      stripe_tax: Activate Stripe tax
+      stripe_tax: הפעל מס Stripe
       active_categories_filter: מסנן קטגוריות פעילות
       timezone: אזור זמן
       email_recipients: מקבלי דואר אלקטרוני להתראות
@@ -1000,8 +1000,8 @@ he:
       user: לומד
       session_id: מפגש
       created_at: תאריך
-      access_histories: Access histories
-      registration_request: Registration request
+      access_histories: היסטוריית גישה
+      registration_request: בקשת רישום
     faq_item:
       answer: תשובה
       question: שאלה
@@ -1196,7 +1196,7 @@ he:
     label:
       access_history:
         statuses:
-          granted: Granted
+          granted: מאושר
           revoked: מבוטל
       entity:
         position: מיקום
@@ -1485,17 +1485,17 @@ he:
       global_config:
         stripe_checkout_allow_promo_code: אפשר קופון הנחה
         global_config: הגדרה גלובלית
-        active_duration_filter: Active duration filter
+        active_duration_filter: מסנן משך פעילות
         active_google_login: התחברות פעילה באמצעות Google
         active_facebook_login: התחברות פעילה באמצעות Facebook
-        rise_up_sso_secret: Rise Up SSO secret
-        rise_up_private_api_key: Rise Up private API key
-        rise_up_public_api_key: Rise Up public API key
-        test_stripe_account_api_key: Test Stripe account API key
-        stripe_tax: Activate Stripe tax
-        active_categories_filter: Active categories filter
-        timezone: Timezone
-        email_recipients: Email recipients for notifications
+        rise_up_sso_secret: סוד SSO של רייז אפ
+        rise_up_private_api_key: מפתח API פרטי של רייז אפ
+        rise_up_public_api_key: מפתח API ציבורי של רייז אפ
+        test_stripe_account_api_key: מפתח API של חשבון Stripe לבדיקה
+        stripe_tax: הפעל מס Stripe
+        active_categories_filter: מסנן קטגוריות פעילות
+        timezone: אזור זמן
+        email_recipients: מקבלי דואר אלקטרוני להודעות
         rise_up_base_url: כתובת בסיסית של Rise Up
         iban: IBAN
         bic: BIC
@@ -1821,8 +1821,8 @@ he:
         user: לומד
         session_id: מושב
         created_at: תאריך
-        access_histories: Access histories
-        registration_request: Registration request
+        access_histories: היסטוריית גישה
+        registration_request: בקשת רישום
       faq_item:
         answer: תשובה
         question: שאלה
@@ -2023,8 +2023,8 @@ he:
     attributes:
       access_history:
         statuses:
-          granted: Granted
-          revoked: Revoked
+          granted: מאושר
+          revoked: בוטל
       entity:
         position: מיקום
         color: צבע
@@ -2312,17 +2312,17 @@ he:
       global_config:
         stripe_checkout_allow_promo_code: אפשר קופון הנחה
         global_config: הגדרה גלובלית
-        active_duration_filter: Active duration filter
-        active_google_login: Active Google login
-        active_facebook_login: Active Facebook login
-        rise_up_sso_secret: Rise Up SSO secret
-        rise_up_private_api_key: Rise Up private API key
-        rise_up_public_api_key: Rise Up public API key
-        test_stripe_account_api_key: Test Stripe account API key
-        stripe_tax: Activate Stripe tax
-        active_categories_filter: Active categories filter
-        timezone: Timezone
-        email_recipients: Email recipients for notifications
+        active_duration_filter: מסנן משך פעילות
+        active_google_login: התחברות Google פעילה
+        active_facebook_login: התחברות Facebook פעילה
+        rise_up_sso_secret: סוד SSO של רייז אפ
+        rise_up_private_api_key: מפתח API פרטי של רייז אפ
+        rise_up_public_api_key: מפתח API ציבורי של רייז אפ
+        test_stripe_account_api_key: מפתח API של חשבון Stripe לבדיקה
+        stripe_tax: הפעל מס Stripe
+        active_categories_filter: מסנן קטגוריות פעילות
+        timezone: אזור זמן
+        email_recipients: מקבלי דואר אלקטרוני להודעות
         rise_up_base_url: כתובת בסיסית של Rise Up
         iban: IBAN
         bic: BIC
@@ -2648,8 +2648,8 @@ he:
         user: לומד
         session_id: מפגש
         created_at: תאריך
-        access_histories: Access histories
-        registration_request: Registration request
+        access_histories: היסטוריית גישה
+        registration_request: בקשת רישום
       faq_item:
         answer: תשובה
         question: שאלה
@@ -3182,8 +3182,8 @@ he:
     attributes:
       access_history:
         statuses:
-          granted: Granted
-          revoked: Revoked
+          granted: מאושר
+          revoked: בוטל
       entity:
         position: מיקום
         color: צבע
@@ -3471,17 +3471,17 @@ he:
       global_config:
         stripe_checkout_allow_promo_code: אפשר קופון הנחה
         global_config: הגדרה גלובלית
-        active_duration_filter: Active duration filter
-        active_google_login: Active Google login
-        active_facebook_login: Active Facebook login
-        rise_up_sso_secret: Rise Up SSO secret
-        rise_up_private_api_key: Rise Up private API key
-        rise_up_public_api_key: Rise Up public API key
-        test_stripe_account_api_key: Test Stripe account API key
-        stripe_tax: Activate Stripe tax
-        active_categories_filter: Active categories filter
-        timezone: Timezone
-        email_recipients: Email recipients for notifications
+        active_duration_filter: מסנן משך פעילות
+        active_google_login: התחברות Google פעילה
+        active_facebook_login: התחברות Facebook פעילה
+        rise_up_sso_secret: סוד SSO של רייז אפ
+        rise_up_private_api_key: מפתח API פרטי של רייז אפ
+        rise_up_public_api_key: מפתח API ציבורי של רייז אפ
+        test_stripe_account_api_key: מפתח API של חשבון Stripe לבדיקה
+        stripe_tax: הפעל מס Stripe
+        active_categories_filter: מסנן קטגוריות פעילות
+        timezone: אזור זמן
+        email_recipients: מקבלי דואר אלקטרוני להודעות
         rise_up_base_url: כתובת בסיסית של Rise Up
         iban: IBAN
         bic: BIC
@@ -3807,8 +3807,8 @@ he:
         user: לומד
         session_id: מפגש
         created_at: תאריך
-        access_histories: Access histories
-        registration_request: Registration request
+        access_histories: היסטוריית גישה
+        registration_request: בקשת רישום
       faq_item:
         answer: תשובה
         question: שאלה
@@ -4055,8 +4055,8 @@ he:
   mailers:
     "account_mailer:":
       failure_lms_account_sync:
-        subject: "LMS Account Sync Failed"
-        message: "The LMS account sync failed for account %{account_name} with error: %{error}."
+        subject: "סנכרון חשבון LMS נכשל"
+        message: "סנכרון חשבון ה-LMS עבור החשבון %{account_name} נכשל עם השגיאה: %{error}."
     opportunity_mailer:
       new_opportunity_created:
         subject: "הזדמנות חדשה"
@@ -4267,7 +4267,7 @@ he:
   views:
     sessions_modal:
       allow_registration_on_rise_up_waiting_list:
-        info: "* If there's no session available, or none of the current sessions fit your needs, you can register on the waiting list. We will notify you when a new session is available."
+        info: "* אם אין מפגש זמין, או שאף אחד מהמפשׂגים הקיימים אינו מתאים לצרכיך, תוכל להירשם לרשימת המתנה. נודיע לך כאשר מפגש חדש יהיה זמין."
     riseup:
       training_preview: נסה את הקורס הזה
     riseupcontent:
@@ -4329,6 +4329,9 @@ he:
         title: בקשת הרשמה
         description: אנא מלא את הטופס למטה כדי לבקש הרשמה
         get_back: חזור
+        finalize_registration_request:
+          title: "סיימו את הבקשה שלכם"
+          description: "נחזור אליכם בקרוב."
         company_or_individual:
           title: "האם אתה חברה או יחיד?"
         personal_informations:
@@ -4730,7 +4733,7 @@ he:
           total_with_tax_and_discount: סה"כ (כולל מס והנחות)
     privacy_policy: מדיניות פרטיות
     thank_you:
-      subtitle_rise_up_waiting_list_registration: You were successfully registered on the waiting list. We will notify you by email when a new session is available.
+      subtitle_rise_up_waiting_list_registration: נרשמת בהצלחה לרשימת ההמתנה. נודיע לך בדואר אלקטרוני כאשר מפגש חדש יהיה זמין.
       subtitle_opportunity: הבקשה שלך נשלחה. נחזור אליך בהקדם האפשרי.
       no_sso: אנא בדוק את האימייל שלך כדי לגשת להכשרה בפלטפורמת ההכשרות שלנו.
       no_lms: צוות שלנו יצור איתך קשר בקרוב כדי לתת לך גישה להכשרות שלך
@@ -4800,7 +4803,7 @@ he:
             individual_learner: חשבון אישי (כדי להתאמן בעצמך)
             team: חשבון קבוצתי (כדי לאמן את הצוות שלך)
           title_checkout_started_html:
-            rise_up_waiting_list: To complete your registration on the waiting list, please <strong>Create an account</strong>
+            rise_up_waiting_list: כדי להשלים את רישום שלך ברשימת ההמתנה, אנא <strong>צור חשבון</strong>
             registration_request: לסיום בקשת ההרשמה שלך, אנא <strong>צור חשבון</strong>
             tiered_with_subscription: לסיום המנוי שלך, אנא <strong>צור חשבון</strong>
             subscription: לסיום המנוי שלך, אנא <strong>צור חשבון</strong>
@@ -5177,7 +5180,7 @@ he:
       font_href: הכנס קישור לפונט שלך (לדוגמה, https://fonts.googleapis.com/css2?family=Raleway)
       product_author_id: מחברים
   ctas:
-    register_on_rise_up_waiting_list: Register on the waiting list
+    register_on_rise_up_waiting_list: הרשם לרשימת ההמתנה
     cart:
       add: הוסף לעגלה
       remove: הסר מהעגלה

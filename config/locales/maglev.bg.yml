@@ -69,6 +69,8 @@ bg:
               logo: "Лого"
               mobile_logo: "Мобилно лого"
               display_search: "Показване на търсене"
+              hide_login: "Скриване на вход"
+              sticky_navbar: "Фиксирана навигационна лента"
             blocks:
               label: "Меню"
               menu_link:
@@ -87,6 +89,8 @@ bg:
               display_search: "Показване на търсенето"
               with_currency: "С валута"
               login_link: "Връзка за вход"
+              hide_login: "Скриване на вход"
+              sticky_navbar: "Фиксирана навигационна лента"
             blocks:
               label: "Навигационни връзки"
               menu_link:
@@ -145,13 +149,13 @@ bg:
               catch_phrase: "Лозунг"
               logo: "Лого"
             blocks:
-              menu_link: "Menu Link"
-              social_media: "Social Media"
+              menu_link: "Връзка към меню"
+              social_media: "Социални медии"
               menu_link_settings:
-                label: "Label"
+                label: "Етикет"
                 link: "URL"
               social_media_settings:
-                icon: "Icon"
+                icon: "Икона"
                 url: "URL"
           hero_split_with_image:
             name: "Разделяне с изображение"
@@ -227,6 +231,7 @@ bg:
               subtitle: "Субтитри"
               text: "Описание"
               image: "Изображение"
+              size: "Размер"
               show_primary_cta: "Показване на основния CTA"
               primary_cta_link: "Връзка за основния CTA"
               title_color: "Цвят на заглавието"
@@ -238,15 +243,19 @@ bg:
               gradient_start: "Начало на градиента"
               gradient_end: "Край на градиента"
               title: "Заглавие"
+              center_text: "Центриран текст"
               text: "Текст"
               title_color: "Цвят на заглавието"
               text_color: "Цвят на текста"
+              size: "Размер"
           full_width_image:
             name: "Изображение с пълна ширина"
             settings:
               gradient_start: "Начало на градиента"
               gradient_end: "Край на градиента"
               image: "Изображение"
+              image_fit: "Побиране на изображението"
+              image_alignment: "Подравняване на изображението"
           new_organization:
             name: "Нова организация"
             settings:

@@ -664,17 +664,17 @@ lt:
     global_config:
       stripe_checkout_allow_promo_code: Leisti nuolaidų kuponą
       global_config: Globali konfigūracija
-      active_duration_filter: Active duration filter
-      active_google_login: Active Google login
-      active_facebook_login: Active Facebook login
-      rise_up_sso_secret: Rise Up SSO secret
-      rise_up_private_api_key: Rise Up private API key
-      rise_up_public_api_key: Rise Up public API key
-      test_stripe_account_api_key: Test Stripe account API key
-      stripe_tax: Activate Stripe tax
-      active_categories_filter: Active categories filter
-      timezone: Timezone
-      email_recipients: Email recipients for notifications
+      active_duration_filter: Aktyvus trukmės filtras
+      active_google_login: Aktyvus „Google“ prisijungimas
+      active_facebook_login: Aktyvus „Facebook“ prisijungimas
+      rise_up_sso_secret: Rise Up SSO paslaptis
+      rise_up_private_api_key: Rise Up privati API raktas
+      rise_up_public_api_key: Rise Up vieša API raktas
+      test_stripe_account_api_key: Testinė „Stripe“ paskyros API raktas
+      stripe_tax: Aktyvuoti „Stripe“ mokestį
+      active_categories_filter: Aktyvus kategorijų filtras
+      timezone: Laiko juosta
+      email_recipients: El. pašto gavėjai, skirti pranešimams
       rise_up_base_url: '"Rise Up" bazinis URL'
       iban: IBAN
       bic: BIC
@@ -1000,8 +1000,8 @@ lt:
       user: Mokinys
       session_id: Sesiją
       created_at: Data
-      access_histories: Access histories
-      registration_request: Registration request
+      access_histories: Prieigos istorijos
+      registration_request: Registracijos užklausa
     faq_item:
       answer: Atsakymas
       question: Klausimas
@@ -1196,8 +1196,8 @@ lt:
     label:
       access_history:
         statuses:
-          granted: Granted
-          revoked: Revoked
+          granted: Suteikta
+          revoked: Atšaukta
       entity:
         position: Pozicija
         color: Spalva
@@ -1485,17 +1485,17 @@ lt:
       global_config:
         stripe_checkout_allow_promo_code: Leisti nuolaidų kuponą
         global_config: Globali konfigūracija
-        active_duration_filter: Active duration filter
-        active_google_login: Active Google login
-        active_facebook_login: Active Facebook login
-        rise_up_sso_secret: Rise Up SSO secret
-        rise_up_private_api_key: Rise Up private API key
-        rise_up_public_api_key: Rise Up public API key
-        test_stripe_account_api_key: Test Stripe account API key
-        stripe_tax: Activate Stripe tax
-        active_categories_filter: Active categories filter
-        timezone: Timezone
-        email_recipients: Email recipients for notifications
+        active_duration_filter: Aktyvus trukmės filtras
+        active_google_login: Aktyvus „Google“ prisijungimas
+        active_facebook_login: Aktyvus „Facebook“ prisijungimas
+        rise_up_sso_secret: Rise Up SSO paslaptis
+        rise_up_private_api_key: Rise Up privati API raktas
+        rise_up_public_api_key: Rise Up vieša API raktas
+        test_stripe_account_api_key: Testinė „Stripe“ paskyros API raktas
+        stripe_tax: Aktyvuoti „Stripe“ mokestį
+        active_categories_filter: Aktyvus kategorijų filtras
+        timezone: Laiko juosta
+        email_recipients: El. pašto gavėjai, skirti pranešimams
         rise_up_base_url: '"Rise Up" bazinis URL'
         iban: IBAN
         bic: BIC
@@ -1821,8 +1821,8 @@ lt:
         user: Mokinys
         session_id: Sesiją
         created_at: Data
-        access_histories: Access histories
-        registration_request: Registration request
+        access_histories: Prieigos istorijos
+        registration_request: Registracijos užklausa
       faq_item:
         answer: Atsakymas
         question: Klausimas
@@ -2023,8 +2023,8 @@ lt:
     attributes:
       access_history:
         statuses:
-          granted: Granted
-          revoked: Revoked
+          granted: Suteikta
+          revoked: Atšaukta
       entity:
         position: Pozicija
         color: Spalva
@@ -2312,17 +2312,17 @@ lt:
       global_config:
         stripe_checkout_allow_promo_code: Leisti nuolaidų kuponą
         global_config: Globali konfigūracija
-        active_duration_filter: Active duration filter
-        active_google_login: Active Google login
-        active_facebook_login: Active Facebook login
-        rise_up_sso_secret: Rise Up SSO secret
-        rise_up_private_api_key: Rise Up private API key
-        rise_up_public_api_key: Rise Up public API key
-        test_stripe_account_api_key: Test Stripe account API key
-        stripe_tax: Activate Stripe tax
-        active_categories_filter: Active categories filter
-        timezone: Timezone
-        email_recipients: Email recipients for notifications
+        active_duration_filter: Aktyvus trukmės filtras
+        active_google_login: Aktyvus „Google“ prisijungimas
+        active_facebook_login: Aktyvus „Facebook“ prisijungimas
+        rise_up_sso_secret: Rise Up SSO paslaptis
+        rise_up_private_api_key: Rise Up privati API raktas
+        rise_up_public_api_key: Rise Up vieša API raktas
+        test_stripe_account_api_key: Testinė „Stripe“ paskyros API raktas
+        stripe_tax: Aktyvuoti „Stripe“ mokestį
+        active_categories_filter: Aktyvus kategorijų filtras
+        timezone: Laiko juosta
+        email_recipients: El. pašto gavėjai, skirti pranešimams
         rise_up_base_url: '"Rise Up" bazinis URL'
         iban: IBAN
         bic: BIC
@@ -2648,8 +2648,8 @@ lt:
         user: Mokinys
         session_id: Užsiėmimas
         created_at: Data
-        access_histories: Access histories
-        registration_request: Registration request
+        access_histories: Prieigos istorijos
+        registration_request: Registracijos užklausa
       faq_item:
         answer: Atsakymas
         question: Klausimas
@@ -3182,8 +3182,8 @@ lt:
     attributes:
       access_history:
         statuses:
-          granted: Granted
-          revoked: Revoked
+          granted: Suteikta
+          revoked: Atšaukta
       entity:
         position: Pozicija
         color: Spalva
@@ -3471,17 +3471,17 @@ lt:
       global_config:
         stripe_checkout_allow_promo_code: Leisti nuolaidų kuponą
         global_config: Globali konfigūracija
-        active_duration_filter: Active duration filter
-        active_google_login: Active Google login
-        active_facebook_login: Active Facebook login
-        rise_up_sso_secret: Rise Up SSO secret
-        rise_up_private_api_key: Rise Up private API key
-        rise_up_public_api_key: Rise Up public API key
-        test_stripe_account_api_key: Test Stripe account API key
-        stripe_tax: Activate Stripe tax
-        active_categories_filter: Active categories filter
-        timezone: Timezone
-        email_recipients: Email recipients for notifications
+        active_duration_filter: Aktyvus trukmės filtras
+        active_google_login: Aktyvus „Google“ prisijungimas
+        active_facebook_login: Aktyvus „Facebook“ prisijungimas
+        rise_up_sso_secret: Rise Up SSO paslaptis
+        rise_up_private_api_key: Rise Up privati API raktas
+        rise_up_public_api_key: Rise Up vieša API raktas
+        test_stripe_account_api_key: Testinė „Stripe“ paskyros API raktas
+        stripe_tax: Aktyvuoti „Stripe“ mokestį
+        active_categories_filter: Aktyvus kategorijų filtras
+        timezone: Laiko juosta
+        email_recipients: El. pašto gavėjai, skirti pranešimams
         rise_up_base_url: '"Rise Up" bazinis URL'
         iban: IBAN
         bic: BIC
@@ -3807,8 +3807,8 @@ lt:
         user: Mokinys
         session_id: Sesiją
         created_at: Data
-        access_histories: Access histories
-        registration_request: Registration request
+        access_histories: Prieigos istorijos
+        registration_request: Registracijos užklausa
       faq_item:
         answer: Atsakymas
         question: Klausimas
@@ -4267,7 +4267,7 @@ lt:
   views:
     sessions_modal:
       allow_registration_on_rise_up_waiting_list:
-        info: "* If there's no session available, or none of the current sessions fit your needs, you can register on the waiting list. We will notify you when a new session is available."
+        info: "* Jei nėra jokios sesijos arba jokia iš dabartinių sesijų neatitinka jūsų poreikių, galite užsiregistruoti į laukiančiųjų sąrašą. Pranešime jums, kai tik bus prieinama nauja sesija."
     riseup:
       training_preview: Išbandykite šį kursą
     riseupcontent:
@@ -4329,6 +4329,9 @@ lt:
         title: Registracijos užklausa
         description: Norėdami pateikti registracijos užklausą, užpildykite toliau pateiktą formą
         get_back: Atgal
+        finalize_registration_request:
+          title: "Finalize your request"
+          description: "We'll come back to you shortly."
         company_or_individual:
           title: "Esate įmonė ar asmuo?"
         personal_informations:
@@ -4730,7 +4733,7 @@ lt:
           total_with_tax_and_discount: Viso (su PVM ir nuolaida)
     privacy_policy: Privatumo politika
     thank_you:
-      subtitle_rise_up_waiting_list_registration: You were successfully registered on the waiting list. We will notify you by email when a new session is available.
+      subtitle_rise_up_waiting_list_registration: Jūs sėkmingai užregistruotas (-a) į laukiančiųjų sąrašą. Kai tik bus prieinama nauja sesija, pranešime jums el. paštu.
       subtitle_opportunity: Jūsų užklausa išsiųsta. Susisieksime su jumis kuo greičiau.
       no_sso: Patikrinkite savo el. paštą, kad galėtumėte pasiekti mokymus mūsų mokymų platformoje.
       no_lms: Netrukus su jumis susisieks mūsų komandos narys, kuris suteiks jums prieigą prie mokymų.
@@ -4800,7 +4803,7 @@ lt:
             individual_learner: Individuali paskyra (skirta jums mokytis savarankiškai)
             team: Kolektyvinė paskyra (skirta mokyti savo komandą)
           title_checkout_started_html:
-            rise_up_waiting_list: To complete your registration on the waiting list, please <strong>Create an account</strong>
+            rise_up_waiting_list: Norėdami užbaigti registraciją į laukiančiųjų sąrašą, prašome <strong>Sukurti paskyrą</strong>
             registration_request: Norėdami užbaigti registracijos užklausą, <strong>sukurkite paskyrą</strong>
             tiered_with_subscription: Norėdami užbaigti prenumeratą, <strong>sukurkite paskyrą</strong>
             subscription: Norėdami užbaigti prenumeratą, <strong>sukurkite paskyrą</strong>
@@ -5177,7 +5180,7 @@ lt:
       font_href: Įveskite nuorodą į savo šriftą (pvz., https://fonts.googleapis.com/css2?family=Raleway)
       product_author_id: Autoriai
   ctas:
-    register_on_rise_up_waiting_list: Register on the waiting list
+    register_on_rise_up_waiting_list: Registruotis į laukiančiųjų sąrašą
     cart:
       add: Į krepšelį
       remove: Pašalinti iš krepšelio

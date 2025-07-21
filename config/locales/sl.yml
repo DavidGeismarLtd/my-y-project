@@ -664,17 +664,17 @@ sl:
     global_config:
       stripe_checkout_allow_promo_code: Dovoli uporabniške kupone za popust
       global_config: Globalna konfiguracija
-      active_duration_filter: Active duration filter
-      active_google_login: Active Google login
-      active_facebook_login: Active Facebook login
-      rise_up_sso_secret: Rise Up SSO secret
-      rise_up_private_api_key: Rise Up private API key
-      rise_up_public_api_key: Rise Up public API key
-      test_stripe_account_api_key: Test Stripe account API key
-      stripe_tax: Activate Stripe tax
-      active_categories_filter: Active categories filter
-      timezone: Timezone
-      email_recipients: Email recipients for notifications
+      active_duration_filter: Filter aktivnega trajanja
+      active_google_login: Aktivna Google prijava
+      active_facebook_login: Aktivna Facebook prijava
+      rise_up_sso_secret: Rise Up SSO skrivnost
+      rise_up_private_api_key: Rise Up zasebni API ključ
+      rise_up_public_api_key: Rise Up javni API ključ
+      test_stripe_account_api_key: Testni API ključ Stripe računa
+      stripe_tax: Aktiviraj Stripe davek
+      active_categories_filter: Filter aktivnih kategorij
+      timezone: Časovni pas
+      email_recipients: Prejemniki e-pošte za obvestila
       rise_up_base_url: Osnovni URL Rise Up
       iban: IBAN
       bic: BIC
@@ -1000,8 +1000,8 @@ sl:
       user: Učenec
       session_id: Seja
       created_at: Datum
-      access_histories: Access histories
-      registration_request: Registration request
+      access_histories: Zgodovine dostopa
+      registration_request: Zahteva za registracijo
     faq_item:
       answer: Odgovor
       question: Vprašanje
@@ -1196,8 +1196,8 @@ sl:
     label:
       access_history:
         statuses:
-          granted: Granted
-          revoked: Revoked
+          granted: Odobreno
+          revoked: Preklicano
       entity:
         position: Pozicija
         color: Barva
@@ -1485,17 +1485,17 @@ sl:
       global_config:
         stripe_checkout_allow_promo_code: Dovoli uporabniške kupone za popust
         global_config: Globalna konfiguracija
-        active_duration_filter: Active duration filter
-        active_google_login: Active Google login
-        active_facebook_login: Active Facebook login
-        rise_up_sso_secret: Rise Up SSO secret
-        rise_up_private_api_key: Rise Up private API key
-        rise_up_public_api_key: Rise Up public API key
-        test_stripe_account_api_key: Test Stripe account API key
-        stripe_tax: Activate Stripe tax
-        active_categories_filter: Active categories filter
-        timezone: Timezone
-        email_recipients: Email recipients for notifications
+        active_duration_filter: Filter aktivnega trajanja
+        active_google_login: Aktivna Google prijava
+        active_facebook_login: Aktivna Facebook prijava
+        rise_up_sso_secret: Rise Up SSO skrivnost
+        rise_up_private_api_key: Rise Up zasebni API ključ
+        rise_up_public_api_key: Rise Up javni API ključ
+        test_stripe_account_api_key: Testni API ključ Stripe računa
+        stripe_tax: Aktiviraj Stripe davek
+        active_categories_filter: Filter aktivnih kategorij
+        timezone: Časovni pas
+        email_recipients: Prejemniki e-pošte za obvestila
         rise_up_base_url: Osnovni URL Rise Up
         iban: IBAN
         bic: BIC
@@ -1821,8 +1821,8 @@ sl:
         user: Učenec
         session_id: Seja
         created_at: Datum
-        access_histories: Access histories
-        registration_request: Registration request
+        access_histories: Zgodovine dostopa
+        registration_request: Zahteva za registracijo
       faq_item:
         answer: Odgovor
         question: Vprašanje
@@ -2023,8 +2023,8 @@ sl:
     attributes:
       access_history:
         statuses:
-          granted: Granted
-          revoked: Revoked
+          granted: Odobreno
+          revoked: Preklicano
       entity:
         position: Pozicija
         color: Barva
@@ -2312,17 +2312,17 @@ sl:
       global_config:
         stripe_checkout_allow_promo_code: Dovoli uporabniške kupone za popust
         global_config: Globalna konfiguracija
-        active_duration_filter: Active duration filter
-        active_google_login: Active Google login
-        active_facebook_login: Active Facebook login
-        rise_up_sso_secret: Rise Up SSO secret
-        rise_up_private_api_key: Rise Up private API key
-        rise_up_public_api_key: Rise Up public API key
-        test_stripe_account_api_key: Test Stripe account API key
-        stripe_tax: Activate Stripe tax
-        active_categories_filter: Active categories filter
-        timezone: Timezone
-        email_recipients: Email recipients for notifications
+        active_duration_filter: Filter aktivnega trajanja
+        active_google_login: Aktivna Google prijava
+        active_facebook_login: Aktivna Facebook prijava
+        rise_up_sso_secret: Rise Up SSO skrivnost
+        rise_up_private_api_key: Rise Up zasebni API ključ
+        rise_up_public_api_key: Rise Up javni API ključ
+        test_stripe_account_api_key: Testni API ključ Stripe računa
+        stripe_tax: Aktiviraj Stripe davek
+        active_categories_filter: Filter aktivnih kategorij
+        timezone: Časovni pas
+        email_recipients: Prejemniki e-pošte za obvestila
         rise_up_base_url: Osnovni URL za Rise Up
         iban: IBAN
         bic: BIC
@@ -2648,8 +2648,8 @@ sl:
         user: Učenec
         session_id: Seja
         created_at: Datum
-        access_histories: Access histories
-        registration_request: Registration request
+        access_histories: Zgodovine dostopa
+        registration_request: Zahteva za registracijo
       faq_item:
         answer: Odgovor
         question: Vprašanje
@@ -3182,8 +3182,8 @@ sl:
     attributes:
       access_history:
         statuses:
-          granted: Granted
-          revoked: Revoked
+          granted: Odobreno
+          revoked: Preklicano
       entity:
         position: Pozicija
         color: Barva
@@ -3471,17 +3471,17 @@ sl:
       global_config:
         stripe_checkout_allow_promo_code: Dovoli uporabniške kupone za popust
         global_config: Globalna konfiguracija
-        active_duration_filter: Active duration filter
-        active_google_login: Active Google login
-        active_facebook_login: Active Facebook login
-        rise_up_sso_secret: Rise Up SSO secret
-        rise_up_private_api_key: Rise Up private API key
-        rise_up_public_api_key: Rise Up public API key
-        test_stripe_account_api_key: Test Stripe account API key
-        stripe_tax: Activate Stripe tax
-        active_categories_filter: Active categories filter
-        timezone: Timezone
-        email_recipients: Email recipients for notifications
+        active_duration_filter: Filter aktivnega trajanja
+        active_google_login: Aktivna Google prijava
+        active_facebook_login: Aktivna Facebook prijava
+        rise_up_sso_secret: Rise Up SSO skrivnost
+        rise_up_private_api_key: Rise Up zasebni API ključ
+        rise_up_public_api_key: Rise Up javni API ključ
+        test_stripe_account_api_key: Testni API ključ Stripe računa
+        stripe_tax: Aktiviraj Stripe davek
+        active_categories_filter: Filter aktivnih kategorij
+        timezone: Časovni pas
+        email_recipients: Prejemniki e-pošte za obvestila
         rise_up_base_url: Osnovni URL za Rise Up
         iban: IBAN
         bic: BIC
@@ -3807,8 +3807,8 @@ sl:
         user: Učenec
         session_id: Seja
         created_at: Datum
-        access_histories: Access histories
-        registration_request: Registration request
+        access_histories: Zgodovine dostopa
+        registration_request: Zahteva za registracijo
       faq_item:
         answer: Odgovor
         question: Vprašanje
@@ -4267,7 +4267,7 @@ sl:
   views:
     sessions_modal:
       allow_registration_on_rise_up_waiting_list:
-        info: "* If there's no session available, or none of the current sessions fit your needs, you can register on the waiting list. We will notify you when a new session is available."
+        info: "* Če ni na voljo nobene seje ali nobena od trenutnih sej ne ustreza vašim potrebam, se lahko prijavite na čakalno listo. Obvestili vas bomo, ko bo na voljo nova seja."
     riseup:
       training_preview: Preizkusi ta tečaj
     riseupcontent:
@@ -4329,6 +4329,9 @@ sl:
         title: Zahteva za registracijo
         description: Izpolnite spodnji obrazec, da zahtevate registracijo
         get_back: Nazaj
+        finalize_registration_request:
+          title: "Finalize your request"
+          description: "We'll come back to you shortly."
         company_or_individual:
           title: "Ste podjetje ali posameznik?"
         personal_informations:
@@ -4730,7 +4733,7 @@ sl:
           total_with_tax_and_discount: Skupaj (z DDV in popustom)
     privacy_policy: Politika zasebnosti
     thank_you:
-      subtitle_rise_up_waiting_list_registration: You were successfully registered on the waiting list. We will notify you by email when a new session is available.
+      subtitle_rise_up_waiting_list_registration: Uspešno ste se registrirali na čakalno listo. Ko bo na voljo nova seja, vas bomo obvestili po e-pošti.
       subtitle_opportunity: Vaša zahteva je bila poslana. Odzvali se bomo čim prej.
       no_sso: Preverite svojo e-pošto za dostop do izobraževanja na naši platformi za usposabljanje.
       no_lms: Kmalu vas bo kontaktiral član naše ekipe, ki vam bo omogočil dostop do izobraževanja.
@@ -4800,7 +4803,7 @@ sl:
             individual_learner: Individualni račun (za lastno usposabljanje)
             team: Kolektivni račun (za usposabljanje vaše ekipe)
           title_checkout_started_html:
-            rise_up_waiting_list: To complete your registration on the waiting list, please <strong>Create an account</strong>
+            rise_up_waiting_list: Za dokončanje registracije na čakalno listo, vas prosimo, da <strong>ustvarite račun</strong>
             registration_request: Za dokončanje zahteve za registracijo, prosimo, <strong>ustvarite račun</strong>
             tiered_with_subscription: Za dokončanje naročnine, prosimo, <strong>ustvarite račun</strong>
             subscription: Za dokončanje naročnine, prosimo, <strong>ustvarite račun</strong>
@@ -5177,7 +5180,7 @@ sl:
       font_href: Vnesite povezavo do svoje pisave (npr. https://fonts.googleapis.com/css2?family=Raleway)
       product_author_id: Avtorji
   ctas:
-    register_on_rise_up_waiting_list: Register on the waiting list
+    register_on_rise_up_waiting_list: Registrirajte se na čakalno listo
     cart:
       add: Dodaj v košarico
       remove: Odstrani iz košarice

@@ -664,17 +664,17 @@ ja:
     global_config:
       stripe_checkout_allow_promo_code: 割引クーポンを許可する
       global_config: グローバル構成
-      active_duration_filter: Active duration filter
-      active_google_login: Active Google login
-      active_facebook_login: Active Facebook login
-      rise_up_sso_secret: Rise Up SSO secret
-      rise_up_private_api_key: Rise Up private API key
-      rise_up_public_api_key: Rise Up public API key
-      test_stripe_account_api_key: Test Stripe account API key
-      stripe_tax: Activate Stripe tax
-      active_categories_filter: Active categories filter
+      active_duration_filter: "有効期間\nフィルター"
+      active_google_login: "有効なGoogle\nログイン"
+      active_facebook_login: "有効なFacebook\nログイン"
+      rise_up_sso_secret: Rise Up SSOシークレット
+      rise_up_private_api_key: Rise UpプライベートAPIキー
+      rise_up_public_api_key: Rise UpパブリックAPIキー
+      test_stripe_account_api_key: テストStripeアカウントAPIキー
+      stripe_tax: Stripe税を有効にする
+      active_categories_filter: "有効なカテゴリー\nフィルター"
       timezone: タイムゾーン
-      email_recipients: Email recipients for notifications
+      email_recipients: "通知の\nメール受信者"
       rise_up_base_url: Rise Up ベースURL
       iban: IBAN
       bic: BIC
@@ -1000,8 +1000,8 @@ ja:
       user: 学習者
       session_id: セッション
       created_at: 日付
-      access_histories: Access histories
-      registration_request: Registration request
+      access_histories: アクセス履歴
+      registration_request: "件の登録\nリクエスト"
     faq_item:
       answer: 回答
       question: 質問
@@ -1196,8 +1196,8 @@ ja:
     label:
       access_history:
         statuses:
-          granted: Granted
-          revoked: Revoked
+          granted: 許可
+          revoked: 取り消し
       entity:
         position: 役職
         color: 色
@@ -1485,17 +1485,17 @@ ja:
       global_config:
         stripe_checkout_allow_promo_code: 割引クーポンの使用を許可する
         global_config: グローバル構成
-        active_duration_filter: Active duration filter
-        active_google_login: Active Google login
-        active_facebook_login: Active Facebook login
-        rise_up_sso_secret: Rise Up SSO secret
-        rise_up_private_api_key: Rise Up private API key
-        rise_up_public_api_key: Rise Up public API key
-        test_stripe_account_api_key: Test Stripe account API key
-        stripe_tax: Activate Stripe tax
-        active_categories_filter: Active categories filter
+        active_duration_filter: "有効期間\nフィルター"
+        active_google_login: "有効なGoogle\nログイン"
+        active_facebook_login: "有効なFacebook\nログイン"
+        rise_up_sso_secret: Rise Up SSOシークレット
+        rise_up_private_api_key: Rise UpプライベートAPIキー
+        rise_up_public_api_key: Rise UpパブリックAPIキー
+        test_stripe_account_api_key: テストStripeアカウントAPIキー
+        stripe_tax: Stripe税を有効にする
+        active_categories_filter: "有効なカテゴリー\nフィルター"
         timezone: タイムゾーン
-        email_recipients: Email recipients for notifications
+        email_recipients: "通知の\nメール受信者"
         rise_up_base_url: Rise Up ベースURL
         iban: IBAN
         bic: BIC
@@ -1821,8 +1821,8 @@ ja:
         user: 学習者
         session_id: セッション
         created_at: 日付
-        access_histories: Access histories
-        registration_request: Registration request
+        access_histories: アクセス履歴
+        registration_request: "件の登録\nリクエスト"
       faq_item:
         answer: 回答
         question: 質問
@@ -2023,8 +2023,8 @@ ja:
     attributes:
       access_history:
         statuses:
-          granted: Granted
-          revoked: Revoked
+          granted: 許可
+          revoked: 取り消し
       entity:
         position: 役職
         color: 色
@@ -2312,17 +2312,17 @@ ja:
       global_config:
         stripe_checkout_allow_promo_code: 割引クーポンを許可する
         global_config: グローバル構成
-        active_duration_filter: Active duration filter
-        active_google_login: Active Google login
-        active_facebook_login: Active Facebook login
-        rise_up_sso_secret: Rise Up SSO secret
-        rise_up_private_api_key: Rise Up private API key
-        rise_up_public_api_key: Rise Up public API key
-        test_stripe_account_api_key: Test Stripe account API key
-        stripe_tax: Activate Stripe tax
-        active_categories_filter: Active categories filter
+        active_duration_filter: "有効期間\nフィルター"
+        active_google_login: "有効なGoogle\nログイン"
+        active_facebook_login: "有効なFacebook\nログイン"
+        rise_up_sso_secret: Rise Up SSOシークレット
+        rise_up_private_api_key: Rise UpプライベートAPIキー
+        rise_up_public_api_key: Rise UpパブリックAPIキー
+        test_stripe_account_api_key: テストStripeアカウントAPIキー
+        stripe_tax: Stripe税を有効にする
+        active_categories_filter: "有効なカテゴリー\nフィルター"
         timezone: タイムゾーン
-        email_recipients: Email recipients for notifications
+        email_recipients: "通知の\nメール受信者"
         rise_up_base_url: Rise Up ベースURL
         iban: IBAN
         bic: BIC
@@ -2648,8 +2648,8 @@ ja:
         user: 学習者
         session_id: セッション
         created_at: 日付
-        access_histories: Access histories
-        registration_request: Registration request
+        access_histories: アクセス履歴
+        registration_request: "件の登録\nリクエスト"
       faq_item:
         answer: 回答
         question: 質問
@@ -3008,8 +3008,8 @@ ja:
     attributes:
       access_history:
         statuses:
-          granted: Granted
-          revoked: Revoked
+          granted: 許可
+          revoked: 取り消し
       entity:
         position: 役職
         color: 色
@@ -3297,17 +3297,17 @@ ja:
       global_config:
         stripe_checkout_allow_promo_code: 割引クーポンを許可する
         global_config: グローバル設定
-        active_duration_filter: Active duration filter
-        active_google_login: Active Google login
-        active_facebook_login: Active Facebook login
-        rise_up_sso_secret: Rise Up SSO secret
-        rise_up_private_api_key: Rise Up private API key
-        rise_up_public_api_key: Rise Up public API key
-        test_stripe_account_api_key: Test Stripe account API key
-        stripe_tax: Activate Stripe tax
-        active_categories_filter: Active categories filter
+        active_duration_filter: "有効期間\nフィルター"
+        active_google_login: "有効なGoogle\nログイン"
+        active_facebook_login: "有効なFacebook\nログイン"
+        rise_up_sso_secret: Rise Up SSOシークレット
+        rise_up_private_api_key: Rise UpプライベートAPIキー
+        rise_up_public_api_key: Rise UpパブリックAPIキー
+        test_stripe_account_api_key: テストStripeアカウントAPIキー
+        stripe_tax: Stripe税を有効にする
+        active_categories_filter: "有効なカテゴリー\nフィルター"
         timezone: タイムゾーン
-        email_recipients: Email recipients for notifications
+        email_recipients: "通知の\nメール受信者"
         rise_up_base_url: Rise Up ベースURL
         iban: IBAN
         bic: BIC
@@ -3633,8 +3633,8 @@ ja:
         user: 学習者
         session_id: セッション
         created_at: 日付
-        access_histories: Access histories
-        registration_request: Registration request
+        access_histories: アクセス履歴
+        registration_request: "件の登録\nリクエスト"
       faq_item:
         answer: 回答
         question: 質問
@@ -4093,7 +4093,7 @@ ja:
   views:
     sessions_modal:
       allow_registration_on_rise_up_waiting_list:
-        info: "* If there's no session available, or none of the current sessions fit your needs, you can register on the waiting list. We will notify you when a new session is available."
+        info: "* 利用可能なセッションがない場合、または現在のセッションがニーズに合わない場合は、順番待ちリストに登録できます。新しいセッションが利用可能になったら通知します。"
     riseup:
       training_preview: このtrainingをプレビューする
     riseupcontent:
@@ -4155,6 +4155,9 @@ ja:
         title: 登録リクエスト
         description: 登録リクエストを作成するには、以下のフォームにご記入ください。
         get_back: 戻る
+        finalize_registration_request:
+          title: "Finalize your request"
+          description: "We'll come back to you shortly."
         company_or_individual:
           title: "会社ですか、それとも個人ですか？"
         personal_informations:
@@ -4547,7 +4550,7 @@ ja:
           total_with_tax_and_discount: 税込合計<b>)</b>
     privacy_policy: プライバシーポリシー
     thank_you:
-      subtitle_rise_up_waiting_list_registration: You were successfully registered on the waiting list. We will notify you by email when a new session is available.
+      subtitle_rise_up_waiting_list_registration: 順番待ちリストに正常に登録されました。新しいセッションが利用可能になると、メールで通知されます。
       subtitle_opportunity: リクエストは送信されました。できるだけ早くご連絡いたします。
       no_sso: トレーニングプラットフォームでトレーニングにアクセスするには、メールをご確認ください。
       no_lms: トレーニングへのアクセスをご案内する担当者からまもなくご連絡いたします。
@@ -4617,7 +4620,7 @@ ja:
             individual_learner: 個人アカウント（自己学習用）
             team: 団体アカウント (チームトレーニング用)
           title_checkout_started_html:
-            rise_up_waiting_list: To complete your registration on the waiting list, please <strong>Create an account</strong>
+            rise_up_waiting_list: 順番待ちリストへの登録を完了するには、<strong>アカウントを作成してください</strong>
             registration_request: 登録リクエストを完了するには、<strong>アカウントを作成</strong>してください
             tiered_with_subscription: サブスクリプションを完了するには、<strong>アカウントを作成</strong>してください
             subscription: サブスクリプションを完了するには、<strong>アカウントを作成</strong>してください
@@ -4991,7 +4994,7 @@ ja:
       font_href: フォントへのリンクを入力してください（例：<https://fonts.googleapis.com/css2?family=Raleway>）
       product_author_id: 作成者
   ctas:
-    register_on_rise_up_waiting_list: Register on the waiting list
+    register_on_rise_up_waiting_list: 順番待ちリストに登録する
     cart:
       add: カートに追加する
       remove: カートから削除

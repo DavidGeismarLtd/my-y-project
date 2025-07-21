@@ -69,6 +69,8 @@ tr:
               logo: "Logo"
               mobile_logo: "Mobil logo"
               display_search: "Aramayı G\\\"oster"
+              hide_login: "Girişi Gizle"
+              sticky_navbar: "Yapışkan gezinti çubuğu"
             blocks:
               label: "Menü"
               menu_link:
@@ -87,6 +89,8 @@ tr:
               display_search: "Aramayı Görüntüle"
               with_currency: "Para birimi ile"
               login_link: "Giriş Linki"
+              hide_login: "Girişi Gizle"
+              sticky_navbar: "Yapışkan gezinme çubuğu"
             blocks:
               label: "Gezinti bağlantıları"
               menu_link:
@@ -145,14 +149,14 @@ tr:
               catch_phrase: "Slogan"
               logo: "Logo"
             blocks:
-              menu_link: "Menu Link"
-              social_media: "Social Media"
+              menu_link: "Menü Bağlantısı"
+              social_media: "Sosyal Medya"
               menu_link_settings:
-                label: "Label"
-                link: "URL"
+                label: "Etiket"
+                link: "Link"
               social_media_settings:
-                icon: "Icon"
-                url: "URL"
+                icon: "Simge"
+                url: "Link"
           hero_split_with_image:
             name: "Resim ile bölünmüş"
             settings:
@@ -227,6 +231,7 @@ tr:
               subtitle: "Alt yazı"
               text: "Açıklama"
               image: "Resim"
+              size: "Boyut"
               show_primary_cta: "Birincil CTA'yı göster"
               primary_cta_link: "Birincil CTA bağlantısı"
               title_color: "Başlık rengi"
@@ -238,15 +243,19 @@ tr:
               gradient_start: "Gradyan başlangıcı"
               gradient_end: "Gradyan sonu"
               title: "Başlık"
+              center_text: "Metni ortala"
               text: "Metin"
               title_color: "Başlık rengi"
               text_color: "Metin rengi"
+              size: "Boyut"
           full_width_image:
             name: "Tam genişlikte resim"
             settings:
               gradient_start: "Gradyan başlangıcı"
               gradient_end: "Gradyan sonu"
               image: "Resim"
+              image_fit: "Resim sığdırma"
+              image_alignment: "Resim hizalaması"
           new_organization:
             name: "Yeni organizasyon"
             settings:

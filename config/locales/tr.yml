@@ -664,17 +664,17 @@ tr:
     global_config:
       stripe_checkout_allow_promo_code: İndirim kuponuna izin ver
       global_config: Genel yapılandırma
-      active_duration_filter: Active duration filter
-      active_google_login: Active Google login
-      active_facebook_login: Active Facebook login
-      rise_up_sso_secret: Rise Up SSO secret
-      rise_up_private_api_key: Rise Up private API key
-      rise_up_public_api_key: Rise Up public API key
-      test_stripe_account_api_key: Test Stripe account API key
-      stripe_tax: Activate Stripe tax
-      active_categories_filter: Active categories filter
+      active_duration_filter: Etkin süre filtresi
+      active_google_login: Aktif Google girişi
+      active_facebook_login: Aktif Facebook girişi
+      rise_up_sso_secret: Rise Up SSO gizli anahtarı
+      rise_up_private_api_key: Rise Up özel API anahtarı
+      rise_up_public_api_key: Rise Up genel API anahtarı
+      test_stripe_account_api_key: Test Stripe hesabı API anahtarı
+      stripe_tax: Stripe vergisini etkinleştir
+      active_categories_filter: Aktif kategoriler filtresi
       timezone: Saat dilimi
-      email_recipients: Email recipients for notifications
+      email_recipients: Bildirimler için e-posta alıcıları
       rise_up_base_url: Rise Up Temel URL'si
       iban: IBAN
       bic: BIC
@@ -1000,8 +1000,8 @@ tr:
       user: Öğrenci
       session_id: Oturum
       created_at: Tarih
-      access_histories: Access histories
-      registration_request: Registration request
+      access_histories: Erişim geçmişleri
+      registration_request: Kayıt isteği
     faq_item:
       answer: Cevap
       question: Soru
@@ -1196,8 +1196,8 @@ tr:
     label:
       access_history:
         statuses:
-          granted: Granted
-          revoked: Revoked
+          granted: İzin verildi
+          revoked: İptal edildi
       entity:
         position: Pozisyon
         color: Renk
@@ -1485,17 +1485,17 @@ tr:
       global_config:
         stripe_checkout_allow_promo_code: İndirim kuponuna izin ver
         global_config: Genel yapılandırma
-        active_duration_filter: Active duration filter
-        active_google_login: Active Google login
-        active_facebook_login: Active Facebook login
-        rise_up_sso_secret: Rise Up SSO secret
-        rise_up_private_api_key: Rise Up private API key
-        rise_up_public_api_key: Rise Up public API key
-        test_stripe_account_api_key: Test Stripe account API key
-        stripe_tax: Activate Stripe tax
-        active_categories_filter: Active categories filter
+        active_duration_filter: Etkin süre filtresi
+        active_google_login: Aktif Google girişi
+        active_facebook_login: Aktif Facebook girişi
+        rise_up_sso_secret: Rise Up SSO gizli anahtarı
+        rise_up_private_api_key: Rise Up özel API anahtarı
+        rise_up_public_api_key: Rise Up genel API anahtarı
+        test_stripe_account_api_key: Test Stripe hesabı API anahtarı
+        stripe_tax: Stripe vergisini etkinleştir
+        active_categories_filter: Aktif kategoriler filtresi
         timezone: Saat dilimi
-        email_recipients: Email recipients for notifications
+        email_recipients: Bildirimler için e-posta alıcıları
         rise_up_base_url: Rise Up Temel URL'si
         iban: IBAN
         bic: BIC
@@ -1821,8 +1821,8 @@ tr:
         user: Öğrenci
         session_id: Oturum
         created_at: Tarih
-        access_histories: Access histories
-        registration_request: Registration request
+        access_histories: Erişim geçmişleri
+        registration_request: Kayıt isteği
       faq_item:
         answer: Cevap
         question: Soru
@@ -2023,8 +2023,8 @@ tr:
     attributes:
       access_history:
         statuses:
-          granted: Granted
-          revoked: Revoked
+          granted: İzin verildi
+          revoked: İptal edildi
       entity:
         position: Pozisyon
         color: Renk
@@ -2312,17 +2312,17 @@ tr:
       global_config:
         stripe_checkout_allow_promo_code: İndirim kuponuna izin ver
         global_config: Genel yapılandırma
-        active_duration_filter: Active duration filter
-        active_google_login: Active Google login
-        active_facebook_login: Active Facebook login
-        rise_up_sso_secret: Rise Up SSO secret
-        rise_up_private_api_key: Rise Up private API key
-        rise_up_public_api_key: Rise Up public API key
-        test_stripe_account_api_key: Test Stripe account API key
-        stripe_tax: Activate Stripe tax
-        active_categories_filter: Active categories filter
+        active_duration_filter: Etkin süre filtresi
+        active_google_login: Aktif Google girişi
+        active_facebook_login: Aktif Facebook girişi
+        rise_up_sso_secret: Rise Up SSO gizli anahtarı
+        rise_up_private_api_key: Rise Up özel API anahtarı
+        rise_up_public_api_key: Rise Up genel API anahtarı
+        test_stripe_account_api_key: Test Stripe hesabı API anahtarı
+        stripe_tax: Stripe vergisini etkinleştir
+        active_categories_filter: Aktif kategoriler filtresi
         timezone: Saat dilimi
-        email_recipients: Email recipients for notifications
+        email_recipients: Bildirimler için e-posta alıcıları
         rise_up_base_url: Rise Up temel URL'si
         iban: IBAN
         bic: BIC
@@ -2648,8 +2648,8 @@ tr:
         user: Öğrenci
         session_id: Oturum
         created_at: Tarih
-        access_histories: Access histories
-        registration_request: Registration request
+        access_histories: Erişim geçmişleri
+        registration_request: Kayıt isteği
       faq_item:
         answer: Cevap
         question: Soru
@@ -3066,8 +3066,8 @@ tr:
     attributes:
       access_history:
         statuses:
-          granted: Granted
-          revoked: Revoked
+          granted: İzin verildi
+          revoked: İptal edildi
       entity:
         position: Pozisyon
         color: Renk
@@ -3355,17 +3355,17 @@ tr:
       global_config:
         stripe_checkout_allow_promo_code: İndirim kuponuna izin ver
         global_config: Genel yapılandırma
-        active_duration_filter: Active duration filter
-        active_google_login: Active Google login
-        active_facebook_login: Active Facebook login
-        rise_up_sso_secret: Rise Up SSO secret
-        rise_up_private_api_key: Rise Up private API key
-        rise_up_public_api_key: Rise Up public API key
-        test_stripe_account_api_key: Test Stripe account API key
-        stripe_tax: Activate Stripe tax
-        active_categories_filter: Active categories filter
+        active_duration_filter: Etkin süre filtresi
+        active_google_login: Aktif Google girişi
+        active_facebook_login: Aktif Facebook girişi
+        rise_up_sso_secret: Rise Up SSO gizli anahtarı
+        rise_up_private_api_key: Rise Up özel API anahtarı
+        rise_up_public_api_key: Rise Up genel API anahtarı
+        test_stripe_account_api_key: Test Stripe hesabı API anahtarı
+        stripe_tax: Stripe vergisini etkinleştir
+        active_categories_filter: Aktif kategoriler filtresi
         timezone: Saat dilimi
-        email_recipients: Email recipients for notifications
+        email_recipients: Bildirimler için e-posta alıcıları
         rise_up_base_url: Rise Up temel URL'si
         iban: IBAN
         bic: BIC
@@ -3691,8 +3691,8 @@ tr:
         user: Öğrenci
         session_id: Oturum
         created_at: Tarih
-        access_histories: Access histories
-        registration_request: Registration request
+        access_histories: Erişim geçmişleri
+        registration_request: Kayıt isteği
       faq_item:
         answer: Cevap
         question: Soru
@@ -4151,7 +4151,7 @@ tr:
   views:
     sessions_modal:
       allow_registration_on_rise_up_waiting_list:
-        info: "* If there's no session available, or none of the current sessions fit your needs, you can register on the waiting list. We will notify you when a new session is available."
+        info: "* Oturum mevcut değilse veya mevcut oturumlardan hiçbiri ihtiyaçlarınıza uygun değilse, bekleme listesine kaydolabilirsiniz. Yeni bir oturum olduğunda sizi bilgilendireceğiz."
     riseup:
       training_preview: Bu eğitimi önizleme
     riseupcontent:
@@ -4213,6 +4213,9 @@ tr:
         title: Kayıt Talebi
         description: Kayıt talebinde bulunmak için lütfen aşağıdaki formu doldurun
         get_back: Geri
+        finalize_registration_request:
+          title: "Finalize your request"
+          description: "We'll come back to you shortly."
         company_or_individual:
           title: "Şirket misiniz yoksa bireysel mi?"
         personal_informations:
@@ -4608,7 +4611,7 @@ tr:
           total_with_tax_and_discount: Vergiler dahil toplam
     privacy_policy: Gizlilik politikası
     thank_you:
-      subtitle_rise_up_waiting_list_registration: You were successfully registered on the waiting list. We will notify you by email when a new session is available.
+      subtitle_rise_up_waiting_list_registration: Bekleme listesine başarıyla kaydoldunuz. Yeni bir oturum olduğunda sizi e-posta ile bilgilendireceğiz.
       subtitle_opportunity: İsteğiniz gönderildi. En kısa sürede size geri döneceğiz.
       no_sso: Lütfen eğitim platformumuzdaki eğitiminize erişmek için e-postanızı kontrol edin.
       no_lms: Eğitiminize erişim sağlamanız için ekibimizden biriyle kısa süre içinde sizinle iletişime geçilecektir.
@@ -4678,7 +4681,7 @@ tr:
             individual_learner: Bireysel hesap (kendinizi eğitmeniz için)
             team: Kurumsal hesap (ekibinizi eğitmek için)
           title_checkout_started_html:
-            rise_up_waiting_list: To complete your registration on the waiting list, please <strong>Create an account</strong>
+            rise_up_waiting_list: Bekleme listesine kaydınızı tamamlamak için lütfen <strong>Bir hesap oluşturun</strong>
             registration_request: Kayıt talebinizi tamamlamak için lütfen <strong>Hesap oluştur</strong>
             tiered_with_subscription: Aboneliğinizi tamamlamak için lütfen <strong>Hesap oluştur</strong>
             subscription: Aboneliğinizi tamamlamak için lütfen <strong>Hesap oluştur</strong>
@@ -5053,7 +5056,7 @@ tr:
       font_href: Yazı tipinizin bağlantısını girin (ör. https://fonts.googleapis.com/css2?family=Raleway)
       product_author_id: Yazarlar
   ctas:
-    register_on_rise_up_waiting_list: Register on the waiting list
+    register_on_rise_up_waiting_list: Bekleme listesine kaydolun
     cart:
       add: Sepete ekle
       remove: Sepetten çıkar
