@@ -53,11 +53,11 @@ Rails.application.routes.draw do
 
   namespace :rise_up do
     namespace :webhooks do
-      # only one method accessible by POST #process
-      post 'courses/process', to: 'courses#process'
+      # only one method accessible by POST #handle
+      post 'courses/handle', to: 'courses#handle'
     end
   end
-  
+
   namespace :stripe_webhooks do
     resources :events, only: [:create]
   end
