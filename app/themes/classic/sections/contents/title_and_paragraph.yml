@@ -33,6 +33,24 @@ settings:
     default: "#FFFFFF"
     advanced: true
 
+  - label: "Size"
+    id: size
+    type: select
+    select_options:
+      - label: "Small"
+        value: "small"
+      - label: "Medium"
+        value: "medium"
+      - label: "Large"
+        value: "large"
+    default: "medium"
+
+  - label: "Center text"
+    id: center_text
+    type: checkbox
+    default: false
+    advanced: true
+
   - label: "Title"
     id: title
     type: text
@@ -79,4 +97,6 @@ sample:
   settings:
     title: "Welcome to our platform"
     text: "This is a sample paragraph with <strong>HTML support</strong>. You can add <em>emphasis</em>, links, and other HTML elements to create rich content."
+    size: "medium"
+    center_text: false
   blocks: []

@@ -20,7 +20,7 @@
         <div class="flex gap-3 mt-4 justify-center md:justify-start">
           <% social_media_blocks.each do |maglev_block| %>
             <%= maglev_block.wrapper_tag.div do %>
-              <%= maglev_block.setting_tag :url, class: 'block hover:opacity-80 transition-opacity' do %>
+              <%= maglev_block.setting_tag :url, class: 'block hover:opacity-80 transition-opacity', target: '_blank' do %>
                 <% if maglev_block.settings.icon.present? %>
                   <%= maglev_block.setting_tag :icon, class: 'w-8 h-8 object-contain' %>
                 <% else %>

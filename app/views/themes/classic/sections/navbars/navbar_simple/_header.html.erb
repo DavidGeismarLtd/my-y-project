@@ -1,4 +1,4 @@
-<div id="header" class="flex px-4 md:px-10 w-full py-4 lg:py-0 lg:min-h-[4.688rem] border-b border-riseup-inputs-border-default bg-white">
+<div id="header" class="flex px-4 md:px-10 w-full py-4 lg:py-0 lg:min-h-[4.688rem] border-b border-riseup-inputs-border-default bg-white" data-sticky-navbar-target="navbar">
   <div class="max-w-[94.5rem] flex items-center w-full ml-auto mr-auto">
     <div class="flex items-center">
       <div class="lg:hidden mr-2 md:mr-[30px] flex items-center">
@@ -94,7 +94,9 @@
           <% end %>
         <% end %>
 
-        <div class="w-[1px] bg-riseup-inputs-border-default ml-4 self-stretch hidden lg:flex"></div>
+        <% if current_user.present? || !maglev_section.settings.hide_login.true? %>
+          <div class="w-[1px] bg-riseup-inputs-border-default ml-4 self-stretch hidden lg:flex"></div>
+        <% end %>
 
         <% if current_user.present? %>
           <div class="ml-4 relative cursor-pointer flex items-center gap-2 hidden lg:flex" data-controller="floating-menu" data-floating-menu-target="trigger" data-floating-menu-trigger="user-settings" data-action="click->floating-menu#toggle">
@@ -114,7 +116,7 @@
                 classes: "absolute right-0 top-12 z-[100] min-w-[12.5rem]"
               }) %>
           </div>
-        <% else %>
+        <% elsif !maglev_section.settings.hide_login.true? %>
           <div class="hidden lg:flex">
             <%= link_to(
                 I18n.t('menu.sign_up'),
@@ -131,4 +133,5 @@
       </div>
     </div>
   </div>
+  <%= render 'themes/classic/sections/navbars/navbar_simple/mobile_menu', maglev_section: maglev_section %>
 </div>

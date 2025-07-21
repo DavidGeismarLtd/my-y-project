@@ -49,6 +49,18 @@ settings:
     advanced: true
     default: true
 
+  - label: "Hide login"
+    id: hide_login
+    type: checkbox
+    advanced: true
+    default: false
+
+  - label: "Sticky navbar"
+    id: sticky_navbar
+    type: checkbox
+    advanced: true
+    default: false
+
   - label: "Side link"
     id: side_link
     type: link
@@ -135,6 +147,8 @@ sample:
     with_cart: true
     display_search: false
     with_currency: true
+    hide_login: false
+    sticky_navbar: false
     side_link:
       text: "Log in"
       href: "#"

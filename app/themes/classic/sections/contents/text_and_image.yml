@@ -27,6 +27,18 @@ settings:
         value: "image-left"
     default: "image-right"
 
+  - label: "Size"
+    id: size
+    type: select
+    select_options:
+      - label: "Small"
+        value: "small"
+      - label: "Medium"
+        value: "medium"
+      - label: "Large"
+        value: "large"
+    default: "medium"
+
   - label: "Title"
     id: title
     type: text
@@ -50,6 +62,26 @@ settings:
     id: image
     type: image
     default: "https://placehold.co/600x400/png"
+
+  - label: "Video URL"
+    id: video_url
+    type: text
+    default: ""
+    hint: "If provided, video will be shown instead of image. Supports YouTube, Vimeo, Dailymotion, and direct video URLs."
+
+  - label: "Video Autoplay"
+    id: video_autoplay
+    type: checkbox
+    default: false
+    advanced: true
+    hint: "Enable autoplay for the video (will be muted for browser compatibility)"
+
+  - label: "Video Loop"
+    id: video_loop
+    type: checkbox
+    default: false
+    advanced: true
+    hint: "Enable looping for the video"
 
   - label: "Show primary CTA"
     id: show_primary_cta
@@ -85,7 +117,11 @@ sample:
     subtitle: "Build meaningful connections"
     text: "This is a sample text for the Text And Image section."
     layout: "image-right"
+    size: "medium"
     image: "https://images.unsplash.com/photo-1749909902516-786d8d846193?q=80&w=2332&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+    video_url: ""
+    video_autoplay: false
+    video_loop: false
     show_primary_cta: true
     primary_cta_link:
       text: "Get Started"

@@ -1,4 +1,6 @@
 module ApplicationHelper
+  include VideoHelper
+
   def default_title
     current_tenant&.human_name || current_tenant&.name
   end

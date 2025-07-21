@@ -1,7 +1,34 @@
+<%
+  # Convert alignment setting to CSS classes
+  alignment_class = case maglev_section.settings.image_alignment.to_s
+  when 'top'
+    'object-top'
+  when 'bottom'
+    'object-bottom'
+  when 'left'
+    'object-left'
+  when 'right'
+    'object-right'
+  when 'top-left'
+    'object-left-top'
+  when 'top-right'
+    'object-right-top'
+  when 'bottom-left'
+    'object-left-bottom'
+  when 'bottom-right'
+    'object-right-bottom'
+  else
+    'object-center'
+  end
+
+  # Convert fit setting to CSS class
+  fit_class = maglev_section.settings.image_fit.to_s == 'contain' ? 'object-contain' : 'object-cover'
+%>
+
 <%= maglev_section.wrapper_tag.section class: "full-width-image-section py-12", style: "background-image: linear-gradient(to right, #{section.settings.gradient_start}, #{section.settings.gradient_end});" do %>
   <div class="mx-auto max-w-7xl px-6 lg:px-8">
     <div class="w-full h-[332px]">
-      <%= maglev_section.setting_tag :image, class: "w-full h-full object-cover" %>
+      <%= maglev_section.setting_tag :image, class: "w-full h-full #{fit_class} #{alignment_class}" %>
     </div>
   </div>
 <% end %>
