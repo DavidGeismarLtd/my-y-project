@@ -8,7 +8,7 @@ module Webhooks
       when 'course_created', 'course_updated'
         upsert
       when 'course_deleted', 'course_archived'
-        destroy
+        archive
       else
         render json: { error: 'Unknown event type' }, status: :bad_request
       end
@@ -41,5 +41,6 @@ module Webhooks
       @lms_course_object ||= RiseUp::Training.new(
         params[:content]
       )
-
+    end
   end
+end
