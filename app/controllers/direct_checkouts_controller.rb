@@ -8,7 +8,7 @@ class DirectCheckoutsController < ApplicationController
 
   def create
     authorize :checkout, :create?
-    session["direct_buy_#{current_tenant.id}"] = checkout_params.to_a
+    session["#{checkout_type}_#{current_tenant.id}"] = checkout_params.to_a
     # log session details for debugging
     Rails.logger.info "Creating CheckoutService for user: #{current_user&.email}, checkout_type: #{checkout_type}, session: #{session["direct_buy_#{current_tenant.id}"].inspect}"
     case checkout.current_step

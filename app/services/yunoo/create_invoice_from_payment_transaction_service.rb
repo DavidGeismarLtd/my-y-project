@@ -76,7 +76,8 @@ module Yunoo
         total_tax_cents: payment_transaction.total_tax_cents,
         total_discount_cents: payment_transaction.total_discount_cents,
         currency:,
-        billable: user
+        billable: user,
+        status: 'paid'
       }
     end
 

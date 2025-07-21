@@ -8,14 +8,11 @@
 #  allow_online_payment                       :boolean          default(FALSE), not null
 #  allow_registration_on_rise_up_waiting_list :boolean          default(FALSE), not null
 #  allow_registration_request                 :boolean          default(FALSE), not null
-#  allow_registration_to_rise_up_waiting_list :boolean          default(FALSE), not null
 #  cpf_training_url                           :string
 #  default_price_with_tax_cents               :integer          default(0)
 #  default_price_without_tax_cents            :integer          default(0)
 #  display_image                              :boolean          default(TRUE), not null
 #  display_price_kind                         :string           default("price_without_tax")
-#  display_price_with_tax                     :boolean          default(FALSE)
-#  display_price_without_tax                  :boolean          default(FALSE)
 #  duration_in_minutes                        :integer          default(0)
 #  funding                                    :string
 #  invoice_request                            :boolean          default(FALSE)

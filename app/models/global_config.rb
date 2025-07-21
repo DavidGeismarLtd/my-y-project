@@ -42,7 +42,6 @@
 #  live_paystack_private_key_ciphertext        :text
 #  live_paystack_public_key_ciphertext         :text
 #  live_stripe_account_api_key_ciphertext      :text
-#  live_stripe_public_api_key_ciphertext       :text
 #  live_stripe_webhook_signature_ciphertext    :text
 #  maintenance_mode                            :boolean          default(FALSE), not null
 #  moodle_api_key_ciphertext                   :text
@@ -68,7 +67,6 @@
 #  test_paystack_private_key_ciphertext        :text
 #  test_paystack_public_key_ciphertext         :text
 #  test_stripe_account_api_key_ciphertext      :text
-#  test_stripe_public_api_key_ciphertext       :text
 #  test_stripe_webhook_signature_ciphertext    :text
 #  three_sixty_learning_api_key_ciphertext     :text
 #  three_sixty_learning_base_url               :string

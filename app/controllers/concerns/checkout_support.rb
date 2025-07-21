@@ -88,8 +88,7 @@ module CheckoutSupport
   end
 
   def checkout_type
-    return :direct_buy if params[:controller] == 'direct_checkouts'
-
-    :cart
+    # this method should be implemented in the including controller
+    raise NotImplementedError, 'You must implement the checkout_type method in your controller'
   end
 end
