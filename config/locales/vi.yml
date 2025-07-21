@@ -671,7 +671,7 @@ vi:
       rise_up_private_api_key: Khóa API riêng tư Rise Up
       rise_up_public_api_key: Khóa API công khai Rise Up
       test_stripe_account_api_key: Khóa API tài khoản kiểm tra Stripe
-      stripe_tax: Activate Stripe tax
+      stripe_tax: Kích hoạt thuế Stripe
       active_categories_filter: Bộ lọc danh mục hoạt động
       timezone: Múi giờ
       email_recipients: Email người nhận thông báo
@@ -1000,8 +1000,8 @@ vi:
       user: Người học
       session_id: Lớp học
       created_at: Ngày
-      access_histories: Access histories
-      registration_request: Registration request
+      access_histories: Lịch sử truy cập
+      registration_request: Yêu cầu đăng ký
     faq_item:
       answer: Đáp án
       question: Câu hỏi
@@ -1196,7 +1196,7 @@ vi:
     label:
       access_history:
         statuses:
-          granted: Granted
+          granted: Đã cấp quyền
           revoked: Bị thu hồi
       entity:
         position: Vị trí
@@ -1485,17 +1485,17 @@ vi:
       global_config:
         stripe_checkout_allow_promo_code: Cho phép mã giảm giá
         global_config: Cấu hình toàn cầu
-        active_duration_filter: Active duration filter
+        active_duration_filter: Bộ lọc thời gian hoạt động
         active_google_login: Kích hoạt đăng nhập Google
         active_facebook_login: Kích hoạt đăng nhập Facebook
-        rise_up_sso_secret: Rise Up SSO secret
-        rise_up_private_api_key: Rise Up private API key
-        rise_up_public_api_key: Rise Up public API key
-        test_stripe_account_api_key: Test Stripe account API key
-        stripe_tax: Activate Stripe tax
-        active_categories_filter: Active categories filter
+        rise_up_sso_secret: Bí mật đăng nhập một lần Rise Up (SSO)
+        rise_up_private_api_key: Khóa API riêng tư Rise Up
+        rise_up_public_api_key: Khóa API công khai Rise Up
+        test_stripe_account_api_key: Khóa API tài khoản Stripe thử nghiệm
+        stripe_tax: Kích hoạt thuế Stripe
+        active_categories_filter: Bộ lọc danh mục hoạt động
         timezone: Múi giờ
-        email_recipients: Email recipients for notifications
+        email_recipients: Người nhận email thông báo
         rise_up_base_url: Rise Up URL cơ bản
         iban: IBAN
         bic: BIC
@@ -1821,8 +1821,8 @@ vi:
         user: Người học
         session_id: Lớp học
         created_at: Ngày
-        access_histories: Access histories
-        registration_request: Registration request
+        access_histories: Lịch sử truy cập
+        registration_request: Yêu cầu đăng ký
       faq_item:
         answer: Đáp án
         question: Câu hỏi
@@ -2023,8 +2023,8 @@ vi:
     attributes:
       access_history:
         statuses:
-          granted: Granted
-          revoked: Revoked
+          granted: Đã cấp quyền
+          revoked: Đã thu hồi
       entity:
         position: Vị trí
         color: Màu sắc
@@ -2312,17 +2312,17 @@ vi:
       global_config:
         stripe_checkout_allow_promo_code: Cho phép mã giảm giá
         global_config: Cấu hình toàn cầu
-        active_duration_filter: Active duration filter
-        active_google_login: Active Google login
-        active_facebook_login: Active Facebook login
-        rise_up_sso_secret: Rise Up SSO secret
-        rise_up_private_api_key: Rise Up private API key
-        rise_up_public_api_key: Rise Up public API key
-        test_stripe_account_api_key: Test Stripe account API key
-        stripe_tax: Activate Stripe tax
-        active_categories_filter: Active categories filter
+        active_duration_filter: Bộ lọc thời gian hoạt động
+        active_google_login: Kích hoạt đăng nhập Google
+        active_facebook_login: Kích hoạt đăng nhập Facebook
+        rise_up_sso_secret: Bí mật đăng nhập một lần Rise Up (SSO)
+        rise_up_private_api_key: Khóa API riêng tư Rise Up
+        rise_up_public_api_key: Khóa API công khai Rise Up
+        test_stripe_account_api_key: Khóa API tài khoản Stripe thử nghiệm
+        stripe_tax: Kích hoạt thuế Stripe
+        active_categories_filter: Bộ lọc danh mục hoạt động
         timezone: Múi giờ
-        email_recipients: Email recipients for notifications
+        email_recipients: Người nhận email thông báo
         rise_up_base_url: Rise Up URL cơ bản
         iban: IBAN
         bic: BIC
@@ -2648,8 +2648,8 @@ vi:
         user: Người học
         session_id: Lớp học
         created_at: Ngày
-        access_histories: Access histories
-        registration_request: Registration request
+        access_histories: Lịch sử truy cập
+        registration_request: Yêu cầu đăng ký
       faq_item:
         answer: Đáp án
         question: Câu hỏi
@@ -3008,8 +3008,8 @@ vi:
     attributes:
       access_history:
         statuses:
-          granted: Granted
-          revoked: Revoked
+          granted: Đã cấp quyền
+          revoked: Đã thu hồi
       entity:
         position: Vị trí
         color: Màu sắc
@@ -3297,17 +3297,17 @@ vi:
       global_config:
         stripe_checkout_allow_promo_code: Cho phép mã giảm giá
         global_config: Cấu hình toàn cầu
-        active_duration_filter: Active duration filter
-        active_google_login: Active Google login
-        active_facebook_login: Active Facebook login
-        rise_up_sso_secret: Rise Up SSO secret
-        rise_up_private_api_key: Rise Up private API key
-        rise_up_public_api_key: Rise Up public API key
-        test_stripe_account_api_key: Test Stripe account API key
-        stripe_tax: Activate Stripe tax
-        active_categories_filter: Active categories filter
+        active_duration_filter: Bộ lọc thời gian hoạt động
+        active_google_login: Kích hoạt đăng nhập Google
+        active_facebook_login: Kích hoạt đăng nhập Facebook
+        rise_up_sso_secret: Bí mật đăng nhập một lần Rise Up (SSO)
+        rise_up_private_api_key: Khóa API riêng tư Rise Up
+        rise_up_public_api_key: Khóa API công khai Rise Up
+        test_stripe_account_api_key: Khóa API tài khoản Stripe thử nghiệm
+        stripe_tax: Kích hoạt thuế Stripe
+        active_categories_filter: Bộ lọc danh mục hoạt động
         timezone: Múi giờ
-        email_recipients: Email recipients for notifications
+        email_recipients: Người nhận email thông báo
         rise_up_base_url: Rise Up URL cơ bản
         iban: IBAN
         bic: BIC
@@ -3633,8 +3633,8 @@ vi:
         user: Người học
         session_id: Lớp học
         created_at: Ngày
-        access_histories: Access histories
-        registration_request: Registration request
+        access_histories: Lịch sử truy cập
+        registration_request: Yêu cầu đăng ký
       faq_item:
         answer: Đáp án
         question: Câu hỏi
@@ -3881,8 +3881,8 @@ vi:
   mailers:
     "account_mailer:":
       failure_lms_account_sync:
-        subject: "LMS Account Sync Failed"
-        message: "The LMS account sync failed for account %{account_name} with error: %{error}."
+        subject: "Đồng bộ tài khoản LMS thất bại"
+        message: "Đồng bộ tài khoản LMS cho tài khoản %{account_name} đã thất bại với lỗi: %{error}."
     opportunity_mailer:
       new_opportunity_created:
         subject: "Cơ hội mới"
@@ -4091,7 +4091,7 @@ vi:
   views:
     sessions_modal:
       allow_registration_on_rise_up_waiting_list:
-        info: "* If there's no session available, or none of the current sessions fit your needs, you can register on the waiting list. We will notify you when a new session is available."
+        info: "* Nếu không có phiên học nào khả dụng hoặc không phiên học hiện tại nào đáp ứng được nhu cầu của bạn, bạn có thể đăng ký vào danh sách chờ. Chúng tôi sẽ thông báo cho bạn khi có phiên học mới."
     riseup:
       training_preview: Xem trước training này
     riseupcontent:
@@ -4153,6 +4153,9 @@ vi:
         title: Yêu cầu Đăng ký
         description: Vui lòng điền vào biểu mẫu dưới đây để yêu cầu đăng ký
         get_back: Quay lại
+        finalize_registration_request:
+          title: "Hoàn tất yêu cầu của bạn"
+          description: "Chúng tôi sẽ liên hệ lại với bạn trong thời gian sớm nhất."
         company_or_individual:
           title: "Bạn là công ty hay cá nhân?"
         personal_informations:
@@ -4545,7 +4548,7 @@ vi:
           total_with_tax_and_discount: Tổng (bao gồm thuế)
     privacy_policy: Chính sách bảo mật
     thank_you:
-      subtitle_rise_up_waiting_list_registration: You were successfully registered on the waiting list. We will notify you by email when a new session is available.
+      subtitle_rise_up_waiting_list_registration: Bạn đã đăng ký thành công vào danh sách chờ. Chúng tôi sẽ thông báo qua email khi có phiên học mới.
       subtitle_opportunity: Yêu cầu của bạn đã được gửi đi. Chúng tôi sẽ liên hệ lại với bạn sớm nhất có thể.
       no_sso: Vui lòng kiểm tra email của bạn để truy cập khóa đào tạo trên nền tảng đào tạo của chúng tôi.
       no_lms: Bạn sẽ sớm được liên lạc bởi một thành viên trong nhóm của chúng tôi, người sẽ cung cấp quyền truy cập cho bạn vào khóa đào tạo của bạn
@@ -4615,7 +4618,7 @@ vi:
             individual_learner: Tài khoản cá nhân (dành cho việc tự đào tạo)
             team: Tài khoản tập thể (để đào tạo nhóm của bạn)
           title_checkout_started_html:
-            rise_up_waiting_list: To complete your registration on the waiting list, please <strong>Create an account</strong>
+            rise_up_waiting_list: Để hoàn tất đăng ký vào danh sách chờ, vui lòng <strong>Tạo một tài khoản</strong>
             registration_request: Để hoàn tất yêu cầu đăng ký của bạn, vui lòng <strong>Tạo một tài khoản</strong>
             tiered_with_subscription: Để hoàn thành đăng ký của bạn, vui lòng <strong>Tạo một tài khoản</strong>
             subscription: Để hoàn tất đăng ký, vui lòng <strong>Tạo một tài khoản</strong>
@@ -4989,7 +4992,7 @@ vi:
       font_href: Nhập liên kết đến font của bạn (ví dụ, https://fonts.googleapis.com/css2?family=Raleway)
       product_author_id: Tác giả
   ctas:
-    register_on_rise_up_waiting_list: Register on the waiting list
+    register_on_rise_up_waiting_list: Đăng ký vào danh sách chờ
     cart:
       add: Thêm vào giỏ hàng
       remove: Xóa khỏi giỏ hàng

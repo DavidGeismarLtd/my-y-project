@@ -671,7 +671,7 @@ el:
       rise_up_private_api_key: Ιδιωτικό κλειδί API Rise Up
       rise_up_public_api_key: Δημόσιο κλειδί API Rise Up
       test_stripe_account_api_key: Κλειδί API δοκιμαστικού λογαριασμού Stripe
-      stripe_tax: Activate Stripe tax
+      stripe_tax: Ενεργοποίηση φόρου Stripe
       active_categories_filter: Φίλτρο ενεργών κατηγοριών
       timezone: Ζώνη ώρας
       email_recipients: Παραλήπτες email για ειδοποιήσεις
@@ -1000,8 +1000,8 @@ el:
       user: μαθητής
       session_id: Συνεδρία
       created_at: Ημερομηνία
-      access_histories: Access histories
-      registration_request: Registration request
+      access_histories: Ιστορικά πρόσβασης
+      registration_request: Αίτημα εγγραφής
     faq_item:
       answer: Απάντηση
       question: Ερώτηση
@@ -1196,7 +1196,7 @@ el:
     label:
       access_history:
         statuses:
-          granted: Granted
+          granted: Επιτράπηκε
           revoked: Ανακληθείσα
       entity:
         position: Θέση
@@ -1485,17 +1485,17 @@ el:
       global_config:
         stripe_checkout_allow_promo_code: Επιτρέψτε το κουπόνι έκπτωσης
         global_config: Διαμόρφωση παγκοσμίως
-        active_duration_filter: Active duration filter
+        active_duration_filter: Φίλτρο ενεργής διάρκειας
         active_google_login: Ενεργή είσοδος Google
         active_facebook_login: Ενεργή είσοδος Facebook
-        rise_up_sso_secret: Rise Up SSO secret
-        rise_up_private_api_key: Rise Up private API key
-        rise_up_public_api_key: Rise Up public API key
-        test_stripe_account_api_key: Test Stripe account API key
-        stripe_tax: Activate Stripe tax
-        active_categories_filter: Active categories filter
+        rise_up_sso_secret: Rise Up SSO μυστικό
+        rise_up_private_api_key: Ιδιωτικό κλειδί API Rise Up
+        rise_up_public_api_key: Δημόσιο κλειδί API Rise Up
+        test_stripe_account_api_key: Δοκιμαστικό κλειδί API λογαριασμού Stripe
+        stripe_tax: Ενεργοποίηση φόρου Stripe
+        active_categories_filter: Φίλτρο ενεργών κατηγοριών
         timezone: Ζώνη ώρας
-        email_recipients: Email recipients for notifications
+        email_recipients: Παραλήπτες email για ειδοποιήσεις
         rise_up_base_url: Rise Up βάση url
         iban: IBAN
         bic: BIC
@@ -1821,8 +1821,8 @@ el:
         user: μαθητής
         session_id: Συνεδρία
         created_at: Ημερομηνία
-        access_histories: Access histories
-        registration_request: Registration request
+        access_histories: Ιστορικά πρόσβασης
+        registration_request: Αίτημα εγγραφής
       faq_item:
         answer: Απάντηση
         question: Ερώτηση
@@ -2023,8 +2023,8 @@ el:
     attributes:
       access_history:
         statuses:
-          granted: Granted
-          revoked: Revoked
+          granted: Επιτράπηκε
+          revoked: Ανακληθεί
       entity:
         position: Θέση
         color: Χρώμα
@@ -2312,17 +2312,17 @@ el:
       global_config:
         stripe_checkout_allow_promo_code: Επιτρέψτε το κουπόνι έκπτωσης
         global_config: Διαμόρφωση παγκοσμίως
-        active_duration_filter: Active duration filter
-        active_google_login: Active Google login
-        active_facebook_login: Active Facebook login
-        rise_up_sso_secret: Rise Up SSO secret
-        rise_up_private_api_key: Rise Up private API key
-        rise_up_public_api_key: Rise Up public API key
-        test_stripe_account_api_key: Test Stripe account API key
-        stripe_tax: Activate Stripe tax
-        active_categories_filter: Active categories filter
+        active_duration_filter: Φίλτρο ενεργής διάρκειας
+        active_google_login: Ενεργή είσοδος Google
+        active_facebook_login: Ενεργή είσοδος Facebook
+        rise_up_sso_secret: Rise Up SSO μυστικό
+        rise_up_private_api_key: Ιδιωτικό κλειδί API Rise Up
+        rise_up_public_api_key: Δημόσιο κλειδί API Rise Up
+        test_stripe_account_api_key: Δοκιμαστικό κλειδί API λογαριασμού Stripe
+        stripe_tax: Ενεργοποίηση φόρου Stripe
+        active_categories_filter: Φίλτρο ενεργών κατηγοριών
         timezone: Ζώνη ώρας
-        email_recipients: Email recipients for notifications
+        email_recipients: Παραλήπτες email για ειδοποιήσεις
         rise_up_base_url: Rise Up βάση url
         iban: IBAN
         bic: BIC
@@ -2648,8 +2648,8 @@ el:
         user: μαθητής
         session_id: Συνεδρία
         created_at: Ημερομηνία
-        access_histories: Access histories
-        registration_request: Registration request
+        access_histories: Ιστορικά πρόσβασης
+        registration_request: Αίτημα εγγραφής
       faq_item:
         answer: Απάντηση
         question: Ερώτηση
@@ -3066,8 +3066,8 @@ el:
     attributes:
       access_history:
         statuses:
-          granted: Granted
-          revoked: Revoked
+          granted: Επιτράπηκε
+          revoked: Ανακληθεί
       entity:
         position: Θέση
         color: Χρώμα
@@ -3355,17 +3355,17 @@ el:
       global_config:
         stripe_checkout_allow_promo_code: Επιτρέψτε το κουπόνι έκπτωσης
         global_config: Διαμόρφωση παγκοσμίως
-        active_duration_filter: Active duration filter
-        active_google_login: Active Google login
-        active_facebook_login: Active Facebook login
-        rise_up_sso_secret: Rise Up SSO secret
-        rise_up_private_api_key: Rise Up private API key
-        rise_up_public_api_key: Rise Up public API key
-        test_stripe_account_api_key: Test Stripe account API key
-        stripe_tax: Activate Stripe tax
-        active_categories_filter: Active categories filter
+        active_duration_filter: Φίλτρο ενεργής διάρκειας
+        active_google_login: Ενεργή είσοδος Google
+        active_facebook_login: Ενεργή είσοδος Facebook
+        rise_up_sso_secret: Rise Up SSO μυστικό
+        rise_up_private_api_key: Ιδιωτικό κλειδί API Rise Up
+        rise_up_public_api_key: Δημόσιο κλειδί API Rise Up
+        test_stripe_account_api_key: Δοκιμαστικό κλειδί API λογαριασμού Stripe
+        stripe_tax: Ενεργοποίηση φόρου Stripe
+        active_categories_filter: Φίλτρο ενεργών κατηγοριών
         timezone: Ζώνη ώρας
-        email_recipients: Email recipients for notifications
+        email_recipients: Παραλήπτες email για ειδοποιήσεις
         rise_up_base_url: Rise Up βάση url
         iban: IBAN
         bic: BIC
@@ -3691,8 +3691,8 @@ el:
         user: μαθητής
         session_id: Συνεδρία
         created_at: Ημερομηνία
-        access_histories: Access histories
-        registration_request: Registration request
+        access_histories: Ιστορικά πρόσβασης
+        registration_request: Αίτημα εγγραφής
       faq_item:
         answer: Απάντηση
         question: Ερώτηση
@@ -3939,8 +3939,8 @@ el:
   mailers:
     "account_mailer:":
       failure_lms_account_sync:
-        subject: "LMS Account Sync Failed"
-        message: "The LMS account sync failed for account %{account_name} with error: %{error}."
+        subject: "Η Συγχρονισμός Λογαριασμού LMS απέτυχε"
+        message: "Ο συγχρονισμός του λογαριασμού LMS για τον λογαριασμό %{account_name} απέτυχε με το σφάλμα: %{error}."
     opportunity_mailer:
       new_opportunity_created:
         subject: "Νέα ευκαιρία"
@@ -4151,7 +4151,7 @@ el:
   views:
     sessions_modal:
       allow_registration_on_rise_up_waiting_list:
-        info: "* If there's no session available, or none of the current sessions fit your needs, you can register on the waiting list. We will notify you when a new session is available."
+        info: "* Αν δεν υπάρχει διαθέσιμη συνεδρία ή καμία από τις υπάρχουσες συνεδρίες δεν καλύπτει τις ανάγκες σας, μπορείτε να εγγραφείτε στη λίστα αναμονής. Θα σας ειδοποιήσουμε όταν είναι διαθέσιμη νέα συνεδρία."
     riseup:
       training_preview: Προεπισκόπηση αυτού του training
     riseupcontent:
@@ -4213,6 +4213,9 @@ el:
         title: Αίτηση Εγγραφής
         description: Παρακαλούμε συμπληρώστε την παρακάτω φόρμα για να ζητήσετε εγγραφή
         get_back: Πίσω
+        finalize_registration_request:
+          title: "Ολοκληρώστε το αίτημά σας"
+          description: "Θα επικοινωνήσουμε μαζί σας σύντομα."
         company_or_individual:
           title: "Είστε εταιρεία ή άτομο;"
         personal_informations:
@@ -4608,7 +4611,7 @@ el:
           total_with_tax_and_discount: Σύνολο (συμπεριλαμβανομένων των φόρων)
     privacy_policy: Πολιτική απορρήτου
     thank_you:
-      subtitle_rise_up_waiting_list_registration: You were successfully registered on the waiting list. We will notify you by email when a new session is available.
+      subtitle_rise_up_waiting_list_registration: Εγγραφή σας στη λίστα αναμονής ολοκληρώθηκε με επιτυχία. Θα σας ειδοποιήσουμε μέσω email όταν είναι διαθέσιμη νέα συνεδρία.
       subtitle_opportunity: Το αίτημά σας έχει σταλεί. Θα επικοινωνήσουμε μαζί σας το συντομότερο δυνατό.
       no_sso: Παρακαλώ ελέγξτε το email σας για να προσπελάσετε την κατάρτισή σας στην εκπαιδευτική μας πλατφόρμα.
       no_lms: Σύντομα θα επικοινωνήσει μαζί σας ένα μέλος της ομάδας μας που θα σας δώσει πρόσβαση στην κατάρτισή σας
@@ -4678,7 +4681,7 @@ el:
             individual_learner: Ατομικός λογαριασμός (για αυτοκατάρτιση)
             team: Συλλογικός λογαριασμός (για κατάρτιση της ομάδας σας)
           title_checkout_started_html:
-            rise_up_waiting_list: To complete your registration on the waiting list, please <strong>Create an account</strong>
+            rise_up_waiting_list: Για να ολοκληρώσετε την εγγραφή σας στη λίστα αναμονής, παρακαλώ <strong>Δημιουργήστε ένα λογαριασμό</strong>
             registration_request: Για να ολοκληρώσετε το αίτημα εγγραφής σας, παρακαλώ <strong>Δημιουργήστε έναν λογαριασμό</strong>
             tiered_with_subscription: Για να ολοκληρώσετε την συνδρομή σας, παρακαλώ <strong>Δημιουργήστε έναν λογαριασμό</strong>
             subscription: Για να ολοκληρώσετε την εγγραφή σας, παρακαλούμε <strong>Δημιουργία λογαριασμού</strong>
@@ -5053,7 +5056,7 @@ el:
       font_href: Εισάγετε τον σύνδεσμο στη γραμματοσειρά σας (π.χ., https://fonts.googleapis.com/css2?family=Raleway)
       product_author_id: Συγγραφείς
   ctas:
-    register_on_rise_up_waiting_list: Register on the waiting list
+    register_on_rise_up_waiting_list: Εγγραφείτε στη λίστα αναμονής
     cart:
       add: Προσθήκη στο καλάθι
       remove: Αφαίρεση από το καλάθι

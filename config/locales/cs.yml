@@ -664,17 +664,17 @@ cs:
     global_config:
       stripe_checkout_allow_promo_code: Povolit slevový kupón
       global_config: Globální konfigurace
-      active_duration_filter: Active duration filter
-      active_google_login: Active Google login
-      active_facebook_login: Active Facebook login
-      rise_up_sso_secret: Rise Up SSO secret
-      rise_up_private_api_key: Rise Up private API key
-      rise_up_public_api_key: Rise Up public API key
-      test_stripe_account_api_key: Test Stripe account API key
-      stripe_tax: Activate Stripe tax
-      active_categories_filter: Active categories filter
+      active_duration_filter: Filtr aktivní doby trvání
+      active_google_login: Aktivní přihlášení přes Google
+      active_facebook_login: Aktivní přihlášení přes Facebook
+      rise_up_sso_secret: Tajný klíč Rise Up SSO
+      rise_up_private_api_key: Soukromý klíč API Rise Up
+      rise_up_public_api_key: Veřejný klíč API Rise Up
+      test_stripe_account_api_key: Testovací klíč API účtu Stripe
+      stripe_tax: Aktivovat daň Stripe
+      active_categories_filter: Filtr aktivních kategorií
       timezone: Časové pásmo
-      email_recipients: Email recipients for notifications
+      email_recipients: Adresáti e-mailů pro oznámení
       rise_up_base_url: Základní adresa URL Rise Up
       iban: IBAN
       bic: BIC
@@ -1000,8 +1000,8 @@ cs:
       user: Student
       session_id: Hodina
       created_at: Datum
-      access_histories: Access histories
-      registration_request: Registration request
+      access_histories: Historie přístupů
+      registration_request: Žádost o registraci
     faq_item:
       answer: Odpověď
       question: Otázka
@@ -1196,8 +1196,8 @@ cs:
     label:
       access_history:
         statuses:
-          granted: Granted
-          revoked: Revoked
+          granted: Uděleno
+          revoked: Zrušeno
       entity:
         position: Pozice
         color: Barva
@@ -1485,17 +1485,17 @@ cs:
       global_config:
         stripe_checkout_allow_promo_code: Povolit slevový kupón
         global_config: Globální konfigurace
-        active_duration_filter: Active duration filter
-        active_google_login: Active Google login
-        active_facebook_login: Active Facebook login
-        rise_up_sso_secret: Rise Up SSO secret
-        rise_up_private_api_key: Rise Up private API key
-        rise_up_public_api_key: Rise Up public API key
-        test_stripe_account_api_key: Test Stripe account API key
-        stripe_tax: Activate Stripe tax
-        active_categories_filter: Active categories filter
+        active_duration_filter: Filtr aktivní doby trvání
+        active_google_login: Aktivní přihlášení přes Google
+        active_facebook_login: Aktivní přihlášení přes Facebook
+        rise_up_sso_secret: Tajný klíč Rise Up SSO
+        rise_up_private_api_key: Soukromý klíč API Rise Up
+        rise_up_public_api_key: Veřejný klíč API Rise Up
+        test_stripe_account_api_key: Testovací klíč API účtu Stripe
+        stripe_tax: Aktivovat daň Stripe
+        active_categories_filter: Filtr aktivních kategorií
         timezone: Časové pásmo
-        email_recipients: Email recipients for notifications
+        email_recipients: Adresáti e-mailů pro oznámení
         rise_up_base_url: Základní adresa URL Rise Up
         iban: IBAN
         bic: BIC
@@ -1821,8 +1821,8 @@ cs:
         user: Student
         session_id: Hodina
         created_at: Datum
-        access_histories: Access histories
-        registration_request: Registration request
+        access_histories: Historie přístupů
+        registration_request: Žádost o registraci
       faq_item:
         answer: Odpověď
         question: Otázka
@@ -2023,8 +2023,8 @@ cs:
     attributes:
       access_history:
         statuses:
-          granted: Granted
-          revoked: Revoked
+          granted: Uděleno
+          revoked: Zrušeno
       entity:
         position: Pozice
         color: Barva
@@ -2312,17 +2312,17 @@ cs:
       global_config:
         stripe_checkout_allow_promo_code: Povolit slevový kupón
         global_config: Globální konfigurace
-        active_duration_filter: Active duration filter
-        active_google_login: Active Google login
-        active_facebook_login: Active Facebook login
-        rise_up_sso_secret: Rise Up SSO secret
-        rise_up_private_api_key: Rise Up private API key
-        rise_up_public_api_key: Rise Up public API key
-        test_stripe_account_api_key: Test Stripe account API key
-        stripe_tax: Activate Stripe tax
-        active_categories_filter: Active categories filter
+        active_duration_filter: Filtr aktivní doby trvání
+        active_google_login: Aktivní přihlášení přes Google
+        active_facebook_login: Aktivní přihlášení přes Facebook
+        rise_up_sso_secret: Tajný klíč Rise Up SSO
+        rise_up_private_api_key: Soukromý klíč API Rise Up
+        rise_up_public_api_key: Veřejný klíč API Rise Up
+        test_stripe_account_api_key: Testovací klíč API účtu Stripe
+        stripe_tax: Aktivovat daň Stripe
+        active_categories_filter: Filtr aktivních kategorií
         timezone: Časové pásmo
-        email_recipients: Email recipients for notifications
+        email_recipients: Adresáti e-mailů pro oznámení
         rise_up_base_url: Základní adresa URL Rise Up
         iban: IBAN
         bic: BIC
@@ -2648,8 +2648,8 @@ cs:
         user: Student
         session_id: Hodina
         created_at: Datum
-        access_histories: Access histories
-        registration_request: Registration request
+        access_histories: Historie přístupů
+        registration_request: Žádost o registraci
       faq_item:
         answer: Odpověď
         question: Otázka
@@ -3182,8 +3182,8 @@ cs:
     attributes:
       access_history:
         statuses:
-          granted: Granted
-          revoked: Revoked
+          granted: Uděleno
+          revoked: Zrušeno
       entity:
         position: Pozice
         color: Barva
@@ -3471,17 +3471,17 @@ cs:
       global_config:
         stripe_checkout_allow_promo_code: Povolit slevový kupón
         global_config: Globální konfigurace
-        active_duration_filter: Active duration filter
-        active_google_login: Active Google login
-        active_facebook_login: Active Facebook login
-        rise_up_sso_secret: Rise Up SSO secret
-        rise_up_private_api_key: Rise Up private API key
-        rise_up_public_api_key: Rise Up public API key
-        test_stripe_account_api_key: Test Stripe account API key
-        stripe_tax: Activate Stripe tax
-        active_categories_filter: Active categories filter
+        active_duration_filter: Filtr aktivní doby trvání
+        active_google_login: Aktivní přihlášení přes Google
+        active_facebook_login: Aktivní přihlášení přes Facebook
+        rise_up_sso_secret: Tajný klíč Rise Up SSO
+        rise_up_private_api_key: Soukromý klíč API Rise Up
+        rise_up_public_api_key: Veřejný klíč API Rise Up
+        test_stripe_account_api_key: Testovací klíč API účtu Stripe
+        stripe_tax: Aktivovat daň Stripe
+        active_categories_filter: Filtr aktivních kategorií
         timezone: Časové pásmo
-        email_recipients: Email recipients for notifications
+        email_recipients: Adresáti e-mailů pro oznámení
         rise_up_base_url: Základní adresa URL Rise Up
         iban: IBAN
         bic: BIC
@@ -3807,8 +3807,8 @@ cs:
         user: Student
         session_id: Hodina
         created_at: Datum
-        access_histories: Access histories
-        registration_request: Registration request
+        access_histories: Historie přístupů
+        registration_request: Žádost o registraci
       faq_item:
         answer: Odpověď
         question: Otázka
@@ -4055,8 +4055,8 @@ cs:
   mailers:
     "account_mailer:":
       failure_lms_account_sync:
-        subject: "LMS Account Sync Failed"
-        message: "The LMS account sync failed for account %{account_name} with error: %{error}."
+        subject: "Synchronizace účtu LMS selhala"
+        message: "Synchronizace účtu LMS pro účet %{account_name} selhala s chybou: %{error}."
     opportunity_mailer:
       new_opportunity_created:
         subject: "Nová příležitost"
@@ -4267,7 +4267,7 @@ cs:
   views:
     sessions_modal:
       allow_registration_on_rise_up_waiting_list:
-        info: "* If there's no session available, or none of the current sessions fit your needs, you can register on the waiting list. We will notify you when a new session is available."
+        info: "* Pokud není k dispozici žádná hodina nebo žádná ze současných hodin nevyhovuje vašim potřebám, můžete se zaregistrovat na čekací listinu. Oznámíme vám, až bude k dispozici nová hodina."
     riseup:
       training_preview: Náhled tohoto školení
     riseupcontent:
@@ -4329,6 +4329,9 @@ cs:
         title: Žádost o registraci
         description: Vyplňte prosím níže uvedený formulář a požádejte o registraci
         get_back: Zpět
+        finalize_registration_request:
+          title: "Dokončete svůj požadavek"
+          description: "Brzy se vám ozveme."
         company_or_individual:
           title: "Jste firma nebo jednotlivec?"
         personal_informations:
@@ -4730,7 +4733,7 @@ cs:
           total_with_tax_and_discount: <b>Celkem (včetně DPH)</b>
     privacy_policy: Zásady ochrany osobních údajů
     thank_you:
-      subtitle_rise_up_waiting_list_registration: You were successfully registered on the waiting list. We will notify you by email when a new session is available.
+      subtitle_rise_up_waiting_list_registration: Byli jste úspěšně zaregistrováni na čekací listinu. Oznámíme vám to e-mailem, až bude k dispozici nová hodina.
       subtitle_opportunity: Váš požadavek byl odeslán. Ozveme se vám co nejdříve.
       no_sso: Pro přístup ke školení na naší platformě pro školení se podívejte do e-mailu.
       no_lms: V nejbližší době vás bude kontaktovat člen našeho týmu, který vám poskytne přístup k vašemu školení
@@ -4800,7 +4803,7 @@ cs:
             individual_learner: Individuální účet (pro vaše vlastní vzdělávání)
             team: Firemní účet (pro vzdělávání vašeho týmu)
           title_checkout_started_html:
-            rise_up_waiting_list: To complete your registration on the waiting list, please <strong>Create an account</strong>
+            rise_up_waiting_list: Chcete-li dokončit registraci na čekací listinu, prosím, <strong>Vytvořte si účet</strong>
             registration_request: Pro dokončení vaší žádosti o registraci prosím <strong>Vytvořit účet</strong>
             tiered_with_subscription: Dokončete předplatné prosím <strong>Vytvořit účet</strong>
             subscription: Dokončete předplatné prosím <strong>Vytvořit účet</strong>
@@ -5177,7 +5180,7 @@ cs:
       font_href: Zadejte odkaz na vaše písmo (např. https://fonts.googleapis.com/css2?family=Raleway)
       product_author_id: Autoři
   ctas:
-    register_on_rise_up_waiting_list: Register on the waiting list
+    register_on_rise_up_waiting_list: Zaregistrujte se na čekací listinu
     cart:
       add: Přidat do košíku
       remove: Odebrat z košíku

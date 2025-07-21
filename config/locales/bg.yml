@@ -664,17 +664,17 @@ bg:
     global_config:
       stripe_checkout_allow_promo_code: Разрешаване на купон за отстъпка
       global_config: Глобална конфигурация
-      active_duration_filter: Active duration filter
-      active_google_login: Active Google login
-      active_facebook_login: Active Facebook login
-      rise_up_sso_secret: Rise Up SSO secret
-      rise_up_private_api_key: Rise Up private API key
-      rise_up_public_api_key: Rise Up public API key
-      test_stripe_account_api_key: Test Stripe account API key
-      stripe_tax: Activate Stripe tax
-      active_categories_filter: Active categories filter
+      active_duration_filter: Филтър за активна продължителност
+      active_google_login: Активен Google вход
+      active_facebook_login: Активен Facebook вход
+      rise_up_sso_secret: Rise Up SSO тайна
+      rise_up_private_api_key: Rise Up частен API ключ
+      rise_up_public_api_key: Rise Up публичен API ключ
+      test_stripe_account_api_key: Тестов API ключ за Stripe акаунт
+      stripe_tax: Активиране на Stripe Tax
+      active_categories_filter: Филтър за активни категории
       timezone: Часова зона
-      email_recipients: Email recipients for notifications
+      email_recipients: Получатели на имейл за известия
       rise_up_base_url: Базов URL адрес на Rise Up
       iban: IBAN
       bic: BIC
@@ -1000,8 +1000,8 @@ bg:
       user: Обучаващ се
       session_id: Сесия
       created_at: Дата
-      access_histories: Access histories
-      registration_request: Registration request
+      access_histories: Хронология на достъпа
+      registration_request: Заявка за регистрация
     faq_item:
       answer: Отговор
       question: Въпрос
@@ -1196,8 +1196,8 @@ bg:
     label:
       access_history:
         statuses:
-          granted: Granted
-          revoked: Revoked
+          granted: Предоставен
+          revoked: Отменен
       entity:
         position: Позиция
         color: Цвят
@@ -1485,17 +1485,17 @@ bg:
       global_config:
         stripe_checkout_allow_promo_code: Разрешаване на купон за отстъпка
         global_config: Глобална конфигурация
-        active_duration_filter: Active duration filter
-        active_google_login: Active Google login
-        active_facebook_login: Active Facebook login
-        rise_up_sso_secret: Rise Up SSO secret
-        rise_up_private_api_key: Rise Up private API key
-        rise_up_public_api_key: Rise Up public API key
-        test_stripe_account_api_key: Test Stripe account API key
-        stripe_tax: Activate Stripe tax
-        active_categories_filter: Active categories filter
+        active_duration_filter: Филтър за активна продължителност
+        active_google_login: Активен Google вход
+        active_facebook_login: Активен Facebook вход
+        rise_up_sso_secret: Rise Up SSO тайна
+        rise_up_private_api_key: Rise Up частен API ключ
+        rise_up_public_api_key: Rise Up публичен API ключ
+        test_stripe_account_api_key: Тестов API ключ за Stripe акаунт
+        stripe_tax: Активиране на Stripe Tax
+        active_categories_filter: Филтър за активни категории
         timezone: Часова зона
-        email_recipients: Email recipients for notifications
+        email_recipients: Получатели на имейл за известия
         rise_up_base_url: Базов URL адрес на Rise Up
         iban: IBAN
         bic: BIC
@@ -1821,8 +1821,8 @@ bg:
         user: Обучаващ се
         session_id: Сесия
         created_at: Дата
-        access_histories: Access histories
-        registration_request: Registration request
+        access_histories: Хронология на достъпа
+        registration_request: Заявка за регистрация
       faq_item:
         answer: Отговор
         question: Въпрос
@@ -2023,8 +2023,8 @@ bg:
     attributes:
       access_history:
         statuses:
-          granted: Granted
-          revoked: Revoked
+          granted: Предоставен
+          revoked: Отменен
       entity:
         position: Позиция
         color: Цвят
@@ -2312,17 +2312,17 @@ bg:
       global_config:
         stripe_checkout_allow_promo_code: Разрешаване на купон за отстъпка
         global_config: Глобална конфигурация
-        active_duration_filter: Active duration filter
-        active_google_login: Active Google login
-        active_facebook_login: Active Facebook login
-        rise_up_sso_secret: Rise Up SSO secret
-        rise_up_private_api_key: Rise Up private API key
-        rise_up_public_api_key: Rise Up public API key
-        test_stripe_account_api_key: Test Stripe account API key
-        stripe_tax: Activate Stripe tax
-        active_categories_filter: Active categories filter
+        active_duration_filter: Филтър за активна продължителност
+        active_google_login: Активен Google вход
+        active_facebook_login: Активен Facebook вход
+        rise_up_sso_secret: Rise Up SSO тайна
+        rise_up_private_api_key: Rise Up частен API ключ
+        rise_up_public_api_key: Rise Up публичен API ключ
+        test_stripe_account_api_key: Тестов API ключ за Stripe акаунт
+        stripe_tax: Активиране на Stripe Tax
+        active_categories_filter: Филтър за активни категории
         timezone: Часова зона
-        email_recipients: Email recipients for notifications
+        email_recipients: Получатели на имейл за известия
         rise_up_base_url: Базов URL адрес на Rise Up
         iban: IBAN
         bic: BIC
@@ -2648,8 +2648,8 @@ bg:
         user: Обучаващ се
         session_id: Сесия
         created_at: Дата
-        access_histories: Access histories
-        registration_request: Registration request
+        access_histories: Хронология на достъпа
+        registration_request: Заявка за регистрация
       faq_item:
         answer: Отговор
         question: Въпрос
@@ -3066,8 +3066,8 @@ bg:
     attributes:
       access_history:
         statuses:
-          granted: Granted
-          revoked: Revoked
+          granted: Предоставен
+          revoked: Отменен
       entity:
         position: Позиция
         color: Цвят
@@ -3355,17 +3355,17 @@ bg:
       global_config:
         stripe_checkout_allow_promo_code: Разрешаване на купон за отстъпка
         global_config: Глобална конфигурация
-        active_duration_filter: Active duration filter
-        active_google_login: Active Google login
-        active_facebook_login: Active Facebook login
-        rise_up_sso_secret: Rise Up SSO secret
-        rise_up_private_api_key: Rise Up private API key
-        rise_up_public_api_key: Rise Up public API key
-        test_stripe_account_api_key: Test Stripe account API key
-        stripe_tax: Activate Stripe tax
-        active_categories_filter: Active categories filter
+        active_duration_filter: Филтър за активна продължителност
+        active_google_login: Активен Google вход
+        active_facebook_login: Активен Facebook вход
+        rise_up_sso_secret: Rise Up SSO тайна
+        rise_up_private_api_key: Rise Up частен API ключ
+        rise_up_public_api_key: Rise Up публичен API ключ
+        test_stripe_account_api_key: Тестов API ключ за Stripe акаунт
+        stripe_tax: Активиране на Stripe Tax
+        active_categories_filter: Филтър за активни категории
         timezone: Часова зона
-        email_recipients: Email recipients for notifications
+        email_recipients: Получатели на имейл за известия
         rise_up_base_url: Базов URL адрес на Rise Up
         iban: IBAN
         bic: BIC
@@ -3691,8 +3691,8 @@ bg:
         user: Обучаващ се
         session_id: Сесия
         created_at: Дата
-        access_histories: Access histories
-        registration_request: Registration request
+        access_histories: Хронология на достъпа
+        registration_request: Заявка за регистрация
       faq_item:
         answer: Отговор
         question: Въпрос
@@ -3939,8 +3939,8 @@ bg:
   mailers:
     "account_mailer:":
       failure_lms_account_sync:
-        subject: "LMS Account Sync Failed"
-        message: "The LMS account sync failed for account %{account_name} with error: %{error}."
+        subject: "Синхронизирането на акаунта в LMS неуспешно"
+        message: "Синхронизирането на акаунта в LMS не бе успешно за акаунт %{account_name} с грешка: %{error}."
     opportunity_mailer:
       new_opportunity_created:
         subject: "Нова възможност"
@@ -4151,7 +4151,7 @@ bg:
   views:
     sessions_modal:
       allow_registration_on_rise_up_waiting_list:
-        info: "* If there's no session available, or none of the current sessions fit your needs, you can register on the waiting list. We will notify you when a new session is available."
+        info: "* Ако няма налична сесия или никоя от настоящите сесии не отговаря на вашите нужди, можете да се регистрирате в списъка с чакащи. Ще ви уведомим, когато е налична нова сесия."
     riseup:
       training_preview: Преглед на този training
     riseupcontent:
@@ -4213,6 +4213,9 @@ bg:
         title: Заявка за регистрация
         description: Моля, попълнете формата по-долу, за да заявите регистрация
         get_back: Обратно
+        finalize_registration_request:
+          title: "Финализирайте вашето искане"
+          description: "Ще се свържем с вас скоро."
         company_or_individual:
           title: "Фирма или физическо лице?"
         personal_informations:
@@ -4608,7 +4611,7 @@ bg:
           total_with_tax_and_discount: Общо (включително данъци)
     privacy_policy: Политика за поверителност
     thank_you:
-      subtitle_rise_up_waiting_list_registration: You were successfully registered on the waiting list. We will notify you by email when a new session is available.
+      subtitle_rise_up_waiting_list_registration: Вие сте успешно регистрирани в списъка с чакащи. Ще ви уведомим по имейл, когато е налична нова сесия.
       subtitle_opportunity: Вашето искане е изпратено. Ще се свържем с вас възможно най-скоро.
       no_sso: Моля, проверете имейла си, за да получите достъп до обучението си на нашата платформа за обучения.
       no_lms: Скоро ще се свържем с Вас от наш екип, който ще ви даде достъп до Вашето обучение
@@ -4678,7 +4681,7 @@ bg:
             individual_learner: Индивидуален профил (за вашето собствено обучение)
             team: Фирмен профил (за обучение на вашия екип)
           title_checkout_started_html:
-            rise_up_waiting_list: To complete your registration on the waiting list, please <strong>Create an account</strong>
+            rise_up_waiting_list: За да завършите вашата регистрация в списъка с чакащи, моля, <strong>Създайте акаунт</strong>
             registration_request: За да завършите Вашето искане за регистрация, моля, <strong>Създаване на профил</strong>
             tiered_with_subscription: За да завършите абонамента си, моля, <strong>Създаване на профил</strong>
             subscription: За да завършите абонамента си, моля, <strong>Създаване на профил</strong>
@@ -5053,7 +5056,7 @@ bg:
       font_href: Въведете връзката към вашия шрифт (напр. https://fonts.googleapis.com/css2?family=Raleway)
       product_author_id: Автори
   ctas:
-    register_on_rise_up_waiting_list: Register on the waiting list
+    register_on_rise_up_waiting_list: Регистрирайте се в списъка с чакащи
     cart:
       add: Добавяне в кошницата
       remove: Премахване от кошницата

@@ -69,6 +69,8 @@ sl:
               logo: "Logotip"
               mobile_logo: "Mobilni logotip"
               display_search: "Prikaži iskanje"
+              hide_login: "Skrij prijavo"
+              sticky_navbar: "Fiksna navigacijska vrstica"
             blocks:
               label: "Meni"
               menu_link:
@@ -87,6 +89,8 @@ sl:
               display_search: "Prikaži iskanje"
               with_currency: "Z valuto"
               login_link: "Povezava za prijavo"
+              hide_login: "Skrij prijavo"
+              sticky_navbar: "Lepljiva navigacijska vrstica"
             blocks:
               label: "Povezave za navigacijo"
               menu_link:
@@ -145,13 +149,13 @@ sl:
               catch_phrase: "Slogan"
               logo: "Logotip"
             blocks:
-              menu_link: "Menu Link"
-              social_media: "Social Media"
+              menu_link: "Povezava menija"
+              social_media: "Družbeni mediji"
               menu_link_settings:
-                label: "Label"
+                label: "Oznaka"
                 link: "URL"
               social_media_settings:
-                icon: "Icon"
+                icon: "Ikona"
                 url: "URL"
           hero_split_with_image:
             name: "Razdeljeno s sliko"
@@ -227,6 +231,7 @@ sl:
               subtitle: "Podnapis"
               text: "Opis"
               image: "Slika"
+              size: "Velikost"
               show_primary_cta: "Pokaži primarni CTA"
               primary_cta_link: "Povezava primarnega CTA"
               title_color: "Barva naslova"
@@ -238,15 +243,19 @@ sl:
               gradient_start: "Začetek gradienta"
               gradient_end: "Konec gradienta"
               title: "Naslov"
+              center_text: "Sredinsko poravnano besedilo"
               text: "Besedilo"
               title_color: "Barva naslova"
               text_color: "Barva besedila"
+              size: "Velikost"
           full_width_image:
             name: "Slika polne širine"
             settings:
               gradient_start: "Začetek gradienta"
               gradient_end: "Konec gradienta"
               image: "Slika"
+              image_fit: "Prilagajanje slike"
+              image_alignment: "Poravnava slike"
           new_organization:
             name: "Nova organizacija"
             settings:

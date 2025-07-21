@@ -4271,6 +4271,9 @@ ro:
         title: Solicitare de înregistrare
         description: Vă rugăm să completați formularul de mai jos pentru a solicita o înregistrare
         get_back: Înapoi
+        finalize_registration_request:
+          title: "Finalizați solicitarea dvs."
+          description: "Vom reveni la dvs. în scurt timp."
         company_or_individual:
           title: "Sunteți o companie sau o persoană fizică?"
         personal_informations:

@@ -4213,6 +4213,9 @@ de:
         title: Anmeldeanfrage
         description: Bitte füllen Sie das untenstehende Formular aus, um eine Anmeldung anzufragen
         get_back: Zurück
+        finalize_registration_request:
+          title: "Ihre Anfrage abschließen"
+          description: "Wir melden uns in Kürze bei Ihnen."
         company_or_individual:
           title: "Sind Sie ein Unternehmen oder eine Einzelperson?"
         personal_informations:

@@ -3939,8 +3939,8 @@ fr:
   mailers:
     "account_mailer:":
       failure_lms_account_sync:
-        subject: "Synchronisation du compte LMS échouée"
-        message: "La synchronisation du compte LMS a échoué pour le compte %{account_name} avec l'erreur : %{error}."
+        subject: "Échec de la synchronisation du compte LMS"
+        message: "La synchronisation du compte LMS pour le compte %{account_name} a échoué avec l'erreur : %{error}."
     opportunity_mailer:
       new_opportunity_created:
         subject: "Nouvelle opportunité"
@@ -4204,6 +4204,9 @@ fr:
         title: Formulaire d'inscription
         description: Veuillez remplir le formulaire pour faire votre demande d'inscription
         get_back: Retour
+        finalize_registration_request:
+          title: "Finalisez votre demande"
+          description: "Nous reviendrons vers vous sous peu."
         company_or_individual:
           title: "Etes vous un particulier ou une entreprise ?"
         personal_informations:

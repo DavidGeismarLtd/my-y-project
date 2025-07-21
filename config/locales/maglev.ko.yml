@@ -69,6 +69,8 @@ ko:
               logo: "로고"
               mobile_logo: "모바일 로고"
               display_search: "검색 표시"
+              hide_login: "로그인 숨기기"
+              sticky_navbar: "고정 탐색 모음"
             blocks:
               label: "메뉴"
               menu_link:
@@ -87,6 +89,8 @@ ko:
               display_search: "검색 표시"
               with_currency: "통화 포함"
               login_link: "로그인 링크"
+              hide_login: "로그인 숨기기"
+              sticky_navbar: "고정 탐색 모음"
             blocks:
               label: "탐색 링크"
               menu_link:
@@ -145,13 +149,13 @@ ko:
               catch_phrase: "캐치프레이즈"
               logo: "로고"
             blocks:
-              menu_link: "Menu Link"
-              social_media: "Social Media"
+              menu_link: "메뉴 링크"
+              social_media: "소셜 미디어"
               menu_link_settings:
-                label: "Label"
+                label: "라벨"
                 link: "URL"
               social_media_settings:
-                icon: "Icon"
+                icon: "아이콘"
                 url: "URL"
           hero_split_with_image:
             name: "이미지로 분할"
@@ -227,6 +231,7 @@ ko:
               subtitle: "자막"
               text: "설명"
               image: "이미지"
+              size: "크기"
               show_primary_cta: "기본 CTA 표시"
               primary_cta_link: "기본 CTA 링크"
               title_color: "제목 색상"
@@ -238,15 +243,19 @@ ko:
               gradient_start: "그라데이션 시작"
               gradient_end: "그라데이션 끝"
               title: "제목"
+              center_text: "텍스트 가운데 맞춤"
               text: "텍스트"
               title_color: "제목 색상"
               text_color: "텍스트 색상"
+              size: "크기"
           full_width_image:
             name: "전체 너비 이미지"
             settings:
               gradient_start: "그라데이션 시작"
               gradient_end: "그라데이션 끝"
               image: "이미지"
+              image_fit: "이미지 맞춤"
+              image_alignment: "이미지 정렬"
           new_organization:
             name: "새로운 조직"
             settings:
