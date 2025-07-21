@@ -4171,8 +4171,8 @@ ar:
   mailers:
     "account_mailer:":
       failure_lms_account_sync:
-        subject: "LMS Account Sync Failed"
-        message: "The LMS account sync failed for account %{account_name} with error: %{error}."
+        subject: "فشل مزامنة حساب نظام إدارة التعلم"
+        message: "فشلت مزامنة حساب نظام إدارة التعلم للحساب %{account_name} مع الخطأ: %{error}."
     opportunity_mailer:
       new_opportunity_created:
         subject: "فرصة جديدة"
@@ -4444,8 +4444,8 @@ ar:
         description: يرجى ملء النموذج أدناه لطلب التسجيل
         get_back: عودة
         finalize_registration_request:
-          title: "Finalize your request"
-          description: "We'll come back to you shortly."
+          title: "ضع اللمسات الأخيرة على طلبك"
+          description: "سنعود إليك قريبًا."
         company_or_individual:
           title: "هل أنت شركة أم فرد؟"
         personal_informations:

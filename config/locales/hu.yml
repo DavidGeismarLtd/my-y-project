@@ -3939,8 +3939,8 @@ hu:
   mailers:
     "account_mailer:":
       failure_lms_account_sync:
-        subject: "LMS Account Sync Failed"
-        message: "The LMS account sync failed for account %{account_name} with error: %{error}."
+        subject: "Sikertelen LMS-fiókszinkronizálás"
+        message: "Az LMS-fiók szinkronizálása sikertelen volt a %{account_name} fiókhoz a következő hibával: %{error}."
     opportunity_mailer:
       new_opportunity_created:
         subject: "Új lehetőség"
@@ -4214,8 +4214,8 @@ hu:
         description: Kérjük, töltsd ki az alábbi űrlapot a regisztráció kéréséhez.
         get_back: Vissza
         finalize_registration_request:
-          title: "Finalize your request"
-          description: "We'll come back to you shortly."
+          title: "Véglegesítse a kérését"
+          description: "Hamarosan visszatérünk Önhöz."
         company_or_individual:
           title: "Vállalat vagy magánszemély vagy?"
         personal_informations:

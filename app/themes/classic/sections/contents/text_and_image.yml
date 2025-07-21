@@ -27,17 +27,17 @@ settings:
         value: "image-left"
     default: "image-right"
 
-  - label: "Size"
-    id: size
-    type: select
-    select_options:
-      - label: "Small"
-        value: "small"
-      - label: "Medium"
-        value: "medium"
-      - label: "Large"
-        value: "large"
-    default: "medium"
+  # - label: "Size"
+  #   id: size
+  #   type: select
+  #   select_options:
+  #     - label: "Small"
+  #       value: "small"
+  #     - label: "Medium"
+  #       value: "medium"
+  #     - label: "Large"
+  #       value: "large"
+  #   default: "medium"
 
   - label: "Title"
     id: title

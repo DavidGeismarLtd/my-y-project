@@ -33,17 +33,17 @@ settings:
     default: "#FFFFFF"
     advanced: true
 
-  - label: "Size"
-    id: size
-    type: select
-    select_options:
-      - label: "Small"
-        value: "small"
-      - label: "Medium"
-        value: "medium"
-      - label: "Large"
-        value: "large"
-    default: "medium"
+  # - label: "Size"
+  #   id: size
+  #   type: select
+  #   select_options:
+  #     - label: "Small"
+  #       value: "small"
+  #     - label: "Medium"
+  #       value: "medium"
+  #     - label: "Large"
+  #       value: "large"
+  #   default: "medium"
 
   - label: "Center text"
     id: center_text

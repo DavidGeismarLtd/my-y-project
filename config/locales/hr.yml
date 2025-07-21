@@ -3997,8 +3997,8 @@ hr:
   mailers:
     "account_mailer:":
       failure_lms_account_sync:
-        subject: "LMS Account Sync Failed"
-        message: "The LMS account sync failed for account %{account_name} with error: %{error}."
+        subject: "Sinkronizacija LMS računa nije uspjela"
+        message: "Sinkronizacija LMS računa nije uspjela za račun %{account_name} s pogreškom: %{error}."
     opportunity_mailer:
       new_opportunity_created:
         subject: "Nova prilika"
@@ -4272,8 +4272,8 @@ hr:
         description: Ispunite donji obrazac zahtjeva za registraciju
         get_back: Natrag
         finalize_registration_request:
-          title: "Finalize your request"
-          description: "We'll come back to you shortly."
+          title: "Završite svoj zahtjev"
+          description: "Uskoro ćemo vam se javiti."
         company_or_individual:
           title: "Jeste li tvrtka ili pojedinac?"
         personal_informations:

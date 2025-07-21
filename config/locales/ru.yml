@@ -4055,8 +4055,8 @@ ru:
   mailers:
     "account_mailer:":
       failure_lms_account_sync:
-        subject: "LMS Account Sync Failed"
-        message: "The LMS account sync failed for account %{account_name} with error: %{error}."
+        subject: "Синхронизация учетной записи LMS не удалась"
+        message: "Синхронизация учетной записи LMS не удалась для учетной записи %{account_name} с ошибкой: %{error}."
     opportunity_mailer:
       new_opportunity_created:
         subject: "Новая возможность"
@@ -4330,8 +4330,8 @@ ru:
         description: Пожалуйста, заполните форму ниже, чтобы подать заявку на регистрацию
         get_back: Назад
         finalize_registration_request:
-          title: "Finalize your request"
-          description: "We'll come back to you shortly."
+          title: "Завершите свой запрос"
+          description: "Мы скоро к вам вернемся."
         company_or_individual:
           title: "Вы компания или частное лицо?"
         personal_informations:

@@ -4055,8 +4055,8 @@ cs:
   mailers:
     "account_mailer:":
       failure_lms_account_sync:
-        subject: "LMS Account Sync Failed"
-        message: "The LMS account sync failed for account %{account_name} with error: %{error}."
+        subject: "Synchronizace účtu LMS selhala"
+        message: "Synchronizace účtu LMS pro účet %{account_name} selhala s chybou: %{error}."
     opportunity_mailer:
       new_opportunity_created:
         subject: "Nová příležitost"
@@ -4330,8 +4330,8 @@ cs:
         description: Vyplňte prosím níže uvedený formulář a požádejte o registraci
         get_back: Zpět
         finalize_registration_request:
-          title: "Finalize your request"
-          description: "We'll come back to you shortly."
+          title: "Dokončete svůj požadavek"
+          description: "Brzy se vám ozveme."
         company_or_individual:
           title: "Jste firma nebo jednotlivec?"
         personal_informations:

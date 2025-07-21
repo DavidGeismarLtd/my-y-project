@@ -3881,8 +3881,8 @@ th:
   mailers:
     "account_mailer:":
       failure_lms_account_sync:
-        subject: "LMS Account Sync Failed"
-        message: "The LMS account sync failed for account %{account_name} with error: %{error}."
+        subject: "การซิงค์บัญชี LMS ล้มเหลว"
+        message: "การซิงค์บัญชี LMS ล้มเหลวสำหรับบัญชี %{account_name} ด้วยข้อผิดพลาด: %{error}"
     opportunity_mailer:
       new_opportunity_created:
         subject: "โอกาสใหม่"
@@ -4156,8 +4156,8 @@ th:
         description: กรุณากรอกแบบฟอร์มด้านล่างเพื่อขอลงทะเบียน
         get_back: กลับไป
         finalize_registration_request:
-          title: "Finalize your request"
-          description: "We'll come back to you shortly."
+          title: "ดำเนินการตามคำขอของคุณให้เสร็จสิ้น"
+          description: "เราจะติดต่อกลับไปในเร็วๆ นี้"
         company_or_individual:
           title: "คุณเป็นบริษัทหรือบุคคลทั่วไป"
         personal_informations:

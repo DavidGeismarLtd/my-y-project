@@ -3881,8 +3881,8 @@ ko:
   mailers:
     "account_mailer:":
       failure_lms_account_sync:
-        subject: "LMS Account Sync Failed"
-        message: "The LMS account sync failed for account %{account_name} with error: %{error}."
+        subject: "LMS 계정 동기화 실패"
+        message: "%{account_name} 계정의 LMS 계정 동기화가 실패했습니다. 오류: %{error}."
     opportunity_mailer:
       new_opportunity_created:
         subject: "새로운 영업 기회"
@@ -4156,8 +4156,8 @@ ko:
         description: 아래 양식을 작성하여 등록을 요청하세요.
         get_back: 뒤로
         finalize_registration_request:
-          title: "Finalize your request"
-          description: "We'll come back to you shortly."
+          title: "요청을 완료하세요."
+          description: "곧 다시 연락드리겠습니다."
         company_or_individual:
           title: "회사입니까, 개인입니까?"
         personal_informations:

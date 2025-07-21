@@ -3939,8 +3939,8 @@
   mailers:
     "account_mailer:":
       failure_lms_account_sync:
-        subject: "LMS Account Sync Failed"
-        message: "The LMS account sync failed for account %{account_name} with error: %{error}."
+        subject: "Synkronisering av LMS-konto mislyktes"
+        message: "Synkroniseringen av LMS-kontoen mislyktes for konto %{account_name} med feilen: %{error}."
     opportunity_mailer:
       new_opportunity_created:
         subject: "Ny salgsmulighet"
@@ -4214,8 +4214,8 @@
         description: Fyll ut skjemaet nedenfor for å be om registrering
         get_back: Tilbake
         finalize_registration_request:
-          title: "Finalize your request"
-          description: "We'll come back to you shortly."
+          title: "Fullfør din forespørsel"
+          description: "Vi kommer tilbake til deg snart."
         company_or_individual:
           title: "Er du en bedrift eller en enkeltperson?"
         personal_informations:

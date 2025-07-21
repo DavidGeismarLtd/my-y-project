@@ -3939,8 +3939,8 @@ tr:
   mailers:
     "account_mailer:":
       failure_lms_account_sync:
-        subject: "LMS Account Sync Failed"
-        message: "The LMS account sync failed for account %{account_name} with error: %{error}."
+        subject: "LMS Hesap Senkronizasyonu Başarısız"
+        message: "%{account_name} hesabı için LMS hesap senkronizasyonu başarısız oldu, hata: %{error}."
     opportunity_mailer:
       new_opportunity_created:
         subject: "Yeni fırsat"
@@ -4214,8 +4214,8 @@ tr:
         description: Kayıt talebinde bulunmak için lütfen aşağıdaki formu doldurun
         get_back: Geri
         finalize_registration_request:
-          title: "Finalize your request"
-          description: "We'll come back to you shortly."
+          title: "İsteğinizi sonlandırın"
+          description: "Size kısa süre içinde geri döneceğiz."
         company_or_individual:
           title: "Şirket misiniz yoksa bireysel mi?"
         personal_informations:

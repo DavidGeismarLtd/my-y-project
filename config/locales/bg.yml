@@ -3939,8 +3939,8 @@ bg:
   mailers:
     "account_mailer:":
       failure_lms_account_sync:
-        subject: "LMS Account Sync Failed"
-        message: "The LMS account sync failed for account %{account_name} with error: %{error}."
+        subject: "Синхронизирането на акаунта в LMS неуспешно"
+        message: "Синхронизирането на акаунта в LMS не бе успешно за акаунт %{account_name} с грешка: %{error}."
     opportunity_mailer:
       new_opportunity_created:
         subject: "Нова възможност"
@@ -4214,8 +4214,8 @@ bg:
         description: Моля, попълнете формата по-долу, за да заявите регистрация
         get_back: Обратно
         finalize_registration_request:
-          title: "Finalize your request"
-          description: "We'll come back to you shortly."
+          title: "Финализирайте вашето искане"
+          description: "Ще се свържем с вас скоро."
         company_or_individual:
           title: "Фирма или физическо лице?"
         personal_informations:

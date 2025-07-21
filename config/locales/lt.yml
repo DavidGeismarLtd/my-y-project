@@ -4055,8 +4055,8 @@ lt:
   mailers:
     "account_mailer:":
       failure_lms_account_sync:
-        subject: "LMS Account Sync Failed"
-        message: "The LMS account sync failed for account %{account_name} with error: %{error}."
+        subject: "LMS paskyros sinchronizavimas nepavyko"
+        message: "LMS paskyros sinchronizavimas nepavyko paskyrai %{account_name} dėl klaidos: %{error}."
     opportunity_mailer:
       new_opportunity_created:
         subject: "Nauja galimybė"
@@ -4330,8 +4330,8 @@ lt:
         description: Norėdami pateikti registracijos užklausą, užpildykite toliau pateiktą formą
         get_back: Atgal
         finalize_registration_request:
-          title: "Finalize your request"
-          description: "We'll come back to you shortly."
+          title: "Užbaikite savo užklausą"
+          description: "Netrukus su jumis susisieksime."
         company_or_individual:
           title: "Esate įmonė ar asmuo?"
         personal_informations:

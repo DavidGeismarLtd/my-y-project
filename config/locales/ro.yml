@@ -3997,8 +3997,8 @@ ro:
   mailers:
     "account_mailer:":
       failure_lms_account_sync:
-        subject: "LMS Account Sync Failed"
-        message: "The LMS account sync failed for account %{account_name} with error: %{error}."
+        subject: "Sincronizarea contului LMS a eșuat"
+        message: "Sincronizarea contului LMS a eșuat pentru contul %{account_name} cu eroarea: %{error}."
     opportunity_mailer:
       new_opportunity_created:
         subject: "Oportunitate nouă"
@@ -4272,8 +4272,8 @@ ro:
         description: Vă rugăm să completați formularul de mai jos pentru a solicita o înregistrare
         get_back: Înapoi
         finalize_registration_request:
-          title: "Finalize your request"
-          description: "We'll come back to you shortly."
+          title: "Finalizați solicitarea dvs."
+          description: "Vom reveni la dvs. în scurt timp."
         company_or_individual:
           title: "Sunteți o companie sau o persoană fizică?"
         personal_informations:

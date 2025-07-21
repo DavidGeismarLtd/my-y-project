@@ -3881,8 +3881,8 @@ ja:
   mailers:
     "account_mailer:":
       failure_lms_account_sync:
-        subject: "LMS Account Sync Failed"
-        message: "The LMS account sync failed for account %{account_name} with error: %{error}."
+        subject: "LMSアカウントの同期に失敗しました"
+        message: "LMSアカウント %{account_name} の同期に失敗しました。エラー: %{error}。"
     opportunity_mailer:
       new_opportunity_created:
         subject: "新規営業案件"
@@ -4156,8 +4156,8 @@ ja:
         description: 登録リクエストを作成するには、以下のフォームにご記入ください。
         get_back: 戻る
         finalize_registration_request:
-          title: "Finalize your request"
-          description: "We'll come back to you shortly."
+          title: "リクエストを完了してください"
+          description: "まもなくご連絡いたします。"
         company_or_individual:
           title: "会社ですか、それとも個人ですか？"
         personal_informations:
