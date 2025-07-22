@@ -9,6 +9,6 @@
     <%= link_to I18n.t('menu.admin_space').capitalize, main_app.admin_root_path, class: "text-xl h-12 border-gray-200 border-b flex items-center justify-between active:bg-primary active:text-color-primary", target: '_blank' %>
   <% end %>
   <% account_items.each_with_index do |item, index| %>
-    <%= link_to item[:name].capitalize, item[:path], class: "h-12 text-xl border-gray-200 #{index == account_items.size - 1  ? '' : 'border-b'} flex items-center justify-between active:bg-primary active:text-color-primary" %>
+    <%= link_to item[:name].capitalize, item[:path], class: "h-12 text-xl border-gray-200 #{index == account_items.size - 1  ? '' : 'border-b'} flex items-center justify-between active:bg-primary active:text-color-primary", data: { turbo_method: false } %>
   <% end %>
 </div>

@@ -5,7 +5,7 @@
             <li class="<%= item[:separator] ? 'separator' : '' %>">
                 <%= link_to item[:path], 
                             class: "block px-3 py-2 rounded-md text-sm font-medium", 
-                            data: { turbo: false }, 
+                            data: { turbo_method: false }, 
                             method: item[:method].present? && item[:method] != :get ? item[:method] : nil do %>
                     <% if item[:icon].present? %>
                         <i class="mr-2 <%= item[:icon] %>"></i>
