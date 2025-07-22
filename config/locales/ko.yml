@@ -4249,6 +4249,10 @@ ko:
       result: 결과
     registration:
       granted_on: 등록일
+      revoked_on: 해지일
+      swap_button:
+        revoked: 다시 등록
+        granted: 액세스 해지
     collaborator_modal:
       registrations: 등록
     collaborator_details:

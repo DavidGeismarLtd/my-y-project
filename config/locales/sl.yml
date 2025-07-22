@@ -4423,6 +4423,10 @@ sl:
       result: Rezultat
     registration:
       granted_on: Registriran dne
+      revoked_on: Preklicano dne
+      swap_button:
+        revoked: Ponovno se registrirajte
+        granted: Prekliči dostop
     collaborator_modal:
       registrations: Prijave
     collaborator_details:

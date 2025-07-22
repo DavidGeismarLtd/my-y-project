@@ -4307,6 +4307,10 @@ bg:
       result: Резултат
     registration:
       granted_on: Регистриран на
+      revoked_on: Отменен на
+      swap_button:
+        revoked: Регистрирайте се отново
+        granted: Отмяна на достъп
     collaborator_modal:
       registrations: Регистрации
     collaborator_details:

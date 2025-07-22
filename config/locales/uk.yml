@@ -4423,6 +4423,10 @@ uk:
       result: Результат
     registration:
       granted_on: Зареєстровано
+      revoked_on: Revoked on
+      swap_button:
+        revoked: Register again
+        granted: Revoke access
     collaborator_modal:
       registrations: Реєстрації
     collaborator_details:

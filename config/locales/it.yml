@@ -4307,6 +4307,10 @@ it:
       result: Risultato
     registration:
       granted_on: Registrato il
+      revoked_on: Revocato il
+      swap_button:
+        revoked: Registrati di nuovo
+        granted: Revoca l'accesso
     collaborator_modal:
       registrations: Iscrizioni
     collaborator_details:

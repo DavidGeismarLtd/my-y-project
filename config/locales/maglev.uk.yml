@@ -69,8 +69,6 @@ uk:
               logo: "Логотип"
               mobile_logo: "Логотип для мобільних пристроїв"
               display_search: "Відображати пошук"
-              hide_login: "Приховати вхід"
-              sticky_navbar: "Фіксована панель навігації"
             blocks:
               label: "Меню"
               menu_link:
@@ -89,8 +87,6 @@ uk:
               display_search: "Пошук відображення"
               with_currency: "З валютою"
               login_link: "Посилання для входу"
-              hide_login: "Приховати вхід"
-              sticky_navbar: "Фіксована панель навігації"
             blocks:
               label: "Посилання навігації"
               menu_link:
@@ -231,7 +227,6 @@ uk:
               subtitle: "Субтитри"
               text: "Опис"
               image: "Зображення"
-              size: "Розмір"
               show_primary_cta: "Показати основний CTA"
               primary_cta_link: "Основне посилання CTA"
               title_color: "Колір заголовка"
@@ -243,19 +238,15 @@ uk:
               gradient_start: "Початок градієнта"
               gradient_end: "Кінець градієнта"
               title: "Заголовок"
-              center_text: "Текст по центру"
               text: "Текст"
               title_color: "Колір заголовка"
               text_color: "Колір тексту"
-              size: "Розмір"
           full_width_image:
             name: "Зображення на всю ширину"
             settings:
               gradient_start: "Початок градієнта"
               gradient_end: "Кінець градієнта"
               image: "Зображення"
-              image_fit: "Підгонка зображення"
-              image_alignment: "Вирівнювання зображення"
           new_organization:
             name: "Нова організація"
             settings:

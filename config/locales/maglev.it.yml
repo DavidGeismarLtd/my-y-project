@@ -69,8 +69,6 @@ it:
               logo: "Logo"
               mobile_logo: "Logo mobile"
               display_search: "Mostra ricerca"
-              hide_login: "Nascondi accesso"
-              sticky_navbar: "Navbar permanente"
             blocks:
               label: "Menu"
               menu_link:
@@ -89,8 +87,6 @@ it:
               display_search: "Mostra ricerca"
               with_currency: "Con valuta"
               login_link: "Link di accesso"
-              hide_login: "Nascondi accesso"
-              sticky_navbar: "Navbar permanente"
             blocks:
               label: "Link barra di navigazione"
               menu_link:
@@ -231,7 +227,6 @@ it:
               subtitle: "Sottotitolo"
               text: "Descrizione"
               image: "Immagine"
-              size: "Dimensione"
               show_primary_cta: "Mostra CTA principale"
               primary_cta_link: "Link CTA principale"
               title_color: "Colore titolo"
@@ -243,19 +238,15 @@ it:
               gradient_start: "Inizio sfumatura"
               gradient_end: "Fine sfumatura"
               title: "Titolo"
-              center_text: "Centra il testo"
               text: "Testo"
               title_color: "Colore titolo"
               text_color: "Colore testo"
-              size: "Dimensione"
           full_width_image:
             name: "Immagine a larghezza piena"
             settings:
               gradient_start: "Inizio sfumatura"
               gradient_end: "Fine sfumatura"
               image: "Immagine"
-              image_fit: "Adatta immagine"
-              image_alignment: "Allineamento immagine"
           new_organization:
             name: "Nuova organizzazione"
             settings:

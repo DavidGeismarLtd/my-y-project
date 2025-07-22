@@ -4307,6 +4307,10 @@
       result: Resultat
     registration:
       granted_on: Registrert den
+      revoked_on: Opphevet på
+      swap_button:
+        revoked: registrer igjen
+        granted: Opphev tilgang
     collaborator_modal:
       registrations: Innskrifter
     collaborator_details:

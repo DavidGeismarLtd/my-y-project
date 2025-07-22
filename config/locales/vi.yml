@@ -4247,6 +4247,10 @@ vi:
       result: Kết quả
     registration:
       granted_on: Đã đăng ký vào
+      revoked_on: Thu hồi vào
+      swap_button:
+        revoked: Đăng ký lại
+        granted: Thu hồi quyền truy cập
     collaborator_modal:
       registrations: Những đăng ký
     collaborator_details:

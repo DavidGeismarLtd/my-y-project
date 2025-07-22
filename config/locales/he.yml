@@ -4423,6 +4423,10 @@ he:
       result: תוצאה
     registration:
       granted_on: נרשם ב־
+      revoked_on: בוטל ב-
+      swap_button:
+        revoked: רשום שוב
+        granted: בטל גישה
     collaborator_modal:
       registrations: הרשמות
     collaborator_details:

@@ -69,8 +69,6 @@ hu:
               logo: "Logó"
               mobile_logo: "Mobil logó"
               display_search: "Keresés megjelenítése"
-              hide_login: "Bejelentkezés elrejtése"
-              sticky_navbar: "Rögzített navigációs sáv"
             blocks:
               label: "Menü"
               menu_link:
@@ -89,8 +87,6 @@ hu:
               display_search: "Keresés megjelenítése"
               with_currency: "Pénznemmel"
               login_link: "Bejelentkezés link"
-              hide_login: "Bejelentkezés elrejtése"
-              sticky_navbar: "Rögzített navigációs sáv"
             blocks:
               label: "Navigációs linkek"
               menu_link:
@@ -231,7 +227,6 @@ hu:
               subtitle: "Felirat"
               text: "Leírás"
               image: "Kép"
-              size: "Méret"
               show_primary_cta: "Elsődleges CTA megjelenítése"
               primary_cta_link: "Elsődleges CTA-hivatkozás"
               title_color: "Cím színe"
@@ -243,19 +238,15 @@ hu:
               gradient_start: "Gradiens kezdete"
               gradient_end: "Gradiens vége"
               title: "Cím"
-              center_text: "Szöveg középre igazítása"
               text: "Szöveg"
               title_color: "Cím színe"
               text_color: "Szöveg színe"
-              size: "Méret"
           full_width_image:
             name: "Teljes szélességű kép"
             settings:
               gradient_start: "Gradiens kezdete"
               gradient_end: "Gradiens vége"
               image: "Kép"
-              image_fit: "Kép illesztése"
-              image_alignment: "Kép igazítása"
           new_organization:
             name: "Új szervezet"
             settings:

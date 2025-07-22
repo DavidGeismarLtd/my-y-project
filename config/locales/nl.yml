@@ -4307,6 +4307,10 @@ nl:
       result: Resultaat
     registration:
       granted_on: Geregistreerd op
+      revoked_on: Ingetrokken op
+      swap_button:
+        revoked: Opnieuw registreren
+        granted: Toegang intrekken
     collaborator_modal:
       registrations: Inschrijvingen
     collaborator_details:

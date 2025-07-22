@@ -4365,6 +4365,10 @@ ro:
       result: Rezultat
     registration:
       granted_on: Înregistrat la
+      revoked_on: Revocat la data de
+      swap_button:
+        revoked: Înregistrează-te din nou
+        granted: Revocă accesul
     collaborator_modal:
       registrations: Înregistrări
     collaborator_details:

@@ -1882,6 +1882,10 @@ en:
       result: Result
     registration:
       granted_on: Registered on
+      revoked_on: Revoked on
+      swap_button:
+        revoked: Register again
+        granted: Revoke access
     collaborator_modal:
       registrations: Inscriptions
     collaborator_details:

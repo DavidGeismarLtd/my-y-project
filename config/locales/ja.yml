@@ -4249,6 +4249,10 @@ ja:
       result: 結果
     registration:
       granted_on: 登録日時
+      revoked_on: 失効日
+      swap_button:
+        revoked: 再度登録
+        granted: アクセス権限を取り消す
     collaborator_modal:
       registrations: 登録
     collaborator_details:

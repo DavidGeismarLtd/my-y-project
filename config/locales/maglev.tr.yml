@@ -69,8 +69,6 @@ tr:
               logo: "Logo"
               mobile_logo: "Mobil logo"
               display_search: "Aramayı G\\\"oster"
-              hide_login: "Girişi Gizle"
-              sticky_navbar: "Yapışkan gezinti çubuğu"
             blocks:
               label: "Menü"
               menu_link:
@@ -89,8 +87,6 @@ tr:
               display_search: "Aramayı Görüntüle"
               with_currency: "Para birimi ile"
               login_link: "Giriş Linki"
-              hide_login: "Girişi Gizle"
-              sticky_navbar: "Yapışkan gezinme çubuğu"
             blocks:
               label: "Gezinti bağlantıları"
               menu_link:
@@ -231,7 +227,6 @@ tr:
               subtitle: "Alt yazı"
               text: "Açıklama"
               image: "Resim"
-              size: "Boyut"
               show_primary_cta: "Birincil CTA'yı göster"
               primary_cta_link: "Birincil CTA bağlantısı"
               title_color: "Başlık rengi"
@@ -243,19 +238,15 @@ tr:
               gradient_start: "Gradyan başlangıcı"
               gradient_end: "Gradyan sonu"
               title: "Başlık"
-              center_text: "Metni ortala"
               text: "Metin"
               title_color: "Başlık rengi"
               text_color: "Metin rengi"
-              size: "Boyut"
           full_width_image:
             name: "Tam genişlikte resim"
             settings:
               gradient_start: "Gradyan başlangıcı"
               gradient_end: "Gradyan sonu"
               image: "Resim"
-              image_fit: "Resim sığdırma"
-              image_alignment: "Resim hizalaması"
           new_organization:
             name: "Yeni organizasyon"
             settings:

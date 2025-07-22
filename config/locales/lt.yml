@@ -4423,6 +4423,10 @@ lt:
       result: Rezultatas
     registration:
       granted_on: Užregistruota
+      revoked_on: Atšaukta
+      swap_button:
+        revoked: Registruotis iš naujo
+        granted: Atšaukti prieigą
     collaborator_modal:
       registrations: Registracijos
     collaborator_details:
