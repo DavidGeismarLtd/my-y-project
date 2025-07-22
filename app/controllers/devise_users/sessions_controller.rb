@@ -42,14 +42,16 @@ class DeviseUsers::SessionsController < Devise::SessionsController
       session["cart_#{current_tenant.id}"] = nil
       session["direct_buy_#{current_tenant.id}"] = nil
     end
-    signed_out = (Devise.sign_out_all_scopes ? sign_out : sign_out(resource_name))
+    signed_out = Devise.sign_out_all_scopes ? sign_out : sign_out(resource_name)
     yield if block_given?
-    respond_to_on_destroy
+
+    respond_to do |format|
+      format.turbo_stream { head :see_other, location: after_sign_out_path_for(resource_name) }
+      format.html         { redirect_to after_sign_out_path_for(resource_name) }
+      format.any          { head :no_content }
+    end
   end
 
-  def after_sign_out_path_for(resource_or_scope)
-    root_path(locale: I18n.locale)
-  end
 
   private
 
