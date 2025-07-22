@@ -47,6 +47,10 @@ class DeviseUsers::SessionsController < Devise::SessionsController
     respond_to_on_destroy
   end
 
+  def after_sign_out_path_for(resource_or_scope)
+    root_path(locale: I18n.locale)
+  end
+
   private
 
   def check_sign_in_enabled
