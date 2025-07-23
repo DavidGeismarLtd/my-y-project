@@ -260,6 +260,14 @@ class Product < ApplicationRecord
     present_acquisition_modes.select { |mode| supported_modes.include?(mode.instance_variable_get(:@key)) }
   end
 
+  def self.ransackable_attributes(auth_object = nil)
+    %w[yunoo_title short_description]
+  end
+
+   def self.ransackable_associations(auth_object = nil)
+     []
+   end
+
   def self.translatable_attachement_attributes
     %w[course_program_pdf]
   end

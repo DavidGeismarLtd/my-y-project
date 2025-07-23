@@ -4423,6 +4423,10 @@ pl:
       result: Wynik
     registration:
       granted_on: Inscrit le
+      revoked_on: Odmówiono dostępu dnia
+      swap_button:
+        revoked: Zarejestruj ponownie
+        granted: Cofnij dostęp
     collaborator_modal:
       registrations: Rejestracje
     collaborator_details:

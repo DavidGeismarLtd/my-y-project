@@ -4307,6 +4307,10 @@ tr:
       result: Sonuç
     registration:
       granted_on: Kayıt tarihi
+      revoked_on: Revoked on
+      swap_button:
+        revoked: Register again
+        granted: Revoke access
     collaborator_modal:
       registrations: Kayıtlar
     collaborator_details:

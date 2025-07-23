@@ -4249,6 +4249,10 @@ th:
       result: ผล
     registration:
       granted_on: ลงทะเบียนเมื่อ
+      revoked_on: Revoked on
+      swap_button:
+        revoked: Register again
+        granted: Revoke access
     collaborator_modal:
       registrations: การลงทะเบียน
     collaborator_details:

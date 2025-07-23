@@ -119,7 +119,7 @@ namespace :accounts do
 
   desc 'sync all accounts'
   task sync_accounts: :environment do
-    Account.auto_sync.each(&:synchronise_remote_resources!)
+    Account.auto_sync.where.not(domain: nil, subdomain: nil).each(&:synchronise_remote_resources!)
   end
 
   task :sync_account_with_lms, %i[account_name] => [:environment] do |_task, args|

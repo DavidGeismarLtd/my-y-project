@@ -4307,6 +4307,10 @@ hu:
       result: Eredmény
     registration:
       granted_on: Regisztráció dátuma
+      revoked_on: 'Visszavonva ekkor:'
+      swap_button:
+        revoked: Regisztráljon újra
+        granted: Hozzáférés visszavonása
     collaborator_modal:
       registrations: Regisztrációk
     collaborator_details:

@@ -92,8 +92,6 @@ class RegistrationRequestDashboard < Administrate::BaseDashboard
   #   COLLECTION_FILTERS = {
   #     open: ->(resources) { resources.where(open: true) }
   #   }.freeze
-  COLLECTION_FILTERS = {}.freeze
-
   # Overwrite this method to customize how registration requests are displayed
   # across all pages of the admin dashboard.
   #

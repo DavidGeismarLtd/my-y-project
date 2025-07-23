@@ -4307,6 +4307,10 @@ el:
       result: Αποτέλεσμα
     registration:
       granted_on: Εγγράφηκε στις
+      revoked_on: Αναιρεμένο στις
+      swap_button:
+        revoked: Εγγραφή ξανά
+        granted: Ακύρωση πρόσβασης
     collaborator_modal:
       registrations: Εγγραφές
     collaborator_details:

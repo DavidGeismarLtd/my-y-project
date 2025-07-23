@@ -4423,6 +4423,10 @@ sk:
       result: Výsledok
     registration:
       granted_on: Registrovaný dňa
+      revoked_on: Zrušené dňa
+      swap_button:
+        revoked: Znova sa zaregistrovať
+        granted: Zrušiť prístup
     collaborator_modal:
       registrations: Registrácie
     collaborator_details:

@@ -4307,6 +4307,10 @@ de:
       result: Ergebnis
     registration:
       granted_on: Angemeldet am
+      revoked_on: Widerrufen am
+      swap_button:
+        revoked: Erneut registrieren
+        granted: Zugriff widerrufen
     collaborator_modal:
       registrations: Anmeldungen
     collaborator_details:

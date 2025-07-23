@@ -8,7 +8,9 @@
 #  last_granted_at                :datetime
 #  last_revoked_at                :datetime
 #  learning_item_type             :string
+#  lifecycle                      :string           default("live"), not null
 #  lms_data                       :jsonb            not null
+#  source                         :string           default("rum"), not null
 #  stripe_subscription_status     :string
 #  created_at                     :datetime
 #  updated_at                     :datetime

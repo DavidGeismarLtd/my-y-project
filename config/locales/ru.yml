@@ -4423,6 +4423,10 @@ ru:
       result: Результат
     registration:
       granted_on: Зарегистрировано
+      revoked_on: 'Отозвано:'
+      swap_button:
+        revoked: Зарегистрироваться снова
+        granted: Отозвать доступ
     collaborator_modal:
       registrations: Регистрации
     collaborator_details:

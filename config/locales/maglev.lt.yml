@@ -69,8 +69,6 @@ lt:
               logo: "Logotipas"
               mobile_logo: "Mobilusis logotipas"
               display_search: "Rodyti paiešką"
-              hide_login: "Slėpti prisijungimą"
-              sticky_navbar: "Fiksuota naršymo juosta"
             blocks:
               label: "Meniu"
               menu_link:
@@ -89,8 +87,6 @@ lt:
               display_search: "Rodyti paiešką"
               with_currency: "Su valiuta"
               login_link: "Prisijungimo nuoroda"
-              hide_login: "Slėpti prisijungimą"
-              sticky_navbar: "Fiksuota naršymo juosta"
             blocks:
               label: "Navigacijos nuorodos"
               menu_link:
@@ -231,7 +227,6 @@ lt:
               subtitle: "Antraštė"
               text: "Aprašymas"
               image: "Vaizdas"
-              size: "Dydis"
               show_primary_cta: "Rodyti pagrindinį CTA"
               primary_cta_link: "Pirminė CTA nuoroda"
               title_color: "Pavadinimo spalva"
@@ -243,19 +238,15 @@ lt:
               gradient_start: "Pereinamasis pradžios taškas"
               gradient_end: "Pereinamasis pabaigos taškas"
               title: "Antraštė"
-              center_text: "Centruoti tekstą"
               text: "Tekstas"
               title_color: "Pavadinimo spalva"
               text_color: "Teksto spalva"
-              size: "Dydis"
           full_width_image:
             name: "Viso pločio vaizdas"
             settings:
               gradient_start: "Pereinamasis pradžios taškas"
               gradient_end: "Pereinamasis pabaigos taškas"
               image: "Vaizdas"
-              image_fit: "Vaizdo pritaikymas"
-              image_alignment: "Vaizdo lygiavimas"
           new_organization:
             name: "Nauja organizacija"
             settings:

@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.2].define(version: 2025_07_18_135034) do
+ActiveRecord::Schema[7.2].define(version: 2025_07_22_101728) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_stat_statements"
   enable_extension "plpgsql"
@@ -1206,6 +1206,8 @@ ActiveRecord::Schema[7.2].define(version: 2025_07_18_135034) do
     t.bigint "subscription_id"
     t.bigint "invoice_id"
     t.bigint "registration_request_id"
+    t.string "source", default: "rum", null: false
+    t.string "lifecycle", default: "live", null: false
     t.index ["account_id", "lms_id"], name: "index_registrations_on_account_id_and_lms_id", unique: true, where: "(lms_id IS NOT NULL)"
     t.index ["account_id"], name: "index_registrations_on_account_id"
     t.index ["invoice_id"], name: "index_registrations_on_invoice_id"

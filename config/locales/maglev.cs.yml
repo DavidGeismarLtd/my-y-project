@@ -69,8 +69,6 @@ cs:
               logo: "Logo"
               mobile_logo: "Mobilní logo"
               display_search: "Zobrazit vyhledávání"
-              hide_login: "Skrýt přihlášení"
-              sticky_navbar: "Fixní navigace"
             blocks:
               label: "Nabídka"
               menu_link:
@@ -89,8 +87,6 @@ cs:
               display_search: "Zobrazit vyhledávání"
               with_currency: "S měnou"
               login_link: "Odkaz pro přihlášení"
-              hide_login: "Skrýt přihlášení"
-              sticky_navbar: "Přilepený navigační panel"
             blocks:
               label: "Navigační odkazy"
               menu_link:
@@ -231,7 +227,6 @@ cs:
               subtitle: "Podnadpis"
               text: "Popis"
               image: "Obrázek"
-              size: "Velikost"
               show_primary_cta: "Zobrazit primární CTA"
               primary_cta_link: "Primární odkaz CTA"
               title_color: "Barva nadpisu"
@@ -243,19 +238,15 @@ cs:
               gradient_start: "Začátek přechodu"
               gradient_end: "Konec přechodu"
               title: "Název"
-              center_text: "Zarovnat text na střed"
               text: "Text"
               title_color: "Barva nadpisu"
               text_color: "Barva textu"
-              size: "Velikost"
           full_width_image:
             name: "Obrázek přes celou šířku"
             settings:
               gradient_start: "Začátek přechodu"
               gradient_end: "Konec přechodu"
               image: "Obrázek"
-              image_fit: "Přizpůsobení obrázku"
-              image_alignment: "Zarovnání obrázku"
           new_organization:
             name: "Nová organizace"
             settings:

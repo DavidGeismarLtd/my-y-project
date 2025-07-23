@@ -28,16 +28,39 @@
 #
 class AccessHistory < ApplicationRecord
   include Tenantable
+
+  RATIONALES_LIST = %w[
+    credit_expiration 
+    credit_swap 
+    item_purchased 
+    learner_assigned_by_organization 
+    subscription_paused 
+    subscription_canceled 
+    willfull_revocation 
+    registration_request_approved 
+    rise_up_waiting_list_registration
+    deleted_on_rise_up
+    archived_on_rise_up
+    canceled_on_rise_up
+    refused_on_rise_up
+  ].freeze
+
   belongs_to :registration
   belongs_to :stripe_event, optional: true
   # belongs_to paystack_event?
   belongs_to :forced_revocation_link, optional: true
   # validate status values
-  validates :status, presence: true, inclusion: { in: %w[granted revoked] }
+  validates :status, presence: true, inclusion: { in: %w[granted revoked refused canceled archived] }
   # validate rationale values
   validates :rationale, presence: true,
-                        inclusion: { in: %w[credit_expiration credit_swap item_purchased learner_assigned_by_organization subscription_paused subscription_canceled willfull_revocation registration_request_approved rise_up_waiting_list_registration] }
-  enum status: { granted: 'granted', revoked: 'revoked' }, _prefix: :status
+                        inclusion: { in: RATIONALES_LIST }
+  enum status: { 
+    granted: 'granted', 
+    revoked: 'revoked', 
+    refused: 'refused', 
+    canceled: 'canceled', 
+    archived: 'archived'
+  }, _prefix: :status
   # others might include purchase_successfull, subscription_paused, subscription_resumed, subscription_canceled, subscription_expired
   enum rationale: {
     credit_expiration: 'credit_expiration',
@@ -49,7 +72,11 @@ class AccessHistory < ApplicationRecord
     willfull_revocation: 'willfull_revocation',
     forced_revocation: 'forced_revocation',
     registration_request_approved: 'registration_request_approved',
-    rise_up_waiting_list_registration: 'rise_up_waiting_list_registration'
+    rise_up_waiting_list_registration: 'rise_up_waiting_list_registration',
+    deleted_on_rise_up: 'deleted_on_rise_up',
+    archived_on_rise_up: 'archived_on_rise_up',
+    canceled_on_rise_up: 'canceled_on_rise_up',
+    refused_on_rise_up: 'refused_on_rise_up',
   }
 
   present_select_options(:status)

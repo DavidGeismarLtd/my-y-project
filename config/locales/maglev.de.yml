@@ -69,8 +69,6 @@ de:
               logo: "Logo"
               mobile_logo: "Handy-Logo"
               display_search: "Suche anzeigen"
-              hide_login: "Login ausblenden"
-              sticky_navbar: "Klebrige Navigationsleiste"
             blocks:
               label: "Menü"
               menu_link:
@@ -89,8 +87,6 @@ de:
               display_search: "Suche anzeigen"
               with_currency: "Mit Währung"
               login_link: "Login-Link"
-              hide_login: "Login ausblenden"
-              sticky_navbar: "Klebrige Navigationsleiste"
             blocks:
               label: "Nav-Links"
               menu_link:
@@ -231,7 +227,6 @@ de:
               subtitle: "Untertitel"
               text: "Beschreibung"
               image: "Bild"
-              size: "Größe"
               show_primary_cta: "Primären CTA anzeigen"
               primary_cta_link: "Primärer CTA-Link"
               title_color: "Titelfarbe"
@@ -243,19 +238,15 @@ de:
               gradient_start: "Farbverlaufsstart"
               gradient_end: "Farbverlaufsende"
               title: "Titel"
-              center_text: "Text zentrieren"
               text: "Text"
               title_color: "Titelfarbe"
               text_color: "Textfarbe"
-              size: "Größe"
           full_width_image:
             name: "Bild in voller Breite"
             settings:
               gradient_start: "Farbverlaufsstart"
               gradient_end: "Farbverlaufsende"
               image: "Bild"
-              image_fit: "Bildanpassung"
-              image_alignment: "Bildausrichtung"
           new_organization:
             name: "Neue Organisation"
             settings:

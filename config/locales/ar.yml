@@ -4537,6 +4537,10 @@ ar:
       result: النتيجة
     registration:
       granted_on: تم التسجيل في
+      revoked_on: تم الإلغاء في
+      swap_button:
+        revoked: تسجيل مرة أخرى
+        granted: إلغاء الوصول
     collaborator_modal:
       registrations: التسجيلات
     collaborator_details:

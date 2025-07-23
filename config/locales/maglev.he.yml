@@ -69,8 +69,6 @@ he:
               logo: "לוגו"
               mobile_logo: "לוגו למובייל"
               display_search: "הצג חיפוש"
-              hide_login: "הסתר התחברות"
-              sticky_navbar: "סרגל ניווט דביק"
             blocks:
               label: "תפריט"
               menu_link:
@@ -89,8 +87,6 @@ he:
               display_search: "הצג חיפוש"
               with_currency: "עם מטבע"
               login_link: "קישור התחברות"
-              hide_login: "הסתר התחברות"
-              sticky_navbar: "סרגל ניווט דביק"
             blocks:
               label: "קישורי ניווט"
               menu_link:
@@ -231,7 +227,6 @@ he:
               subtitle: "כותרת משנה"
               text: "תיאור"
               image: "תמונה"
-              size: "גודל"
               show_primary_cta: "הצג קריאה לפעולה ראשית"
               primary_cta_link: "קישור קריאה לפעולה ראשית"
               title_color: "צבע כותרת"
@@ -243,19 +238,15 @@ he:
               gradient_start: "התחלת מדרון"
               gradient_end: "סיום מדרון"
               title: "כותרת"
-              center_text: "מרכז טקסט"
               text: "טקסט"
               title_color: "צבע כותרת"
               text_color: "צבע טקסט"
-              size: "גודל"
           full_width_image:
             name: "תמונה ברוחב מלא"
             settings:
               gradient_start: "התחלת מדרון"
               gradient_end: "סיום מדרון"
               image: "תמונה"
-              image_fit: "התאמת תמונה"
-              image_alignment: "יישור תמונה"
           new_organization:
             name: "ארגון חדש"
             settings:

@@ -69,8 +69,6 @@
               logo: "Logo"
               mobile_logo: "Mobil logo"
               display_search: "Vis søk"
-              hide_login: "Skjul pålogging"
-              sticky_navbar: "Festet navigasjonsfelt"
             blocks:
               label: "Meny"
               menu_link:
@@ -89,8 +87,6 @@
               display_search: "Vis søk"
               with_currency: "Med valuta"
               login_link: "Pålogging-lenke"
-              hide_login: "Skjul pålogging"
-              sticky_navbar: "Festet navigasjonsfelt"
             blocks:
               label: "Navigasjonslenker"
               menu_link:
@@ -231,7 +227,6 @@
               subtitle: "Undertittel"
               text: "Beskrivelse"
               image: "Bilde"
-              size: "Størrelse"
               show_primary_cta: "Vis primær CTA"
               primary_cta_link: "Primær CTA-lenke"
               title_color: "Tittelfarge"
@@ -243,19 +238,15 @@
               gradient_start: "Gradient start"
               gradient_end: "Gradient end"
               title: "Tittel"
-              center_text: "Midtstill tekst"
               text: "Tekst"
               title_color: "Tittelfarge"
               text_color: "Tekstfarge"
-              size: "Størrelse"
           full_width_image:
             name: "Bilde i full bredde"
             settings:
               gradient_start: "Gradient start"
               gradient_end: "Gradient end"
               image: "Bilde"
-              image_fit: "Bildetilpasning"
-              image_alignment: "Bildejustering"
           new_organization:
             name: "Ny organisasjon"
             settings:

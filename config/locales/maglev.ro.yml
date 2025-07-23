@@ -69,8 +69,6 @@ ro:
               logo: "Logo"
               mobile_logo: "Siglă mobilă"
               display_search: "Afișare căutare"
-              hide_login: "Ascunde conectarea"
-              sticky_navbar: "Bară de navigare fixă"
             blocks:
               label: "Meniu"
               menu_link:
@@ -89,8 +87,6 @@ ro:
               display_search: "Afișare căutare"
               with_currency: "Cu valută"
               login_link: "Link de conectare"
-              hide_login: "Ascunde conectarea"
-              sticky_navbar: "Bară de navigare fixă"
             blocks:
               label: "Link-uri de navigare"
               menu_link:
@@ -231,7 +227,6 @@ ro:
               subtitle: "Subtitlu"
               text: "Descriere"
               image: "Imagine"
-              size: "Dimensiune"
               show_primary_cta: "Arată CTA principal"
               primary_cta_link: "Link CTA principal"
               title_color: "Culoare titlu"
@@ -243,19 +238,15 @@ ro:
               gradient_start: "Început gradient"
               gradient_end: "Sfârșit gradient"
               title: "Titlu"
-              center_text: "Centrează textul"
               text: "Text"
               title_color: "Culoare titlu"
               text_color: "Culoare text"
-              size: "Dimensiune"
           full_width_image:
             name: "Imagine pe toată lățimea"
             settings:
               gradient_start: "Început gradient"
               gradient_end: "Sfârșit gradient"
               image: "Imagine"
-              image_fit: "Potrivire imagine"
-              image_alignment: "Aliniere imagine"
           new_organization:
             name: "Organizație nouă"
             settings:

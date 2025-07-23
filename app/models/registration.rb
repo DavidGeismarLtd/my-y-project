@@ -57,6 +57,8 @@
 class Registration < ApplicationRecord
   include Learnable
   include Tenantable
+  include LifecycleSupport
+
   # associations
   belongs_to :user
   belongs_to :product, optional: true
@@ -71,7 +73,7 @@ class Registration < ApplicationRecord
   belongs_to :invoice, optional: true
 
   # enums
-  enum access_status: { granted: 'granted', revoked: 'revoked' }, _prefix: :access_status
+  enum access_status: { granted: 'granted', revoked: 'revoked', canceled: 'canceled', refused: 'refused', archived: 'archived' }, _prefix: :access_status
   # validations
   validates :user_id, uniqueness: {
     scope: %i[learning_item_id learning_item_type access_status],

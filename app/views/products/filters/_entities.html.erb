@@ -1,4 +1,4 @@
-<% entities.each do |entity| %>
+<% entities.sort_by(&:name).each do |entity| %>
   <div class="flex items-center" data-accordion-target="subitem">
     <%= f.check_box(
       :entity_ids, 

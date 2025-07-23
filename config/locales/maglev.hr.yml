@@ -69,8 +69,6 @@ hr:
               logo: "Logotip"
               mobile_logo: "Mobilni logo"
               display_search: "Prikaži pretragu"
-              hide_login: "Sakrij prijavu"
-              sticky_navbar: "Ljepljiva navigacijska traka"
             blocks:
               label: "Izbornik"
               menu_link:
@@ -89,8 +87,6 @@ hr:
               display_search: "Prikaži pretraživanje"
               with_currency: "S valutom"
               login_link: "Veza za prijavu"
-              hide_login: "Sakrij prijavu"
-              sticky_navbar: "Ljepljiva navigacijska traka"
             blocks:
               label: "Navigacijske poveznice"
               menu_link:
@@ -231,7 +227,6 @@ hr:
               subtitle: "Podnaslov"
               text: "Opis"
               image: "Slika"
-              size: "Veličina"
               show_primary_cta: "Prikaži primarni CTA"
               primary_cta_link: "Veza primarnog CTA"
               title_color: "Boja naslova"
@@ -243,19 +238,15 @@ hr:
               gradient_start: "Početak gradijenta"
               gradient_end: "Kraj gradijenta"
               title: "Naslov"
-              center_text: "Centriraj tekst"
               text: "Tekst"
               title_color: "Boja naslova"
               text_color: "Boja teksta"
-              size: "Veličina"
           full_width_image:
             name: "Slika pune širine"
             settings:
               gradient_start: "Početak gradijenta"
               gradient_end: "Kraj gradijenta"
               image: "Slika"
-              image_fit: "Prilagodba slike"
-              image_alignment: "Poravnanje slike"
           new_organization:
             name: "Nova organizacija"
             settings:
