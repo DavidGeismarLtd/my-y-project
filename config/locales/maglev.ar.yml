@@ -69,6 +69,8 @@ ar:
               logo: "شعار"
               mobile_logo: "شعار الجوال"
               display_search: "عرض البحث"
+              hide_login: "إخفاء تسجيل الدخول"
+              sticky_navbar: "شريط التنقل الثابت"
             blocks:
               label: "القائمة"
               menu_link:
@@ -87,6 +89,8 @@ ar:
               display_search: "عرض البحث"
               with_currency: "مع العملة"
               login_link: "رابط تسجيل الدخول"
+              hide_login: "إخفاء تسجيل الدخول"
+              sticky_navbar: "شريط التنقل الثابت"
             blocks:
               label: "روابط التنقل"
               menu_link:
@@ -227,6 +231,7 @@ ar:
               subtitle: "ترجمة الشاشة"
               text: "الوصف"
               image: "صورة"
+              size: "الحجم"
               show_primary_cta: "إظهار CTA الأساسي"
               primary_cta_link: "رابط CTA الأساسي"
               title_color: "لون العنوان"
@@ -238,15 +243,19 @@ ar:
               gradient_start: "بداية التدرج"
               gradient_end: "نهاية التدرج"
               title: "العنوان"
+              center_text: "Center text"
               text: "نص"
               title_color: "لون العنوان"
               text_color: "لون النص"
+              size: "Size"
           full_width_image:
             name: "صورة بعرض كامل"
             settings:
               gradient_start: "بداية التدرج"
               gradient_end: "نهاية التدرج"
               image: "صورة"
+              image_fit: "Image fit"
+              image_alignment: "Image alignment"
           new_organization:
             name: "منظمة جديدة"
             settings:
@@ -260,6 +269,12 @@ ar:
               address: "العنوان"
               email: "البريد الإلكتروني"
               phone: "الهاتف"
+            form:
+              first_name: "الاسم الأول"
+              last_name: "الاسم الأخير"
+              email: "البريد الإلكتروني"
+              phone_number: "رقم الهاتف"
+              message: "رسالة"
           contact_with_image:
             name: "جهة اتصال مع صورة"
             settings:

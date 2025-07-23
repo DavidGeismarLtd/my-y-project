@@ -69,6 +69,8 @@ ro:
               logo: "Logo"
               mobile_logo: "Siglă mobilă"
               display_search: "Afișare căutare"
+              hide_login: "Ascunde conectarea"
+              sticky_navbar: "Bară de navigare fixă"
             blocks:
               label: "Meniu"
               menu_link:
@@ -87,6 +89,8 @@ ro:
               display_search: "Afișare căutare"
               with_currency: "Cu valută"
               login_link: "Link de conectare"
+              hide_login: "Ascunde conectarea"
+              sticky_navbar: "Bară de navigare fixă"
             blocks:
               label: "Link-uri de navigare"
               menu_link:
@@ -227,6 +231,7 @@ ro:
               subtitle: "Subtitlu"
               text: "Descriere"
               image: "Imagine"
+              size: "Dimensiune"
               show_primary_cta: "Arată CTA principal"
               primary_cta_link: "Link CTA principal"
               title_color: "Culoare titlu"
@@ -238,15 +243,19 @@ ro:
               gradient_start: "Început gradient"
               gradient_end: "Sfârșit gradient"
               title: "Titlu"
+              center_text: "Center text"
               text: "Text"
               title_color: "Culoare titlu"
               text_color: "Culoare text"
+              size: "Size"
           full_width_image:
             name: "Imagine pe toată lățimea"
             settings:
               gradient_start: "Început gradient"
               gradient_end: "Sfârșit gradient"
               image: "Imagine"
+              image_fit: "Image fit"
+              image_alignment: "Image alignment"
           new_organization:
             name: "Organizație nouă"
             settings:
@@ -260,6 +269,12 @@ ro:
               address: "Adresă"
               email: "E-mail"
               phone: "Telefon"
+            form:
+              first_name: "First name"
+              last_name: "Last name"
+              email: "Email"
+              phone_number: "Phone number"
+              message: "Message"
           contact_with_image:
             name: "Contact cu imagine"
             settings:

@@ -4365,10 +4365,10 @@ hr:
       result: Rezultat
     registration:
       granted_on: Registriran
-      revoked_on: Revoked on
+      revoked_on: Opozvano
       swap_button:
-        revoked: Register again
-        granted: Revoke access
+        revoked: Ponovno se registrirajte
+        granted: Opozovi pristup
     collaborator_modal:
       registrations: Registracije
     collaborator_details:

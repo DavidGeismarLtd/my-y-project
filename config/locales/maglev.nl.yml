@@ -69,6 +69,8 @@ nl:
               logo: "Logo"
               mobile_logo: "Mobiel logo"
               display_search: "Zoeken weergeven"
+              hide_login: "Verberg inloggen"
+              sticky_navbar: "Plakkerige navigatiebalk"
             blocks:
               label: "Menu"
               menu_link:
@@ -87,6 +89,8 @@ nl:
               display_search: "Zoeken weergeven"
               with_currency: "Met valuta"
               login_link: "Inloglink"
+              hide_login: "Verberg inloggen"
+              sticky_navbar: "Plakkerige navigatiebalk"
             blocks:
               label: "Navigatielinks"
               menu_link:
@@ -227,6 +231,7 @@ nl:
               subtitle: "Ondertitel"
               text: "Beschrijving"
               image: "Afbeelding"
+              size: "Grootte"
               show_primary_cta: "Primaire CTA weergeven"
               primary_cta_link: "Primaire CTA-link"
               title_color: "Titelkleur"
@@ -238,15 +243,19 @@ nl:
               gradient_start: "Start verloop"
               gradient_end: "Einde verloop"
               title: "Titel"
+              center_text: "Tekst centreren"
               text: "Tekst"
               title_color: "Titelkleur"
               text_color: "Tekstkleur"
+              size: "Grootte"
           full_width_image:
             name: "Afbeelding volledige breedte"
             settings:
               gradient_start: "Start verloop"
               gradient_end: "Einde verloop"
               image: "Afbeelding"
+              image_fit: "Afbeelding aanpassen"
+              image_alignment: "Uitlijning afbeelding"
           new_organization:
             name: "Nieuwe organisatie"
             settings:
@@ -260,6 +269,12 @@ nl:
               address: "Adres"
               email: "E-mailadres"
               phone: "Telefoonnummer"
+            form:
+              first_name: "Voornaam"
+              last_name: "Achternaam"
+              email: "E-mailadres"
+              phone_number: "Telefoonnummer"
+              message: "Bericht"
           contact_with_image:
             name: "Contact met afbeelding"
             settings:

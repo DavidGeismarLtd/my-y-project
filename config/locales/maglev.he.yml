@@ -69,6 +69,8 @@ he:
               logo: "לוגו"
               mobile_logo: "לוגו למובייל"
               display_search: "הצג חיפוש"
+              hide_login: "הסתר התחברות"
+              sticky_navbar: "סרגל ניווט דביק"
             blocks:
               label: "תפריט"
               menu_link:
@@ -87,6 +89,8 @@ he:
               display_search: "הצג חיפוש"
               with_currency: "עם מטבע"
               login_link: "קישור התחברות"
+              hide_login: "הסתר התחברות"
+              sticky_navbar: "סרגל ניווט דביק"
             blocks:
               label: "קישורי ניווט"
               menu_link:
@@ -227,6 +231,7 @@ he:
               subtitle: "כותרת משנה"
               text: "תיאור"
               image: "תמונה"
+              size: "Size"
               show_primary_cta: "הצג קריאה לפעולה ראשית"
               primary_cta_link: "קישור קריאה לפעולה ראשית"
               title_color: "צבע כותרת"
@@ -238,15 +243,19 @@ he:
               gradient_start: "התחלת מדרון"
               gradient_end: "סיום מדרון"
               title: "כותרת"
+              center_text: "Center text"
               text: "טקסט"
               title_color: "צבע כותרת"
               text_color: "צבע טקסט"
+              size: "Size"
           full_width_image:
             name: "תמונה ברוחב מלא"
             settings:
               gradient_start: "התחלת מדרון"
               gradient_end: "סיום מדרון"
               image: "תמונה"
+              image_fit: "Image fit"
+              image_alignment: "Image alignment"
           new_organization:
             name: "ארגון חדש"
             settings:
@@ -260,6 +269,12 @@ he:
               address: "כתובת"
               email: "דואר אלקטרוני"
               phone: "מספר טלפון"
+            form:
+              first_name: "First name"
+              last_name: "Last name"
+              email: "Email"
+              phone_number: "Phone number"
+              message: "Message"
           contact_with_image:
             name: "יצירת קשר עם תמונה"
             settings:

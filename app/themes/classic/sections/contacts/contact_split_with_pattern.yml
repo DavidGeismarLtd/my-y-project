@@ -54,6 +54,11 @@ settings:
     default:
       text: "+1-202-555-0170"
       href: "#"
+
+  - label: "Button Text"
+    id: button_text
+    type: text
+    default: "Send message"
 # Definition of the blocks.
 # You can define as many types of blocks as you want.
 # Definition of the blocks.

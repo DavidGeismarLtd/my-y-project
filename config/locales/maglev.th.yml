@@ -69,6 +69,8 @@ th:
               logo: "โลโก้"
               mobile_logo: "โลโก้สำหรับมือถือ"
               display_search: "แสดงการค้นหา"
+              hide_login: "ซ่อน login"
+              sticky_navbar: "แถบนำทางแบบติดหนึบ"
             blocks:
               label: "เมนู"
               menu_link:
@@ -87,6 +89,8 @@ th:
               display_search: "แสดงการค้นหา"
               with_currency: "มีสกุลเงิน"
               login_link: "ลิงก์เข้าสู่ระบบ"
+              hide_login: "ซ่อน login"
+              sticky_navbar: "แถบนำทางแบบติดหนึบ"
             blocks:
               label: "ลิงก์นำทาง"
               menu_link:
@@ -227,6 +231,7 @@ th:
               subtitle: "คำบรรยาย"
               text: "คำอธิบาย"
               image: "รูปภาพ"
+              size: "ขนาด"
               show_primary_cta: "แสดง CTA หลัก"
               primary_cta_link: "ลิงก์ CTA หลัก"
               title_color: "สีชื่อเรื่อง"
@@ -238,15 +243,19 @@ th:
               gradient_start: "จุดเริ่มต้นการไล่สี"
               gradient_end: "จุดสิ้นสุดการไล่สี"
               title: "ชื่อ"
+              center_text: "Center text"
               text: "ข้อความ"
               title_color: "สีชื่อเรื่อง"
               text_color: "สีข้อความ"
+              size: "Size"
           full_width_image:
             name: "ภาพแบบเต็มความกว้าง"
             settings:
               gradient_start: "จุดเริ่มต้นการไล่สี"
               gradient_end: "จุดสิ้นสุดการไล่สี"
               image: "รูปภาพ"
+              image_fit: "Image fit"
+              image_alignment: "Image alignment"
           new_organization:
             name: "องค์กรใหม่"
             settings:
@@ -260,6 +269,12 @@ th:
               address: "ที่อยู่"
               email: "อีเมล"
               phone: "โทรศัพท์"
+            form:
+              first_name: "ชื่อ"
+              last_name: "นามสกุล"
+              email: "อีเมล"
+              phone_number: "หมายเลขโทรศัพท์"
+              message: "ข้อความ"
           contact_with_image:
             name: "การติดต่อพร้อมรูปภาพ"
             settings:
