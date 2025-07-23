@@ -6,10 +6,18 @@
   }
 
   :root {
-    --btn-primary-background-color: <%= raw maglev_style.btn_primary_background_color %>;
+    --btn-primary-background-color: <%= c%>;
     --btn-primary-text-color: <%= raw maglev_style.btn_primary_text_color %>;
     --swiper-pagination-color: <%= raw maglev_style.btn_primary_background_color %>;
     --swiper-navigation-color: <%= raw maglev_style.btn_primary_background_color %>;
+  }
+
+  .from-gradient-start {
+    --tw-gradient-from: <%= raw maglev_style.btn_primary_background_color %>;
+  }
+
+  .to-gradient-end {
+    --tw-gradient-to: <%= raw maglev_style.btn_primary_background_color %>;
   }
 
   .light-bg-primary {
