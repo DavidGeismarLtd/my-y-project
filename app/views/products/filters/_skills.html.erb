@@ -1,4 +1,4 @@
-<% skills.each do |skill| %>
+<% skills.sort_by(&:yunoo_name).each do |skill| %>
   <% if skill.yunoo_name.present? %>
     <div class="flex items-center" data-accordion-target="subitem">
       <%= f.check_box :skill_ids, { multiple: true,  class: "h-4 w-4 rounded border-gray-300 bg-primary-as-text focus:bg-primary-as-text", checked: filter_checked?(skill, params[:skill_ids]) }, skill.slug, nil  %>

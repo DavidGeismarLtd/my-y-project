@@ -1,4 +1,4 @@
-<% languages.each do |available_language| %>
+<% languages.sort_by(&:code).each do |available_language| %>
   <div class="flex items-center" data-accordion-target="subitem">
     <%= f.check_box(
       :language_ids, 
