@@ -69,6 +69,8 @@ el:
               logo: "Λογότυπο"
               mobile_logo: "Λογότυπο κινητού"
               display_search: "Εμφάνιση αναζήτησης"
+              hide_login: "Απόκρυψη εισόδου"
+              sticky_navbar: "Κορυφαία μπάρα πλοήγησης"
             blocks:
               label: "Μενού"
               menu_link:
@@ -87,6 +89,8 @@ el:
               display_search: "Εμφάνιση αναζήτησης"
               with_currency: "Με νόμισμα"
               login_link: "Σύνδεσμος εισόδου"
+              hide_login: "Απόκρυψη εισόδου"
+              sticky_navbar: "Κορυφαία μπάρα πλοήγησης"
             blocks:
               label: "Σύνδεσμοι πλοήγησης"
               menu_link:
@@ -227,6 +231,7 @@ el:
               subtitle: "Υπότιτλος"
               text: "Περιγραφή"
               image: "Εικόνα"
+              size: "Size"
               show_primary_cta: "Εμφάνιση βασικής κύριας ενέργειας (CTA)"
               primary_cta_link: "Σύνδεσμος βασικής κύριας ενέργειας (CTA)"
               title_color: "Χρώμα τίτλου"
@@ -238,15 +243,19 @@ el:
               gradient_start: "Έναρξη διαβάθμισης"
               gradient_end: "Τέλος διαβάθμισης"
               title: "Τίτλος"
+              center_text: "Center text"
               text: "Κείμενο"
               title_color: "Χρώμα τίτλου"
               text_color: "Χρώμα κειμένου"
+              size: "Size"
           full_width_image:
             name: "Εικόνα πλήρους πλάτους"
             settings:
               gradient_start: "Έναρξη διαβάθμισης"
               gradient_end: "Τέλος διαβάθμισης"
               image: "Εικόνα"
+              image_fit: "Image fit"
+              image_alignment: "Image alignment"
           new_organization:
             name: "Νέος οργανισμός"
             settings:
@@ -260,6 +269,12 @@ el:
               address: "Διεύθυνση"
               email: "Email"
               phone: "Τηλέφωνο"
+            form:
+              first_name: "Όνομα"
+              last_name: "Επώνυμο"
+              email: "Email"
+              phone_number: "Αριθμός τηλεφώνου"
+              message: "Μήνυμα"
           contact_with_image:
             name: "Επαφή με εικόνα"
             settings:

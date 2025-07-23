@@ -69,6 +69,8 @@ sk:
               logo: "Logo"
               mobile_logo: "Mobilné logo"
               display_search: "Zobraziť vyhľadávanie"
+              hide_login: "Skryť prihlásenie"
+              sticky_navbar: "Prilepivá navigačná lišta"
             blocks:
               label: "Menu"
               menu_link:
@@ -87,6 +89,8 @@ sk:
               display_search: "Zobraziť vyhľadávanie"
               with_currency: "S menou"
               login_link: "Odkaz na prihlásenie"
+              hide_login: "Skryť prihlásenie"
+              sticky_navbar: "Prilepivá navigačná lišta"
             blocks:
               label: "Navigačné odkazy"
               menu_link:
@@ -227,6 +231,7 @@ sk:
               subtitle: "Podnadpis"
               text: "Popis"
               image: "Obrázok"
+              size: "Veľkosť"
               show_primary_cta: "Zobraziť primárne CTA"
               primary_cta_link: "Odkaz na primárne CTA"
               title_color: "Farba názvu"
@@ -238,15 +243,19 @@ sk:
               gradient_start: "Začiatok prechodu"
               gradient_end: "Koniec prechodu"
               title: "Názov"
+              center_text: "Center text"
               text: "Text"
               title_color: "Farba názvu"
               text_color: "Farba textu"
+              size: "Size"
           full_width_image:
             name: "Obrázok s plnou šírkou"
             settings:
               gradient_start: "Začiatok prechodu"
               gradient_end: "Koniec prechodu"
               image: "Obrázok"
+              image_fit: "Image fit"
+              image_alignment: "Image alignment"
           new_organization:
             name: "Nová organizácia"
             settings:
@@ -260,6 +269,12 @@ sk:
               address: "Adresa"
               email: "E-mail"
               phone: "Telefón"
+            form:
+              first_name: "First name"
+              last_name: "Last name"
+              email: "Email"
+              phone_number: "Phone number"
+              message: "Message"
           contact_with_image:
             name: "Kontakt s obrázkom"
             settings:

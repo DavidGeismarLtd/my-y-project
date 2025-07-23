@@ -69,6 +69,8 @@ hr:
               logo: "Logotip"
               mobile_logo: "Mobilni logo"
               display_search: "Prikaži pretragu"
+              hide_login: "Sakrij prijavu"
+              sticky_navbar: "Ljepljiva traka za navigaciju"
             blocks:
               label: "Izbornik"
               menu_link:
@@ -87,6 +89,8 @@ hr:
               display_search: "Prikaži pretraživanje"
               with_currency: "S valutom"
               login_link: "Veza za prijavu"
+              hide_login: "Sakrij prijavu"
+              sticky_navbar: "Ljepljiva traka za navigaciju"
             blocks:
               label: "Navigacijske poveznice"
               menu_link:
@@ -227,6 +231,7 @@ hr:
               subtitle: "Podnaslov"
               text: "Opis"
               image: "Slika"
+              size: "Veličina"
               show_primary_cta: "Prikaži primarni CTA"
               primary_cta_link: "Veza primarnog CTA"
               title_color: "Boja naslova"
@@ -238,15 +243,19 @@ hr:
               gradient_start: "Početak gradijenta"
               gradient_end: "Kraj gradijenta"
               title: "Naslov"
+              center_text: "Center text"
               text: "Tekst"
               title_color: "Boja naslova"
               text_color: "Boja teksta"
+              size: "Size"
           full_width_image:
             name: "Slika pune širine"
             settings:
               gradient_start: "Početak gradijenta"
               gradient_end: "Kraj gradijenta"
               image: "Slika"
+              image_fit: "Image fit"
+              image_alignment: "Image alignment"
           new_organization:
             name: "Nova organizacija"
             settings:
@@ -260,6 +269,12 @@ hr:
               address: "Adresa"
               email: "E-pošta"
               phone: "Telefon"
+            form:
+              first_name: "First name"
+              last_name: "Last name"
+              email: "Email"
+              phone_number: "Phone number"
+              message: "Message"
           contact_with_image:
             name: "Kontakt sa slikom"
             settings:

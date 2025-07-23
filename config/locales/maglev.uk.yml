@@ -69,6 +69,8 @@ uk:
               logo: "Логотип"
               mobile_logo: "Логотип для мобільних пристроїв"
               display_search: "Відображати пошук"
+              hide_login: "Приховати вхід"
+              sticky_navbar: "Липка навігаційна панель"
             blocks:
               label: "Меню"
               menu_link:
@@ -87,6 +89,8 @@ uk:
               display_search: "Пошук відображення"
               with_currency: "З валютою"
               login_link: "Посилання для входу"
+              hide_login: "Приховати вхід"
+              sticky_navbar: "Липка навігаційна панель"
             blocks:
               label: "Посилання навігації"
               menu_link:
@@ -227,6 +231,7 @@ uk:
               subtitle: "Субтитри"
               text: "Опис"
               image: "Зображення"
+              size: "Розмір"
               show_primary_cta: "Показати основний CTA"
               primary_cta_link: "Основне посилання CTA"
               title_color: "Колір заголовка"
@@ -238,15 +243,19 @@ uk:
               gradient_start: "Початок градієнта"
               gradient_end: "Кінець градієнта"
               title: "Заголовок"
+              center_text: "Center text"
               text: "Текст"
               title_color: "Колір заголовка"
               text_color: "Колір тексту"
+              size: "Size"
           full_width_image:
             name: "Зображення на всю ширину"
             settings:
               gradient_start: "Початок градієнта"
               gradient_end: "Кінець градієнта"
               image: "Зображення"
+              image_fit: "Image fit"
+              image_alignment: "Image alignment"
           new_organization:
             name: "Нова організація"
             settings:
@@ -260,6 +269,12 @@ uk:
               address: "Адреса"
               email: "Ел. адреса"
               phone: "Телефон"
+            form:
+              first_name: "Ім'я"
+              last_name: "Прізвище"
+              email: "Ел. адреса"
+              phone_number: "Номер телефону"
+              message: "Повідомлення"
           contact_with_image:
             name: "Контакти із зображенням"
             settings:

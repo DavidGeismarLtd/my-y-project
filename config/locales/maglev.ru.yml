@@ -69,6 +69,8 @@ ru:
               logo: "Логотип"
               mobile_logo: "Логотип для мобильных устройств"
               display_search: "Отображать поиск"
+              hide_login: "Скрыть вход"
+              sticky_navbar: "Фиксированная панель навигации"
             blocks:
               label: "Меню"
               menu_link:
@@ -87,6 +89,8 @@ ru:
               display_search: "Поиск"
               with_currency: "С валютой"
               login_link: "Ссылка для входа"
+              hide_login: "Скрыть вход"
+              sticky_navbar: "Фиксированная панель навигации"
             blocks:
               label: "Навигационные ссылки"
               menu_link:
@@ -227,6 +231,7 @@ ru:
               subtitle: "Подзаголовок"
               text: "Описание"
               image: "Изображение"
+              size: "Размер"
               show_primary_cta: "Показать основную CTA"
               primary_cta_link: "Основная ссылка CTA"
               title_color: "Цвет заголовка"
@@ -238,15 +243,19 @@ ru:
               gradient_start: "Начало градиента"
               gradient_end: "Конец градиента"
               title: "Заглавие"
+              center_text: "Center text"
               text: "Текст"
               title_color: "Цвет заголовка"
               text_color: "Цвет текста"
+              size: "Size"
           full_width_image:
             name: "Изображение во всю ширину"
             settings:
               gradient_start: "Начало градиента"
               gradient_end: "Конец градиента"
               image: "Изображение"
+              image_fit: "Image fit"
+              image_alignment: "Image alignment"
           new_organization:
             name: "Новая организация"
             settings:
@@ -260,6 +269,12 @@ ru:
               address: "Адрес"
               email: "Эл. почта"
               phone: "Телефон"
+            form:
+              first_name: "Имя"
+              last_name: "Фамилия"
+              email: "Эл. почта"
+              phone_number: "Номер телефона"
+              message: "Сообщение"
           contact_with_image:
             name: "Контакт с изображением"
             settings:

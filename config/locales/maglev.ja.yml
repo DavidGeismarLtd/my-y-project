@@ -69,6 +69,8 @@ ja:
               logo: "ロゴ"
               mobile_logo: "モバイルロゴ"
               display_search: "検索のDisplay"
+              hide_login: "ログインを非表示にする"
+              sticky_navbar: "固定ナビゲーションバー"
             blocks:
               label: "メニュー"
               menu_link:
@@ -87,6 +89,8 @@ ja:
               display_search: "検索の表示"
               with_currency: "通貨あり"
               login_link: "ログインリンク"
+              hide_login: "ログインを非表示にする"
+              sticky_navbar: "固定ナビゲーションバー"
             blocks:
               label: "ナビリンク"
               menu_link:
@@ -227,6 +231,7 @@ ja:
               subtitle: "字幕"
               text: "説明"
               image: "画像"
+              size: "サイズ"
               show_primary_cta: "プライマリCTAを表示"
               primary_cta_link: "プライマリCTAリンク"
               title_color: "タイトルの色"
@@ -238,15 +243,19 @@ ja:
               gradient_start: "グラデーションの開始"
               gradient_end: "グラデーションの終了"
               title: "タイトル"
+              center_text: "Center text"
               text: "テキスト"
               title_color: "タイトルの色"
               text_color: "テキストの色"
+              size: "Size"
           full_width_image:
             name: "全幅画像"
             settings:
               gradient_start: "グラデーションの開始"
               gradient_end: "グラデーションの終了"
               image: "画像"
+              image_fit: "Image fit"
+              image_alignment: "Image alignment"
           new_organization:
             name: "新しい組織"
             settings:
@@ -260,6 +269,12 @@ ja:
               address: "住所"
               email: "メール"
               phone: "電話"
+            form:
+              first_name: "名"
+              last_name: "姓"
+              email: "メール"
+              phone_number: "電話番号"
+              message: "メッセージ"
           contact_with_image:
             name: "画像付きの連絡先"
             settings:

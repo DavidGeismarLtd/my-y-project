@@ -69,6 +69,8 @@ vi:
               logo: "Lô-gô"
               mobile_logo: "Logo trên mobile"
               display_search: "Hiển thị tìm kiếm"
+              hide_login: "Ẩn đăng nhập"
+              sticky_navbar: "Thanh điều hướng dính"
             blocks:
               label: "Menu"
               menu_link:
@@ -87,6 +89,8 @@ vi:
               display_search: "Hiển thị tìm kiếm"
               with_currency: "Có tiền tệ"
               login_link: "Liên kết đăng nhập"
+              hide_login: "Ẩn đăng nhập"
+              sticky_navbar: "Thanh điều hướng dính"
             blocks:
               label: "Liên kết điều hướng"
               menu_link:
@@ -227,6 +231,7 @@ vi:
               subtitle: "Phụ đề"
               text: "Mô tả"
               image: "Hình ảnh"
+              size: "Size"
               show_primary_cta: "Hiển thị nút CTA chính"
               primary_cta_link: "Liên kết nút CTA chính"
               title_color: "Màu tiêu đề"
@@ -238,15 +243,19 @@ vi:
               gradient_start: "Bắt đầu gradient"
               gradient_end: "Kết thúc gradient"
               title: "Tiêu đề"
+              center_text: "Center text"
               text: "Văn bản"
               title_color: "Màu tiêu đề"
               text_color: "Màu chữ"
+              size: "Size"
           full_width_image:
             name: "Hình ảnh toàn chiều rộng"
             settings:
               gradient_start: "Bắt đầu gradient"
               gradient_end: "Kết thúc gradient"
               image: "Hình ảnh"
+              image_fit: "Image fit"
+              image_alignment: "Image alignment"
           new_organization:
             name: "Tổ chức mới"
             settings:
@@ -260,6 +269,12 @@ vi:
               address: "Địa chỉ"
               email: "Email"
               phone: "Điện thoại"
+            form:
+              first_name: "Tên"
+              last_name: "Họ"
+              email: "Email"
+              phone_number: "Số điện thoại"
+              message: "Tin nhắn"
           contact_with_image:
             name: "Liên hệ với hình ảnh"
             settings:

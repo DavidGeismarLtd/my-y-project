@@ -4249,10 +4249,10 @@ th:
       result: ผล
     registration:
       granted_on: ลงทะเบียนเมื่อ
-      revoked_on: Revoked on
+      revoked_on: ยกเลิกเมื่อ
       swap_button:
-        revoked: Register again
-        granted: Revoke access
+        revoked: ลงทะเบียนอีกครั้ง
+        granted: เพิกถอนการเข้าถึง
     collaborator_modal:
       registrations: การลงทะเบียน
     collaborator_details:

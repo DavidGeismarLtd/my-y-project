@@ -69,6 +69,8 @@ pl:
               logo: "Logo"
               mobile_logo: "Logo mobilne"
               display_search: "Wyświetl wyszukiwanie"
+              hide_login: "Ukryj zaloguj się"
+              sticky_navbar: "Przyklejony pasek nawigacyjny"
             blocks:
               label: "Menu"
               menu_link:
@@ -87,6 +89,8 @@ pl:
               display_search: "Wyświetl wyszukiwanie"
               with_currency: "Z walutą"
               login_link: "Link do logowania"
+              hide_login: "Ukryj zaloguj się"
+              sticky_navbar: "Przyklejony pasek nawigacyjny"
             blocks:
               label: "Linki nawigacyjne"
               menu_link:
@@ -227,6 +231,7 @@ pl:
               subtitle: "Podtytuł"
               text: "Opis"
               image: "Obraz"
+              size: "Size"
               show_primary_cta: "Pokaż główne CTA"
               primary_cta_link: "Link głównego CTA"
               title_color: "Kolor tytułu"
@@ -238,15 +243,19 @@ pl:
               gradient_start: "Początek gradientu"
               gradient_end: "Koniec gradientu"
               title: "Nazwa"
+              center_text: "Center text"
               text: "Tekst"
               title_color: "Kolor tytułu"
               text_color: "Kolor tekstu"
+              size: "Size"
           full_width_image:
             name: "Obraz na pełną szerokość"
             settings:
               gradient_start: "Początek gradientu"
               gradient_end: "Koniec gradientu"
               image: "Obraz"
+              image_fit: "Image fit"
+              image_alignment: "Image alignment"
           new_organization:
             name: "Nowa organizacja"
             settings:
@@ -260,6 +269,12 @@ pl:
               address: "Adres"
               email: "Adres e-mail"
               phone: "Telefon"
+            form:
+              first_name: "Imię"
+              last_name: "Nazwisko"
+              email: "Adres e-mail"
+              phone_number: "Numer telefonu"
+              message: "Wiadomość"
           contact_with_image:
             name: "Kontakt z obrazem"
             settings:

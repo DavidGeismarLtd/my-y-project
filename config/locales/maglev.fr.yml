@@ -69,6 +69,8 @@ fr:
               logo: "Logo"
               mobile_logo: "Logo mobile"
               display_search: "Afficher la recherche"
+              hide_login: "Masquer l'identifiant"
+              sticky_navbar: "Barre de navigation fixe"
             blocks:
               label: "Menu"
               menu_link:
@@ -87,6 +89,8 @@ fr:
               display_search: "Afficher la recherche"
               with_currency: "Avec devise"
               login_link: "Lien de connexion"
+              hide_login: "Masquer l'identifiant"
+              sticky_navbar: "Barre de navigation fixe"
             blocks:
               label: "Liens de navigation"
               menu_link:
@@ -227,6 +231,7 @@ fr:
               subtitle: "Sous-titre"
               text: "Description"
               image: "Image"
+              size: "Taille"
               show_primary_cta: "Afficher l'appel à l'action principal"
               primary_cta_link: "Lien de l'appel à l'action principal"
               title_color: "Couleur du titre"
@@ -238,15 +243,19 @@ fr:
               gradient_start: "Début du dégradé"
               gradient_end: "Fin du dégradé"
               title: "Titre"
+              center_text: "Centrer le texte"
               text: "Texte"
               title_color: "Couleur du titre"
               text_color: "Couleur du texte"
+              size: "Taille"
           full_width_image:
             name: "Image pleine largeur"
             settings:
               gradient_start: "Dégradé de début"
               gradient_end: "Couleur de fin"
               image: "Image"
+              image_fit: "Ajustement de l'image"
+              image_alignment: "Alignement de l'image"
           new_organization:
             name: "Nouvelle organisation"
             settings:
@@ -260,6 +269,12 @@ fr:
               address: "Adresse de facturation"
               email: "Adresse e-mail"
               phone: "Téléphone"
+            form:
+              first_name: "Prénom"
+              last_name: "Nom"
+              email: "Adresse e-mail"
+              phone_number: "Téléphone"
+              message: "Message"
           contact_with_image:
             name: "Contact avec image"
             settings:
