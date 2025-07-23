@@ -11,7 +11,7 @@
                         <span class="navigation__link__title"><%= raw item[:name] %></span>
                     <% end %>
                 <% else %>
-                    <%= button_to item[:path], class: "block px-3 py-2 rounded-md text-sm font-medium", data: { turbo: false }, method: item[:method] do %>
+                    <%= button_to item[:path], class: "block px-3 py-2 rounded-md text-sm font-medium cursor-pointer", data: { turbo: false }, method: item[:method] do %>
                         <% if item[:icon].present? %>
                             <i class="mr-2 <%= item[:icon] %>"></i>
                         <% end %>
