@@ -628,7 +628,7 @@ en:
     organization_credit:
       swappable: Swappable
       organization: Organization
-      Product: Product
+      product: Product
       registration: Registration
       quantity: Quantity
       kind: Kind

@@ -29,10 +29,6 @@ module Admin
       end
     end
 
-    def scoped_resource
-      resource_class.includes(:account)
-    end
-
     def valid_email(email)
       email.match(Devise.email_regexp)
     end
