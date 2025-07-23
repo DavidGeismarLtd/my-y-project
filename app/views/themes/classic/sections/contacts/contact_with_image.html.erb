@@ -17,43 +17,41 @@
           <%= maglev_section.setting_tag :subtitle, html_tag: "p", class: "text-[var(--btn-primary-background-color)] text-xl leading-6" %>
         </div>
 
-        <form action="#" method="POST">
-          <div class="grid grid-cols-1 gap-x-8 gap-y-6 sm:grid-cols-2">
-            <div>
-              <label for="first-name" class="block text-sm font-semibold leading-6" style="color: <%= section.settings.text_color %>"><%= t('maglev.themes.classic.sections.contact_with_image.form.first_name') %></label>
-              <div class="mt-2.5">
-                <input type="text" name="first-name" id="first-name" autocomplete="given-name" class="block w-full ">
-              </div>
-            </div>
-            <div>
-              <label for="last-name" class="block text-sm font-semibold leading-6" style="color: <%= section.settings.text_color %>"><%= t('maglev.themes.classic.sections.contact_with_image.form.last_name') %></label>
-              <div class="mt-2.5">
-                <input type="text" name="last-name" id="last-name" autocomplete="family-name" class="block w-full ">
-              </div>
-            </div>
-            <div class="sm:col-span-2">
-              <label for="email" class="block text-sm font-semibold leading-6" style="color: <%= section.settings.text_color %>"><%= t('maglev.themes.classic.sections.contact_with_image.form.email') %></label>
-              <div class="mt-2.5">
-                <input type="email" name="email" id="email" autocomplete="email" class="block w-full ">
-              </div>
-            </div>
-            <div class="sm:col-span-2">
-              <label for="phone-number" class="block text-sm font-semibold leading-6" style="color: <%= section.settings.text_color %>"><%= t('maglev.themes.classic.sections.contact_with_image.form.phone_number') %></label>
-              <div class="mt-2.5">
-                <input type="tel" name="phone-number" id="phone-number" autocomplete="tel" class="block w-full ">
-              </div>
-            </div>
-            <div class="sm:col-span-2">
-              <label for="message" class="block text-sm font-semibold leading-6" style="color: <%= section.settings.text_color %>"><%= t('maglev.themes.classic.sections.contact_with_image.form.message') %></label>
-              <div class="mt-2.5">
-                <textarea name="message" id="message" rows="4" class="block w-full "></textarea>
-              </div>
+        <%= form_with local: true, model: Ticket.new, url: main_app.tickets_path, class: "grid grid-cols-1 gap-x-8 gap-y-6 sm:grid-cols-2" do |f| %>
+          <div>
+            <label for="ticket_first_name" class="block text-sm font-semibold leading-6" style="color: <%= section.settings.text_color %>"><%= t('maglev.themes.classic.sections.contact_with_image.form.first_name') %></label>
+            <div class="mt-2.5">
+              <%= f.text_field :first_name, id: "ticket_first_name", autocomplete: "given-name", required: true, class: "block w-full " %>
             </div>
           </div>
-          <div class="mt-8 flex">
-            <button type="submit" class="btn btn-primary !inline-flex ml-auto"><%= maglev_section.settings.button_text %></button>
+          <div>
+            <label for="ticket_last_name" class="block text-sm font-semibold leading-6" style="color: <%= section.settings.text_color %>"><%= t('maglev.themes.classic.sections.contact_with_image.form.last_name') %></label>
+            <div class="mt-2.5">
+              <%= f.text_field :last_name, id: "ticket_last_name", autocomplete: "family-name", required: true, class: "block w-full " %>
+            </div>
           </div>
-        </form>
+          <div class="sm:col-span-2">
+            <label for="ticket_email" class="block text-sm font-semibold leading-6" style="color: <%= section.settings.text_color %>"><%= t('maglev.themes.classic.sections.contact_with_image.form.email') %></label>
+            <div class="mt-2.5">
+              <%= f.email_field :email, id: "ticket_email", autocomplete: "email", required: true, class: "block w-full " %>
+            </div>
+          </div>
+          <div class="sm:col-span-2">
+            <label for="ticket_phone_number" class="block text-sm font-semibold leading-6" style="color: <%= section.settings.text_color %>"><%= t('maglev.themes.classic.sections.contact_with_image.form.phone_number') %></label>
+            <div class="mt-2.5">
+              <%= f.telephone_field :phone_number, id: "ticket_phone_number", autocomplete: "tel", class: "block w-full " %>
+            </div>
+          </div>
+          <div class="sm:col-span-2">
+            <label for="ticket_message" class="block text-sm font-semibold leading-6" style="color: <%= section.settings.text_color %>"><%= t('maglev.themes.classic.sections.contact_with_image.form.message') %></label>
+            <div class="mt-2.5">
+              <%= f.text_area :message, id: "ticket_message", rows: 4, required: true, class: "block w-full " %>
+            </div>
+          </div>
+          <div class="mt-8 flex sm:col-span-2">
+            <%= f.submit maglev_section.settings.button_text, class: "btn btn-primary !inline-flex ml-auto" %>
+          </div>
+        <% end %>
       </div>
     </div>
   </div>
