@@ -4,6 +4,7 @@
 #
 #  id                  :bigint           not null, primary key
 #  duration_in_minutes :integer          default(0)
+#  lifecycle           :string           default("live"), not null
 #  lms_data            :jsonb
 #  lms_name            :string
 #  position            :integer
