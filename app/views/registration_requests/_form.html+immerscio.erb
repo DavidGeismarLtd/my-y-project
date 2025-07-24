@@ -124,22 +124,6 @@
             </div>
           </div>
         </div>
-
-     <div class="col-span-3">
-        <div class="field-unit">
-          <div class="field-unit__label">
-            <%= form.label :preferred_language %>
-          </div>
-          <div class="mt-1 field-unit__field">
-            <% registration_request.line_items.each do |line_item| %>
-              <%= form.fields_for :line_items, line_item do |line_item_form| %>
-                <%= form.hidden_field :product_id, value: @product.id %>
-                <%= form.number_field :quantity, value: line_item.quantity, min: 1, class: "w-full" %>
-              <% end %>
-            <% end %>
-          </div>
-        </div>
-      </div>
     </div>
   </div>
 
@@ -223,6 +207,21 @@
           <p class="mt-1 text-sm leading-6 text-gray-600"><%= t('views.registration_requests.new.finalize_registration_request.description') %></p>
         </div>
         <div class="flex items-center justify-end gap-x-6">
+          <div class="col-span-6">
+            <div class="field-unit">
+              <div class="field-unit__label">
+                <%= form.label :quantity %>
+              </div>
+              <div class="mt-1 field-unit__field">
+                <% registration_request.line_items.each do |line_item| %>
+                  <%= form.fields_for :line_items, line_item do |line_item_form| %>
+                    <%= form.hidden_field :product_id, value: @product.id %>
+                    <%= form.number_field :quantity, value: line_item.quantity, min: 1, class: "w-full" %>
+                  <% end %>
+                <% end %>
+              </div>
+            </div>
+          </div>
           <%= form.submit t('views.registration_requests.new.actions.create_registration_request'), class: "btn btn-primary", data: { line_items_target: "submitButton" } %>
         </div>
       </div>
