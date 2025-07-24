@@ -1,7 +1,13 @@
 fr:
   immerscio:
+    languages:
+      french: "Français"
+      english: "Anglais"
     activemodel:
       attributes:
+        line_item:
+          product_id: Produit
+          quantity: Combien de places demandez-vous ?
         registration_request:
           to_contact_first_name: "Prénom"
           to_contact_last_name: "Nom"
