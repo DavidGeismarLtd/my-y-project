@@ -39,14 +39,16 @@ as well as a link to its edit page.
           <%= link_to t("admin.registration_requests.actions"), '#', class: "button validate" %>
           <div class="floating-menu closed settings absolute right" data-floating-menu="user-settings" data-floating-menu-target="menu" data-floating-menu="user-settings">
             <ul>
-              <li>
-                <%= button_to approve_subject_to_payment_admin_registration_request_path(page.resource), 
-                    method: :patch, 
-                    class: "navigation__link" do %>
-                    <i style="margin-right: 12px;" class="fa-fw fa-solid fa-credit-card"></i>
-                    <span class="navigation__link__title"><%= t("admin.registration_requests.approve_modal.approve_subject_to_payment") %></span>
-                <% end %>
-              </li>
+              <% if current_tenant.stripe_active? %>
+                <li>
+                  <%= button_to approve_subject_to_payment_admin_registration_request_path(page.resource), 
+                      method: :patch, 
+                      class: "navigation__link" do %>
+                      <i style="margin-right: 12px;" class="fa-fw fa-solid fa-credit-card"></i>
+                      <span class="navigation__link__title"><%= t("admin.registration_requests.approve_modal.approve_subject_to_payment") %></span>
+                  <% end %>
+                </li>
+              <% end %>
               <li>
                 <%= button_to approve_admin_registration_request_path(page.resource), 
                   method: :patch, 
