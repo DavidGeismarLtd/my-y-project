@@ -43,6 +43,7 @@ class AccessHistory < ApplicationRecord
     archived_on_rise_up
     canceled_on_rise_up
     refused_on_rise_up
+    validated_on_rise_up
   ].freeze
 
   belongs_to :registration
@@ -59,7 +60,8 @@ class AccessHistory < ApplicationRecord
     revoked: 'revoked', 
     refused: 'refused', 
     canceled: 'canceled', 
-    archived: 'archived'
+    archived: 'archived',
+    validated: 'validated'
   }, _prefix: :status
   # others might include purchase_successfull, subscription_paused, subscription_resumed, subscription_canceled, subscription_expired
   enum rationale: {

@@ -73,7 +73,7 @@ class Registration < ApplicationRecord
   belongs_to :invoice, optional: true
 
   # enums
-  enum access_status: { granted: 'granted', revoked: 'revoked', canceled: 'canceled', refused: 'refused', archived: 'archived' }, _prefix: :access_status
+  enum access_status: { granted: 'granted', revoked: 'revoked', canceled: 'canceled', refused: 'refused', archived: 'archived', validated: 'validated '}, _prefix: :access_status
   # validations
   validates :user_id, uniqueness: {
     scope: %i[learning_item_id learning_item_type access_status],
@@ -189,6 +189,90 @@ class Registration < ApplicationRecord
     end
   end
 
+
+  # this is triggered by the webhook
+  def archive!
+    return if access_status_archived?
+
+    ActiveRecord::Base.transaction do
+      access_histories.create!(
+        account:,
+        status: 'archived',
+        rationale: 'archived_on_rise_up'
+      )
+      update!(
+        access_status: 'archived',
+        closed_at: Time.now
+      )
+    end
+  end
+
+  # this is triggered by the webhook
+  def cancel!
+    return if access_status_canceled?
+      
+    ActiveRecord::Base.transaction do
+      access_histories.create!(
+        account:,
+        status: 'canceled',
+        rationale: 'canceled_on_rise_up'
+      )
+      update!(
+        access_status: 'canceled',
+        closed_at: Time.now
+      )
+    end
+  end
+
+  # this is triggered by the webhook
+  def delete!
+    return if access_histories.last.rationale == 'deleted_on_rise_up'
+
+    ActiveRecord::Base.transaction do
+      access_histories.create!(
+        account:,
+        status: 'archived',
+        rationale: 'deleted_on_rise_up'
+      )
+      update!(
+        access_status: 'archived',
+        closed_at: Time.now
+      )
+    end
+  end
+
+  # this is triggered by the webhook
+  def refused!
+    return if access_status_refused?
+
+    ActiveRecord::Base.transaction do
+      access_histories.create!(
+        account:,
+        status: 'refused',
+        rationale: 'refused_on_rise_up'
+      )
+      update!(
+        access_status: 'refused',
+        closed_at: Time.now
+      )
+    end
+  end
+
+  def validated!
+    return if access_status_validated?
+    ActiveRecord::Base.transaction do
+      access_histories.create!(
+        account:,
+        status: 'validated',
+        rationale: 'validated_on_rise_up'
+      )
+      update!(
+        access_status: 'validated',
+        closed_at: Time.now
+      )
+    end
+  end
+
   def is_for_a_fully_booked_learning_item?
     learning_item.is_a?(::ThreeSixtyLearning::Session) && three_sixty_learning_session.fully_booked_on_lms?
   end
@@ -196,6 +280,7 @@ class Registration < ApplicationRecord
   private
 
   def remove_from_learning_item
+    Rails.logger.info "Removing user #{user.lms_id} from learning item #{learning_item.lms_id} on LMS"
     case learning_item_type
     when 'ThreeSixtyLearning::Group'
       remove_user_from_three_sixty_learning_group

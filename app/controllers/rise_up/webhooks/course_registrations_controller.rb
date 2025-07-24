@@ -20,6 +20,12 @@
         def create
           # if the user associated with the registration does exist here,
           # we should create the registration
+          
+          Rails.logger.info "Processing course registration creation for LMS ID: #{params[:content][:id]}"
+
+          # log the all payload for debugging
+          Rails.logger.info "Payload: #{params[:content].inspect}"
+          
 
           user = User.find_by(lms_id: params[:content][:user_id])
           course = RiseUp::Training.find_by(lms_id: params[:content][:course][:id])
@@ -42,6 +48,12 @@
         end
 
         def update
+                    
+          Rails.logger.info "Processing course registration creation for LMS ID: #{params[:content][:id]}"
+
+          # log the all payload for debugging
+          Rails.logger.info "Payload: #{params[:content].inspect}"
+
           registration = Registration.find_by(lms_id: params[:content][:id])
 
           if registration
@@ -56,6 +68,14 @@
 
 
         def archive
+
+                    
+          Rails.logger.info "Processing course registration creation for LMS ID: #{params[:content][:id]}"
+
+          # log the all payload for debugging
+          Rails.logger.info "Payload: #{params[:content].inspect}"
+
+
           registration = fetch_corresponding_registration
 
           if registration
@@ -68,6 +88,13 @@
 
 
         def cancel
+
+                    
+          Rails.logger.info "Processing course registration creation for LMS ID: #{params[:content][:id]}"
+
+          # log the all payload for debugging
+          Rails.logger.info "Payload: #{params[:content].inspect}"
+
           registration = fetch_corresponding_registration
 
           if registration
@@ -80,6 +107,12 @@
         
 
         def deleted
+                    
+          Rails.logger.info "Processing course registration creation for LMS ID: #{params[:content][:id]}"
+
+          # log the all payload for debugging
+          Rails.logger.info "Payload: #{params[:content].inspect}"
+          
           registration = fetch_corresponding_registration
 
           if registration
