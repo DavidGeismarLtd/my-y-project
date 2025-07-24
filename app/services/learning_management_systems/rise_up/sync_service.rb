@@ -24,6 +24,7 @@ module LearningManagementSystems
       end
 
       def call
+        Rails.logger.info "Starting Rise Up LMS synchronization for account: #{account.id} #{account.name}"
         last_sync_date = Time.now
 
         REMOTE_RESOURCES.each do |resource|
@@ -35,6 +36,7 @@ module LearningManagementSystems
         end
 
         account.update(last_lms_sync_date: last_sync_date, lms_sync_status: 'completed')
+        Rails.logger.info "Finished Rise Up LMS synchronization for account: #{account.id} #{account.name} at #{last_sync_date}"
         broadcast_successful_sync
       end
 
