@@ -29,7 +29,7 @@
   <div class="space-y-12 container">
 
     <%# we only keep company info %>
-    <div class="grid grid-cols-1 gap-x-8 gap-y-10 border-b border-gray-900/10 pb-12 md:grid-cols-3" data-billing-informations-target="companyInfo" >
+    <div class="grid grid-cols-1 gap-x-8 gap-y-10 border-b border-gray-900/10 pb-12 md:grid-cols-3" >
       <div>
         <h2 class="text-base font-semibold leading-7"><%= t 'views.registration_requests.new.company_informations.title' %></h2>
         <p class="mt-1 text-sm leading-6 text-gray-600"><%= t 'views.registration_requests.new.company_informations.description' %></p>
@@ -64,7 +64,7 @@
               <%= form.label :to_contact_email %>
             </div>
             <div class="mt-1 field-unit__field">
-              <%= form.email_field "data[to_contat_email]", value: @registration_request.data["to_contact_email"] || billing_detail.contact_email, class: "w-full" %>
+              <%= form.email_field "data[to_contat_email]", value: @registration_request.data["to_contact_email"] || billing_detail.contact_email, class: "w-full", required: true %>
             </div>
           </div>
         </div>
@@ -120,7 +120,7 @@
               <%= form.label :preferred_language %>
             </div>
             <div class="mt-1 field-unit__field">
-              <%= form.select "data[preferred_language]", options_for_select(["fr", "en"], selected: @registration_request.data["preferred_language"]), { class: "w-full" }, required: true %>
+              <%= form.select "data[preferred_language]", options_for_select([I18n.t("immerscio.languages.french"), I18n.t("immerscio.languages.english")], selected: @registration_request.data["preferred_language"]), { class: "w-full" }, required: true %>
             </div>
           </div>
         </div>
