@@ -356,6 +356,7 @@ class Registration < ApplicationRecord
   end
 
   def add_user_to_moodle_course
+    Rails.logger.info "Adding user #{user.lms_id} to Moodle course #{learning_item.lms_id}"
     lms_client.enrolments.create(
       user_id: user.lms_id,
       course_id: learning_item.lms_id
