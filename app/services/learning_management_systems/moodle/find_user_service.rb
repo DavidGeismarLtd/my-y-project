@@ -14,6 +14,7 @@ module LearningManagementSystems
       # if nothing is returned we search_by_email
       # if user is found we update the lms id
       def call
+        Rails.logger.info "Finding user #{user.email} on Moodle"
         find_moodle_user
         user.update(lms_id: @moodle_user['id']) if @moodle_user && user.lms_id.nil?
         @moodle_user

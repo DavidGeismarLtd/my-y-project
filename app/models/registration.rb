@@ -286,6 +286,10 @@ class Registration < ApplicationRecord
   # INSERT_NEW_METHOD_remove_user_from_learning_item_method
 
   def add_user_to_learning_item_on_lms
+    # raise error if learning item or user has no lms_id
+    raise 'Learning item has no LMS ID' unless learning_item.lms_id.present?
+    raise 'User has no LMS ID' unless user.lms_id.present?
+    
     case learning_item_type
     when 'ThreeSixtyLearning::Group'
       add_user_to_three_sixty_learning_group

@@ -14,6 +14,7 @@ module LearningManagementSystems
       # Les mots de passe doivent comporter au moins 1 caractère(s) spéciaux tels que *, - ou #.
       # check if we should store moodle password in an encrypted way
       def call
+        Rails.logger.info "Creating user #{user.email} on Moodle"
         moodle_user = account.lms_client.users.create(
           # should generate a unique username
           username: user.moodle_username,
@@ -22,7 +23,7 @@ module LearningManagementSystems
           email: user.email,
           createpassword: 1
         )
-        user.update(
+        user.update!(
           lms_data: moodle_user,
           lms_id: moodle_user['id'],
           lms_email: user.email,
