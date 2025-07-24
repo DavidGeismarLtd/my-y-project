@@ -27,15 +27,6 @@
 
 
   <div class="space-y-12 container">
-    <div class="grid grid-cols-1 gap-x-8 gap-y-10 border-b border-gray-900/10 pb-12 md:grid-cols-3">
-      <div class="grid max-w-2xl grid-cols-1 gap-x-6 gap-y-8 sm:grid-cols-6 md:col-span-2">
-        <% registration_request.line_items.each do |line_item| %>
-          <%= form.fields_for :line_items, line_item do |line_item_form| %>
-            <%= render partial: 'registration_requests/line_item_fields', locals: { form: line_item_form } %>
-          <% end %>
-        <% end %>
-      </div>
-    </div>
 
     <%# we only keep company info %>
     <div class="grid grid-cols-1 gap-x-8 gap-y-10 border-b border-gray-900/10 pb-12 md:grid-cols-3" data-billing-informations-target="companyInfo" >
@@ -131,6 +122,21 @@
             <div class="mt-1 field-unit__field">
               <%= form.select "data[preferred_language]", options_for_select(["fr", "en"], selected: @registration_request.data["preferred_language"]), { class: "w-full" }, required: true %>
             </div>
+          </div>
+        </div>
+
+     <div class="col-span-3">
+        <div class="field-unit">
+          <div class="field-unit__label">
+            <%= form.label :preferred_language %>
+          </div>
+          <div class="mt-1 field-unit__field">
+            <% registration_request.line_items.each do |line_item| %>
+              <%= form.fields_for :line_items, line_item do |line_item_form| %>
+                <%= form.hidden_field :product_id, value: @product.id %>
+                <%= form.number_field :quantity, value: line_item.quantity, min: 1, class: "w-full" %>
+              <% end %>
+            <% end %>
           </div>
         </div>
       </div>
