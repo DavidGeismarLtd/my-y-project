@@ -17,7 +17,7 @@ This partial renders an input element for polymorphic relationships.
 
 <%= f.fields_for field.attribute do |pf| %>
   <div class="field-unit__label">
-    <%= pf.label :value, I18n.t("activerecord.attributes.#{ field.resource.class.to_s.underscore}.#{field.name}") %>
+    <%= pf.label :value, I18n.t("activerecord.attributes.#{field.resource.class.to_s.underscore}.#{field.name}") %>
   </div>
 
   <div class="field-unit__field">

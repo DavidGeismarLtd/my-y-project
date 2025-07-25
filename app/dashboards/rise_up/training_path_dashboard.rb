@@ -46,8 +46,9 @@ module RiseUp
     # Overwrite this method to customize how programs are displayed
     # across all pages of the admin dashboard.
     #
-    def display_resource(program)
-      "#{I18n.t('activerecord.models.rise_up/training_path.one')} : #{program.lms_name[0..100]}"
+    def display_resource(training_path)
+      Rails.logger.warn "RiseUp::TrainingPathDashboard#display_resource called with #{training_path.inspect}"
+      "#{I18n.t('activerecord.models.rise_up/training_path.one')} : #{training_path.lms_name[0..100]}"
     end
   end
 end
