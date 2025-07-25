@@ -24,10 +24,10 @@ GIT
 
 GIT
   remote: https://github.com/DavidGeismarLtd/riseup.git
-  revision: d4f54eb6cbf7c38bee9bf3e6121fd1fee75140e6
+  revision: 0e9acde6508aa251e7ed390761229a6aafa612d7
   branch: master
   specs:
-    rise_up (0.1.0)
+    rise_up (1.0.0)
       httparty
 
 GIT
@@ -408,10 +408,10 @@ GEM
     marcel (1.0.4)
     matrix (0.4.2)
     method_source (1.1.0)
-    mime-types (3.6.2)
+    mime-types (3.7.0)
       logger
-      mime-types-data (~> 3.2015)
-    mime-types-data (3.2025.0402)
+      mime-types-data (~> 3.2025, >= 3.2025.0507)
+    mime-types-data (3.2025.0722)
     mini_magick (4.13.2)
     mini_mime (1.1.5)
     minitest (5.25.5)
@@ -438,7 +438,7 @@ GEM
       railties (>= 3.0)
     msgpack (1.7.2)
     multi_json (1.15.0)
-    multi_xml (0.7.1)
+    multi_xml (0.7.2)
       bigdecimal (~> 3.1)
     multipart-post (2.4.1)
     mutex_m (0.3.0)

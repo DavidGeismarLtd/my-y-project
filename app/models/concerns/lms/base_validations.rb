@@ -8,7 +8,7 @@ module Lms
       validates :lms_id, presence: true, uniqueness: { scope: :account_id }, unless: :skip_uniqueness_validation?
       # TODO: check where this was orginally used
       # validates :lms_name, uniqueness: { scope: :account_id }, unless: :skip_uniqueness_validation?
-      # validates :lms_name, presence: true
+      validates :lms_name, presence: true
       validates :lms_data, presence: true
       validates :account, presence: true
     end
