@@ -683,7 +683,7 @@ en:
       stripe_tax: Activate Stripe tax
       active_categories_filter: Active categories filter
       timezone: Timezone
-      email_recipients: Email recipients for notifications 
+      email_recipients: Email recipients for notifications
       rise_up_base_url: Rise Up base url
       iban: IBAN
       bic: BIC
@@ -1635,7 +1635,7 @@ en:
       account_owner_demo:
         congrats_html: |
           <p>We are thrilled to have you on board on this demo account. To get started, follow these key steps:</p>
-          
+
           <h3>Step 1: Account Confirmation and Password Setup</h3>
           <ol>
               <li>
@@ -1647,7 +1647,7 @@ en:
                   <p>After confirming, create a secure password to protect your access.</p>
               </li>
           </ol>
-          
+
           <h3>Step 2: Watch the Introduction Video</h3>
           <p>We have prepared a video to guide you through your first steps with Yunoo. It will explain how to efficiently set up your online store.</p>
           <div>
@@ -1669,7 +1669,7 @@ en:
         confirm_stripe: "To start selling courses online, you must create your stripe account by clicking this link "
         congrats_html: |
           <p>We are thrilled to have you on board. To get started, follow these key steps:</p>
-          
+
           <h3>Step 1: Account Confirmation and Password Setup</h3>
           <ol>
               <li>
@@ -1681,7 +1681,7 @@ en:
                   <p>After confirming, create a secure password to protect your access.</p>
               </li>
           </ol>
-          
+
           <h3>Step 2: Watch the Introduction Video</h3>
           <p>We have prepared a video to guide you through your first steps with Yunoo. It will explain how to efficiently set up your online store.</p>
           <div>
@@ -1724,7 +1724,7 @@ en:
     success: Your message was successfully sent, we will come back to you shortly
   views:
     sessions_modal:
-      allow_registration_on_rise_up_waiting_list: 
+      allow_registration_on_rise_up_waiting_list:
         info: "* If there's no session available, or none of the current sessions fit your needs, you can register on the waiting list. We will notify you when a new session is available."
     riseup:
       training_preview: Test this course
@@ -1800,6 +1800,9 @@ en:
         company_informations:
           title: "Company Information"
           description: "Please fill out your company information"
+        contact_informations:
+          title: "Contact Information"
+          description: "Please fill out your contact information"
         address:
           title: "Address"
           description: "Please fill out your address details"
@@ -2061,7 +2064,7 @@ en:
           title: Upload the list of your collaborators
           subtitle: The list must respect the CSV format
           example_file: Sample file
-          upload_text: Upload your csv file or drag and drop 
+          upload_text: Upload your csv file or drag and drop
         add_collaborator_modal:
           title: Add a collaborator
           subtitle: Please fill in the details of the collaborator

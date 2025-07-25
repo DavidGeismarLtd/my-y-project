@@ -4283,6 +4283,9 @@ hr:
         company_informations:
           title: "Podaci o tvrtki"
           description: "Molimo ispunite podatke o svojoj tvrtki"
+        contact_informations:
+          title: "Informacije za kontakt"
+          description: "Molimo ispunite svoje informacije za kontakt"
         address:
           title: "Adresa"
           description: "Molimo ispunite podatke o svojoj adresi"

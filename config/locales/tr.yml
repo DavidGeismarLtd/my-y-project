@@ -4225,6 +4225,9 @@ tr:
         company_informations:
           title: "Şirket bilgileri"
           description: "Lütfen şirket bilgilerinizi doldurun"
+        contact_informations:
+          title: "İletişim Bilgileri"
+          description: "Lütfen iletişim bilgilerinizi doldurun"
         address:
           title: "Adres"
           description: "Lütfen adres bilgilerinizi doldurun"

@@ -4167,6 +4167,9 @@ th:
         company_informations:
           title: "ข้อมูลบริษัท"
           description: "กรุณากรอกข้อมูลบริษัทของคุณ"
+        contact_informations:
+          title: "ข้อมูลติดต่อ"
+          description: "โปรดกรอกข้อมูลติดต่อของคุณ"
         address:
           title: "ที่อยู่"
           description: "กรุณากรอกรายละเอียดที่อยู่ของคุณ"

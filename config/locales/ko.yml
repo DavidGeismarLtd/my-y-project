@@ -4167,6 +4167,9 @@ ko:
         company_informations:
           title: "회사 정보"
           description: "회사 정보를 입력하십시오"
+        contact_informations:
+          title: "연락처 정보"
+          description: "연락처 정보를 입력해 주십시오."
         address:
           title: "주소"
           description: "주소 세부 정보를 입력하십시오"

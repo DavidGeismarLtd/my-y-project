@@ -4225,6 +4225,9 @@ nl:
         company_informations:
           title: "Bedrijfsinformatie"
           description: "Vul de gegevens van uw bedrijf in"
+        contact_informations:
+          title: "Contactgegevens"
+          description: "Vul uw contactgegevens in"
         address:
           title: "Adres"
           description: "Vul uw adresgegevens in"

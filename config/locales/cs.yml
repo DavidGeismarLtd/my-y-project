@@ -4341,6 +4341,9 @@ cs:
         company_informations:
           title: "Informace o společnosti"
           description: "Vyplňte prosím informace o vaší společnosti"
+        contact_informations:
+          title: "Kontaktní informace"
+          description: "Vyplňte prosím své kontaktní údaje"
         address:
           title: "Adresa"
           description: "Vyplňte prosím své adresní údaje"

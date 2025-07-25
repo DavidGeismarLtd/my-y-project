@@ -4341,6 +4341,9 @@ uk:
         company_informations:
           title: "Інформація про компанію"
           description: "Будь ласка, вкажіть інформацію про вашу компанію"
+        contact_informations:
+          title: "Контактна інформація"
+          description: "Будь ласка, заповніть свою контактну інформацію"
         address:
           title: "Адреса"
           description: "Будь ласка, вкажіть свою адресу"

@@ -4341,6 +4341,9 @@ sl:
         company_informations:
           title: "Podatki o podjetju"
           description: "Vnesite podatke o svojem podjetju"
+        contact_informations:
+          title: "Kontaktni podatki"
+          description: "Prosimo, izpolnite svoje kontaktne podatke"
         address:
           title: "Naslov"
           description: "Izpolnite podatke o svojem naslovu"

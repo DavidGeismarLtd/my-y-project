@@ -4225,6 +4225,9 @@ bg:
         company_informations:
           title: "Информация за фирмата"
           description: "Моля, попълнете информацията за вашата фирма"
+        contact_informations:
+          title: "Информация за контакт"
+          description: "Моля, попълнете вашата информация за контакт"
         address:
           title: "Адрес"
           description: "Моля, попълнете вашите данни за адрес"

@@ -4225,6 +4225,9 @@ hu:
         company_informations:
           title: "Céginformációk"
           description: "Kérjük, add meg a céged adatait."
+        contact_informations:
+          title: "Kapcsolattartási adatok"
+          description: "Kérjük, töltse ki a kapcsolattartási adatait"
         address:
           title: "Cím"
           description: "Kérjük, add meg a címadatokat."

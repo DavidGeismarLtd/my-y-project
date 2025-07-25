@@ -4455,6 +4455,9 @@ ar:
         company_informations:
           title: "معلومات الشركة"
           description: "يرجى ملء معلومات شركتك"
+        contact_informations:
+          title: "معلومات الاتصال"
+          description: "يرجى ملء معلومات الاتصال الخاصة بك"
         address:
           title: "العنوان"
           description: "الرجاء إدخال تفاصيل عنوانك"
