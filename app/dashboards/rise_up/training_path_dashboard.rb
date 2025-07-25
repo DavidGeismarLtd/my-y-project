@@ -47,6 +47,7 @@ module RiseUp
     # across all pages of the admin dashboard.
     #
     def display_resource(training_path)
+      return "" if training_path.nil? || training_path.lms_name.nil?
       Rails.logger.warn "RiseUp::TrainingPathDashboard#display_resource called with #{training_path.inspect}"
       "#{I18n.t('activerecord.models.rise_up/training_path.one')} : #{training_path.lms_name[0..100]}"
     end
