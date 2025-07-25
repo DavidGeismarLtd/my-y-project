@@ -4225,6 +4225,9 @@
         company_informations:
           title: "format@@0 Selskapsinformasjon"
           description: "Vennligst fyll ut firmaopplysningene dine"
+        contact_informations:
+          title: "Kontaktinformasjon"
+          description: "Vennligst fyll ut din kontaktinformasjon"
         address:
           title: "Adresse"
           description: "Vennligst fyll ut dine adresseopplysninger"

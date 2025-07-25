@@ -4341,6 +4341,9 @@ lt:
         company_informations:
           title: "Įmonės informacija"
           description: "Užpildykite savo įmonės informaciją"
+        contact_informations:
+          title: "Kontaktinė informacija"
+          description: "Prašome užpildyti kontaktinę informaciją"
         address:
           title: "Adresas"
           description: "Užpildykite savo adreso informaciją"

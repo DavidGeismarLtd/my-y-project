@@ -4341,6 +4341,9 @@ pl:
         company_informations:
           title: "Informacje o firmie"
           description: "Wypełnij informacje o firmie"
+        contact_informations:
+          title: "Dane kontaktowe"
+          description: "Proszę wypełnij swoje dane kontaktowe"
         address:
           title: "Adres"
           description: "Proszę wypełnić dane adresowe"

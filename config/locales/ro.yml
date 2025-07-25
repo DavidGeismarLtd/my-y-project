@@ -4283,6 +4283,9 @@ ro:
         company_informations:
           title: "Informații despre companie"
           description: "Vă rugăm să completați informațiile despre companie"
+        contact_informations:
+          title: "Informații de contact"
+          description: "Vă rugăm să completați informațiile de contact"
         address:
           title: "Adresă"
           description: "Vă rugăm să completați detaliile adresei dumneavoastră"

@@ -1,8 +1,8 @@
 <%= form_with(
     builder: AccountFormBuilder,
-    model: registration_request, 
-    url: main_app.registration_requests_path, 
-    method: :post, 
+    model: registration_request,
+    url: main_app.registration_requests_path,
+    method: :post,
     local: true,
     html: { multipart: true },
     data: {
@@ -26,13 +26,70 @@
   <%= form.hidden_field :billable_kind, value: 'company' %>
 
 
-  <div class="space-y-12 container">
+  <div class="space-y-12 container">hhh
 
     <%# we only keep company info %>
     <div class="grid grid-cols-1 gap-x-8 gap-y-10 border-b border-gray-900/10 pb-12 md:grid-cols-3" >
       <div>
         <h2 class="text-base font-semibold leading-7"><%= t 'views.registration_requests.new.company_informations.title' %></h2>
         <p class="mt-1 text-sm leading-6 text-gray-600"><%= t 'views.registration_requests.new.company_informations.description' %></p>
+      </div>
+
+      <div class="grid max-w-2xl grid-cols-1 gap-x-6 gap-y-8 sm:grid-cols-6 md:col-span-2">
+        <div class="col-span-3">
+          <div class="field-unit">
+            <div class="field-unit__label">
+              <%= form.label :to_company_name %>
+            </div>
+            <div class="mt-1 field-unit__field">
+              <%= form.text_field "data[to_company_name]", value: @registration_request.data["to_company_name"]  ||  billing_detail.company_name, class: "w-full", required: true %>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-span-3">
+          <div class="field-unit">
+            <div class="field-unit__label">
+              <%= form.label :to_company_number %>
+            </div>
+            <div class="mt-1 field-unit__field">
+              <%= form.text_field "data[to_company_number]", value: @registration_request.data["to_company_number"], class: "w-full" %>
+            </div>
+          </div>
+        </div>
+
+
+        <div class="col-span-3">
+          <div class="field-unit">
+            <div class="field-unit__label">
+              <%= form.label :to_billing_email %>
+            </div>
+            <div class="mt-1 field-unit__field">
+              <%= form.text_field "data[to_billing_email]", value: @registration_request.data["to_billing_email"], class: "w-full", required: true %>
+            </div>
+          </div>
+        </div>
+
+
+        <div class="col-span-3">
+          <div class="field-unit">
+            <div class="field-unit__label">
+              <%= form.label :preferred_language %>
+            </div>
+            <div class="mt-1 field-unit__field">
+              <%= form.select "data[preferred_language]", options_for_select([I18n.t("immerscio.languages.french"), I18n.t("immerscio.languages.english")], selected: @registration_request.data["preferred_language"]), { class: "w-full" }, required: true %>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="space-y-12 container">
+    <div class="grid grid-cols-1 gap-x-8 gap-y-10 border-b border-gray-900/10 pb-12 md:grid-cols-3 mt-12" >
+      <div>
+        <h2 class="text-base font-semibold leading-7"><%= t 'views.registration_requests.new.contact_informations.title' %></h2>
+        <p class="mt-1 text-sm leading-6 text-gray-600"><%= t 'views.registration_requests.new.contact_informations.description' %></p>
       </div>
 
       <div class="grid max-w-2xl grid-cols-1 gap-x-6 gap-y-8 sm:grid-cols-6 md:col-span-2">
@@ -79,51 +136,7 @@
             </div>
           </div>
         </div>
-        <div class="col-span-3">
-          <div class="field-unit">
-            <div class="field-unit__label">
-              <%= form.label :to_company_name %>
-            </div>
-            <div class="mt-1 field-unit__field">
-              <%= form.text_field "data[to_company_name]", value: @registration_request.data["to_company_name"]  ||  billing_detail.company_name, class: "w-full", required: true %>
-            </div>
-          </div>
-        </div>
-
-        <div class="col-span-3">
-          <div class="field-unit">
-            <div class="field-unit__label">
-              <%= form.label :to_company_number %>
-            </div>
-            <div class="mt-1 field-unit__field">
-              <%= form.text_field "data[to_company_number]", value: @registration_request.data["to_company_number"], class: "w-full" %>
-            </div>
-          </div>
-        </div>
-
-
-        <div class="col-span-3">
-          <div class="field-unit">
-            <div class="field-unit__label">
-              <%= form.label :to_billing_email %>
-            </div>
-            <div class="mt-1 field-unit__field">
-              <%= form.text_field "data[to_billing_email]", value: @registration_request.data["to_billing_email"], class: "w-full", required: true %>
-            </div>
-          </div>
-        </div>
-
-
-        <div class="col-span-3">
-          <div class="field-unit">
-            <div class="field-unit__label">
-              <%= form.label :preferred_language %>
-            </div>
-            <div class="mt-1 field-unit__field">
-              <%= form.select "data[preferred_language]", options_for_select([I18n.t("immerscio.languages.french"), I18n.t("immerscio.languages.english")], selected: @registration_request.data["preferred_language"]), { class: "w-full" }, required: true %>
-            </div>
-          </div>
-        </div>
+      </div>
     </div>
   </div>
 
@@ -193,38 +206,37 @@
         </div>
       </div>
     </div>
-    <%= content_tag(
+  </div>
+
+  <%= content_tag(
         :div,
         class: "space-y-12 container",
         data: {
-          controller: "line-items",  
+          controller: "line-items",
           products: available_products_for_invoicing.to_json
         }
       ) do %>
-      <div class="grid grid-cols-1 gap-x-8 gap-y-10 border-b border-gray-900/10 pb-12 md:grid-cols-3">
+      <div class="grid grid-cols-1 gap-x-8 gap-y-10 pb-12 md:grid-cols-3 mt-12">
         <div>
           <h2 class="text-base font-semibold leading-7"><%= t('views.registration_requests.new.finalize_registration_request.title') %></h2>
           <p class="mt-1 text-sm leading-6 text-gray-600"><%= t('views.registration_requests.new.finalize_registration_request.description') %></p>
         </div>
-        <div class="flex items-center justify-end gap-x-6">
-          <div class="col-span-6">
-            <div class="field-unit">
-              <div class="field-unit__label">
-                <%= form.label :quantity %>
-              </div>
-              <div class="mt-1 field-unit__field">
-                <% registration_request.line_items.each do |line_item| %>
-                  <%= form.fields_for :line_items, line_item do |line_item_form| %>
-                    <%= form.hidden_field :product_id, value: @product.id %>
-                    <%= form.number_field :quantity, value: line_item.quantity, min: 1, class: "w-full" %>
-                  <% end %>
+        <div class="flex xl:flex-row flex-col xl:items-end max-w-2xl md:col-span-2">
+          <div class="field-unit xl:mr-6 mb-6 xl:mb-0">
+            <div class="field-unit__label">
+              <%= form.label :quantity, t('immerscio.activemodel.attributes.line_item.quantity') %>
+            </div>
+            <div class="mt-1 field-unit__field min-w-3">
+              <% registration_request.line_items.each do |line_item| %>
+                <%= form.fields_for :line_items, line_item do |line_item_form| %>
+                  <%= form.hidden_field :product_id, value: @product.id %>
+                  <%= form.number_field :quantity, value: line_item.quantity, min: 1, class: "w-full" %>
                 <% end %>
-              </div>
+              <% end %>
             </div>
           </div>
           <%= form.submit t('views.registration_requests.new.actions.create_registration_request'), class: "btn btn-primary", data: { line_items_target: "submitButton" } %>
         </div>
       </div>
     <% end %>
-  </div>
 <% end %>

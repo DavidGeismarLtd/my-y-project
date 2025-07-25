@@ -4165,6 +4165,9 @@ vi:
         company_informations:
           title: "Thông tin về công ty"
           description: "Điền vào thông tin về công ty của bạn"
+        contact_informations:
+          title: "Thông tin liên hệ"
+          description: "Vui lòng điền thông tin liên hệ của bạn"
         address:
           title: "Địa chỉ"
           description: "Vui lòng điền chi tiết địa chỉ của bạn"

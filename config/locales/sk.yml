@@ -4341,6 +4341,9 @@ sk:
         company_informations:
           title: "Informácie o firme"
           description: "Vyplňte prosím informácie o firme"
+        contact_informations:
+          title: "Kontaktné informácie"
+          description: "Vyplňte, prosím, vaše kontaktné informácie"
         address:
           title: "Adresa"
           description: "Vyplňte prosím údaje o adrese"

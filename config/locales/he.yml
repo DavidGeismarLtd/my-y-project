@@ -4341,6 +4341,9 @@ he:
         company_informations:
           title: "מידע על החברה"
           description: "אנא מלא את פרטי החברה שלך"
+        contact_informations:
+          title: "פרטי קשר"
+          description: "אנא מלא את פרטי הקשר שלך"
         address:
           title: "כתובת"
           description: "אנא מלא את פרטי הכתובת שלך"

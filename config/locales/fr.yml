@@ -4216,6 +4216,9 @@ fr:
         company_informations:
           title: "Informations sur l'entreprise"
           description: "Veuillez remplir les informations de votre entreprise"
+        contact_informations:
+          title: "Coordonnées"
+          description: "Veuillez renseigner vos coordonnées"
         address:
           title: "Adresse"
           description: "Veuillez remplir les détails de votre adresse"

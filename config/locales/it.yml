@@ -4225,6 +4225,9 @@ it:
         company_informations:
           title: "Informazioni azienda"
           description: "Compila le informazioni sull'azienda"
+        contact_informations:
+          title: "Informazioni di contatto"
+          description: "Compila le tue informazioni di contatto"
         address:
           title: "Indirizzo"
           description: "Compila i dettagli del tuo indirizzo"

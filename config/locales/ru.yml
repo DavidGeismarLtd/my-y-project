@@ -4341,6 +4341,9 @@ ru:
         company_informations:
           title: "Информация о компании"
           description: "Пожалуйста, укажите информацию о вашей компании"
+        contact_informations:
+          title: "Контактная информация"
+          description: "Пожалуйста, заполните вашу контактную информацию"
         address:
           title: "Адрес"
           description: "Пожалуйста, введите адрес"
