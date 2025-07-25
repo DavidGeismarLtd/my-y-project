@@ -1051,6 +1051,7 @@ cs:
       last_name: Příjmení
       access_control_list: Oprávnění
     product:
+      allow_registration_on_rise_up_waiting_list: Povolit registraci na čekací listinu RiseUp
       show_learning_item_content: Zobrazit obsah školení
       position: Pozice
       registration_form_url: URL adresa registračního formuláře
@@ -1872,6 +1873,7 @@ cs:
         last_name: Příjmení
         access_control_list: Oprávnění
       product:
+        allow_registration_on_rise_up_waiting_list: Povolit registraci na čekací listinu RiseUp
         show_learning_item_content: Zobrazit obsah školení
         position: Pozice
         registration_form_url: URL adresa registračního formuláře
@@ -2699,6 +2701,7 @@ cs:
         last_name: Příjmení
         access_control_list: Oprávnění
       product:
+        allow_registration_on_rise_up_waiting_list: Povolit registraci na čekací listinu RiseUp
         show_learning_item_content: Zobrazit obsah školení
         position: Pozice
         registration_form_url: URL adresa registračního formuláře
@@ -3858,6 +3861,7 @@ cs:
         last_name: Příjmení
         access_control_list: Oprávnění
       product:
+        allow_registration_on_rise_up_waiting_list: Povolit registraci na čekací listinu RiseUp
         show_learning_item_content: Zobrazit obsah školení
         position: Pozice
         registration_form_url: URL adresa registračního formuláře

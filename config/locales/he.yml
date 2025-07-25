@@ -1051,6 +1051,7 @@ he:
       last_name: שם משפחה
       access_control_list: הרשאות
     product:
+      allow_registration_on_rise_up_waiting_list: אפשר הרשמה לרשימת ההמתנה RiseUp
       show_learning_item_content: הצג תוכן הקורס
       position: מיקום
       registration_form_url: כתובת URL של טופס הרישום
@@ -1872,6 +1873,7 @@ he:
         last_name: שם משפחה
         access_control_list: הרשאות
       product:
+        allow_registration_on_rise_up_waiting_list: אפשר הרשמה לרשימת ההמתנה RiseUp
         show_learning_item_content: הצג תוכן הקורס
         position: מיקום
         registration_form_url: כתובת URL של טופס הרישום
@@ -2699,6 +2701,7 @@ he:
         last_name: שם משפחה
         access_control_list: הרשאות
       product:
+        allow_registration_on_rise_up_waiting_list: אפשר הרשמה לרשימת ההמתנה RiseUp
         show_learning_item_content: הצג תוכן הקורס
         position: מיקום
         registration_form_url: כתובת URL של טופס הרישום
@@ -3858,6 +3861,7 @@ he:
         last_name: שם משפחה
         access_control_list: הרשאות
       product:
+        allow_registration_on_rise_up_waiting_list: אפשר רישום ברשימת המתנה של RiseUp
         show_learning_item_content: הצג תוכן הקורס
         position: מיקום
         registration_form_url: כתובת URL של טופס הרישום

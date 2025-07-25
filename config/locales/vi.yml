@@ -1051,6 +1051,7 @@ vi:
       last_name: Họ
       access_control_list: Quyền
     product:
+      allow_registration_on_rise_up_waiting_list: Cho phép đăng ký vào danh sách chờ RiseUp
       show_learning_item_content: Hiển thị nội dung khoá học
       position: Vị trí
       registration_form_url: URL biểu mẫu đăng ký
@@ -1872,6 +1873,7 @@ vi:
         last_name: Họ
         access_control_list: Quyền
       product:
+        allow_registration_on_rise_up_waiting_list: Cho phép đăng ký vào danh sách chờ RiseUp
         show_learning_item_content: Hiển thị nội dung khoá học
         position: Vị trí
         registration_form_url: URL biểu mẫu đăng ký
@@ -2699,6 +2701,7 @@ vi:
         last_name: Họ
         access_control_list: Quyền
       product:
+        allow_registration_on_rise_up_waiting_list: Cho phép đăng ký vào danh sách chờ RiseUp
         show_learning_item_content: Hiển thị nội dung khoá học
         position: Vị trí
         registration_form_url: URL biểu mẫu đăng ký
@@ -3684,6 +3687,7 @@ vi:
         last_name: Họ
         access_control_list: Quyền
       product:
+        allow_registration_on_rise_up_waiting_list: Cho phép đăng ký vào danh sách chờ RiseUp
         show_learning_item_content: Hiển thị nội dung khoá học
         position: Vị trí
         registration_form_url: URL biểu mẫu đăng ký

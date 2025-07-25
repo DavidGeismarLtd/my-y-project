@@ -1051,6 +1051,7 @@ hu:
       last_name: Vezetéknév
       access_control_list: Jogosultságok
     product:
+      allow_registration_on_rise_up_waiting_list: Regisztráció engedélyezése a RiseUp várólistán
       show_learning_item_content: Kurzustartalom megjelenítése
       position: Pozíció
       registration_form_url: Regisztrációs űrlap URL-címe
@@ -1872,6 +1873,7 @@ hu:
         last_name: Vezetéknév
         access_control_list: Jogosultságok
       product:
+        allow_registration_on_rise_up_waiting_list: Regisztráció engedélyezése a RiseUp várólistán
         show_learning_item_content: Kurzustartalom megjelenítése
         position: Pozíció
         registration_form_url: Regisztrációs űrlap URL-címe
@@ -2699,6 +2701,7 @@ hu:
         last_name: Vezetéknév
         access_control_list: Engedélyek
       product:
+        allow_registration_on_rise_up_waiting_list: Regisztráció engedélyezése a RiseUp várólistán
         show_learning_item_content: Kurzustartalom megjelenítése
         position: Pozíció
         registration_form_url: Regisztrációs űrlap URL-címe
@@ -3742,6 +3745,7 @@ hu:
         last_name: Vezetéknév
         access_control_list: Engedélyek
       product:
+        allow_registration_on_rise_up_waiting_list: Regisztráció engedélyezése a RiseUp várólistán
         show_learning_item_content: Kurzustartalom megjelenítése
         position: Pozíció
         registration_form_url: Regisztrációs űrlap URL-címe

@@ -1051,6 +1051,7 @@
       last_name: Etternavn
       access_control_list: Tillatelser
     product:
+      allow_registration_on_rise_up_waiting_list: Tillat registrering på RiseUp-venteliste
       show_learning_item_content: Vis kursinnhold
       position: Posisjon
       registration_form_url: Registreringsskjema url
@@ -1872,6 +1873,7 @@
         last_name: Etternavn
         access_control_list: Tillatelser
       product:
+        allow_registration_on_rise_up_waiting_list: Tillat registrering på RiseUp-venteliste
         show_learning_item_content: Vis kursinnhold
         position: Posisjon
         registration_form_url: Registreringsskjema url
@@ -2699,6 +2701,7 @@
         last_name: Etternavn
         access_control_list: Tillatelser
       product:
+        allow_registration_on_rise_up_waiting_list: Tillat registrering på RiseUp-venteliste
         show_learning_item_content: Vis kursinnhold
         position: Posisjon
         registration_form_url: Registreringsskjema url
@@ -3742,6 +3745,7 @@
         last_name: Etternavn
         access_control_list: Tillatelser
       product:
+        allow_registration_on_rise_up_waiting_list: Tillat registrering på RiseUp-venteliste
         show_learning_item_content: Vis kursinnhold
         position: Posisjon
         registration_form_url: Registreringsskjema url

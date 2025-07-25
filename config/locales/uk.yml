@@ -1051,6 +1051,7 @@ uk:
       last_name: Прізвище
       access_control_list: Дозволи
     product:
+      allow_registration_on_rise_up_waiting_list: Дозволити реєстрацію у списку очікування RiseUp
       show_learning_item_content: Показати вміст тренінгу
       position: Позиція
       registration_form_url: URL-адреса форми реєстрації
@@ -1872,6 +1873,7 @@ uk:
         last_name: Прізвище
         access_control_list: Дозволи
       product:
+        allow_registration_on_rise_up_waiting_list: Дозволити реєстрацію у списку очікування RiseUp
         show_learning_item_content: Показати вміст тренінгу
         position: Позиція
         registration_form_url: URL-адреса форми реєстрації
@@ -2699,6 +2701,7 @@ uk:
         last_name: Прізвище
         access_control_list: Дозволи
       product:
+        allow_registration_on_rise_up_waiting_list: Дозволити реєстрацію у списку очікування RiseUp
         show_learning_item_content: Показати вміст тренінгу
         position: Позиція
         registration_form_url: URL-адреса форми реєстрації
@@ -3858,6 +3861,7 @@ uk:
         last_name: Прізвище
         access_control_list: Дозволи
       product:
+        allow_registration_on_rise_up_waiting_list: Дозволити реєстрацію у списку очікування RiseUp
         show_learning_item_content: Показати вміст тренінгу
         position: Позиція
         registration_form_url: URL-адреса форми реєстрації

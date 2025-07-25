@@ -1051,6 +1051,7 @@ el:
       last_name: Επώνυμο
       access_control_list: Άδειες
     product:
+      allow_registration_on_rise_up_waiting_list: Να επιτρέπεται η εγγραφή στη λίστα αναμονής του RiseUp
       show_learning_item_content: Εμφάνιση περιεχομένου κατάρτισης
       position: Θέση
       registration_form_url: Διεύθυνση URL φόρμας εγγραφής
@@ -1872,6 +1873,7 @@ el:
         last_name: Επώνυμο
         access_control_list: Άδειες
       product:
+        allow_registration_on_rise_up_waiting_list: Να επιτρέπεται η εγγραφή στη λίστα αναμονής του RiseUp
         show_learning_item_content: Εμφάνιση περιεχομένου κατάρτισης
         position: Θέση
         registration_form_url: Διεύθυνση URL φόρμας εγγραφής
@@ -2699,6 +2701,7 @@ el:
         last_name: Επώνυμο
         access_control_list: Άδειες
       product:
+        allow_registration_on_rise_up_waiting_list: Να επιτρέπεται η εγγραφή στη λίστα αναμονής του RiseUp
         show_learning_item_content: Εμφάνιση περιεχομένου κατάρτισης
         position: Θέση
         registration_form_url: Διεύθυνση URL φόρμας εγγραφής
@@ -3742,6 +3745,7 @@ el:
         last_name: Επώνυμο
         access_control_list: Άδειες
       product:
+        allow_registration_on_rise_up_waiting_list: Επιτρέψτε την εγγραφή στη λίστα αναμονής του RiseUp
         show_learning_item_content: Εμφάνιση περιεχομένου κατάρτισης
         position: Θέση
         registration_form_url: Διεύθυνση URL φόρμας εγγραφής

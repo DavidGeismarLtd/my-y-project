@@ -1051,6 +1051,7 @@ it:
       last_name: Cognome
       access_control_list: Autorizzazioni
     product:
+      allow_registration_on_rise_up_waiting_list: Consenti la registrazione nella lista d'attesa RiseUp
       show_learning_item_content: Mostra i contenuti del corso
       position: Luogo
       registration_form_url: URL modulo di registrazione
@@ -1872,6 +1873,7 @@ it:
         last_name: Cognome
         access_control_list: Autorizzazioni
       product:
+        allow_registration_on_rise_up_waiting_list: Consenti la registrazione nella lista d'attesa RiseUp
         show_learning_item_content: Mostra i contenuti del corso
         position: Luogo
         registration_form_url: URL modulo di registrazione
@@ -2699,6 +2701,7 @@ it:
         last_name: Cognome
         access_control_list: Autorizzazioni
       product:
+        allow_registration_on_rise_up_waiting_list: Consenti la registrazione nella lista d'attesa RiseUp
         show_learning_item_content: Mostra i contenuti del corso
         position: Luogo
         registration_form_url: URL modulo di registrazione
@@ -3742,6 +3745,7 @@ it:
         last_name: Cognome
         access_control_list: Autorizzazioni
       product:
+        allow_registration_on_rise_up_waiting_list: Consenti la registrazione nella lista d'attesa RiseUp
         show_learning_item_content: Mostra i contenuti del corso
         position: Luogo
         registration_form_url: URL modulo di registrazione

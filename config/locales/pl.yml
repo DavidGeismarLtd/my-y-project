@@ -1051,6 +1051,7 @@ pl:
       last_name: Nazwisko
       access_control_list: Uprawnienia
     product:
+      allow_registration_on_rise_up_waiting_list: Zezwól na rejestrację na liście oczekujących RiseUp
       show_learning_item_content: Pokaż zawartość szkolenia
       position: Pozycja
       registration_form_url: Adres URL formularza rejestracji
@@ -1872,6 +1873,7 @@ pl:
         last_name: Nazwisko
         access_control_list: Uprawnienia
       product:
+        allow_registration_on_rise_up_waiting_list: Zezwól na rejestrację na liście oczekujących RiseUp
         show_learning_item_content: Pokaż zawartość szkolenia
         position: Pozycja
         registration_form_url: Adres URL formularza rejestracji
@@ -2699,6 +2701,7 @@ pl:
         last_name: Nazwisko
         access_control_list: Uprawnienia
       product:
+        allow_registration_on_rise_up_waiting_list: Zezwól na rejestrację na liście oczekujących RiseUp
         show_learning_item_content: Pokaż zawartość szkolenia
         position: Pozycja
         registration_form_url: Adres URL formularza rejestracji
@@ -3858,6 +3861,7 @@ pl:
         last_name: Nazwisko
         access_control_list: Uprawnienia
       product:
+        allow_registration_on_rise_up_waiting_list: Zezwól na rejestrację na liście oczekujących RiseUp
         show_learning_item_content: Pokaż zawartość szkolenia
         position: Pozycja
         registration_form_url: Adres URL formularza rejestracji

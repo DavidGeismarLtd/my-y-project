@@ -1051,6 +1051,7 @@ ko:
       last_name: 성
       access_control_list: 권한
     product:
+      allow_registration_on_rise_up_waiting_list: RiseUp 대기 목록에 등록 허용
       show_learning_item_content: 교육 콘텐츠 표시
       position: 위치
       registration_form_url: 등록 양식 URL
@@ -1872,6 +1873,7 @@ ko:
         last_name: 성
         access_control_list: 권한
       product:
+        allow_registration_on_rise_up_waiting_list: RiseUp 대기 목록에 등록 허용
         show_learning_item_content: 교육 콘텐츠 표시
         position: 위치
         registration_form_url: 등록 양식 URL
@@ -2699,6 +2701,7 @@ ko:
         last_name: 성
         access_control_list: 권한
       product:
+        allow_registration_on_rise_up_waiting_list: RiseUp 대기 목록에 등록 허용
         show_learning_item_content: 교육 콘텐츠 표시
         position: 위치
         registration_form_url: 등록 양식 URL
@@ -3684,6 +3687,7 @@ ko:
         last_name: 성
         access_control_list: 권한
       product:
+        allow_registration_on_rise_up_waiting_list: RiseUp 대기 목록에 등록 허용
         show_learning_item_content: 교육 콘텐츠 표시
         position: 위치
         registration_form_url: 등록 양식 URL

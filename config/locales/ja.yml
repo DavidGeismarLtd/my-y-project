@@ -1051,6 +1051,7 @@ ja:
       last_name: 姓
       access_control_list: 権限
     product:
+      allow_registration_on_rise_up_waiting_list: RiseUp順番待ちリストへの件の登録を許可
       show_learning_item_content: トレーニング内容を表示
       position: ポジション
       registration_form_url: 登録フォームのURL
@@ -1872,6 +1873,7 @@ ja:
         last_name: 姓
         access_control_list: 権限
       product:
+        allow_registration_on_rise_up_waiting_list: RiseUp順番待ちリストへの件の登録を許可
         show_learning_item_content: トレーニング内容を表示
         position: ポジション
         registration_form_url: 登録フォームのURL
@@ -2699,6 +2701,7 @@ ja:
         last_name: 姓
         access_control_list: 権限
       product:
+        allow_registration_on_rise_up_waiting_list: RiseUp順番待ちリストへの件の登録を許可
         show_learning_item_content: トレーニング内容を表示
         position: ポジション
         registration_form_url: 登録フォームのURL
@@ -3684,6 +3687,7 @@ ja:
         last_name: 姓
         access_control_list: 権限
       product:
+        allow_registration_on_rise_up_waiting_list: RiseUp順番待ちリストへの件の登録を許可
         show_learning_item_content: トレーニング内容を表示
         position: ポジション
         registration_form_url: 登録フォームのURL

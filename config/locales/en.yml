@@ -1059,6 +1059,7 @@ en:
       last_name: Last name
       access_control_list: Permissions
     product:
+      allow_registration_on_rise_up_waiting_list: Allow registration on RiseUp waiting list
       show_learning_item_content: Show course content
       position: Position
       registration_form_url: Registration form url
