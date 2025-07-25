@@ -42,7 +42,7 @@
               <%= form.label :to_company_name %>
             </div>
             <div class="mt-1 field-unit__field">
-              <%= form.text_field "data[to_company_name]", value: @registration_request.data["to_company_name"]  ||  billing_detail.company_name, class: "w-full", required: true %>
+              <%= form.text_field "data[to_company_name]", value: @registration_request.data["to_company_name"]  ||  billing_detail&.company_name, class: "w-full", required: true %>
             </div>
           </div>
         </div>
@@ -99,7 +99,7 @@
               <%= form.label :to_contact_first_name %>
             </div>
             <div class="mt-1 field-unit__field">
-              <%= form.text_field "data[to_contact_first_name]", value: @registration_request.data["to_contact_first_name"] || billing_detail.contact_first_name || current_user.first_name, class: "w-full", required: true %>
+              <%= form.text_field "data[to_contact_first_name]", value: @registration_request.data["to_contact_first_name"] || billing_detail&.contact_first_name || current_user.first_name, class: "w-full", required: true %>
             </div>
           </div>
         </div>
@@ -110,7 +110,7 @@
               <%= form.label :to_contact_last_name %>
             </div>
             <div class="mt-1 field-unit__field">
-              <%= form.text_field "data[to_contact_last_name]", value: @registration_request.data["to_contact_last_name"] ||  billing_detail.contact_last_name, class: "w-full", required: true %>
+              <%= form.text_field "data[to_contact_last_name]", value: @registration_request.data["to_contact_last_name"] ||  billing_detail&.contact_last_name, class: "w-full", required: true %>
             </div>
           </div>
         </div>
@@ -121,7 +121,7 @@
               <%= form.label :to_contact_email %>
             </div>
             <div class="mt-1 field-unit__field">
-              <%= form.email_field "data[to_contat_email]", value: @registration_request.data["to_contact_email"] || billing_detail.contact_email, class: "w-full", required: true %>
+              <%= form.email_field "data[to_contat_email]", value: @registration_request.data["to_contact_email"] || billing_detail&.contact_email, class: "w-full", required: true %>
             </div>
           </div>
         </div>
@@ -132,7 +132,7 @@
               <%= form.label :to_contact_phone %>
             </div>
             <div class="mt-1 field-unit__field">
-              <%= form.telephone_field "data[to_contact_phone]",  value: @registration_request.data["to_contact_phone"] || billing_detail.contact_phone, class: "w-full" %>
+              <%= form.telephone_field "data[to_contact_phone]",  value: @registration_request.data["to_contact_phone"] || billing_detail&.contact_phone, class: "w-full" %>
             </div>
           </div>
         </div>
@@ -155,7 +155,7 @@
               <%= form.label :to_line_1 %>
             </div>
             <div class="mt-1 field-unit__field">
-              <%= form.text_field "data[to_line_one]", value: registration_request.data["to_line_1"] || billing_detail.line_1, data: { autocomplete_target: "address" }, class: "w-full" %>
+              <%= form.text_field "data[to_line_one]", value: registration_request.data["to_line_1"] || billing_detail&.line_1, data: { autocomplete_target: "address" }, class: "w-full" %>
             </div>
           </div>
         </div>
@@ -166,7 +166,7 @@
               <%= form.label :to_line_2 %>
             </div>
             <div class="mt-1 field-unit__field">
-              <%= form.text_field :to_line_2, value: registration_request.data["to_line_2"] || billing_detail.line_2, class: "w-full" %>
+              <%= form.text_field :to_line_2, value: registration_request.data["to_line_2"] || billing_detail&.line_2, class: "w-full" %>
             </div>
           </div>
         </div>
@@ -176,7 +176,7 @@
               <%= form.label :to_city %>
             </div>
             <div class="mt-1 field-unit__field">
-              <%= form.text_field "data[to_city]", value: registration_request.data["to_city"] || billing_detail.city, data: { autocomplete_target: "city" }, class: "w-full" %>
+              <%= form.text_field "data[to_city]", value: registration_request.data["to_city"] || billing_detail&.city, data: { autocomplete_target: "city" }, class: "w-full" %>
             </div>
           </div>
         </div>
@@ -188,7 +188,7 @@
             </div>
             <div class="mt-1 field-unit__field">
               <%= form.country_select "data[to_country]",
-                              { selected: billing_detail.country, value: registration_request.data["to_country"] || billing_detail.country },
+                              { selected: billing_detail&.country, value: registration_request.data["to_country"] || billing_detail&.country },
                         { data: { autocomplete_target: "country" } } %>
             </div>
           </div>
@@ -200,7 +200,7 @@
               <%= form.label :to_postal_code %>
             </div>
             <div class="mt-1 field-unit__field">
-              <%= form.text_field "data[to_postal_code]", value: registration_request.data["to_postal_code"] || billing_detail.postal_code, data: { autocomplete_target: "postalCode" }, class: "w-full" %>
+              <%= form.text_field "data[to_postal_code]", value: registration_request.data["to_postal_code"] || billing_detail&.postal_code, data: { autocomplete_target: "postalCode" }, class: "w-full" %>
             </div>
           </div>
         </div>
