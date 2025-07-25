@@ -231,7 +231,7 @@ el:
               subtitle: "Υπότιτλος"
               text: "Περιγραφή"
               image: "Εικόνα"
-              size: "Size"
+              size: "Μέγεθος"
               show_primary_cta: "Εμφάνιση βασικής κύριας ενέργειας (CTA)"
               primary_cta_link: "Σύνδεσμος βασικής κύριας ενέργειας (CTA)"
               title_color: "Χρώμα τίτλου"
@@ -243,19 +243,19 @@ el:
               gradient_start: "Έναρξη διαβάθμισης"
               gradient_end: "Τέλος διαβάθμισης"
               title: "Τίτλος"
-              center_text: "Center text"
+              center_text: "Κεντράρισμα κειμένου"
               text: "Κείμενο"
               title_color: "Χρώμα τίτλου"
               text_color: "Χρώμα κειμένου"
-              size: "Size"
+              size: "Μέγεθος"
           full_width_image:
             name: "Εικόνα πλήρους πλάτους"
             settings:
               gradient_start: "Έναρξη διαβάθμισης"
               gradient_end: "Τέλος διαβάθμισης"
               image: "Εικόνα"
-              image_fit: "Image fit"
-              image_alignment: "Image alignment"
+              image_fit: "Προσαρμογή εικόνας"
+              image_alignment: "Στοίχιση εικόνας"
           new_organization:
             name: "Νέος οργανισμός"
             settings:

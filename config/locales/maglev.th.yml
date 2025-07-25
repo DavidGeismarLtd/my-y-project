@@ -243,19 +243,19 @@ th:
               gradient_start: "จุดเริ่มต้นการไล่สี"
               gradient_end: "จุดสิ้นสุดการไล่สี"
               title: "ชื่อ"
-              center_text: "Center text"
+              center_text: "จัดข้อความกึ่งกลาง"
               text: "ข้อความ"
               title_color: "สีชื่อเรื่อง"
               text_color: "สีข้อความ"
-              size: "Size"
+              size: "ขนาด"
           full_width_image:
             name: "ภาพแบบเต็มความกว้าง"
             settings:
               gradient_start: "จุดเริ่มต้นการไล่สี"
               gradient_end: "จุดสิ้นสุดการไล่สี"
               image: "รูปภาพ"
-              image_fit: "Image fit"
-              image_alignment: "Image alignment"
+              image_fit: "การปรับพอดีของภาพ"
+              image_alignment: "การจัดแนวภาพ"
           new_organization:
             name: "องค์กรใหม่"
             settings:

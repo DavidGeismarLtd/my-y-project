@@ -307,6 +307,7 @@ sk:
       destroy: Zmazať
       show_resource: Späť na %{name}
       back_to_list: Späť na zoznam
+      export: Exportovať
     navigation:
       back_to_app: Späť do katalógu
   devise:
@@ -620,7 +621,7 @@ sk:
     organization_credit:
       swappable: Vymeniteľné
       organization: Organizácia
-      Product: Produkt
+      product: Produkt
       registration: Registrácia
       quantity: Množstvo
       kind: Druh
@@ -1441,7 +1442,7 @@ sk:
       organization_credit:
         swappable: Vymeniteľné
         organization: Organizácia
-        Product: Produkt
+        product: Produkt
         registration: Registrácia
         quantity: Množstvo
         kind: Druh
@@ -2268,7 +2269,7 @@ sk:
       organization_credit:
         swappable: Vymeniteľné
         organization: Organizácia
-        Product: Produkt
+        product: Produkt
         registration: Registrácia
         quantity: Množstvo
         kind: Druh
@@ -3427,7 +3428,7 @@ sk:
       organization_credit:
         swappable: Vymeniteľné
         organization: Organizácia
-        Product: Produkt
+        product: Produkt
         registration: Registrácia
         quantity: Množstvo
         kind: Druh

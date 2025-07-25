@@ -251,10 +251,10 @@ it:
         publication_status: "Le lingue in cui verrà pubblicato il prodotto."
         catalogs: "I cataloghi in cui verrà visualizzato questo prodotto."
       global_config:
-        email_recipients: "Destinatari email per le notifiche (creazione account, acquisti, ecc.) max 3 email."
+        email_recipients: "Destinatari email per le notifiche (creazione account, acquisti, ecc.) max 3 email. Separa gli indirizzi con delle virgole."
         live_stripe_webhook_signature: "La firma del webhook inviato da Stripe per verificare l'autenticità della richiesta in modalità live."
         test_stripe_webhook_signature: "La firma del webhook inviato da Stripe per verificare l'autenticità della richiesta in modalità test."
-        timezone: "Fuso orario: i tuoi studenti verranno creati nell'LMS con questo fuso orario."
+        timezone: "Il fuso orario in cui i tuoi studenti saranno creati nel LMS."
         email_recipient: "E-mail destinatario notifica (creazione account, acquisti, ecc.)."
         backoffice_language: "Lingua backoffice."
         activate_authors_module: "Nel catalogo verrà creata una pagina dedicata agli autori."
@@ -264,7 +264,7 @@ it:
         active_fundings_filter: "Consente di filtrare i corsi per finanziamento."
         active_categories_filter: "Consente di filtrare i corsi per categoria."
         show_filters_on_homepage: "Consente di visualizzare i filtri nella homepage."
-        active_duration_filter: "Consente di applicare un filtro ai corsi in base alla durata."
+        active_duration_filter: "Consente di selezionare i corsi in base alla durata."
         enable_search: "Abilita la ricerca nel catalogo."
         google_map_api_key: "Abilita il completamento automatico degli indirizzi nei tuoi moduli (ad esempio, per la registrazione)."
         maintenance_mode: "Consente di impostare il sito in modalità di manutenzione."
@@ -307,6 +307,7 @@ it:
       destroy: Elimina
       show_resource: Torna a %{name}
       back_to_list: Torna all'elenco
+      export: Esporta
     navigation:
       back_to_app: Torna al catalogo
   devise:
@@ -620,7 +621,7 @@ it:
     organization_credit:
       swappable: Scambiabile
       organization: Organizzazione
-      Product: Prodotto
+      product: Prodotto
       registration: Registrazione
       quantity: Quantità
       kind: Tipo
@@ -668,8 +669,8 @@ it:
       active_google_login: Accesso Google attivo
       active_facebook_login: Accesso Facebook attivo
       rise_up_sso_secret: Segreto SSO Rise Up
-      rise_up_private_api_key: Chiave API privata Rise Up
-      rise_up_public_api_key: Chiave API pubblica Rise Up
+      rise_up_private_api_key: Chiave privata API Rise Up
+      rise_up_public_api_key: Chiave pubblica API Rise Up
       test_stripe_account_api_key: Chiave API account Stripe di test
       stripe_tax: Attiva l'imposta Stripe
       active_categories_filter: filtro Categorie attive
@@ -1441,7 +1442,7 @@ it:
       organization_credit:
         swappable: Scambiabile
         organization: Organizzazione
-        Product: Prodotto
+        product: Prodotto
         registration: Registrazione
         quantity: Quantità
         kind: Tipo
@@ -2268,7 +2269,7 @@ it:
       organization_credit:
         swappable: Scambiabile
         organization: Organizzazione
-        Product: Prodotto
+        product: Prodotto
         registration: Registrazione
         quantity: Quantità
         kind: Tipo
@@ -3311,7 +3312,7 @@ it:
       organization_credit:
         swappable: Scambiabile
         organization: Organizzazione
-        Product: Prodotto
+        product: Prodotto
         registration: Registrazione
         quantity: Quantità
         kind: Tipo

@@ -67,6 +67,7 @@ namespace :admin do
     patch :approve, on: :member
     patch :approve_subject_to_payment, on: :member
     patch :reject, on: :member
+    get :export, on: :collection
   end
   resources :subscriptions, except: [:new, :create, :edit, :update]
   # resources :billing_details, except: [:create, :new, :destroy]

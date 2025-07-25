@@ -307,6 +307,7 @@ ko:
       destroy: 삭제
       show_resource: '%{name}으로 돌아가기'
       back_to_list: 목록으로 돌아가기
+      export: 내보내기
     navigation:
       back_to_app: 카탈로그로 돌아가기
   devise:
@@ -620,7 +621,7 @@ ko:
     organization_credit:
       swappable: 교환 가능
       organization: 조직
-      Product: 제품
+      product: 제품
       registration: 등록
       quantity: 수량
       kind: 종류
@@ -1441,7 +1442,7 @@ ko:
       organization_credit:
         swappable: 교환 가능
         organization: 조직
-        Product: 제품
+        product: 제품
         registration: 등록
         quantity: 수량
         kind: 종류
@@ -2268,7 +2269,7 @@ ko:
       organization_credit:
         swappable: 교환 가능
         organization: 조직
-        Product: 제품
+        product: 제품
         registration: 등록
         quantity: 수량
         kind: 종류
@@ -3253,7 +3254,7 @@ ko:
       organization_credit:
         swappable: 교환 가능
         organization: 조직
-        Product: 제품
+        product: 제품
         registration: 등록
         quantity: 수량
         kind: 종류

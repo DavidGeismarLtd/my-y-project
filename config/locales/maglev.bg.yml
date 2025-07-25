@@ -243,19 +243,19 @@ bg:
               gradient_start: "Начало на градиента"
               gradient_end: "Край на градиента"
               title: "Заглавие"
-              center_text: "Center text"
+              center_text: "Центриран текст"
               text: "Текст"
               title_color: "Цвят на заглавието"
               text_color: "Цвят на текста"
-              size: "Size"
+              size: "Размер"
           full_width_image:
             name: "Изображение с пълна ширина"
             settings:
               gradient_start: "Начало на градиента"
               gradient_end: "Край на градиента"
               image: "Изображение"
-              image_fit: "Image fit"
-              image_alignment: "Image alignment"
+              image_fit: "Напасване на изображението"
+              image_alignment: "Подравняване на изображението"
           new_organization:
             name: "Нова организация"
             settings:

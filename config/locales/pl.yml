@@ -307,6 +307,7 @@ pl:
       destroy: Usuń
       show_resource: Powrót do %{name}
       back_to_list: Powrót do listy
+      export: Eksportuj
     navigation:
       back_to_app: Powrót do katalogu
   devise:
@@ -620,7 +621,7 @@ pl:
     organization_credit:
       swappable: Wymienny
       organization: Organizacja
-      Product: Produkt
+      product: Produkt
       registration: Rejestracja
       quantity: Ilość
       kind: Rodzaj
@@ -1441,7 +1442,7 @@ pl:
       organization_credit:
         swappable: Zamienny
         organization: Organizacja
-        Product: Produkt
+        product: Produkt
         registration: Rejestracja
         quantity: Ilość
         kind: Rodzaj
@@ -2268,7 +2269,7 @@ pl:
       organization_credit:
         swappable: Wymienne
         organization: Organizacja
-        Product: Produkt
+        product: Produkt
         registration: Rejestracja
         quantity: Ilość
         kind: Rodzaj
@@ -3427,7 +3428,7 @@ pl:
       organization_credit:
         swappable: Wymienny
         organization: Organizacja
-        Product: Produkt
+        product: Produkt
         registration: Rejestracja
         quantity: Ilość
         kind: Rodzaj

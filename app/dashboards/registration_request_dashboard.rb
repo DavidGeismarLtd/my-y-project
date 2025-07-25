@@ -8,8 +8,9 @@ class RegistrationRequestDashboard < Administrate::BaseDashboard
   # which determines how the attribute is displayed
   # on pages throughout the dashboard.
   ATTRIBUTE_TYPES = {
-    id: Field::Number,
-    account: Field::BelongsTo,
+    created_at: Field::DateTime.with_options(
+      format: '%Y-%m-%d %H:%M'
+    ),
     billable: Field::Polymorphic,
     billable_kind: ImprovedSelectField.with_options(collection: RegistrationRequest.present_billable_kinds),
     line_items: Field::HasMany.with_options(class_name: 'LineItem'),
@@ -24,9 +25,6 @@ class RegistrationRequestDashboard < Administrate::BaseDashboard
       display_attribute_if: ->(resource) { resource.status_rejected? }
     ),
     user: Field::BelongsTo,
-    created_at: Field::DateTime.with_options(
-      format: '%Y-%m-%d %H:%M'
-    ),
     stripe_payment_link_id: Field::String.with_options(
       searchable: false,
       display_attribute_if: ->(resource) { resource.account.payment_processor_stripe? }
@@ -36,9 +34,10 @@ class RegistrationRequestDashboard < Administrate::BaseDashboard
       display_attribute_if: ->(resource) { resource.account.payment_processor_stripe? }
     ),
     documents: Field::ActiveStorage.with_options(
-      display_attribute_if: ->(resource) { resource.documents.attached? }
+      display_attribute_if: ->(resource) { resource.documents.attached? },
+      export: false
     ),
-    registrations: Field::HasMany,
+    registrations: Field::HasMany.with_options(export: false),
   }.freeze
 
   # COLLECTION_ATTRIBUTES

@@ -307,6 +307,7 @@ th:
       destroy: ลบ
       show_resource: ย้อนกลับไปที่ %{name}
       back_to_list: กลับไปที่รายการ
+      export: ส่งออก
     navigation:
       back_to_app: กลับไปที่แค็ตตาล็อก
   devise:
@@ -620,7 +621,7 @@ th:
     organization_credit:
       swappable: แลกเปลี่ยนได้
       organization: องค์กร
-      Product: ผลิตภัณฑ์
+      product: ผลิตภัณฑ์
       registration: การลงทะเบียน
       quantity: ปริมาณ
       kind: ชนิด
@@ -1441,7 +1442,7 @@ th:
       organization_credit:
         swappable: แลกเปลี่ยนได้
         organization: องค์กร
-        Product: ผลิตภัณฑ์
+        product: ผลิตภัณฑ์
         registration: การลงทะเบียน
         quantity: ปริมาณ
         kind: ชนิด
@@ -2268,7 +2269,7 @@ th:
       organization_credit:
         swappable: สามารถสลับเปลี่ยนได้
         organization: องค์กร
-        Product: ผลิตภัณฑ์
+        product: ผลิตภัณฑ์
         registration: การลงทะเบียน
         quantity: ปริมาณ
         kind: ชนิด
@@ -3253,7 +3254,7 @@ th:
       organization_credit:
         swappable: แลกเปลี่ยนได้
         organization: องค์กร
-        Product: ผลิตภัณฑ์
+        product: ผลิตภัณฑ์
         registration: การลงทะเบียน
         quantity: ปริมาณ
         kind: ประเภท

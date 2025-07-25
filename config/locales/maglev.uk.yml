@@ -243,19 +243,19 @@ uk:
               gradient_start: "Початок градієнта"
               gradient_end: "Кінець градієнта"
               title: "Заголовок"
-              center_text: "Center text"
+              center_text: "Вирівняти текст по центру"
               text: "Текст"
               title_color: "Колір заголовка"
               text_color: "Колір тексту"
-              size: "Size"
+              size: "Розмір"
           full_width_image:
             name: "Зображення на всю ширину"
             settings:
               gradient_start: "Початок градієнта"
               gradient_end: "Кінець градієнта"
               image: "Зображення"
-              image_fit: "Image fit"
-              image_alignment: "Image alignment"
+              image_fit: "Підгонка зображення"
+              image_alignment: "Вирівнювання зображення"
           new_organization:
             name: "Нова організація"
             settings:

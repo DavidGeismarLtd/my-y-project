@@ -307,6 +307,7 @@ nl:
       destroy: Verwijderen
       show_resource: Terug naar %{name}
       back_to_list: Terug naar lijst
+      export: Exporteren
     navigation:
       back_to_app: Terug naar catalogus
   devise:
@@ -620,7 +621,7 @@ nl:
     organization_credit:
       swappable: Verwisselbaar
       organization: Organisatie
-      Product: Product
+      product: Product
       registration: Registratie
       quantity: Hoeveelheid
       kind: Soort
@@ -1441,7 +1442,7 @@ nl:
       organization_credit:
         swappable: Verwisselbaar
         organization: Organisatie
-        Product: Product
+        product: Product
         registration: Registratie
         quantity: Hoeveelheid
         kind: Soort
@@ -2268,7 +2269,7 @@ nl:
       organization_credit:
         swappable: Verwisselbaar
         organization: Organisatie
-        Product: Product
+        product: Product
         registration: Registratie
         quantity: Hoeveelheid
         kind: Soort
@@ -3311,7 +3312,7 @@ nl:
       organization_credit:
         swappable: Verwisselbaar
         organization: Organisatie
-        Product: Product
+        product: Product
         registration: Registratie
         quantity: Hoeveelheid
         kind: Soort

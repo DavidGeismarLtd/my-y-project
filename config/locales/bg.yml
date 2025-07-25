@@ -307,6 +307,7 @@ bg:
       destroy: Изтриване
       show_resource: Обратно към %{name}
       back_to_list: Обратно към списъка
+      export: Износ
     navigation:
       back_to_app: Обратно към каталога
   devise:
@@ -620,7 +621,7 @@ bg:
     organization_credit:
       swappable: Разменяем
       organization: Организация
-      Product: Продукт
+      product: Продукт
       registration: Регистрация
       quantity: Количество
       kind: Вид
@@ -1441,7 +1442,7 @@ bg:
       organization_credit:
         swappable: Разменяем
         organization: Организация
-        Product: Продукт
+        product: Продукт
         registration: Регистрация
         quantity: Количество
         kind: Вид
@@ -2268,7 +2269,7 @@ bg:
       organization_credit:
         swappable: Разменяем
         organization: Организация
-        Product: Продукт
+        product: Продукт
         registration: Регистрация
         quantity: Количество
         kind: Вид
@@ -3311,7 +3312,7 @@ bg:
       organization_credit:
         swappable: Заменяем
         organization: Организация
-        Product: Продукт
+        product: Продукт
         registration: Регистрация
         quantity: Количество
         kind: Вид

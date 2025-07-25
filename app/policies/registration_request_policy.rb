@@ -26,4 +26,8 @@ class RegistrationRequestPolicy < AdministrationPolicy
   def approve?
     user&.admin?
   end
+
+  def export?
+    current_account_owner_or_manager?
+  end
 end

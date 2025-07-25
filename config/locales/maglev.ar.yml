@@ -243,19 +243,19 @@ ar:
               gradient_start: "بداية التدرج"
               gradient_end: "نهاية التدرج"
               title: "العنوان"
-              center_text: "Center text"
+              center_text: "توسيط النص"
               text: "نص"
               title_color: "لون العنوان"
               text_color: "لون النص"
-              size: "Size"
+              size: "الحجم"
           full_width_image:
             name: "صورة بعرض كامل"
             settings:
               gradient_start: "بداية التدرج"
               gradient_end: "نهاية التدرج"
               image: "صورة"
-              image_fit: "Image fit"
-              image_alignment: "Image alignment"
+              image_fit: "ملاءمة الصورة"
+              image_alignment: "محاذاة الصورة"
           new_organization:
             name: "منظمة جديدة"
             settings:

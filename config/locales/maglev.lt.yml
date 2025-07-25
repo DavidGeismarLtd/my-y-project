@@ -243,19 +243,19 @@ lt:
               gradient_start: "Pereinamasis pradžios taškas"
               gradient_end: "Pereinamasis pabaigos taškas"
               title: "Antraštė"
-              center_text: "Center text"
+              center_text: "Centruoti tekstą"
               text: "Tekstas"
               title_color: "Pavadinimo spalva"
               text_color: "Teksto spalva"
-              size: "Size"
+              size: "Dydis"
           full_width_image:
             name: "Viso pločio vaizdas"
             settings:
               gradient_start: "Pereinamasis pradžios taškas"
               gradient_end: "Pereinamasis pabaigos taškas"
               image: "Vaizdas"
-              image_fit: "Image fit"
-              image_alignment: "Image alignment"
+              image_fit: "Vaizdo pritaikymas"
+              image_alignment: "Vaizdo lygiavimas"
           new_organization:
             name: "Nauja organizacija"
             settings:
@@ -270,11 +270,11 @@ lt:
               email: "El. paštas"
               phone: "Telefonas"
             form:
-              first_name: "First name"
-              last_name: "Last name"
-              email: "Email"
-              phone_number: "Phone number"
-              message: "Message"
+              first_name: "Vardas"
+              last_name: "Pavardė"
+              email: "El. paštas"
+              phone_number: "Telefono numeris"
+              message: "Žinutė"
           contact_with_image:
             name: "Kontaktas su vaizdu"
             settings:

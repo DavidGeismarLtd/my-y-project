@@ -243,19 +243,19 @@ ja:
               gradient_start: "グラデーションの開始"
               gradient_end: "グラデーションの終了"
               title: "タイトル"
-              center_text: "Center text"
+              center_text: "中央揃え"
               text: "テキスト"
               title_color: "タイトルの色"
               text_color: "テキストの色"
-              size: "Size"
+              size: "サイズ"
           full_width_image:
             name: "全幅画像"
             settings:
               gradient_start: "グラデーションの開始"
               gradient_end: "グラデーションの終了"
               image: "画像"
-              image_fit: "Image fit"
-              image_alignment: "Image alignment"
+              image_fit: "画像のフィット"
+              image_alignment: "画像の配置"
           new_organization:
             name: "新しい組織"
             settings:

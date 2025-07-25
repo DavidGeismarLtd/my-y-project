@@ -307,6 +307,7 @@
       destroy: Slett
       show_resource: Tilbake til %{name}
       back_to_list: Tilbake til listen
+      export: Eksporter
     navigation:
       back_to_app: Tilbake til katalogen
   devise:
@@ -620,7 +621,7 @@
     organization_credit:
       swappable: Byttbar
       organization: Organisasjon
-      Product: Produkt
+      product: Produkt
       registration: Registrering
       quantity: Mengde
       kind: Vennlig
@@ -1441,7 +1442,7 @@
       organization_credit:
         swappable: Byttbar
         organization: Organisasjon
-        Product: Produkt
+        product: Produkt
         registration: Registrering
         quantity: Mengde
         kind: Vennlig
@@ -2268,7 +2269,7 @@
       organization_credit:
         swappable: Byttbar
         organization: Organisasjon
-        Product: Produkt
+        product: Produkt
         registration: Registrering
         quantity: Mengde
         kind: Vennlig
@@ -3311,7 +3312,7 @@
       organization_credit:
         swappable: Byttbar
         organization: Organisasjon
-        Product: Produkt
+        product: Produkt
         registration: Registrering
         quantity: Mengde
         kind: Vennlig

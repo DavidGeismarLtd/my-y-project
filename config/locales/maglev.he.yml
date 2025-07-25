@@ -231,7 +231,7 @@ he:
               subtitle: "כותרת משנה"
               text: "תיאור"
               image: "תמונה"
-              size: "Size"
+              size: "גודל"
               show_primary_cta: "הצג קריאה לפעולה ראשית"
               primary_cta_link: "קישור קריאה לפעולה ראשית"
               title_color: "צבע כותרת"
@@ -243,19 +243,19 @@ he:
               gradient_start: "התחלת מדרון"
               gradient_end: "סיום מדרון"
               title: "כותרת"
-              center_text: "Center text"
+              center_text: "מרכז את הטקסט"
               text: "טקסט"
               title_color: "צבע כותרת"
               text_color: "צבע טקסט"
-              size: "Size"
+              size: "גודל"
           full_width_image:
             name: "תמונה ברוחב מלא"
             settings:
               gradient_start: "התחלת מדרון"
               gradient_end: "סיום מדרון"
               image: "תמונה"
-              image_fit: "Image fit"
-              image_alignment: "Image alignment"
+              image_fit: "התאמת תמונה"
+              image_alignment: "יישור תמונה"
           new_organization:
             name: "ארגון חדש"
             settings:
@@ -270,11 +270,11 @@ he:
               email: "דואר אלקטרוני"
               phone: "מספר טלפון"
             form:
-              first_name: "First name"
-              last_name: "Last name"
-              email: "Email"
-              phone_number: "Phone number"
-              message: "Message"
+              first_name: "שם פרטי"
+              last_name: "שם משפחה"
+              email: "דואר אלקטרוני"
+              phone_number: "מספר טלפון"
+              message: "הודעה"
           contact_with_image:
             name: "יצירת קשר עם תמונה"
             settings:

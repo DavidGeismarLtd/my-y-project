@@ -307,6 +307,7 @@ ro:
       destroy: Șterge
       show_resource: Înapoi la %{name}
       back_to_list: Înapoi la listă
+      export: Exportă
     navigation:
       back_to_app: Înapoi la catalog
   devise:
@@ -620,7 +621,7 @@ ro:
     organization_credit:
       swappable: Interșanjabil
       organization: Organizație
-      Product: Produs
+      product: Produs
       registration: Înregistrare
       quantity: Cantitate
       kind: Tip
@@ -1441,7 +1442,7 @@ ro:
       organization_credit:
         swappable: Interșanjabil
         organization: Organizație
-        Product: Produs
+        product: Produs
         registration: Înregistrare
         quantity: Cantitate
         kind: Tip
@@ -2268,7 +2269,7 @@ ro:
       organization_credit:
         swappable: Interșanjabil
         organization: Organizație
-        Product: Produs
+        product: Produs
         registration: Înregistrare
         quantity: Cantitate
         kind: Tip
@@ -3369,7 +3370,7 @@ ro:
       organization_credit:
         swappable: Schimbabil
         organization: Organizație
-        Product: Produs
+        product: Produs
         registration: Înregistrare
         quantity: Cantitate
         kind: Tip

@@ -307,6 +307,7 @@ ar:
       destroy: حذف
       show_resource: العودة إلى %{name}
       back_to_list: العودة إلى القائمة
+      export: تصدير
     navigation:
       back_to_app: الرجوع إلى الكتالوج
   devise:
@@ -620,7 +621,7 @@ ar:
     organization_credit:
       swappable: قابلة للتبديل
       organization: المنظمة
-      Product: المُنتج
+      product: المُنتج
       registration: التسجيل
       quantity: الكمية
       kind: نوع
@@ -1441,7 +1442,7 @@ ar:
       organization_credit:
         swappable: قابلة للتبديل
         organization: المنظمة
-        Product: المُنتج
+        product: المُنتج
         registration: التسجيل
         quantity: الكمية
         kind: نوع
@@ -2268,7 +2269,7 @@ ar:
       organization_credit:
         swappable: قابلة للتبديل
         organization: المنظمة
-        Product: المُنتج
+        product: المُنتج
         registration: التسجيل
         quantity: الكمية
         kind: النوع
@@ -3543,7 +3544,7 @@ ar:
       organization_credit:
         swappable: قابلة للتبديل
         organization: المنظمة
-        Product: المُنتج
+        product: المُنتج
         registration: التسجيل
         quantity: الكمية
         kind: نوع

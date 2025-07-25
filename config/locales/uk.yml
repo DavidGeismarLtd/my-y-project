@@ -307,6 +307,7 @@ uk:
       destroy: Видалити
       show_resource: Повернутися до %{name}
       back_to_list: Повернутися до списку
+      export: Експорт
     navigation:
       back_to_app: Повернутися до каталогу
   devise:
@@ -620,7 +621,7 @@ uk:
     organization_credit:
       swappable: Взаємозамінні
       organization: Організація
-      Product: Продукт
+      product: Продукт
       registration: Реєстрація
       quantity: Кількість
       kind: Вид
@@ -1441,7 +1442,7 @@ uk:
       organization_credit:
         swappable: Взаємозамінний
         organization: Організація
-        Product: Продукт
+        product: Продукт
         registration: Реєстрація
         quantity: Кількість
         kind: Тип
@@ -2268,7 +2269,7 @@ uk:
       organization_credit:
         swappable: Взаємозамінний
         organization: Організація
-        Product: Продукт
+        product: Продукт
         registration: Реєстрація
         quantity: Кількість
         kind: Вид
@@ -3427,7 +3428,7 @@ uk:
       organization_credit:
         swappable: Взаємозамінний
         organization: Організація
-        Product: Продукт
+        product: Продукт
         registration: Реєстрація
         quantity: Кількість
         kind: Тип

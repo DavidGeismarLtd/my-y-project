@@ -10,6 +10,8 @@
   <%= content_for(:header_middle) %>
 
   <div>
+    <%= link_to(I18n.t("administrate.actions.export"), [:export, namespace.to_sym, page.resource_name.to_s.pluralize.to_sym, sanitized_order_params(page, :id).to_h.merge(format: :csv)], class: 'button') if valid_action?(:export) %>
+
     <%= link_to(
       [:new, namespace, page.resource_path.to_sym],
       class: "button icon-left secondary",

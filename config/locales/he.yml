@@ -307,6 +307,7 @@ he:
       destroy: מחק
       show_resource: חזרה אל %{name}
       back_to_list: חזור לרשימה
+      export: ייצוא
     navigation:
       back_to_app: חזור לקטלוג
   devise:
@@ -620,7 +621,7 @@ he:
     organization_credit:
       swappable: ניתן להחלפה
       organization: ארגון
-      Product: מוצר
+      product: מוצר
       registration: רישום
       quantity: כמות
       kind: סוג
@@ -1441,7 +1442,7 @@ he:
       organization_credit:
         swappable: ניתן להחלפה
         organization: ארגון
-        Product: מוצר
+        product: מוצר
         registration: רישום
         quantity: כמות
         kind: סוג
@@ -2268,7 +2269,7 @@ he:
       organization_credit:
         swappable: ניתן להחלפה
         organization: ארגון
-        Product: מוצר
+        product: מוצר
         registration: רישום
         quantity: כמות
         kind: סוג
@@ -3427,7 +3428,7 @@ he:
       organization_credit:
         swappable: ניתן להחלפה
         organization: ארגון
-        Product: מוצר
+        product: מוצר
         registration: רישום
         quantity: כמות
         kind: סוג

@@ -307,6 +307,7 @@ el:
       destroy: Διαγραφή
       show_resource: Επιστροφή στο %{name}
       back_to_list: Επιστροφή στη λίστα
+      export: Εξαγωγή
     navigation:
       back_to_app: Επιστροφή στον κατάλογο
   devise:
@@ -620,7 +621,7 @@ el:
     organization_credit:
       swappable: Ανταλλάξιμο
       organization: Οργανισμός
-      Product: Προϊόν
+      product: Προϊόν
       registration: Εγγραφή
       quantity: Ποσότητα
       kind: Τύπος
@@ -1441,7 +1442,7 @@ el:
       organization_credit:
         swappable: Ανταλλάξιμο
         organization: Οργανισμός
-        Product: Προϊόν
+        product: Προϊόν
         registration: Εγγραφή
         quantity: Ποσότητα
         kind: Είδος
@@ -2268,7 +2269,7 @@ el:
       organization_credit:
         swappable: Ανταλλάξιμο
         organization: Οργανισμός
-        Product: Προϊόν
+        product: Προϊόν
         registration: Εγγραφή
         quantity: Ποσότητα
         kind: Τύπος
@@ -3311,7 +3312,7 @@ el:
       organization_credit:
         swappable: Ανταλλάξιμο
         organization: Οργανισμός
-        Product: Προϊόν
+        product: Προϊόν
         registration: Εγγραφή
         quantity: Ποσότητα
         kind: Είδος

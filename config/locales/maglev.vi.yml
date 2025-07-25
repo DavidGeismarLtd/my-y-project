@@ -231,7 +231,7 @@ vi:
               subtitle: "Phụ đề"
               text: "Mô tả"
               image: "Hình ảnh"
-              size: "Size"
+              size: "Kích thước"
               show_primary_cta: "Hiển thị nút CTA chính"
               primary_cta_link: "Liên kết nút CTA chính"
               title_color: "Màu tiêu đề"
@@ -243,19 +243,19 @@ vi:
               gradient_start: "Bắt đầu gradient"
               gradient_end: "Kết thúc gradient"
               title: "Tiêu đề"
-              center_text: "Center text"
+              center_text: "Căn giữa văn bản"
               text: "Văn bản"
               title_color: "Màu tiêu đề"
               text_color: "Màu chữ"
-              size: "Size"
+              size: "Kích thước"
           full_width_image:
             name: "Hình ảnh toàn chiều rộng"
             settings:
               gradient_start: "Bắt đầu gradient"
               gradient_end: "Kết thúc gradient"
               image: "Hình ảnh"
-              image_fit: "Image fit"
-              image_alignment: "Image alignment"
+              image_fit: "Phù hợp hình ảnh"
+              image_alignment: "Căn chỉnh hình ảnh"
           new_organization:
             name: "Tổ chức mới"
             settings:

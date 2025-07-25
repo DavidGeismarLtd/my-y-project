@@ -21,7 +21,7 @@ en:
           hero_header_title:
             image: "https://res.cloudinary.com/dockcyr0z/image/upload/v1742209280/samples/maglev/rise%20up%20content/Holding_Note_with_Elements_EN_whcpgk.png"
             title: "Rise Up Content <b>Playlist</b> Your Best-of e-Learning in One Offer!"
-            subtitle: "With the Rise Up Content subscription offering, enhance your learners’ learning experience through targeted and interactive online training."
+            subtitle: "With the Rise Up Content subscription offering, enhance your learners' learning experience through targeted and interactive online training."
             cta: "More about us"
             cta_primary: "Check our courses"
           content_image_description_list:
@@ -72,7 +72,7 @@ en:
             description: "Offer content adapted to the language, level and learning pace of your employees.Offer content adapted to the language, level and learning pace of your employees.Offer content adapted to the language, level and learning pace of your employees.Offer content adapted to the language, level and learning pace of your employees.Offer content adapted to the language, level and learning pace of your employees.Offer content adapted to the language, level and learning pace of your employees."
           shop_spotlight_courses:
             title: "Courses in the spotlight"
-            subtitle: "Find out more about our users’ most popular content of the month."
+            subtitle: "Find out more about our users' most popular content of the month."
             cta:
               text: "See all courses"
               href: "#"
@@ -146,7 +146,7 @@ en:
             individual_account_title: "Create an individual account"
             individual_account_body: "The individual account allows you to consult the catalog and buy training courses to train yourself."
             team_account_title: "Create a business account"
-            team_account_body: "<strong>Why create a business account?</strong>A business account allows you as Team Leader to purchase several training courses and assign each of them to the employees concerned. <br> <strong>How to register your team?</strong> All training courses purchased are listed on your account. Once you have entered your team members’ information (last name, first name, email address), they will receive an email so that they can follow the training courses you have assigned to them"
+            team_account_body: "<strong>Why create a business account?</strong>A business account allows you as Team Leader to purchase several training courses and assign each of them to the employees concerned. <br> <strong>How to register your team?</strong> All training courses purchased are listed on your account. Once you have entered your team members' information (last name, first name, email address), they will receive an email so that they can follow the training courses you have assigned to them"
             existing_account_title: "Already have an account? Sign in"
             existing_account_body: ""
           account_01:

@@ -309,6 +309,7 @@ en:
       destroy: Delete
       show_resource: Back to %{name}
       back_to_list: Back to list
+      export: Export
     navigation:
       back_to_app: Back to catalog
   devise:
@@ -1911,7 +1912,7 @@ en:
         description: ''
       team_account:
         title: Create a business account
-        description: "<strong>Why create a business account?</strong>A business account allows you as Team Leader to purchase several training courses and assign each of them to the employees concerned. <br> <strong>How to register your team?</strong> All training courses purchased are listed on your account. Once you have entered your team members’ information (last name, first name, email address), they will receive an email so that they can follow the training courses you have assigned to them"
+        description: "<strong>Why create a business account?</strong>A business account allows you as Team Leader to purchase several training courses and assign each of them to the employees concerned. <br> <strong>How to register your team?</strong> All training courses purchased are listed on your account. Once you have entered your team members' information (last name, first name, email address), they will receive an email so that they can follow the training courses you have assigned to them"
     organization_form:
       submit: Create an enterprise account
     layouts:
@@ -2287,7 +2288,7 @@ en:
           title_ruc: Welcome to Rise Up Content! How would you like to sign in?
           login_as_client:
             title: Sign in as a client
-            description: To access your content, please sign in through your platform. Enter your platform’s URL below, and we’ll take you to your sign in page.
+            description: To access your content, please sign in through your platform. Enter your platform's URL below, and we'll take you to your sign in page.
             platform_url: Your platform URL
           not_a_client:
             title: Not a client yet?

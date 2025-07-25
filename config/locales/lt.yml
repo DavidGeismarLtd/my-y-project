@@ -307,6 +307,7 @@ lt:
       destroy: Ištrinti
       show_resource: Atgal į %{name}
       back_to_list: Grįžti į sąrašą
+      export: Eksportuoti
     navigation:
       back_to_app: Grįžti į katalogą
   devise:
@@ -620,7 +621,7 @@ lt:
     organization_credit:
       swappable: Keičiamas
       organization: Organizacija
-      Product: Produktas
+      product: Produktas
       registration: Registracija
       quantity: Kiekis
       kind: Tipas
@@ -1441,7 +1442,7 @@ lt:
       organization_credit:
         swappable: Keičiamas
         organization: Organizacija
-        Product: Produktas
+        product: Produktas
         registration: Registracija
         quantity: Kiekis
         kind: Tipas
@@ -2268,7 +2269,7 @@ lt:
       organization_credit:
         swappable: Keičiamos vietos
         organization: Organizacija
-        Product: Produktas
+        product: Produktas
         registration: Registracija
         quantity: Kiekis
         kind: Rūšis
@@ -3427,7 +3428,7 @@ lt:
       organization_credit:
         swappable: Keičiamas
         organization: Organizacija
-        Product: Produktas
+        product: Produktas
         registration: Registracija
         quantity: Kiekis
         kind: Tipas

@@ -307,6 +307,7 @@ vi:
       destroy: Xóa
       show_resource: Quay lại %{name}
       back_to_list: Quay lại danh sách
+      export: Xuất ra
     navigation:
       back_to_app: Quay lại danh mục
   devise:
@@ -620,7 +621,7 @@ vi:
     organization_credit:
       swappable: Có thể hoán đổi
       organization: Tổ chức
-      Product: Sản phẩm
+      product: Sản phẩm
       registration: Đăng ký
       quantity: Số lượng
       kind: Loại
@@ -1441,7 +1442,7 @@ vi:
       organization_credit:
         swappable: Có thể hoán đổi
         organization: Tổ chức
-        Product: Sản phẩm
+        product: Sản phẩm
         registration: Đăng ký
         quantity: Số lượng
         kind: Loại
@@ -2268,7 +2269,7 @@ vi:
       organization_credit:
         swappable: Có thể hoán đổi
         organization: Tổ chức
-        Product: Sản phẩm
+        product: Sản phẩm
         registration: Đăng ký
         quantity: Số lượng
         kind: Loại
@@ -3253,7 +3254,7 @@ vi:
       organization_credit:
         swappable: Có thể trao đổi
         organization: Tổ chức
-        Product: Sản phẩm
+        product: Sản phẩm
         registration: Đăng ký
         quantity: Số lượng
         kind: Loại

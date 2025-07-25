@@ -307,6 +307,7 @@ hu:
       destroy: Törlés
       show_resource: 'Vissza ide: %{name}'
       back_to_list: Vissza a listához
+      export: Exportálás
     navigation:
       back_to_app: Vissza a katalógushoz
   devise:
@@ -620,7 +621,7 @@ hu:
     organization_credit:
       swappable: Cserebere
       organization: Szervezet
-      Product: Termék
+      product: Termék
       registration: Regisztráció
       quantity: Mennyiség
       kind: Típus
@@ -1441,7 +1442,7 @@ hu:
       organization_credit:
         swappable: Csereképes
         organization: Szervezet
-        Product: Termék
+        product: Termék
         registration: Regisztráció
         quantity: Mennyiség
         kind: Típus
@@ -2268,7 +2269,7 @@ hu:
       organization_credit:
         swappable: Cserelehetőség
         organization: Szervezet
-        Product: Termék
+        product: Termék
         registration: Regisztráció
         quantity: Mennyiség
         kind: Típus
@@ -3311,7 +3312,7 @@ hu:
       organization_credit:
         swappable: Csereberélhető
         organization: Szervezet
-        Product: Termék
+        product: Termék
         registration: Regisztráció
         quantity: Mennyiség
         kind: Típus

@@ -243,19 +243,19 @@ sl:
               gradient_start: "Začetek gradienta"
               gradient_end: "Konec gradienta"
               title: "Naslov"
-              center_text: "Center text"
+              center_text: "Sredinsko besedilo"
               text: "Besedilo"
               title_color: "Barva naslova"
               text_color: "Barva besedila"
-              size: "Size"
+              size: "Velikost"
           full_width_image:
             name: "Slika polne širine"
             settings:
               gradient_start: "Začetek gradienta"
               gradient_end: "Konec gradienta"
               image: "Slika"
-              image_fit: "Image fit"
-              image_alignment: "Image alignment"
+              image_fit: "Prilagajanje slike"
+              image_alignment: "Poravnava slike"
           new_organization:
             name: "Nova organizacija"
             settings:
@@ -270,11 +270,11 @@ sl:
               email: "E-pošta"
               phone: "Telefon"
             form:
-              first_name: "First name"
-              last_name: "Last name"
-              email: "Email"
-              phone_number: "Phone number"
-              message: "Message"
+              first_name: "Ime"
+              last_name: "Priimek"
+              email: "E-pošta"
+              phone_number: "Telefonska številka"
+              message: "Sporočilo"
           contact_with_image:
             name: "Kontakt s sliko"
             settings:

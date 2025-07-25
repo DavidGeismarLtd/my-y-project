@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.2].define(version: 2025_07_22_101728) do
+ActiveRecord::Schema[7.2].define(version: 2025_07_24_142803) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_stat_statements"
   enable_extension "plpgsql"
@@ -285,6 +285,7 @@ ActiveRecord::Schema[7.2].define(version: 2025_07_22_101728) do
     t.bigint "course_id", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.string "lifecycle", default: "live", null: false
     t.index ["account_id"], name: "index_canvas_instructure_modules_on_account_id"
     t.index ["course_id"], name: "index_canvas_instructure_modules_on_course_id"
     t.index ["lms_id", "account_id"], name: "index_canvas_instructure_modules_on_lms_id_and_account_id", unique: true

@@ -231,7 +231,7 @@ pl:
               subtitle: "Podtytuł"
               text: "Opis"
               image: "Obraz"
-              size: "Size"
+              size: "Rozmiar"
               show_primary_cta: "Pokaż główne CTA"
               primary_cta_link: "Link głównego CTA"
               title_color: "Kolor tytułu"
@@ -243,19 +243,19 @@ pl:
               gradient_start: "Początek gradientu"
               gradient_end: "Koniec gradientu"
               title: "Nazwa"
-              center_text: "Center text"
+              center_text: "Wyśrodkuj tekst"
               text: "Tekst"
               title_color: "Kolor tytułu"
               text_color: "Kolor tekstu"
-              size: "Size"
+              size: "Rozmiar"
           full_width_image:
             name: "Obraz na pełną szerokość"
             settings:
               gradient_start: "Początek gradientu"
               gradient_end: "Koniec gradientu"
               image: "Obraz"
-              image_fit: "Image fit"
-              image_alignment: "Image alignment"
+              image_fit: "Dopasowanie obrazu"
+              image_alignment: "Wyrównanie obrazu"
           new_organization:
             name: "Nowa organizacja"
             settings:

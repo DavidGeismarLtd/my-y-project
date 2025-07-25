@@ -17,11 +17,11 @@ class CustomerDashboard < Administrate::BaseDashboard
     ),
     first_name: Field::String,
     last_name: Field::String,
-    encrypted_password: Field::String,
+    encrypted_password: Field::String.with_options(export: false),
     payment_transactions: Field::HasMany,
     registrations: Field::HasMany,
     tax_number: Field::String,
-    reset_password_token: Field::String,
+    reset_password_token: Field::String.with_options(export: false),
     reset_password_sent_at: Field::DateTime,
     remember_created_at: Field::DateTime,
     created_at: Field::DateTime,
@@ -29,7 +29,7 @@ class CustomerDashboard < Administrate::BaseDashboard
     invitation_sent_at: Field::DateTime,
     stripe_live_customer_id: Field::String,
     stripe_test_customer_id: Field::String,
-    custom_field_values: Field::HasMany
+    custom_field_values: Field::HasMany.with_options(export: false),
   }.freeze
 
   # COLLECTION_ATTRIBUTES

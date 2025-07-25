@@ -243,19 +243,19 @@ tr:
               gradient_start: "Gradyan başlangıcı"
               gradient_end: "Gradyan sonu"
               title: "Başlık"
-              center_text: "Center text"
+              center_text: "Metni ortala"
               text: "Metin"
               title_color: "Başlık rengi"
               text_color: "Metin rengi"
-              size: "Size"
+              size: "Boyut"
           full_width_image:
             name: "Tam genişlikte resim"
             settings:
               gradient_start: "Gradyan başlangıcı"
               gradient_end: "Gradyan sonu"
               image: "Resim"
-              image_fit: "Image fit"
-              image_alignment: "Image alignment"
+              image_fit: "Resim sığdırma"
+              image_alignment: "Resim hizalaması"
           new_organization:
             name: "Yeni organizasyon"
             settings:

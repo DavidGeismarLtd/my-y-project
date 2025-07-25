@@ -307,6 +307,7 @@ hr:
       destroy: Izbriši
       show_resource: Natrag na %{name}
       back_to_list: Povratak na popis
+      export: Izvoz
     navigation:
       back_to_app: Natrag u katalog
   devise:
@@ -620,7 +621,7 @@ hr:
     organization_credit:
       swappable: Zamjenjivo
       organization: Organizacija
-      Product: Proizvod
+      product: Proizvod
       registration: Registracija
       quantity: Količina
       kind: Vrsta
@@ -1441,7 +1442,7 @@ hr:
       organization_credit:
         swappable: Zamjenjivo
         organization: Organizacija
-        Product: Proizvod
+        product: Proizvod
         registration: Registracija
         quantity: Količina
         kind: Vrsta
@@ -2268,7 +2269,7 @@ hr:
       organization_credit:
         swappable: Zamjenjivo
         organization: Organizacija
-        Product: Proizvod
+        product: Proizvod
         registration: Registracija
         quantity: Količina
         kind: Vrsta
@@ -3369,7 +3370,7 @@ hr:
       organization_credit:
         swappable: Zamjenjivo
         organization: Tvrtka
-        Product: Proizvod
+        product: Proizvod
         registration: Registracija
         quantity: Količina
         kind: Vrsta

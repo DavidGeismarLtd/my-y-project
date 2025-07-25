@@ -243,19 +243,19 @@ sk:
               gradient_start: "Začiatok prechodu"
               gradient_end: "Koniec prechodu"
               title: "Názov"
-              center_text: "Center text"
+              center_text: "Centrovať text"
               text: "Text"
               title_color: "Farba názvu"
               text_color: "Farba textu"
-              size: "Size"
+              size: "Veľkosť"
           full_width_image:
             name: "Obrázok s plnou šírkou"
             settings:
               gradient_start: "Začiatok prechodu"
               gradient_end: "Koniec prechodu"
               image: "Obrázok"
-              image_fit: "Image fit"
-              image_alignment: "Image alignment"
+              image_fit: "Prispôsobenie obrázka"
+              image_alignment: "Zarovnanie obrázka"
           new_organization:
             name: "Nová organizácia"
             settings:
@@ -270,11 +270,11 @@ sk:
               email: "E-mail"
               phone: "Telefón"
             form:
-              first_name: "First name"
-              last_name: "Last name"
-              email: "Email"
-              phone_number: "Phone number"
-              message: "Message"
+              first_name: "Meno"
+              last_name: "Priezvisko"
+              email: "E-mail"
+              phone_number: "Telefónne číslo"
+              message: "Správa"
           contact_with_image:
             name: "Kontakt s obrázkom"
             settings:

@@ -243,19 +243,19 @@
               gradient_start: "Gradient start"
               gradient_end: "Gradient end"
               title: "Tittel"
-              center_text: "Center text"
+              center_text: "Sentertekst"
               text: "Tekst"
               title_color: "Tittelfarge"
               text_color: "Tekstfarge"
-              size: "Size"
+              size: "Størrelse"
           full_width_image:
             name: "Bilde i full bredde"
             settings:
               gradient_start: "Gradient start"
               gradient_end: "Gradient end"
               image: "Bilde"
-              image_fit: "Image fit"
-              image_alignment: "Image alignment"
+              image_fit: "Bildetilpasning"
+              image_alignment: "Bildejustering"
           new_organization:
             name: "Ny organisasjon"
             settings:

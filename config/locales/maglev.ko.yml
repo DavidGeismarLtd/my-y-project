@@ -243,19 +243,19 @@ ko:
               gradient_start: "그라데이션 시작"
               gradient_end: "그라데이션 끝"
               title: "제목"
-              center_text: "Center text"
+              center_text: "텍스트 가운데 맞춤"
               text: "텍스트"
               title_color: "제목 색상"
               text_color: "텍스트 색상"
-              size: "Size"
+              size: "크기"
           full_width_image:
             name: "전체 너비 이미지"
             settings:
               gradient_start: "그라데이션 시작"
               gradient_end: "그라데이션 끝"
               image: "이미지"
-              image_fit: "Image fit"
-              image_alignment: "Image alignment"
+              image_fit: "이미지 맞춤"
+              image_alignment: "이미지 정렬"
           new_organization:
             name: "새로운 조직"
             settings:

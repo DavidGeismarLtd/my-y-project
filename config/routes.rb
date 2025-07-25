@@ -19,11 +19,11 @@ Rails.application.routes.draw do
       get 'connected-accounts/registration-completed', to: 'connected_accounts#registration_completed', as: :connected_account_registration_completed
     end
     scope "(:locale)", locale: /#{Language::SUPPORTED.join('|')}/, defaults: { maglev_layout: true } do
-      post 'create-demo-account', to: 'accounts#create_demo_account'
-      get '/', to: 'accounts#new', as: :yunoo_root
-      get 'accounts/building/confirm', to: 'accounts/build#confirm_account_creation', as: :confirm_account_creation
-      post '/accounts/building/build', to: 'accounts/build#create', as: :build_account
-      put 'accounts/building/deploy', to: 'accounts/build#deploy_self_registered_account', as: :deploy_self_registered_account
+      # post 'create-demo-account', to: 'accounts#create_demo_account'
+      # get '/', to: 'accounts#new', as: :yunoo_root
+      # get 'accounts/building/confirm', to: 'accounts/build#confirm_account_creation', as: :confirm_account_creation
+      # post '/accounts/building/build', to: 'accounts/build#create', as: :build_account
+      # put 'accounts/building/deploy', to: 'accounts/build#deploy_self_registered_account', as: :deploy_self_registered_account
       resources :build, controller: 'accounts/build'
       resources :accounts, only: [:create, :new, :show]
       get 'register/payment/success', to: "accounts#thank_you", as: :self_register_thank_you

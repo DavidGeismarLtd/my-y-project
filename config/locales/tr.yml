@@ -307,6 +307,7 @@ tr:
       destroy: Sil
       show_resource: '%{name} sayfasına geri dön'
       back_to_list: Listeye geri dön
+      export: Dışa aktar
     navigation:
       back_to_app: Kataloğa geri dön
   devise:
@@ -620,7 +621,7 @@ tr:
     organization_credit:
       swappable: Değiştirilebilir
       organization: Organizasyon
-      Product: Ürün
+      product: Ürün
       registration: Kayıt
       quantity: Miktar
       kind: Tür
@@ -1441,7 +1442,7 @@ tr:
       organization_credit:
         swappable: Değiştirilebilir
         organization: Organizasyon
-        Product: Ürün
+        product: Ürün
         registration: Kayıt
         quantity: Miktar
         kind: Tür
@@ -2268,7 +2269,7 @@ tr:
       organization_credit:
         swappable: Değiştirilebilir
         organization: Organizasyon
-        Product: Ürün
+        product: Ürün
         registration: Kayıt
         quantity: Miktar
         kind: Tür
@@ -3311,7 +3312,7 @@ tr:
       organization_credit:
         swappable: Takas Edilebilir
         organization: Organizasyon
-        Product: Ürün
+        product: Ürün
         registration: Kayıt
         quantity: Miktar
         kind: Tür

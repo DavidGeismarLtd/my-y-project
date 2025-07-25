@@ -307,6 +307,7 @@ ja:
       destroy: 削除する
       show_resource: '%{name}に戻る'
       back_to_list: リストに戻る
+      export: エクスポートする
     navigation:
       back_to_app: カタログに戻る
   devise:
@@ -620,7 +621,7 @@ ja:
     organization_credit:
       swappable: 交換可能
       organization: 組織
-      Product: 製品
+      product: 製品
       registration: 登録
       quantity: 数量
       kind: 種類
@@ -1441,7 +1442,7 @@ ja:
       organization_credit:
         swappable: 交換可能
         organization: 組織
-        Product: 製品
+        product: 製品
         registration: 登録
         quantity: 数量
         kind: 種類
@@ -2268,7 +2269,7 @@ ja:
       organization_credit:
         swappable: 交換可能
         organization: 組織
-        Product: 製品
+        product: 製品
         registration: 登録
         quantity: 数量
         kind: 種類
@@ -3253,7 +3254,7 @@ ja:
       organization_credit:
         swappable: 交換可能
         organization: 組織
-        Product: 製品
+        product: 製品
         registration: 登録
         quantity: 数量
         kind: 種類

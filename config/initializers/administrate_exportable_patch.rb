@@ -45,6 +45,8 @@ module AdministrateExportable
         field.data
       when PriceTiersField.to_s
         field.display_tiers
+      when ::Administrate::Field::JSONB.to_s
+        field.data
       when ImprovedSelectField.to_s
         if field.attribute == :publication_status
           field.to_a
