@@ -1,0 +1,22 @@
+<meta charset="UTF-8">
+<%= render 'shared/google_tag_manager' %>
+<%= csrf_meta_tags %>
+<%= csp_meta_tag %>
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<%= render 'shared/favicon' %>
+<%= preload_link_tag "tailwind.css", "data-turbo-track": "reload" %>
+<%= stylesheet_link_tag "tailwind", "inter-font", "data-turbo-track": "reload" %>
+<%= stylesheet_link_tag 'themes/custom', media: 'all', 'data-turbo-track': 'reload' %>
+<%= stylesheet_pack_tag 'application' %>
+<%= javascript_pack_tag 'application' %>
+
+<link href="<%= current_tenant.app_style.font_href %>" rel="stylesheet">
+
+
+<script src="https://kit.fontawesome.com/d7c95a53d0.js" crossorigin="anonymous"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/lottie-web/5.12.2/lottie.min.js"></script>
+
+<% if current_tenant.google_map_api_key %>
+  <script src="https://maps.googleapis.com/maps/api/js?key=<%= current_tenant.google_map_api_key %>&libraries=places"></script>
+<% end %>
+<%= render 'shared/datalayer_actions' if should_render_datalayer_js && session[:datalayer_actions].present? %>
