@@ -4,7 +4,7 @@
     <div class="px-6 py-12 sm:px-6 lg:px-8">
       <div class="mx-auto max-w-2xl text-center">
         <%= maglev_section.setting_tag :title, html_tag: "h2", class: "text-5xl font-bold tracking-tight text-black sm:text-6xl" %>
-        <%= maglev_section.setting_tag :subtitle, html_tag: "p", class: "mx-auto mt-6 max-w-xl text-2xl leading-8 text-black"%>
+        <%= maglev_section.setting_tag :subtitle, html_tag: "div", class: "mx-auto mt-6 max-w-xl text-2xl leading-8 text-black"%>
         <div class="mt-10 flex items-center justify-center gap-x-6">
           <% if current_user&.has_access_to_product?(lifecycle_product)%>
             <%= link_to(

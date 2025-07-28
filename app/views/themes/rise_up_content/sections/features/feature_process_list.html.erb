@@ -31,7 +31,7 @@
 
     <div class="text-center mb-12 relative z-10">
       <%= maglev_section.setting_tag :title, html_tag: "h2", class: "text-[16px] leading-[16px] text-riseup-emphasis-color font-bold uppercase" %>
-      <%= maglev_section.setting_tag :subtitle, html_tag: "p", class: "text-[32px] leading-[32px] font-bold mt-4" %>
+      <%= maglev_section.setting_tag :subtitle, html_tag: "div", class: "text-[32px] leading-[32px] font-bold mt-4" %>
     </div>
 
     <div class="relative mb-10 hidden lg:flex justify-center">
@@ -50,7 +50,7 @@
           <div class="text-[16px] leading-[16px] font-semibold mb-2">
             <%= index + 1 %>. <%= maglev_block.setting_tag :title, html_tag: "h3", class: "inline" %>
           </div>
-          <%= maglev_block.setting_tag :description, html_tag: "p", class: "text-sm" %>
+          <%= maglev_block.setting_tag :description, html_tag: "div", class: "text-sm" %>
         <% end %>
       <% end %>
     </div>

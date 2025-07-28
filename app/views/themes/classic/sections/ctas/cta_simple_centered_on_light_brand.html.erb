@@ -6,7 +6,7 @@
   <div class="px-6 sm:px-6 lg:px-8">
     <div class="mx-auto max-w-2xl text-center">
       <%= maglev_section.setting_tag :title, html_tag: "h2", class: "#{title_klasses} font-bold tracking-tight text-black", style: "color: #{section.settings.title_color}" %>
-      <%= maglev_section.setting_tag :subtitle, html_tag: "p", class: "#{subtitle_klasses} mx-auto mt-6 max-w-xl leading-8 text-black", style: "color: #{section.settings.subtitle_color}"%>
+      <%= maglev_section.setting_tag :subtitle, html_tag: "div", class: "#{subtitle_klasses} mx-auto mt-6 max-w-xl leading-8 text-black", style: "color: #{section.settings.subtitle_color}"%>
       <div class="mt-10 flex items-center justify-center gap-x-6">
         <%= maglev_section.setting_tag :primary_cta, html_tag: "a", class: "btn btn-primary rounded-md bg-white px-5 py-3 text-lg font-semibold shadow-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white" if maglev_section.settings.show_primary_cta.true? %>
         <% if maglev_section.settings.show_secondary_cta.true? %>

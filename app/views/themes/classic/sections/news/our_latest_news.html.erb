@@ -19,13 +19,13 @@
               <h3 class="mt-3 text-lg/6 font-semibold text-gray-900 group-hover:text-gray-600">
                 <%= maglev_block.setting_tag :title %>
               </h3>
-              <%= maglev_block.setting_tag :description, html_tag: "p", class: "mt-5 line-clamp-3 text-sm/6 text-gray-600" %>
+              <%= maglev_block.setting_tag :description, html_tag: "div", class: "mt-5 line-clamp-3 text-sm/6 text-gray-600" %>
             </div>
             <div class="relative mt-8 flex items-center gap-x-4">
               <%= maglev_block.setting_tag :profile_picture, class: "size-10 rounded-full bg-gray-100" %>
               <div class="text-sm/6">
-                <%= maglev_block.setting_tag :author_name, html_tag: "p", class: "font-semibold text-gray-900" %>
-                <%= maglev_block.setting_tag :author_function, html_tag: "p", class: "text-gray-600" %>
+                <%= maglev_block.setting_tag :author_name, html_tag: "div", class: "font-semibold text-gray-900" %>
+                <%= maglev_block.setting_tag :author_function, html_tag: "div", class: "text-gray-600" %>
               </div>
             </div>
           </div>

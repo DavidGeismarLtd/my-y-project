@@ -18,7 +18,7 @@
     </svg>
     <div class="text-center mb-12 relative z-10">
       <%= maglev_section.setting_tag :title, html_tag: "h2", class: "text-[16px] leading-[16px] text-riseup-emphasis-color font-bold uppercase" %>
-      <%= maglev_section.setting_tag :subtitle, html_tag: "p", class: "text-[32px] leading-[32px] font-bold mt-4" %>
+      <%= maglev_section.setting_tag :subtitle, html_tag: "div", class: "text-[32px] leading-[32px] font-bold mt-4" %>
     </div>
     
     <div class="flex flex-wrap justify-center relative z-10 gap-6">
@@ -26,7 +26,7 @@
         <%= maglev_block.wrapper_tag.div class: "key-point-item flex flex-col items-center text-center p-6 border border-inputs-border-default rounded-[16px] bg-white w-full md:w-[calc(50%-12px)] lg:w-[calc(25%-18px)]" do %>
           <%= maglev_block.setting_tag :icon, html_tag: "div", class: "text-[42px] mb-4" %>
           <%= maglev_block.setting_tag :title, html_tag: "h3", class: "text-[16px] leading-[16px] font-semibold mb-2" %>
-          <%= maglev_block.setting_tag :description, html_tag: "p", class: "text-sm" %>
+          <%= maglev_block.setting_tag :description, html_tag: "div", class: "text-sm" %>
         <% end %>
       <% end %>
     </div>

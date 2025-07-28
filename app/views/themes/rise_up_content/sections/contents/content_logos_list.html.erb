@@ -11,7 +11,7 @@
     <div class="flex <%= flex_content_classes %>">
         <div class="text-center relative z-10 <%= title_margin %>">
           <%= maglev_section.setting_tag :title, html_tag: "h2", class: "text-[16px] leading-[16px] text-riseup-emphasis-color font-bold uppercase mb-4" %>
-          <%= maglev_section.setting_tag :subtitle, html_tag: "p", class: "text-[32px] leading-[32px] font-bold" %>
+          <%= maglev_section.setting_tag :subtitle, html_tag: "div", class: "text-[32px] leading-[32px] font-bold" %>
           <% unless section.settings.hide_cta.true? %>
             <%= maglev_section.setting_tag :cta, html_tag: "a", class: "btn btn-secondary !inline-flex mt-4", data: { turbo: false } %>
           <% end %>
