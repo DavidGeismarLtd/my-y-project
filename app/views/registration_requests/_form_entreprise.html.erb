@@ -29,13 +29,6 @@
   <div class="space-y-12 container">
     <div class="grid grid-cols-1 gap-x-8 gap-y-10 border-b border-gray-900/10 pb-12 md:grid-cols-3" >
       <div>
-        <h2 class="text-base font-semibold leading-7"><%= t 'views.registration_requests.new.personal_informations.title' %></h2>
-        <p class="mt-1 text-sm leading-6 text-gray-600"><%= t 'views.registration_requests.new.personal_informations.description' %></p>
-      </div>
-    </div>
-
-    <div class="grid grid-cols-1 gap-x-8 gap-y-10 border-b border-gray-900/10 pb-12 md:grid-cols-3" >
-      <div>
         <h2 class="text-base font-semibold leading-7"><%= t 'views.registration_requests.new.company_informations.title' %></h2>
         <p class="mt-1 text-sm leading-6 text-gray-600"><%= t 'views.registration_requests.new.company_informations.description' %></p>
       </div>
@@ -157,7 +150,7 @@
             </div>
             <div class="mt-1 field-unit__field">
               <%= form.country_select "data[to_country]",
-                              { selected: billing_detail.country, value: registration_request.data["to_country"] || billing_detail.country },
+                              { selected: billing_detail.country, value: registration_request.data["to_country"] || billing_detail.country, prompt: t('views.registration_requests.new.address.select_country') },
                         { data: { autocomplete_target: "country" } } %>
             </div>
           </div>

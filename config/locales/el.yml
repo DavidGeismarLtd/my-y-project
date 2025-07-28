@@ -4235,6 +4235,7 @@ el:
         address:
           title: "Διεύθυνση"
           description: "Παρακαλούμε συμπληρώστε τα στοιχεία της διεύθυνσής σας"
+          select_country: "Επιλέξτε μια χώρα"
         product_selection:
           add_product: "Προσθήκη προϊόντος"
           select_product: "Επιλέξτε ένα προϊόν"

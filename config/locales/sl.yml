@@ -4351,6 +4351,7 @@ sl:
         address:
           title: "Naslov"
           description: "Izpolnite podatke o svojem naslovu"
+          select_country: "Izberite državo"
         product_selection:
           add_product: "Dodaj izdelek"
           select_product: "Izberite izdelek"

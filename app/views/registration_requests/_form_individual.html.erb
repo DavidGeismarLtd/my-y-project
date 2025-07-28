@@ -225,7 +225,7 @@
             </div>
             <div class="mt-1 field-unit__field">
               <%= form.country_select "data[to_country]",
-                              { selected: billing_detail.country, value: registration_request.data["to_country"] || billing_detail.country },
+                              { selected: billing_detail.country, value: registration_request.data["to_country"] || billing_detail.country, prompt: t('views.registration_requests.new.address.select_country') },
                         { data: { autocomplete_target: "country" } } %>
             </div>
           </div>

@@ -4175,6 +4175,7 @@ vi:
         address:
           title: "Địa chỉ"
           description: "Vui lòng điền chi tiết địa chỉ của bạn"
+          select_country: "Chọn một quốc gia"
         product_selection:
           add_product: "Thêm Sản phẩm"
           select_product: "Chọn một sản phẩm"

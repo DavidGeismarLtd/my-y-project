@@ -4465,6 +4465,7 @@ ar:
         address:
           title: "العنوان"
           description: "الرجاء إدخال تفاصيل عنوانك"
+          select_country: "اختر دولة"
         product_selection:
           add_product: "إضافة منتج"
           select_product: "تحديد منتج"

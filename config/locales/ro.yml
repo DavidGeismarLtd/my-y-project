@@ -4293,6 +4293,7 @@ ro:
         address:
           title: "Adresă"
           description: "Vă rugăm să completați detaliile adresei dumneavoastră"
+          select_country: "Selectați o țară"
         product_selection:
           add_product: "Adăugați produsul"
           select_product: "Selectați un produs"

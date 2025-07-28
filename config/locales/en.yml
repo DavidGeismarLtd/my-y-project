@@ -1807,6 +1807,7 @@ en:
         address:
           title: "Address"
           description: "Please fill out your address details"
+          select_country: "Select a country"
         product_selection:
           add_product: "Add Product"
           select_product: "Select a product"

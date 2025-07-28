@@ -4235,6 +4235,7 @@ hu:
         address:
           title: "Cím"
           description: "Kérjük, add meg a címadatokat."
+          select_country: "Válasszon országot"
         product_selection:
           add_product: "Termék hozzáadása"
           select_product: "Válasszon egy terméket"

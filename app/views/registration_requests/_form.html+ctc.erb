@@ -6,9 +6,9 @@
   </style>
 
   <%= form_with(
-      model: registration_request, 
-      url: main_app.registration_requests_path, 
-      method: :post, 
+      model: registration_request,
+      url: main_app.registration_requests_path,
+      method: :post,
       local: true,
       data: {
         turbo: false
@@ -90,7 +90,7 @@
                 <%= form.label "Email (Please use your NHS email address if you have one)" %>
               </div>
               <div class="mt-1 field-unit__field">
-                <%= form.email_field "data[to_email]", value: @registration_request.data["to_email"] || billing_detail.email || current_user.email, class: "w-full", required: true %>
+                <%= form.email_field "data[to_email]", value: @registration_request.data["to_email"] || billing_detail.email || current_user.email, prompt: t('views.registration_requests.new.address.select_country'), class: "w-full", required: true %>
               </div>
             </div>
           </div>
@@ -187,11 +187,11 @@
               </div>
               <div class="mt-1 field-unit__field">
             <%= form.select "data[pg_cert]", ["YES", "NO"],
-                { include_blank: true },  
-                { 
+                { include_blank: true },
+                {
                   class: "w-full",
                   selected: registration_request.data["pg_cert"],
-                }   
+                }
               %>
               </div>
             </div>
@@ -258,8 +258,8 @@
         </div>
         <div class="flex items-center justify-end gap-x-6">
           <%= form.submit(
-              t('views.registration_requests.new.actions.create_registration_request'), 
-              class: "btn btn-primary", 
+              t('views.registration_requests.new.actions.create_registration_request'),
+              class: "btn btn-primary",
               data: { line_items_target: "submitButton" }) %>
         </div>
       </div>

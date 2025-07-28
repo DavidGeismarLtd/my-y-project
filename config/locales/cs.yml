@@ -4351,6 +4351,7 @@ cs:
         address:
           title: "Adresa"
           description: "Vyplňte prosím své adresní údaje"
+          select_country: "Vyberte zemi"
         product_selection:
           add_product: "Přidat produkt"
           select_product: "Vyberte produkt"

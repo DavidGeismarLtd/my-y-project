@@ -4235,6 +4235,7 @@ it:
         address:
           title: "Indirizzo"
           description: "Compila i dettagli del tuo indirizzo"
+          select_country: "Seleziona un paese"
         product_selection:
           add_product: "Aggiungi prodotto"
           select_product: "Seleziona un prodotto"

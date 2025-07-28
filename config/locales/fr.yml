@@ -4226,6 +4226,7 @@ fr:
         address:
           title: "Adresse"
           description: "Veuillez remplir les détails de votre adresse"
+          select_country: "Sélectionner un pays"
         product_selection:
           add_product: "Ajouter un produit"
           select_product: "Sélectionner un produit"
