@@ -4235,6 +4235,7 @@
         address:
           title: "Adresse"
           description: "Vennligst fyll ut dine adresseopplysninger"
+          select_country: "Velg et land"
         product_selection:
           add_product: "Legg til produkt"
           select_product: "Velg et produkt"

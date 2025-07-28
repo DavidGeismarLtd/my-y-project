@@ -4177,6 +4177,7 @@ ja:
         address:
           title: "住所"
           description: "住所の詳細を入力してください。"
+          select_country: "国を選択"
         product_selection:
           add_product: "製品を追加"
           select_product: "製品を選択"

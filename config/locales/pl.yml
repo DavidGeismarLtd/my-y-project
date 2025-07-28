@@ -4351,6 +4351,7 @@ pl:
         address:
           title: "Adres"
           description: "Proszę wypełnić dane adresowe"
+          select_country: "Wybierz kraj"
         product_selection:
           add_product: "Dodaj produkt"
           select_product: "Wybierz produkt"

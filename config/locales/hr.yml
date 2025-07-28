@@ -4293,6 +4293,7 @@ hr:
         address:
           title: "Adresa"
           description: "Molimo ispunite podatke o svojoj adresi"
+          select_country: "Odaberite državu"
         product_selection:
           add_product: "Dodaj proizvod"
           select_product: "Odaberite proizvod"

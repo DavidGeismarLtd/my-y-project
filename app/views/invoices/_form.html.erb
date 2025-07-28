@@ -1,7 +1,7 @@
 <%= form_with(
-    model: invoice, 
-    url: main_app.invoices_path, 
-    method: :post, 
+    model: invoice,
+    url: main_app.invoices_path,
+    method: :post,
     local: true,
     data: {
       turbo: false
@@ -220,7 +220,7 @@
             </div>
             <div class="mt-1 field-unit__field">
               <%= form.country_select :to_country,
-                              { selected: billing_detail.country, value: invoice.to_country || billing_detail.country },
+                              { selected: billing_detail.country, value: invoice.to_country || billing_detail.country, prompt: t('views.registration_requests.new.address.select_country') },
                         { class: "mt-2 block w-full py-1.5 text-gray-900 sm:text-sm sm:leading-6",
                           data: { autocomplete_target: "country" } } %>
             </div>

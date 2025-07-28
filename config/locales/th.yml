@@ -4177,6 +4177,7 @@ th:
         address:
           title: "ที่อยู่"
           description: "กรุณากรอกรายละเอียดที่อยู่ของคุณ"
+          select_country: "เลือกประเทศ"
         product_selection:
           add_product: "เพิ่มผลิตภัณฑ์"
           select_product: "เลือกผลิตภัณฑ์"

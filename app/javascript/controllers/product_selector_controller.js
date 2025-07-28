@@ -10,6 +10,7 @@ export default class extends Controller {
     // Parse the product data from the dataset
     this.products = JSON.parse(this.element.dataset.products);
     this.removeText = this.element.dataset.removeText || 'Remove';
+    this.selectProductText = this.element.dataset.selectProductText || 'Select a product...';
     this.selectedProducts = new Map(); // Track selected products with quantities
 
     // Initialize product selector if present
@@ -31,7 +32,7 @@ export default class extends Controller {
 
       // Initialize Selectize on the product selector
       this.selectizeInstance = $(this.productSelectorTarget).selectize({
-        placeholder: 'Select a product...',
+        placeholder: this.selectProductText,
         searchField: ['text'],
         onChange: (value) => {
           // Only handle selection if not during initialization
@@ -82,9 +83,9 @@ export default class extends Controller {
     // Create product card
     this.createProductCard(productId, product);
 
-    // Remove the preselected product from Selectize options
+    // Refresh Selectize state to properly remove the selected product from options
     if (this.selectizeInstance) {
-      this.selectizeInstance.removeOption(productId);
+      this.refreshSelectizeState();
     }
 
     // Update form data
@@ -117,10 +118,8 @@ export default class extends Controller {
     // Create product card
     this.createProductCard(productId, product);
 
-    // Remove the selected product from Selectize options
+    // Refresh Selectize state to properly remove the selected product from options
     if (this.selectizeInstance) {
-      this.selectizeInstance.removeOption(productId);
-      this.selectizeInstance.clear();
       this.refreshSelectizeState();
     }
 
@@ -181,9 +180,6 @@ export default class extends Controller {
   removeProduct(event) {
     const productId = event.target.dataset.productId;
 
-    // Get product data before removing
-    const productData = this.selectedProducts.get(productId);
-
     // Remove from selected products
     this.selectedProducts.delete(productId);
 
@@ -193,12 +189,9 @@ export default class extends Controller {
       card.remove();
     }
 
-    // Add the product back to Selectize options
-    if (this.selectizeInstance && productData) {
-      this.selectizeInstance.addOption({
-        value: productId,
-        text: productData.product.yunoo_title
-      });
+    // Refresh Selectize state to properly add the product back to options
+    if (this.selectizeInstance) {
+      this.refreshSelectizeState();
     }
 
     // Update form data
@@ -247,28 +240,18 @@ export default class extends Controller {
         text: product.yunoo_title
       }));
 
-    // Destroy current instance
-    this.selectizeInstance.destroy();
+    // Clear the current selection first
+    this.selectizeInstance.clear();
 
-    // Flag to prevent onChange during recreation
-    this.isRecreating = true;
+    // Clear all current options
+    this.selectizeInstance.clearOptions();
 
-    // Recreate Selectize with only available options
-    this.selectizeInstance = $(this.productSelectorTarget).selectize({
-      placeholder: 'Select a product...',
-      searchField: ['text'],
-      options: availableOptions,
-      onChange: (value) => {
-        if (value && !this.isRecreating) {
-          this.handleProductSelection(value);
-        }
-      }
-    })[0].selectize;
+    // Add only available options (not selected ones)
+    availableOptions.forEach(option => {
+      this.selectizeInstance.addOption(option);
+    });
 
-    // Clear any auto-selection and reset flag
-    setTimeout(() => {
-      this.selectizeInstance.clear();
-      this.isRecreating = false;
-    }, 10);
+    // Refresh the dropdown display
+    this.selectizeInstance.refreshOptions(false);
   }
 }

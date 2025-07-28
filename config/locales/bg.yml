@@ -4235,6 +4235,7 @@ bg:
         address:
           title: "Адрес"
           description: "Моля, попълнете вашите данни за адрес"
+          select_country: "Изберете държава"
         product_selection:
           add_product: "Добавяне на продукт"
           select_product: "Изберете продукт"

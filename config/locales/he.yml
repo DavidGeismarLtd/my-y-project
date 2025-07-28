@@ -4351,6 +4351,7 @@ he:
         address:
           title: "כתובת"
           description: "אנא מלא את פרטי הכתובת שלך"
+          select_country: "בחר מדינה"
         product_selection:
           add_product: "הוסף מוצר"
           select_product: "בחר מוצר"

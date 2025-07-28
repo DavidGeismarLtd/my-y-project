@@ -1,8 +1,8 @@
 <%# should eventually replace quote and invoice form in a unified system %>
 <%= form_with(
-    model: quote, 
-    url: main_app.quotes_path, 
-    method: :post, 
+    model: quote,
+    url: main_app.quotes_path,
+    method: :post,
     local: true,
     data: {
       turbo: false
@@ -220,7 +220,7 @@
             </div>
             <div class="mt-1 field-unit__field">
               <%= form.country_select :to_country,
-                              { selected: billing_detail.country, value: quote.to_country || billing_detail.country },
+                              { selected: billing_detail.country, value: quote.to_country || billing_detail.country, prompt: t('views.registration_requests.new.address.select_country') },
                         { data: { autocomplete_target: "country" } } %>
             </div>
           </div>
@@ -242,7 +242,7 @@
         :div,
         class: "space-y-12 container",
         data: {
-          controller: "line-items",  
+          controller: "line-items",
           products: available_products_for_invoicing.to_json
         }
       ) do %>
@@ -253,7 +253,7 @@
             <p class="mt-1 text-sm leading-6 text-gray-600"><%= t 'views.quotes.new.choose_items.description' %></p>
           </div>
           <div class="grid grid-cols-1 gap-x-6 gap-y-8 sm:grid-cols-6 md:col-span-2" data-line-items-wrapper-selector-value='.nested-form-wrapper'>
-            
+
             <div data-line-items-target="target" class="hidden">
 
               <!-- Inserted elements will be injected before that target. -->

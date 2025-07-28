@@ -4177,6 +4177,7 @@ ko:
         address:
           title: "주소"
           description: "주소 세부 정보를 입력하십시오"
+          select_country: "국가를 선택하세요"
         product_selection:
           add_product: "제품 추가"
           select_product: "제품 선택"

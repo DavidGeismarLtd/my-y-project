@@ -4351,6 +4351,7 @@ lt:
         address:
           title: "Adresas"
           description: "Užpildykite savo adreso informaciją"
+          select_country: "Pasirinkite šalį"
         product_selection:
           add_product: "Pridėti produktą"
           select_product: "Pasirinkite produktą"

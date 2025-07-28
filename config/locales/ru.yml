@@ -4351,6 +4351,7 @@ ru:
         address:
           title: "Адрес"
           description: "Пожалуйста, введите адрес"
+          select_country: "Выберите страну"
         product_selection:
           add_product: "Добавить продукт"
           select_product: "Выберите продукт"

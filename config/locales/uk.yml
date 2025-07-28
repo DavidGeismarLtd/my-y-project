@@ -4351,6 +4351,7 @@ uk:
         address:
           title: "Адреса"
           description: "Будь ласка, вкажіть свою адресу"
+          select_country: "Виберіть країну"
         product_selection:
           add_product: "Додати продукт"
           select_product: "Виберіть продукт"

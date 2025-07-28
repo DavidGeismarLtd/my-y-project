@@ -150,7 +150,7 @@
             </div>
             <div class="mt-1 field-unit__field">
               <%= form.country_select "data[to_country]",
-                              { selected: billing_detail.country, value: registration_request.data["to_country"] || billing_detail.country },
+                              { selected: billing_detail.country, value: registration_request.data["to_country"] || billing_detail.country, prompt: t('views.registration_requests.new.address.select_country') },
                         { data: { autocomplete_target: "country" } } %>
             </div>
           </div>
@@ -174,7 +174,8 @@
         data: {
           controller: "product-selector",
           products: Product.published_in_current_locale().map { |p| { id: p.id, yunoo_title: p.yunoo_title } }.to_json,
-          remove_text: t('views.registration_requests.new.product_selection.remove')
+          remove_text: t('views.registration_requests.new.product_selection.remove'),
+          select_product_text: t('views.registration_requests.new.product_selection.select_product')
         }
       ) do %>
       <div class="grid grid-cols-1 gap-x-8 gap-y-10 pb-12 md:grid-cols-3 mt-12">
@@ -199,7 +200,7 @@
                       nil
                     ),
                     {
-                      prompt: t('views.registration_requests.new.product_selection.select_product') ,
+                      prompt: t('views.registration_requests.new.product_selection.select_product'),
                       id: "product_selector",
                       data: { product_selector_target: "productSelector" }
                     } %>

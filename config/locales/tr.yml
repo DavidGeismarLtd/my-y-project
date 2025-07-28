@@ -4235,6 +4235,7 @@ tr:
         address:
           title: "Adres"
           description: "Lütfen adres bilgilerinizi doldurun"
+          select_country: "Bir ülke seçin"
         product_selection:
           add_product: "Ürün Ekle"
           select_product: "Bir ürün seçin"
