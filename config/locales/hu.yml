@@ -4235,6 +4235,11 @@ hu:
         address:
           title: "Cím"
           description: "Kérjük, add meg a címadatokat."
+        product_selection:
+          title: "Termék kiválasztása"
+          description: "Válassza ki a regisztrációs kérésébe felvenni kívánt termékeket."
+          description_with_quantities: "Válassza ki a termékeket, és adja meg a mennyiségeket a regisztrációs kéréséhez."
+          remove: "Eltávolítás"
         choose_items:
           title: "Tételek kiválasztása"
           description: "Kérjük, válaszd ki a kérésedhez tartozó tételeket."

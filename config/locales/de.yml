@@ -4235,6 +4235,11 @@ de:
         address:
           title: "Adresse"
           description: "Bitte geben Sie Ihre Adressdaten ein"
+        product_selection:
+          title: "Produktauswahl"
+          description: "Wählen Sie die Produkte aus, die Sie in Ihre Anmeldungsanfrage aufnehmen möchten."
+          description_with_quantities: "Wählen Sie Produkte aus und geben Sie Mengen für Ihre Anmeldungsanfrage an."
+          remove: "Entfernen"
         choose_items:
           title: "Artikel auswählen"
           description: "Bitte wählen Sie Artikel für Ihre Anfrage aus"

@@ -4226,6 +4226,11 @@ fr:
         address:
           title: "Adresse"
           description: "Veuillez remplir les détails de votre adresse"
+        product_selection:
+          title: "Sélection de produit"
+          description: "Sélectionnez les produits que vous souhaitez inclure dans votre demande d'inscription."
+          description_with_quantities: "Sélectionnez les produits et précisez les quantités pour votre demande d'inscription."
+          remove: "Enlever"
         choose_items:
           title: "Choisissez les articles"
           description: "Veuillez choisir les articles pour votre devis"

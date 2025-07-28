@@ -16,15 +16,15 @@ it:
           ctas:
             name: "Call to Actions"
           features:
-            name: "Caratteristiche"
+            name: "Funzionalità"
           footers:
             name: "Piè di pagina"
           headers:
             name: "Intestazioni"
           heroes:
-            name: "Heroes"
+            name: "Banner"
           highlights:
-            name: "Highlights"
+            name: "In evidenza"
           logo_clouds:
             name: "Logo Clouds"
           navbars:

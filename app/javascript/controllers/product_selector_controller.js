@@ -9,6 +9,7 @@ export default class extends Controller {
   connect() {
     // Parse the product data from the dataset
     this.products = JSON.parse(this.element.dataset.products);
+    this.removeText = this.element.dataset.removeText || 'Remove';
     this.selectedProducts = new Map(); // Track selected products with quantities
 
     // Initialize product selector if present
@@ -153,7 +154,7 @@ export default class extends Controller {
               data-action="click->product-selector#removeProduct"
               data-product-id="${productId}"
             >
-              Remove
+              ${this.removeText}
             </button>
           </div>
         </div>

@@ -668,12 +668,12 @@ it:
       active_duration_filter: Filtro durata attivo
       active_google_login: Accesso Google attivo
       active_facebook_login: Accesso Facebook attivo
-      rise_up_sso_secret: Segreto SSO Rise Up
+      rise_up_sso_secret: Chiave segreta SSO Rise Up
       rise_up_private_api_key: Chiave privata API Rise Up
       rise_up_public_api_key: Chiave pubblica API Rise Up
       test_stripe_account_api_key: Chiave API account Stripe di test
       stripe_tax: Attiva l'imposta Stripe
-      active_categories_filter: filtro Categorie attive
+      active_categories_filter: Filtro categorie attivo
       timezone: Fuso orario
       email_recipients: Destinatari email per le notifiche
       rise_up_base_url: URL base Rise Up
@@ -1001,7 +1001,7 @@ it:
       user: Studente
       session_id: Sessione
       created_at: Data
-      access_histories: Cronologia accessi
+      access_histories: Cronologie accessi
       registration_request: Richiesta di registrazione
     faq_item:
       answer: Risposta
@@ -1487,15 +1487,15 @@ it:
       global_config:
         stripe_checkout_allow_promo_code: Accetta buono sconto
         global_config: Configurazione globale
-        active_duration_filter: filtro Durata attiva
+        active_duration_filter: Fltro durata attivo
         active_google_login: accesso Google attivo
-        active_facebook_login: accesso Facebook attivo
-        rise_up_sso_secret: Segreto SSO Rise Up
+        active_facebook_login: Accesso Facebook attivo
+        rise_up_sso_secret: Chiave segreta SSO Rise Up
         rise_up_private_api_key: Chiave API privata Rise Up
         rise_up_public_api_key: Chiave API pubblica Rise Up
         test_stripe_account_api_key: Chiave API account Stripe di test
         stripe_tax: Attiva l'imposta Stripe
-        active_categories_filter: filtro Categorie attive
+        active_categories_filter: Filtro categorie attivo
         timezone: Fuso orario
         email_recipients: Destinatari email per le notifiche
         rise_up_base_url: URL base Rise Up
@@ -1823,7 +1823,7 @@ it:
         user: Studente
         session_id: Sessione
         created_at: Data
-        access_histories: Cronologia accessi
+        access_histories: Cronologie accessi
         registration_request: Richiesta di registrazione
       faq_item:
         answer: Risposta
@@ -2315,15 +2315,15 @@ it:
       global_config:
         stripe_checkout_allow_promo_code: Accetta buono sconto
         global_config: Configurazione globale
-        active_duration_filter: filtro Durata attiva
-        active_google_login: accesso Google attivo
-        active_facebook_login: accesso Facebook attivo
-        rise_up_sso_secret: Segreto SSO Rise Up
+        active_duration_filter: Filtro durata attivo
+        active_google_login: Accesso Google attivo
+        active_facebook_login: Accesso Facebook attivo
+        rise_up_sso_secret: Chiave segreta SSO Rise Up
         rise_up_private_api_key: Chiave API privata Rise Up
         rise_up_public_api_key: Chiave API pubblica Rise Up
         test_stripe_account_api_key: Chiave API account Stripe di test
         stripe_tax: Attiva l'imposta Stripe
-        active_categories_filter: filtro Categorie attive
+        active_categories_filter: Filtro categorie attivo
         timezone: Fuso orario
         email_recipients: Destinatari email per le notifiche
         rise_up_base_url: URL base Rise Up
@@ -2651,7 +2651,7 @@ it:
         user: Studente
         session_id: Sessione
         created_at: Data
-        access_histories: Cronologia accessi
+        access_histories: Cronologie accessi
         registration_request: Richiesta di registrazione
       faq_item:
         answer: Risposta
@@ -3359,15 +3359,15 @@ it:
       global_config:
         stripe_checkout_allow_promo_code: Accetta buono sconto
         global_config: Configurazione globale
-        active_duration_filter: filtro Durata attiva
-        active_google_login: accesso Google attivo
-        active_facebook_login: accesso Facebook attivo
-        rise_up_sso_secret: Segreto SSO Rise Up
+        active_duration_filter: Filtro durata attivo
+        active_google_login: Accesso Google attivo
+        active_facebook_login: Accesso Facebook attivo
+        rise_up_sso_secret: Chiave segreta SSO Rise Up
         rise_up_private_api_key: Chiave API privata Rise Up
         rise_up_public_api_key: Chiave API pubblica Rise Up
         test_stripe_account_api_key: Chiave API account Stripe di test
         stripe_tax: Attiva l'imposta Stripe
-        active_categories_filter: filtro Categorie attive
+        active_categories_filter: Filtro categorie attivo
         timezone: Fuso orario
         email_recipients: Destinatari email per le notifiche
         rise_up_base_url: URL base Rise Up
@@ -3695,7 +3695,7 @@ it:
         user: Studente
         session_id: Sessione
         created_at: Data
-        access_histories: Cronologia accessi
+        access_histories: Cronologie accessi
         registration_request: Richiesta di registrazione
       faq_item:
         answer: Risposta
@@ -4156,7 +4156,7 @@ it:
   views:
     sessions_modal:
       allow_registration_on_rise_up_waiting_list:
-        info: "* Se non è disponibile alcuna sessione o nessuna delle sessioni correnti soddisfa le tue esigenze, puoi registrarti sulla lista d'attesa. Ti avviseremo quando sarà disponibile una nuova sessione."
+        info: "* Se non è disponibile alcuna sessione o nessuna delle sessioni correnti soddisfa le tue esigenze, puoi registrarti nella lista d'attesa. Ti avviseremo quando sarà disponibile una nuova sessione."
     riseup:
       training_preview: Prova questo corso
     riseupcontent:
@@ -4219,8 +4219,8 @@ it:
         description: Compila il modulo sottostante per richiedere una registrazione
         get_back: Indietro
         finalize_registration_request:
-          title: "Finalizza la tua richiesta"
-          description: "Torneremo presto da te."
+          title: "Completa la tua richiesta"
+          description: "Ti risponderermo presto."
         company_or_individual:
           title: "Sei un'azienda o un privato?"
         personal_informations:
@@ -4235,6 +4235,11 @@ it:
         address:
           title: "Indirizzo"
           description: "Compila i dettagli del tuo indirizzo"
+        product_selection:
+          title: "Selezione prodotto"
+          description: "Seleziona i prodotti che desideri includere nella tua richiesta di registrazione."
+          description_with_quantities: "Seleziona i prodotti e specifica le quantità per la tua richiesta di registrazione."
+          remove: "Rimuovi"
         choose_items:
           title: "Scegli articoli"
           description: "Scegli gli articoli per la tua richiesta"
@@ -4623,7 +4628,7 @@ it:
           total_with_tax_and_discount: Totale (tasse incluse)
     privacy_policy: Informativa sulla privacy
     thank_you:
-      subtitle_rise_up_waiting_list_registration: La tua registrazione sulla lista d'attesa è avvenuta correttamente. Ti avviseremo tramite email quando sarà disponibile una nuova sessione.
+      subtitle_rise_up_waiting_list_registration: La tua registrazione nella lista d'attesa è avvenuta correttamente. Ti avviseremo tramite email quando sarà disponibile una nuova sessione.
       subtitle_opportunity: La tua richiesta è stata inviata. Torneremo da te il prima possibile.
       no_sso: Controlla la tua e-mail per accedere alla tua formazione sulla nostra piattaforma di formazione.
       no_lms: Sarai contattato a breve da un membro del nostro team che ti darà accesso alla tua formazione
@@ -4693,7 +4698,7 @@ it:
             individual_learner: Account individuale (per la tua formazione personale)
             team: Account collettivo (per la formazione in team)
           title_checkout_started_html:
-            rise_up_waiting_list: Per completare la registrazione sulla lista d'attesa, <strong>Crea un account</strong>
+            rise_up_waiting_list: Per completare la registrazione nella lista d'attesa, <strong>Crea un account</strong>
             registration_request: Per completare la tua richiesta di registrazione, <strong>Crea un account</strong>
             tiered_with_subscription: Per completare il tuo abbonamento, <strong>Crea un account</strong>
             subscription: Per completare il tuo abbonamento, <strong>Crea un account</strong>
@@ -5068,7 +5073,7 @@ it:
       font_href: Inserisci il link al tuo font (ad esempio, https://fonts.googleapis.com/css2?family=Raleway)
       product_author_id: Autori
   ctas:
-    register_on_rise_up_waiting_list: Registrati sulla lista d'attesa
+    register_on_rise_up_waiting_list: Registrati nella lista d'attesa
     cart:
       add: Aggiungi al carrello
       remove: Rimuovi dal carrello

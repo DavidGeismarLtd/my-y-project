@@ -4293,6 +4293,11 @@ hr:
         address:
           title: "Adresa"
           description: "Molimo ispunite podatke o svojoj adresi"
+        product_selection:
+          title: "Odabir proizvoda"
+          description: "Odaberite proizvode koje želite uključiti u svoj zahtjev za registraciju."
+          description_with_quantities: "Odaberite proizvode i odredite količine za svoj zahtjev za registraciju."
+          remove: "Ukloni"
         choose_items:
           title: "Odaberite stavke"
           description: "Molimo odaberite stavke za svoj zahtjev"
