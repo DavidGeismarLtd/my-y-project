@@ -101,8 +101,6 @@ module LearningManagementSystems
           case resource_name
           when 'rise_up/module'
             process_all_remote_data { |item| upsert_resource(item) }
-          when 'rise_up/custom_header'
-            process_custom_headers
           else
             process_updated_and_created_resources
           end
@@ -112,14 +110,6 @@ module LearningManagementSystems
           (updated_since_last_sync_remote_data + created_since_last_sync_remote_data).each do |item|
             upsert_resource(item)
           end
-        end
-
-        def process_custom_headers
-          all_remote = all_remote_data
-          parents  = all_remote.select { |item| item.parent_id.present? }
-          children = all_remote - parents
-
-          (parents + children).each { |item| upsert_resource(item) }
         end
 
         def process_all_remote_data

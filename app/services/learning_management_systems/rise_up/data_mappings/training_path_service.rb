@@ -1,6 +1,7 @@
 module LearningManagementSystems
   module RiseUp
     module DataMappings
+      # now we can handle translations too
       class TrainingPathService < ApplicationService
         attr_accessor :lms_learning_path, :learning_item, :account
 
