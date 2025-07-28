@@ -4235,6 +4235,11 @@
         address:
           title: "Adresse"
           description: "Vennligst fyll ut dine adresseopplysninger"
+        product_selection:
+          title: "Produktvalg"
+          description: "Velg produktene du vil inkludere i din registreringsforespørsel."
+          description_with_quantities: "Velg produkter og angi mengder for din registreringsforespørsel."
+          remove: "Fjern"
         choose_items:
           title: "Velg elementer"
           description: "Velg elementer for forespørselen din"

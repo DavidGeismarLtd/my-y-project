@@ -248,13 +248,14 @@
         class: "space-y-12 container",
         data: {
           controller: "product-selector",
-          products: Product.published_in_current_locale().map { |p| { id: p.id, yunoo_title: p.yunoo_title } }.to_json
+          products: Product.published_in_current_locale().map { |p| { id: p.id, yunoo_title: p.yunoo_title } }.to_json,
+          remove_text: t('views.registration_requests.new.product_selection.remove')
         }
       ) do %>
       <div class="grid grid-cols-1 gap-x-8 gap-y-10 pb-12 md:grid-cols-3 mt-12">
         <div>
-          <h2 class="text-base font-semibold leading-7">Product Selection</h2>
-          <p class="mt-1 text-sm leading-6 text-gray-600">Select products and specify quantities for your registration request.</p>
+          <h2 class="text-base font-semibold leading-7"><%= t('views.registration_requests.new.product_selection.title') %></h2>
+          <p class="mt-1 text-sm leading-6 text-gray-600"><%= t('views.registration_requests.new.product_selection.description_with_quantities') %></p>
         </div>
 
         <div class="grid max-w-2xl grid-cols-1 gap-x-6 gap-y-8 sm:grid-cols-6 md:col-span-2">

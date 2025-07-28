@@ -4177,6 +4177,11 @@ ko:
         address:
           title: "주소"
           description: "주소 세부 정보를 입력하십시오"
+        product_selection:
+          title: "제품 선택"
+          description: "등록 요청에 포함할 제품을 선택하십시오."
+          description_with_quantities: "제품을 선택하고 등록 요청에 대한 수량을 지정합니다."
+          remove: "제거"
         choose_items:
           title: "항목 선택"
           description: "요청할 항목을 선택하십시오"

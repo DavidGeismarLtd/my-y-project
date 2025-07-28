@@ -4235,6 +4235,11 @@ tr:
         address:
           title: "Adres"
           description: "Lütfen adres bilgilerinizi doldurun"
+        product_selection:
+          title: "\"\r\nÜrün Seçimi"
+          description: "Kayıt isteğinize dâhil etmek istediğiniz ürünleri seçin."
+          description_with_quantities: "Kayıt isteğiniz için ürünleri seçin ve miktarları belirtin."
+          remove: "Kaldırın"
         choose_items:
           title: "Ürünleri seçin"
           description: "Lütfen isteğiniz için ürünleri seçin"

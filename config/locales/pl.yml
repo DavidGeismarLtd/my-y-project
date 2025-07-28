@@ -4351,6 +4351,11 @@ pl:
         address:
           title: "Adres"
           description: "Proszę wypełnić dane adresowe"
+        product_selection:
+          title: "Wybór produktu"
+          description: "Wybierz produkty, które chcesz uwzględnić w swoim żądaniu rejestracji."
+          description_with_quantities: "Wybierz produkty i określ ilości dla swojego żądania rejestracji."
+          remove: "Usunąć"
         choose_items:
           title: "Wybierz elementy"
           description: "Proszę wybrać elementy dla swojego wniosku"

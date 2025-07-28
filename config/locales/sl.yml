@@ -4351,6 +4351,11 @@ sl:
         address:
           title: "Naslov"
           description: "Izpolnite podatke o svojem naslovu"
+        product_selection:
+          title: "Izbira izdelka"
+          description: "Izberite izdelke, ki jih želite vključiti v svojo zahtevo za registracijo."
+          description_with_quantities: "Izberite izdelke in določite količine za svojo zahtevo za registracijo."
+          remove: "Odstrani"
         choose_items:
           title: "Izberite elemente"
           description: "Izberite elemente za svojo zahtevo"

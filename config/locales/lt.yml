@@ -4351,6 +4351,11 @@ lt:
         address:
           title: "Adresas"
           description: "Užpildykite savo adreso informaciją"
+        product_selection:
+          title: "Produkto pasirinkimas"
+          description: "Pasirinkite produktus, kuriuos norite įtraukti į savo registracijos užklausą."
+          description_with_quantities: "Pasirinkite produktus ir nurodykite kiekius savo registracijos užklausai."
+          remove: "Pašalinti"
         choose_items:
           title: "Pasirinkite elementus"
           description: "Pasirinkite elementus savo užklausai"

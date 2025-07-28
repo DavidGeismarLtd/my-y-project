@@ -4177,6 +4177,11 @@ ja:
         address:
           title: "住所"
           description: "住所の詳細を入力してください。"
+        product_selection:
+          title: "製品の選択"
+          description: "件の登録リクエストに含める製品を選択してください。"
+          description_with_quantities: "製品を選択し、件の登録リクエストの数量を指定します。"
+          remove: "削除する"
         choose_items:
           title: "アイテムを選択する"
           description: "リクエストに必要なアイテムを選択してください。"

@@ -4351,6 +4351,11 @@ sk:
         address:
           title: "Adresa"
           description: "Vyplňte prosím údaje o adrese"
+        product_selection:
+          title: "Výber produktu"
+          description: "Vyberte produkty, ktoré chcete zahrnúť do svojej žiadosti o registráciu."
+          description_with_quantities: "Vyberte produkty a zadajte množstvá pre svoju žiadosť o registráciu."
+          remove: "Odstrániť"
         choose_items:
           title: "Vyberte položky"
           description: "Vyberte prosím položky pre vašu žiadosť"

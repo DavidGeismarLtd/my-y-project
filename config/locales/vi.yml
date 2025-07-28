@@ -4175,6 +4175,11 @@ vi:
         address:
           title: "Địa chỉ"
           description: "Vui lòng điền chi tiết địa chỉ của bạn"
+        product_selection:
+          title: "Lựa chọn sản phẩm"
+          description: "Chọn các sản phẩm bạn muốn bao gồm trong yêu cầu đăng ký của mình."
+          description_with_quantities: "Chọn sản phẩm và chỉ định số lượng cho yêu cầu đăng ký của bạn."
+          remove: "Gỡ bỏ"
         choose_items:
           title: "Chọn mục"
           description: "Vui lòng chọn các mục cho yêu cầu của bạn"

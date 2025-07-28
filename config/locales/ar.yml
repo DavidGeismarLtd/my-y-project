@@ -4465,6 +4465,11 @@ ar:
         address:
           title: "العنوان"
           description: "الرجاء إدخال تفاصيل عنوانك"
+        product_selection:
+          title: "اختيار المنتج"
+          description: "حدد المنتجات التي تريد تضمينها في طلب التسجيل الخاص بك."
+          description_with_quantities: "حدد المنتجات وكميات محددة لـ طلب التسجيل الخاص بك."
+          remove: "إزالة"
         choose_items:
           title: "اختيار العناصر"
           description: "يرجى اختيار عناصر لطلبك"

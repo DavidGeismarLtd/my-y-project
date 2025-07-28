@@ -4235,6 +4235,11 @@ nl:
         address:
           title: "Adres"
           description: "Vul uw adresgegevens in"
+        product_selection:
+          title: "Productselectie"
+          description: "Selecteer de producten die u in uw registratieaanvraag wilt opnemen."
+          description_with_quantities: "Selecteer producten en geef de hoeveelheden op voor uw registratieaanvraag."
+          remove: "Verwijderen"
         choose_items:
           title: "Items kiezen"
           description: "Kies de items voor uw verzoek"

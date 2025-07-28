@@ -4351,6 +4351,11 @@ he:
         address:
           title: "כתובת"
           description: "אנא מלא את פרטי הכתובת שלך"
+        product_selection:
+          title: "בחירת מוצר"
+          description: "בחר את המוצרים שברצונך לכלול בבקשת הרישום שלך."
+          description_with_quantities: "בחר מוצרים וציין כמויות עבור בקשת הרישום שלך."
+          remove: "הסר"
         choose_items:
           title: "בחר פריטים"
           description: "אנא בחר פריטים לבקשתך"
