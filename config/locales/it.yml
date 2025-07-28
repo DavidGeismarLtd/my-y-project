@@ -4236,6 +4236,8 @@ it:
           title: "Indirizzo"
           description: "Compila i dettagli del tuo indirizzo"
         product_selection:
+          add_product: "Aggiungi prodotto"
+          select_product: "Seleziona un prodotto"
           title: "Selezione prodotto"
           description: "Seleziona i prodotti che desideri includere nella tua richiesta di registrazione."
           description_with_quantities: "Seleziona i prodotti e specifica le quantità per la tua richiesta di registrazione."

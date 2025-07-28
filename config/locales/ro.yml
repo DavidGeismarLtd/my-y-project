@@ -4294,6 +4294,8 @@ ro:
           title: "Adresă"
           description: "Vă rugăm să completați detaliile adresei dumneavoastră"
         product_selection:
+          add_product: "Adăugați produsul"
+          select_product: "Selectați un produs"
           title: "Selectarea produsului"
           description: "Selectați produsele pe care doriți să le includeți în solicitarea dumneavoastră de înregistrare."
           description_with_quantities: "Selectați produsele și specificați cantitățile pentru solicitarea dumneavoastră de înregistrare."

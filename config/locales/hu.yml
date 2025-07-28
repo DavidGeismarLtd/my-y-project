@@ -4236,6 +4236,8 @@ hu:
           title: "Cím"
           description: "Kérjük, add meg a címadatokat."
         product_selection:
+          add_product: "Termék hozzáadása"
+          select_product: "Válasszon egy terméket"
           title: "Termék kiválasztása"
           description: "Válassza ki a regisztrációs kérésébe felvenni kívánt termékeket."
           description_with_quantities: "Válassza ki a termékeket, és adja meg a mennyiségeket a regisztrációs kéréséhez."

@@ -1808,6 +1808,8 @@ en:
           title: "Address"
           description: "Please fill out your address details"
         product_selection:
+          add_product: "Add Product"
+          select_product: "Select a product"
           title: "Product Selection"
           description: "Select the products you want to include in your registration request."
           description_with_quantities: "Select products and specify quantities for your registration request."

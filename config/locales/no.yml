@@ -4236,6 +4236,8 @@
           title: "Adresse"
           description: "Vennligst fyll ut dine adresseopplysninger"
         product_selection:
+          add_product: "Legg til produkt"
+          select_product: "Velg et produkt"
           title: "Produktvalg"
           description: "Velg produktene du vil inkludere i din registreringsforespørsel."
           description_with_quantities: "Velg produkter og angi mengder for din registreringsforespørsel."

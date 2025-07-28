@@ -4352,6 +4352,8 @@ pl:
           title: "Adres"
           description: "Proszę wypełnić dane adresowe"
         product_selection:
+          add_product: "Dodaj produkt"
+          select_product: "Wybierz produkt"
           title: "Wybór produktu"
           description: "Wybierz produkty, które chcesz uwzględnić w swoim żądaniu rejestracji."
           description_with_quantities: "Wybierz produkty i określ ilości dla swojego żądania rejestracji."

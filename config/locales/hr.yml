@@ -4294,6 +4294,8 @@ hr:
           title: "Adresa"
           description: "Molimo ispunite podatke o svojoj adresi"
         product_selection:
+          add_product: "Dodaj proizvod"
+          select_product: "Odaberite proizvod"
           title: "Odabir proizvoda"
           description: "Odaberite proizvode koje želite uključiti u svoj zahtjev za registraciju."
           description_with_quantities: "Odaberite proizvode i odredite količine za svoj zahtjev za registraciju."

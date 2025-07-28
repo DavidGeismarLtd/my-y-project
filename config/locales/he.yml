@@ -4352,6 +4352,8 @@ he:
           title: "כתובת"
           description: "אנא מלא את פרטי הכתובת שלך"
         product_selection:
+          add_product: "הוסף מוצר"
+          select_product: "בחר מוצר"
           title: "בחירת מוצר"
           description: "בחר את המוצרים שברצונך לכלול בבקשת הרישום שלך."
           description_with_quantities: "בחר מוצרים וציין כמויות עבור בקשת הרישום שלך."

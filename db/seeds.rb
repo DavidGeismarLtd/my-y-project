@@ -206,7 +206,6 @@ unless Rails.env.production?
       default_currency_code: 'EUR',
       extra_currency_codes: ['GBP'],
       lms_type: 'rise_up',
-      theme: 'classic',
       payment_processor: 'stripe',
       with_payment_processor_sync: true,
       enterprise_features: true,

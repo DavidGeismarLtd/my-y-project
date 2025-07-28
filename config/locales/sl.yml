@@ -4352,6 +4352,8 @@ sl:
           title: "Naslov"
           description: "Izpolnite podatke o svojem naslovu"
         product_selection:
+          add_product: "Dodaj izdelek"
+          select_product: "Izberite izdelek"
           title: "Izbira izdelka"
           description: "Izberite izdelke, ki jih želite vključiti v svojo zahtevo za registracijo."
           description_with_quantities: "Izberite izdelke in določite količine za svojo zahtevo za registracijo."

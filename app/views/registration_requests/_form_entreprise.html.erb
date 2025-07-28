@@ -23,86 +23,18 @@
     </div>
   <% end %>
 
-  <div class="space-y-12 container opacity-0 pointer-events-none w-0 h-0" data-controller="billing-informations">
-    <div class="grid grid-cols-1 gap-x-8 gap-y-10 border-b border-gray-900/10 pb-12 md:grid-cols-3">
-      <div>
-        <h2 class="text-base font-semibold leading-7"><%= t 'views.registration_requests.new.company_or_individual.title' %></h2>
-        <p class="mt-1 text-sm leading-6 text-gray-600"></p>
-      </div>
+  <%= form.hidden_field :billable_kind, value: 'company' %>
 
-      <div class="grid max-w-2xl grid-cols-1 gap-x-6 gap-y-8 sm:grid-cols-6 md:col-span-2">
-        <% registration_request.line_items.each do |line_item| %>
-          <%= form.fields_for :line_items, line_item do |line_item_form| %>
-            <%= render partial: 'registration_requests/line_item_fields', locals: { form: line_item_form } %>
-          <% end %>
-        <% end %>
-        <div class="col-span-3 flex">
-          <div class="flex items-center mr-2">
-            <%= form.radio_button :billable_kind, 'individual', class: "block text-sm font-medium leading-6 text-gray-900", checked: @registration_request.billable_kind_individual? || billing_detail.billable_kind_individual? || current_user.is_a?(Customer), data: { billing_informations_target: "billableKindIndividualCheckbox", action: "click->billing-informations#toggle" } %>
-            <%= form.label :billable_kind, I18n.t('activemodel.attributes.registration_request.billable_kinds.individual'), value: 'individual', class: "ml-2 text-sm font-medium leading-6 text-gray-900" %>
-          </div>
-          <div class="flex items-center">
-            <%= form.radio_button :billable_kind, 'company', class: "block text-sm font-medium leading-6 text-gray-900", checked: @registration_request.billable_kind_company? || billing_detail.billable_kind_company? || current_user.is_a?(OrganizationOwner), data: { billing_informations_target: "billableKindCompanyCheckbox", action: "click->billing-informations#toggle" } %>
-            <%= form.label :billable_kind, I18n.t('activemodel.attributes.registration_request.billable_kinds.company'), value: 'company', class: "ml-2 text-sm font-medium leading-6 text-gray-900" %>
-          </div>
-        </div>
-      </div>
-    </div>
 
-    <div class="grid grid-cols-1 gap-x-8 gap-y-10 border-b border-gray-900/10 pb-12 md:grid-cols-3" data-billing-informations-target="individualInfo" >
+  <div class="space-y-12 container">
+    <div class="grid grid-cols-1 gap-x-8 gap-y-10 border-b border-gray-900/10 pb-12 md:grid-cols-3" >
       <div>
         <h2 class="text-base font-semibold leading-7"><%= t 'views.registration_requests.new.personal_informations.title' %></h2>
         <p class="mt-1 text-sm leading-6 text-gray-600"><%= t 'views.registration_requests.new.personal_informations.description' %></p>
       </div>
-
-      <div class="grid max-w-2xl grid-cols-1 gap-x-6 gap-y-8 sm:grid-cols-6 md:col-span-2">
-        <div class="col-span-3">
-          <div class="field-unit">
-            <div class="field-unit__label">
-              <%= form.label :to_first_name %>
-            </div>
-            <div class="mt-1 field-unit__field">
-              <%= form.text_field "data[to_first_name]", value: @registration_request.data["to_first_name"] || billing_detail.first_name || current_user.first_name, class: "w-full" %>
-            </div>
-          </div>
-        </div>
-
-        <div class="col-span-3">
-          <div class="field-unit">
-            <div class="field-unit__label">
-              <%= form.label :to_last_name %>
-            </div>
-            <div class="mt-1 field-unit__field">
-              <%= form.text_field "data[to_last_name]", value: @registration_request.data["to_last_name"] || billing_detail.last_name || current_user.last_name, class: "w-full" %>
-            </div>
-          </div>
-        </div>
-
-        <div class="col-span-3">
-          <div class="field-unit">
-            <div class="field-unit__label">
-              <%= form.label :to_email %>
-            </div>
-            <div class="mt-1 field-unit__field">
-              <%= form.email_field "data[to_email]", value: @registration_request.data["to_email"] || billing_detail.email || current_user.email, class: "w-full" %>
-            </div>
-          </div>
-        </div>
-
-        <div class="col-span-3">
-          <div class="field-unit">
-            <div class="field-unit__label">
-              <%= form.label :to_phone %>
-            </div>
-            <div class="mt-1 field-unit__field">
-              <%= form.telephone_field "data[to_phone]", value: @registration_request.data["to_phone"] || billing_detail.phone, class: "w-full" %>
-            </div>
-          </div>
-        </div>
-      </div>
     </div>
 
-    <div class="grid grid-cols-1 gap-x-8 gap-y-10 border-b border-gray-900/10 pb-12 md:grid-cols-3" data-billing-informations-target="companyInfo" >
+    <div class="grid grid-cols-1 gap-x-8 gap-y-10 border-b border-gray-900/10 pb-12 md:grid-cols-3" >
       <div>
         <h2 class="text-base font-semibold leading-7"><%= t 'views.registration_requests.new.company_informations.title' %></h2>
         <p class="mt-1 text-sm leading-6 text-gray-600"><%= t 'views.registration_requests.new.company_informations.description' %></p>

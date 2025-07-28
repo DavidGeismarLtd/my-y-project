@@ -4227,6 +4227,8 @@ fr:
           title: "Adresse"
           description: "Veuillez remplir les détails de votre adresse"
         product_selection:
+          add_product: "Ajouter un produit"
+          select_product: "Sélectionner un produit"
           title: "Sélection de produit"
           description: "Sélectionnez les produits que vous souhaitez inclure dans votre demande d'inscription."
           description_with_quantities: "Sélectionnez les produits et précisez les quantités pour votre demande d'inscription."

@@ -4352,6 +4352,8 @@ lt:
           title: "Adresas"
           description: "Užpildykite savo adreso informaciją"
         product_selection:
+          add_product: "Pridėti produktą"
+          select_product: "Pasirinkite produktą"
           title: "Produkto pasirinkimas"
           description: "Pasirinkite produktus, kuriuos norite įtraukti į savo registracijos užklausą."
           description_with_quantities: "Pasirinkite produktus ir nurodykite kiekius savo registracijos užklausai."

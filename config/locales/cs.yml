@@ -4352,6 +4352,8 @@ cs:
           title: "Adresa"
           description: "Vyplňte prosím své adresní údaje"
         product_selection:
+          add_product: "Přidat produkt"
+          select_product: "Vyberte produkt"
           title: "Výběr produktu"
           description: "Vyberte produkty, které chcete zahrnout do své žádosti o registraci."
           description_with_quantities: "Vyberte produkty a určete množství pro vaši žádost o registraci."

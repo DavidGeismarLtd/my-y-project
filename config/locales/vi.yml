@@ -4176,6 +4176,8 @@ vi:
           title: "Địa chỉ"
           description: "Vui lòng điền chi tiết địa chỉ của bạn"
         product_selection:
+          add_product: "Thêm Sản phẩm"
+          select_product: "Chọn một sản phẩm"
           title: "Lựa chọn sản phẩm"
           description: "Chọn các sản phẩm bạn muốn bao gồm trong yêu cầu đăng ký của mình."
           description_with_quantities: "Chọn sản phẩm và chỉ định số lượng cho yêu cầu đăng ký của bạn."
