@@ -1051,6 +1051,7 @@ ru:
       last_name: Фамилия
       access_control_list: Разрешения
     product:
+      allow_registration_on_rise_up_waiting_list: Разрешить регистрацию в списке ожидания RiseUp
       show_learning_item_content: Показать контент тренинга
       position: Должность
       registration_form_url: URL-адрес формы регистрации
@@ -1872,6 +1873,7 @@ ru:
         last_name: Фамилия
         access_control_list: Разрешения
       product:
+        allow_registration_on_rise_up_waiting_list: Разрешить регистрацию в списке ожидания RiseUp
         show_learning_item_content: Показать контент тренинга
         position: Позиция
         registration_form_url: URL-адрес формы регистрации
@@ -2699,6 +2701,7 @@ ru:
         last_name: Фамилия
         access_control_list: Разрешения
       product:
+        allow_registration_on_rise_up_waiting_list: Разрешить регистрацию в списке ожидания RiseUp
         show_learning_item_content: Показать контент тренинга
         position: Позиция
         registration_form_url: URL-адрес формы регистрации
@@ -3858,6 +3861,7 @@ ru:
         last_name: Фамилия
         access_control_list: Разрешения
       product:
+        allow_registration_on_rise_up_waiting_list: Разрешить регистрацию в списке ожидания RiseUp
         show_learning_item_content: Показать контент тренинга
         position: Позиция
         registration_form_url: URL-адрес формы регистрации

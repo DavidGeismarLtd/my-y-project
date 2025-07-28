@@ -1,7 +1,5 @@
 class RegistrationRequestPolicy < AdministrationPolicy
   def new?
-    return false if user&.admin?
-
     true
   end
 

@@ -1051,6 +1051,7 @@ sk:
       last_name: Priezvisko
       access_control_list: Oprávnenia
     product:
+      allow_registration_on_rise_up_waiting_list: Povoliť registráciu na zoznam čakateľov RiseUp
       show_learning_item_content: Zobraziť obsah kurzu
       position: Pozícia
       registration_form_url: URL registračného formulára
@@ -1872,6 +1873,7 @@ sk:
         last_name: Priezvisko
         access_control_list: Oprávnenia
       product:
+        allow_registration_on_rise_up_waiting_list: Povoliť registráciu na zoznam čakateľov RiseUp
         show_learning_item_content: Zobraziť obsah kurzu
         position: Pozícia
         registration_form_url: URL registračného formulára
@@ -2699,6 +2701,7 @@ sk:
         last_name: Priezvisko
         access_control_list: Oprávnenia
       product:
+        allow_registration_on_rise_up_waiting_list: Povoliť registráciu na zoznam čakateľov RiseUp
         show_learning_item_content: Zobraziť obsah kurzu
         position: Pozícia
         registration_form_url: URL registračného formulára
@@ -3858,6 +3861,7 @@ sk:
         last_name: Priezvisko
         access_control_list: Oprávnenia
       product:
+        allow_registration_on_rise_up_waiting_list: Povoliť registráciu na zoznam čakateľov RiseUp
         show_learning_item_content: Zobraziť obsah kurzu
         position: Pozícia
         registration_form_url: URL registračného formulára

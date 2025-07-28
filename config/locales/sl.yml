@@ -1051,6 +1051,7 @@ sl:
       last_name: Priimek
       access_control_list: Dovoljenja
     product:
+      allow_registration_on_rise_up_waiting_list: Dovoli registracijo na čakalno listo RiseUp
       show_learning_item_content: Pokaži vsebino tečaja
       position: Pozicija
       registration_form_url: URL obrazca za registracijo
@@ -1872,6 +1873,7 @@ sl:
         last_name: Priimek
         access_control_list: Dovoljenja
       product:
+        allow_registration_on_rise_up_waiting_list: Dovoli registracijo na čakalno listo RiseUp
         show_learning_item_content: Pokaži vsebino tečaja
         position: Pozicija
         registration_form_url: URL obrazca za registracijo
@@ -2699,6 +2701,7 @@ sl:
         last_name: Priimek
         access_control_list: Dovoljenja
       product:
+        allow_registration_on_rise_up_waiting_list: Dovoli registracijo na čakalno listo RiseUp
         show_learning_item_content: Pokaži vsebino tečaja
         position: Pozicija
         registration_form_url: URL obrazca za registracijo
@@ -3858,6 +3861,7 @@ sl:
         last_name: Priimek
         access_control_list: Dovoljenja
       product:
+        allow_registration_on_rise_up_waiting_list: Dovoli registracijo na čakalno listo RiseUp
         show_learning_item_content: Pokaži vsebino tečaja
         position: Pozicija
         registration_form_url: URL obrazca za registracijo

@@ -9,5 +9,5 @@
       </div>
     </div>
   </div>
-  <%= current_user.is_a?(OrganizationOwner) ? render("registration_requests/form_entreprise", registration_request: @registration_request, billing_detail: current_billable.billing_detail) : render("registration_requests/form_individual", registration_request: @registration_request, billing_detail: current_billable.billing_detail) %>
+  <%= current_user.is_a?(OrganizationOwner) ? render("registration_requests/form_entreprise", registration_request: @registration_request, billing_detail: current_billable.billing_detail) : render("registration_requests/form_individual", registration_request: @registration_request, billing_detail: current_billable&.billing_detail) %>
 </div>

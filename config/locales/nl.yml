@@ -1051,6 +1051,7 @@ nl:
       last_name: Achternaam
       access_control_list: Machtigingen
     product:
+      allow_registration_on_rise_up_waiting_list: Registratie toestaan op de wachtlijst van RiseUp
       show_learning_item_content: Cursusinhoud weergeven
       position: Positie
       registration_form_url: URL van registratieformulier
@@ -1872,6 +1873,7 @@ nl:
         last_name: Achternaam
         access_control_list: Machtigingen
       product:
+        allow_registration_on_rise_up_waiting_list: Registratie toestaan op de wachtlijst van RiseUp
         show_learning_item_content: Cursusinhoud weergeven
         position: Positie
         registration_form_url: URL van registratieformulier
@@ -2699,6 +2701,7 @@ nl:
         last_name: Achternaam
         access_control_list: Machtigingen
       product:
+        allow_registration_on_rise_up_waiting_list: Registratie toestaan op de wachtlijst van RiseUp
         show_learning_item_content: Cursusinhoud weergeven
         position: Positie
         registration_form_url: URL van registratieformulier
@@ -3742,6 +3745,7 @@ nl:
         last_name: Achternaam
         access_control_list: Machtigingen
       product:
+        allow_registration_on_rise_up_waiting_list: Registratie toestaan op de wachtlijst van RiseUp
         show_learning_item_content: Cursusinhoud weergeven
         position: Positie
         registration_form_url: URL van registratieformulier

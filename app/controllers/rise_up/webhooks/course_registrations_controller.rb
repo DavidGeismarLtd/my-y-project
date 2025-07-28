@@ -4,7 +4,7 @@
         skip_before_action :authenticate_user!
         skip_before_action :verify_authenticity_token
 
-        def process
+        def handle
           case params[:event_type]
           when 'course_registration_created', 
             create

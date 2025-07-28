@@ -1051,6 +1051,7 @@ lt:
       last_name: Pavardė
       access_control_list: Leidimai
     product:
+      allow_registration_on_rise_up_waiting_list: Leisti registraciją „RiseUp“ laukiančiųjų sąraše
       show_learning_item_content: Rodyti kurso turinį
       position: Pozicija
       registration_form_url: Registracijos formos URL
@@ -1872,6 +1873,7 @@ lt:
         last_name: Pavardė
         access_control_list: Leidimai
       product:
+        allow_registration_on_rise_up_waiting_list: Leisti registraciją „RiseUp“ laukiančiųjų sąraše
         show_learning_item_content: Rodyti kurso turinį
         position: Pozicija
         registration_form_url: Registracijos formos URL
@@ -2699,6 +2701,7 @@ lt:
         last_name: Pavardė
         access_control_list: Leidimai
       product:
+        allow_registration_on_rise_up_waiting_list: Leisti registraciją „RiseUp“ laukiančiųjų sąraše
         show_learning_item_content: Rodyti kurso turinį
         position: Pozicija
         registration_form_url: Registracijos formos URL
@@ -3858,6 +3861,7 @@ lt:
         last_name: Pavardė
         access_control_list: Leidimai
       product:
+        allow_registration_on_rise_up_waiting_list: Leisti registraciją „RiseUp“ laukiančiųjų sąraše
         show_learning_item_content: Rodyti kurso turinį
         position: Pozicija
         registration_form_url: Registracijos formos URL

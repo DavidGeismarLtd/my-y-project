@@ -1051,6 +1051,7 @@ ro:
       last_name: Nume
       access_control_list: Permisiuni
     product:
+      allow_registration_on_rise_up_waiting_list: Permiteți înregistrarea pe lista de așteptare RiseUp
       show_learning_item_content: Afișează conținutul cursului
       position: Poziție
       registration_form_url: URL formular de înregistrare
@@ -1872,6 +1873,7 @@ ro:
         last_name: Nume
         access_control_list: Permisiuni
       product:
+        allow_registration_on_rise_up_waiting_list: Permiteți înregistrarea pe lista de așteptare RiseUp
         show_learning_item_content: Afișează conținutul cursului
         position: Poziție
         registration_form_url: URL formular de înregistrare
@@ -2699,6 +2701,7 @@ ro:
         last_name: Nume
         access_control_list: Permisiuni
       product:
+        allow_registration_on_rise_up_waiting_list: Permiteți înregistrarea pe lista de așteptare RiseUp
         show_learning_item_content: Afișează conținutul cursului
         position: Poziție
         registration_form_url: URL formular de înregistrare
@@ -3800,6 +3803,7 @@ ro:
         last_name: Nume
         access_control_list: Permisiuni
       product:
+        allow_registration_on_rise_up_waiting_list: Permiteți înregistrarea pe lista de așteptare RiseUp
         show_learning_item_content: Afișează conținutul cursului
         position: Poziție
         registration_form_url: URL formular de înregistrare

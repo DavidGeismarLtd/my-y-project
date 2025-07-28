@@ -1051,6 +1051,7 @@ ar:
       last_name: الاسم الأخير
       access_control_list: أذونات
     product:
+      allow_registration_on_rise_up_waiting_list: السماح بـ التسجيل في قائمة الانتظار الخاصة بـ RiseUp
       show_learning_item_content: إظهار محتوى الدورة التدريبية
       position: الموقع
       registration_form_url: رابط استمارة التسجيل
@@ -1872,6 +1873,7 @@ ar:
         last_name: الاسم الأخير
         access_control_list: أذونات
       product:
+        allow_registration_on_rise_up_waiting_list: السماح بـ التسجيل في قائمة الانتظار الخاصة بـ RiseUp
         show_learning_item_content: إظهار محتوى الدورة التدريبية
         position: الموقع
         registration_form_url: رابط استمارة التسجيل
@@ -2699,6 +2701,7 @@ ar:
         last_name: الاسم الأخير
         access_control_list: أذونات
       product:
+        allow_registration_on_rise_up_waiting_list: السماح بـ التسجيل في قائمة الانتظار الخاصة بـ RiseUp
         show_learning_item_content: إظهار محتوى الدورة التدريبية
         position: الموقع
         registration_form_url: رابط استمارة التسجيل
@@ -3974,6 +3977,7 @@ ar:
         last_name: الاسم الأخير
         access_control_list: أذونات
       product:
+        allow_registration_on_rise_up_waiting_list: السماح بـ التسجيل في قائمة الانتظار الخاصة بـ RiseUp
         show_learning_item_content: إظهار محتوى الدورة التدريبية
         position: الموقع
         registration_form_url: رابط استمارة التسجيل

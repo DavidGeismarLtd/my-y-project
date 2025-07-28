@@ -7,7 +7,7 @@ class RegistrationRequestsController < ApplicationController
     @registration_request = RegistrationRequest.new
     @registration_request.line_items = [LineItem.new(product: @product)] if @product
     authorize @registration_request
-    @billing_detail = current_billable.billing_detail
+    @billing_detail = current_billable&.billing_detail
   end
 
   def create

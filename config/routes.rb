@@ -55,6 +55,8 @@ Rails.application.routes.draw do
     namespace :webhooks do
       # only one method accessible by POST #handle
       post 'courses/handle', to: 'courses#handle'
+      post 'learning_paths/handle', to: 'learning_paths#handle'
+      post 'courses_registrations/handle', to: 'courses_registrations#handle'
     end
   end
 

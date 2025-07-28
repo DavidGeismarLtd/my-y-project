@@ -1051,6 +1051,7 @@ tr:
       last_name: Soyadı
       access_control_list: İzinler
     product:
+      allow_registration_on_rise_up_waiting_list: RiseUp bekleme listesine kayda izin ver
       show_learning_item_content: Eğitim içeriğini göster
       position: Pozisyon
       registration_form_url: Kayıt formu url'si
@@ -1872,6 +1873,7 @@ tr:
         last_name: Soyadı
         access_control_list: İzinler
       product:
+        allow_registration_on_rise_up_waiting_list: RiseUp bekleme listesine kayda izin ver
         show_learning_item_content: Eğitim içeriğini göster
         position: Pozisyon
         registration_form_url: Kayıt formu url'si
@@ -2699,6 +2701,7 @@ tr:
         last_name: Soyadı
         access_control_list: İzinler
       product:
+        allow_registration_on_rise_up_waiting_list: RiseUp bekleme listesine kayda izin ver
         show_learning_item_content: Eğitim içeriğini göster
         position: Pozisyon
         registration_form_url: Kayıt formu url'si
@@ -3742,6 +3745,7 @@ tr:
         last_name: Soyadı
         access_control_list: İzinler
       product:
+        allow_registration_on_rise_up_waiting_list: RiseUp bekleme listesine kayda izin ver
         show_learning_item_content: Eğitim içeriğini göster
         position: Pozisyon
         registration_form_url: Kayıt formu url'si
