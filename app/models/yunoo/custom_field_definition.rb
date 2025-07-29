@@ -32,7 +32,8 @@ module Yunoo
 
     enum entity_type: {
       product: 'product',
-      user: 'user'
+      user: 'user',
+      organization: 'organization'
     }, _prefix: true
 
     def self.table_name_prefix

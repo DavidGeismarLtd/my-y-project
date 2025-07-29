@@ -6,7 +6,7 @@
 
 
 module Organizations
-  class OrganizationCustomActionRunnerService < ApplicationService
+  class CustomActionRunnerService < ApplicationService
     EXPECTED_ACCOUNTS = %w[fffa].freeze
     attr_reader :organization_id
 
@@ -23,7 +23,7 @@ module Organizations
       # Cause the job to fail
       # Trigger Sentry
       # Add noise to your logs
-      
+
       return unless organization&.account
 
       account = organization.account
