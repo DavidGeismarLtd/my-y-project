@@ -30,10 +30,10 @@ export default class extends Controller {
       this.slideTargets.forEach((slide, index) => {
         // Remove all custom classes first
         slide.classList.remove('slide-visible', 'slide-invisible')
-        
+
         // Check if slide is visible
         if (
-          index >= this.instance.activeIndex && 
+          index >= this.instance.activeIndex &&
           index < this.instance.activeIndex + this.instance.params.slidesPerView
         ) {
           slide.classList.add('slide-visible')
@@ -66,6 +66,7 @@ export default class extends Controller {
     let base = {
       watchOverflow: true,
       speed: 500,
+      shortSwipes: false,
       breakpoints: {
         640: {},
         768: {},
@@ -96,11 +97,11 @@ export default class extends Controller {
     // }
 
     // if (this.hasPaginationTarget) {
-      base.pagination = {
-        el: this.paginationTarget,
-        type: "bullets",
-        clickable: true
-      }
+    base.pagination = {
+      el: this.paginationTarget,
+      type: "bullets",
+      clickable: true
+    }
     // }
 
     if (this.data.has('responsiveSlidesPerView')) {
