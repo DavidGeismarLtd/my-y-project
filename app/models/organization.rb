@@ -40,6 +40,7 @@
 # because it is done in the organization form
 # we should probably rethink this
 class Organization < ApplicationRecord
+  include Organizations::CustomActionsCallbacks
   include Tenantable
   include LifecycleSupport
   include AssociatedGroupsSupport
