@@ -58,6 +58,7 @@
 #
 class User < ApplicationRecord
   include Tenantable
+  include CustomFieldSupport
   has_many :registration_requests, dependent: :destroy
   has_many :subscriptions, dependent: :destroy
   has_many :user_roles, dependent: :destroy

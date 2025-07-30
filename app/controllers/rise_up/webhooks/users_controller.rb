@@ -1,0 +1,74 @@
+  module RiseUp
+    module Webhooks
+      class UsersController < BaseController
+        ACCOUNTS_WITH_CUSTOM_ACTIONS = %w[fffa].freeze
+        def handle
+          case params[:event_type]
+          when 'user_created'
+            create
+          when 'user_updated'
+            update
+          when 'user_deleted', 'user_archived'
+            archive
+          else
+            render json: { error: 'Unknown event type' }, status: :bad_request
+          end
+        end
+
+        def create
+          Rails.logger.info "Processing user creation for LMS ID: #{params[:content][:id]}"
+          if ACCOUNTS_WITH_CUSTOM_ACTIONS.include?(account.name.parameterize.underscore)
+            ::Users::Webhooks::OnRiseUpCreate::CustomActionJob.perform(lms_user, current_tenant)
+          end
+        end
+
+        def update
+
+          Rails.logger.info "Processing user update for LMS ID: #{params[:content][:id]}"
+
+          # log the all payload for debugging
+          Rails.logger.info "Payload: #{params[:content].inspect}"
+
+          Rails.logger.info "Processing user update for LMS ID: #{params[:content][:id]}"
+          if ACCOUNTS_WITH_CUSTOM_ACTIONS.include?(account.name.parameterize.underscore)
+            ::Users::Webhooks::OnRiseUpUpdate::CustomActionJob.perform(lms_user, current_tenant)
+          end
+
+          user = User.find_by(lms_id: params[:content][:id]) || User.find_by(email: params[:content][:email])
+          if user
+            user.update(
+              lms_id: params[:content][:id],
+              lms_email: params[:content][:email],
+              lms_data: params[:content]
+            )
+            render json: { message: 'User updated successfully' }, status: :ok
+          else
+            render json: { error: 'User not found' }, status: :not_found
+          end
+        end
+
+
+        def archive
+          Rails.logger.info "Processing user archive for LMS ID: #{params[:content][:id]}"
+
+          # log the all payload for debugging
+          Rails.logger.info "Payload: #{params[:content].inspect}"
+
+          Rails.logger.info "Processing user archive for LMS ID: #{params[:content][:id]}"
+          if ACCOUNTS_WITH_CUSTOM_ACTIONS.include?(account.name.parameterize.underscore)
+            ::Users::Webhooks::OnRiseUpArchive::CustomActionJob.perform(lms_user, current_tenant)
+          end
+
+        end
+
+
+        private
+
+        def course_registration_params
+          params.require(:content).permit(
+            :id
+          )
+        end
+      end
+    end
+  end

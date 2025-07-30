@@ -41,6 +41,7 @@
 # we should probably rethink this
 class Organization < ApplicationRecord
   include Organizations::CustomActionsCallbacks
+  include CustomFieldSupport
   include Tenantable
   include LifecycleSupport
   include AssociatedGroupsSupport

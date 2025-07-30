@@ -56,7 +56,6 @@
 #
 class Customer < User
   include BillableSupport
-  include CustomFieldSupport
   attr_accessor :skip_admin_notification
 
   after_create :notify_admin

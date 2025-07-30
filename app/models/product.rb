@@ -66,6 +66,7 @@
 # 
 class Product < ApplicationRecord
   include ProductRecommendationsSupport
+  include CustomFieldSupport
   include MulticurrencySupport
   include PriceTiersSupport
   include ProductImageSupport

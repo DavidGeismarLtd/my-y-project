@@ -5,9 +5,11 @@ module Organizations
 
     included do
       after_commit :perform_custom_actions
-      
+
       def perform_custom_actions
-        Organizations::CustomActionJob.perform_later(id)
+        if EXPECTED_ACCOUNTS.include?(account.name.parameterize.underscore)
+          Organizations::AfterCommit::CustomActionJob.perform_later(id)
+        end
       end
     end 
   end

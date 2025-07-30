@@ -1,0 +1,35 @@
+# I stop using attr_accessor because
+# You don’t need external write access
+# You want to enforce immutability post-initialization
+# we are not organization_id Exposing it publicly
+# we dont want to Reassigning it after initialization
+
+
+module Users
+  module Webhooks
+    module OnRiseUpUpdate
+      class CustomActionRunnerService < ApplicationService
+        EXPECTED_ACCOUNTS = %w[fffa].freeze
+        attr_reader :lms_user, :account
+
+        def initialize(lms_user, account)
+          @lms_user = lms_user
+          @account = account
+        end
+
+
+        # parameterize.underscore.camelize handles unexpected characters and formatting
+        # safe_constantize avoids raising if the class doesn't exist
+        def call
+          class_name = "UserCustomActions::OnRiseUpUpdate::#{@account.name.parameterize.underscore.camelize}"
+
+          if klass
+            klass.call(@lms_user, @account)
+          elsif EXPECTED_ACCOUNTS.include?(@account.name.parameterize.underscore)
+            Rails.logger.info("No custom after_commit action defined for expected account: #{@account.name}")
+          end
+        end
+      end
+    end
+  end
+end
