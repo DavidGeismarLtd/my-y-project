@@ -25,7 +25,7 @@ module UserCustomActions
             )
             # add collaborator to organization
             organization.collaborators << Collaborator.last
-            Rails.logger.info("Added collaborator to organization #{organization.id} for user #{@lms_user.email}"
+            Rails.logger.info("Added collaborator to organization #{organization.id} for user #{@lms_user.email}")
           else
             Rails.logger.error("No organization found with club number #{@lms_user.club_number}")
           end
