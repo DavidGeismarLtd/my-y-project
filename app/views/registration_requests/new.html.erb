@@ -9,19 +9,5 @@
       </div>
     </div>
   </div>
-  <% if current_user.is_a?(OrganizationOwner) %>
-    <% if params[:form_type] == "with_select_products" %>
-      <%= render("registration_requests/with_select_products/form_entreprise", registration_request: @registration_request, billing_detail: current_billable.billing_detail) %>
-    <% else %>
-      <%= render("registration_requests/form_entreprise", registration_request: @registration_request, billing_detail: current_billable.billing_detail) %>
-    <% end %>
-  <% elsif current_user.admin? %>
-    <%= render("registration_requests/form", registration_request: @registration_request, billing_detail: nil) %>
-  <% else %>
-    <% if params[:form_type] == "with_select_products" %>
-      <%= render("registration_requests/with_select_products/form_individual", registration_request: @registration_request, billing_detail: current_billable&.billing_detail) %>
-    <% else %>
-      <%= render("registration_requests/form_individual", registration_request: @registration_request, billing_detail: current_billable&.billing_detail) %>
-    <% end %>
-  <% end %>
+  <%= render("registration_requests/form") %>
 </div>
