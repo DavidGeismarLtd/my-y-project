@@ -38,7 +38,8 @@ module Organizations
         )
       when 'rise_up'
         LearningManagementSystems::RiseUp::FindOrCreateUserService.call(
-          user: collaborator
+          user: collaborator,
+          groups: groups
         )
       when 'canvas_instructure'
         LearningManagementSystems::CanvasInstructure::FindOrCreateUserService.call(
