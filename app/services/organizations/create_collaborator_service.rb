@@ -77,19 +77,7 @@ module Organizations
     end
 
     def find_or_create_user_on_lms
-      case account.lms_type
-      when 'moodle'
-        ::LearningManagementSystems::Moodle::FindOrCreateUserService.call(user: collaborator)
-      when 'three_sixty_learning'
-        ::LearningManagementSystems::ThreeSixtyLearning::FindOrCreateUserService.call(
-          user: collaborator,
-          groups: all_groups,
-          locale: account.default_locale,
-          attributes: user_params_for_three_sixty_learning_find_or_create
-        )
-      when 'rise_up'
-        ::LearningManagementSystems::Moodle::FindOrCreateUserService.call(user: collaborator)
-      end
+      ::LearningManagementSystems::FindOrCreateUserService.call(user: collaborator)
     end
 
     def all_groups

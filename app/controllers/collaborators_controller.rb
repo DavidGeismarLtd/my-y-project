@@ -63,6 +63,7 @@ class CollaboratorsController < ApplicationController
   end
 
   def async_import_collaborators_job
+    Rails.logger.info "Starting async import job for collaborators"
     Organizations::CsvCollaboratorsImportJob.perform_later(
       import_collaborators_job.id,
       organization.id

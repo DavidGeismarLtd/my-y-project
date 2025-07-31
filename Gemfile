@@ -31,7 +31,9 @@ gem 'learning_360', git: 'https://github.com/DavidGeismarLtd/learning_360.git', 
 gem 'canvas_instructure', git: 'https://github.com/DavidGeismarLtd/canvas-instructure.git', branch: 'master'
 gem 'jwt', "~> 2.5.0"
 gem 'rack-cors'
-gem 'sentry-rails', "~> 5.7.0"
+gem 'sentry-ruby'
+gem 'sentry-rails'
+gem "sentry-sidekiq"
 gem 'fastimage', "~> 2.2.6"
 gem 'wicked_pdf', "~> 2.6.3"
 gem 'wkhtmltopdf-heroku', '3.0.0', group: :production

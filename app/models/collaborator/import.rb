@@ -35,6 +35,7 @@ class Collaborator
     end
 
     def add_collaborator_to_organization!(collaborator_data)
+      Rails.logger.info "Adding collaborator to organization: #{collaborator_data.inspect}"
       Organizations::CreateCollaboratorService.call(
         organization,
         collaborator_data.to_h.except!(nil, :role)
