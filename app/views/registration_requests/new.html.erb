@@ -9,5 +9,5 @@
       </div>
     </div>
   </div>
-  <%= render("registration_requests/form") %>
+  <%= render("registration_requests/form", registration_request: @registration_request, billing_detail: current_billable&.billing_detail) %>
 </div>
