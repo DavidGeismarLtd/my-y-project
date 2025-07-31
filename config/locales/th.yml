@@ -599,8 +599,8 @@ th:
       billing_detail: รายละเอียดการเรียกเก็บเงิน
       quotes: ใบเสนอราคา
       invoices: ใบแจ้งหนี้
-      stripe_live_customer_id: Stripe live customer ID
-      stripe_test_customer_id: Stripe test customer ID
+      stripe_live_customer_id: ID ลูกค้า Stripe สด
+      stripe_test_customer_id: "ID ลูกค้า Stripe \nการทดสอบ"
       management_modes:
         budget: งบประมาณ
         buy: ขาย
@@ -1424,12 +1424,12 @@ th:
         three_sixty_learning_group_items: กลุ่มที่เกี่ยวข้อง
         rise_up_group_items: กลุ่มที่เกี่ยวข้อง
         collaborators_count: จำนวนผู้ทำงานร่วมกัน
-        collaborators: Collaborators
-        billing_detail: Billing details
-        quotes: Quotes
+        collaborators: ผู้ร่วมมือ
+        billing_detail: "รายละเอียด\nการเรียกเก็บเงิน"
+        quotes: ราคาเสนอ
         invoices: ใบแจ้งหนี้
-        stripe_live_customer_id: Stripe live customer ID
-        stripe_test_customer_id: Stripe test customer ID
+        stripe_live_customer_id: ID ลูกค้า Stripe สด
+        stripe_test_customer_id: "ID ลูกค้า Stripe \nการทดสอบ"
         management_modes:
           budget: งบประมาณ
           buy: การขาย
@@ -2259,12 +2259,12 @@ th:
         three_sixty_learning_group_items: กลุ่มที่เชื่อมโยง
         rise_up_group_items: กลุ่มที่เชื่อมโยง
         collaborators_count: จำนวนผู้ทำงานร่วมกัน
-        collaborators: Collaborators
-        billing_detail: Billing details
-        quotes: Quotes
+        collaborators: ผู้ร่วมมือ
+        billing_detail: "รายละเอียด\nการเรียกเก็บเงิน"
+        quotes: ราคาเสนอ
         invoices: ใบแจ้งหนี้
-        stripe_live_customer_id: Stripe live customer ID
-        stripe_test_customer_id: Stripe test customer ID
+        stripe_live_customer_id: ID ลูกค้า Stripe สด
+        stripe_test_customer_id: "ID ลูกค้า Stripe \nการทดสอบ"
         management_modes:
           budget: งบประมาณ
           buy: ขาย
@@ -3252,12 +3252,12 @@ th:
         three_sixty_learning_group_items: กลุ่มที่เชื่อมโยง
         rise_up_group_items: กลุ่มที่เชื่อมโยง
         collaborators_count: จำนวนผู้ทำงานร่วมกัน
-        collaborators: Collaborators
-        billing_detail: Billing details
-        quotes: Quotes
+        collaborators: ผู้ร่วมมือ
+        billing_detail: "รายละเอียด\nการเรียกเก็บเงิน"
+        quotes: ราคาเสนอ
         invoices: ใบแจ้งหนี้
-        stripe_live_customer_id: Stripe live customer ID
-        stripe_test_customer_id: Stripe test customer ID
+        stripe_live_customer_id: ID ลูกค้า Stripe สด
+        stripe_test_customer_id: "ID ลูกค้า Stripe \nการทดสอบ"
         management_modes:
           budget: งบประมาณ
           buy: ขาย
@@ -3945,7 +3945,7 @@ th:
         greeting: "สวัสดี %{customer_name}"
         message: "คำขอการฝึกอบรม %{learning_items_titles} ของคุณได้รับการอนุมัติแล้ว คุณสามารถเข้าถึงการฝึกอบรมได้แล้วในขณะนี้"
         button_text: "เข้าถึงการฝึกอบรม"
-        organization_message: "You can now assign the seats to your team members. Please visit your organization dashboard to check it out : <a href=\"%{organization_dashboard_url}\">Organization Dashboard</a>"
+        organization_message: "ขณะนี้คุณสามารถมอบหมายที่นั่งให้แก่สมาชิกในทีมของคุณได้แล้ว โปรดไปที่แดชบอร์ดองค์กรของคุณเพื่อตรวจสอบ: <a href=\"%{organization_dashboard_url}\">แดชบอร์ดองค์กร</a>"
       request_rejected:
         subject: "คำขอของคุณถูกปฏิเสธ"
         title: "คำขอของคุณถูกปฏิเสธ"

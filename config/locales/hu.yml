@@ -599,8 +599,8 @@ hu:
       billing_detail: Számlázási adatok
       quotes: Árajánlatok
       invoices: Számlák
-      stripe_live_customer_id: Stripe live customer ID
-      stripe_test_customer_id: Stripe test customer ID
+      stripe_live_customer_id: Élő Stripe-ügyfélazonosító
+      stripe_test_customer_id: Stripe teszt ügyfélazonosító
       management_modes:
         budget: Költségvetés
         buy: Eladás
@@ -628,7 +628,7 @@ hu:
       swappable: Cserebere
       organization: Szervezet
       product: Termék
-      product_id: Product
+      product_id: Termék
       registration: Regisztráció
       quantity: Mennyiség
       kind: Típus
@@ -1424,12 +1424,12 @@ hu:
         three_sixty_learning_group_items: Társított csoportok
         rise_up_group_items: Társított csoportok
         collaborators_count: Munkatársak száma
-        collaborators: Collaborators
-        billing_detail: Billing details
-        quotes: Quotes
-        invoices: Invoices
-        stripe_live_customer_id: Stripe live customer ID
-        stripe_test_customer_id: Stripe test customer ID
+        collaborators: Közreműködők
+        billing_detail: Számlázási adatok
+        quotes: Árajánlatok
+        invoices: Számlák
+        stripe_live_customer_id: Élő Stripe-ügyfélazonosító
+        stripe_test_customer_id: Stripe teszt ügyfélazonosító
         management_modes:
           budget: Költségvetés
           buy: Eladás
@@ -1457,7 +1457,7 @@ hu:
         swappable: Csereképes
         organization: Szervezet
         product: Termék
-        product_id: Product
+        product_id: Termék
         registration: Regisztráció
         quantity: Mennyiség
         kind: Típus
@@ -2259,12 +2259,12 @@ hu:
         three_sixty_learning_group_items: Kapcsolódó csoportok
         rise_up_group_items: Kapcsolódó csoportok
         collaborators_count: Munkatársak száma
-        collaborators: Collaborators
-        billing_detail: Billing details
-        quotes: Quotes
-        invoices: Invoices
-        stripe_live_customer_id: Stripe live customer ID
-        stripe_test_customer_id: Stripe test customer ID
+        collaborators: Közreműködők
+        billing_detail: Számlázási adatok
+        quotes: Árajánlatok
+        invoices: Számlák
+        stripe_live_customer_id: Élő Stripe-ügyfélazonosító
+        stripe_test_customer_id: Stripe teszt ügyfélazonosító
         management_modes:
           budget: Költségvetés
           buy: Eladás
@@ -2292,7 +2292,7 @@ hu:
         swappable: Cserelehetőség
         organization: Szervezet
         product: Termék
-        product_id: Product
+        product_id: Termék
         registration: Regisztráció
         quantity: Mennyiség
         kind: Típus
@@ -3310,12 +3310,12 @@ hu:
         three_sixty_learning_group_items: Kapcsolódó csoportok
         rise_up_group_items: Kapcsolódó csoportok
         collaborators_count: Munkatársak száma
-        collaborators: Collaborators
-        billing_detail: Billing details
-        quotes: Quotes
-        invoices: Invoices
-        stripe_live_customer_id: Stripe live customer ID
-        stripe_test_customer_id: Stripe test customer ID
+        collaborators: Közreműködők
+        billing_detail: Számlázási adatok
+        quotes: Árajánlatok
+        invoices: Számlák
+        stripe_live_customer_id: Élő Stripe-ügyfélazonosító
+        stripe_test_customer_id: Stripe teszt ügyfélazonosító
         management_modes:
           budget: Költségvetés
           buy: Eladás
@@ -3343,7 +3343,7 @@ hu:
         swappable: Csereberélhető
         organization: Szervezet
         product: Termék
-        product_id: Product
+        product_id: Termék
         registration: Regisztráció
         quantity: Mennyiség
         kind: Típus
@@ -4003,7 +4003,7 @@ hu:
         greeting: "Üdvözlöm, %{customer_name},"
         message: "A(z) %{learning_items_titles} képzésre vonatkozó kérelmét jóváhagytuk. Most már hozzáférhet a képzéshez."
         button_text: "Hozzáférés a képzéshez"
-        organization_message: "You can now assign the seats to your team members. Please visit your organization dashboard to check it out : <a href=\"%{organization_dashboard_url}\">Organization Dashboard</a>"
+        organization_message: "Most már hozzárendelheti a helyeket a csapat tagjaihoz. Kérjük, látogasson el a szervezeti irányítópultra, hogy megnézze: <a href=\"%{organization_dashboard_url}\">Szervezeti irányítópult</a>"
       request_rejected:
         subject: "Kérését elutasítottuk"
         title: "Kérését elutasítottuk"

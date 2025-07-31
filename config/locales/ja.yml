@@ -599,8 +599,8 @@ ja:
       billing_detail: 請求先の詳細
       quotes: 見積もり
       invoices: 請求書
-      stripe_live_customer_id: Stripe live customer ID
-      stripe_test_customer_id: Stripe test customer ID
+      stripe_live_customer_id: Stripeライブ顧客ID
+      stripe_test_customer_id: Stripeテスト顧客ID
       management_modes:
         budget: 予算
         buy: 販売
@@ -1424,12 +1424,12 @@ ja:
         three_sixty_learning_group_items: 関連グループ
         rise_up_group_items: 関連グループ
         collaborators_count: コラボレーター数
-        collaborators: Collaborators
-        billing_detail: Billing details
-        quotes: Quotes
+        collaborators: 協力者
+        billing_detail: 請求先の詳細
+        quotes: 見積もり
         invoices: 請求書
-        stripe_live_customer_id: Stripe live customer ID
-        stripe_test_customer_id: Stripe test customer ID
+        stripe_live_customer_id: Stripeライブ顧客ID
+        stripe_test_customer_id: Stripeテスト顧客ID
         management_modes:
           budget: 予算
           buy: 販売
@@ -2259,12 +2259,12 @@ ja:
         three_sixty_learning_group_items: 関連付けられたグループ
         rise_up_group_items: 関連付けられたグループ
         collaborators_count: コラボレーター数
-        collaborators: Collaborators
-        billing_detail: Billing details
-        quotes: Quotes
+        collaborators: 協力者
+        billing_detail: 請求先の詳細
+        quotes: 見積もり
         invoices: 請求書
-        stripe_live_customer_id: Stripe live customer ID
-        stripe_test_customer_id: Stripe test customer ID
+        stripe_live_customer_id: Stripeライブ顧客ID
+        stripe_test_customer_id: Stripeテスト顧客ID
         management_modes:
           budget: 予算
           buy: 販売
@@ -3252,12 +3252,12 @@ ja:
         three_sixty_learning_group_items: 関連付けられたグループ
         rise_up_group_items: 関連付けられたグループ
         collaborators_count: コラボレーター数
-        collaborators: Collaborators
-        billing_detail: Billing details
-        quotes: Quotes
+        collaborators: 協力者
+        billing_detail: 請求先の詳細
+        quotes: 見積もり
         invoices: 請求書
-        stripe_live_customer_id: Stripe live customer ID
-        stripe_test_customer_id: Stripe test customer ID
+        stripe_live_customer_id: Stripeライブ顧客ID
+        stripe_test_customer_id: Stripeテスト顧客ID
         management_modes:
           budget: 予算
           buy: 販売
@@ -3945,7 +3945,7 @@ ja:
         greeting: "%{customer_name}さん、こんにちは"
         message: "%{learning_items_titles} trainingのリクエストは承認されました。トレーニングにアクセスできるようになりました。"
         button_text: "トレーニングへアクセス"
-        organization_message: "You can now assign the seats to your team members. Please visit your organization dashboard to check it out : <a href=\"%{organization_dashboard_url}\">Organization Dashboard</a>"
+        organization_message: "これで、チームメンバーに座席を割り当てることができます。組織のダッシュボードにアクセスして確認してください：<a href=\"%{organization_dashboard_url}\">組織のダッシュボード</a>"
       request_rejected:
         subject: "リクエストは承認されませんでした"
         title: "リクエストは承認されませんでした"

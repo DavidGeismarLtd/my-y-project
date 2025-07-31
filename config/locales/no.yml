@@ -599,8 +599,8 @@
       billing_detail: Faktureringsdetaljer
       quotes: Tilbud
       invoices: Fakturaer
-      stripe_live_customer_id: Stripe live customer ID
-      stripe_test_customer_id: Stripe test customer ID
+      stripe_live_customer_id: Stripe live kunde-ID
+      stripe_test_customer_id: Stripe prøve kunde-ID
       management_modes:
         budget: Budsjett
         buy: Salg
@@ -1424,12 +1424,12 @@
         three_sixty_learning_group_items: Tilknyttede grupper
         rise_up_group_items: Tilknyttede grupper
         collaborators_count: Antall samarbeidspartnere
-        collaborators: Collaborators
-        billing_detail: Billing details
-        quotes: Quotes
+        collaborators: Samarbeidspartnere
+        billing_detail: Faktureringsdetaljer
+        quotes: Tilbud
         invoices: Fakturaer
-        stripe_live_customer_id: Stripe live customer ID
-        stripe_test_customer_id: Stripe test customer ID
+        stripe_live_customer_id: Stripe live kunde-ID
+        stripe_test_customer_id: Stripe prøve kunde-ID
         management_modes:
           budget: Budsjett
           buy: Salg
@@ -2259,12 +2259,12 @@
         three_sixty_learning_group_items: Tilknyttede grupper
         rise_up_group_items: Tilknyttede grupper
         collaborators_count: Antall samarbeidspartnere
-        collaborators: Collaborators
-        billing_detail: Billing details
-        quotes: Quotes
+        collaborators: Samarbeidspartnere
+        billing_detail: Faktureringsdetaljer
+        quotes: Tilbud
         invoices: Fakturaer
-        stripe_live_customer_id: Stripe live customer ID
-        stripe_test_customer_id: Stripe test customer ID
+        stripe_live_customer_id: Stripe live kunde-ID
+        stripe_test_customer_id: Stripe prøve kunde-ID
         management_modes:
           budget: Budsjett
           buy: Salg
@@ -3310,12 +3310,12 @@
         three_sixty_learning_group_items: Tilknyttede grupper
         rise_up_group_items: Tilknyttede grupper
         collaborators_count: Antall samarbeidspartnere
-        collaborators: Collaborators
-        billing_detail: Billing details
-        quotes: Quotes
+        collaborators: Samarbeidspartnere
+        billing_detail: Faktureringsdetaljer
+        quotes: Tilbud
         invoices: Fakturaer
-        stripe_live_customer_id: Stripe live customer ID
-        stripe_test_customer_id: Stripe test customer ID
+        stripe_live_customer_id: Stripe live kunde-ID
+        stripe_test_customer_id: Stripe prøve kunde-ID
         management_modes:
           budget: Budsjett
           buy: Salg
@@ -4003,7 +4003,7 @@
         greeting: "Hei %{customer_name},"
         message: "Din forespørsel om trening %{learning_items_titles} har blitt godkjent. Du kan nå få tilgang til treningen din"
         button_text: "Tilgang til trening"
-        organization_message: "You can now assign the seats to your team members. Please visit your organization dashboard to check it out : <a href=\"%{organization_dashboard_url}\">Organization Dashboard</a>"
+        organization_message: "Du kan nå tildele plassene til teammedlemmene dine. Besøk organisasjonens dashbord for å sjekke det ut: <a href=\"%{organization_dashboard_url}\">Organisasjonsdashbord</a>"
       request_rejected:
         subject: "Forespørselen din ble avvist"
         title: "Forespørselen din ble avvist"

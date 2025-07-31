@@ -599,8 +599,8 @@ ko:
       billing_detail: 청구 정보
       quotes: 견적
       invoices: 인보이스
-      stripe_live_customer_id: Stripe live customer ID
-      stripe_test_customer_id: Stripe test customer ID
+      stripe_live_customer_id: Stripe 라이브 고객 ID
+      stripe_test_customer_id: Stripe 테스트 고객 ID
       management_modes:
         budget: 예산
         buy: 판매
@@ -1424,12 +1424,12 @@ ko:
         three_sixty_learning_group_items: 연결된 그룹
         rise_up_group_items: 연결된 그룹
         collaborators_count: 공동 작업자 수
-        collaborators: Collaborators
-        billing_detail: Billing details
-        quotes: Quotes
+        collaborators: 협력자
+        billing_detail: 청구 세부 정보
+        quotes: 견적
         invoices: 인보이스
-        stripe_live_customer_id: Stripe live customer ID
-        stripe_test_customer_id: Stripe test customer ID
+        stripe_live_customer_id: Stripe 라이브 고객 ID
+        stripe_test_customer_id: Stripe 테스트 고객 ID
         management_modes:
           budget: 예산
           buy: 판매
@@ -2259,12 +2259,12 @@ ko:
         three_sixty_learning_group_items: 연관된 그룹
         rise_up_group_items: 연결된 그룹
         collaborators_count: 공동 작업자 수
-        collaborators: Collaborators
-        billing_detail: Billing details
-        quotes: Quotes
+        collaborators: 협력자
+        billing_detail: 청구 세부 정보
+        quotes: 견적
         invoices: 인보이스
-        stripe_live_customer_id: Stripe live customer ID
-        stripe_test_customer_id: Stripe test customer ID
+        stripe_live_customer_id: Stripe 라이브 고객 ID
+        stripe_test_customer_id: Stripe 테스트 고객 ID
         management_modes:
           budget: 예산
           buy: 판매
@@ -3252,12 +3252,12 @@ ko:
         three_sixty_learning_group_items: 연관된 그룹
         rise_up_group_items: 연관된 그룹
         collaborators_count: 공동 작업자 수
-        collaborators: Collaborators
-        billing_detail: Billing details
-        quotes: Quotes
+        collaborators: 협력자
+        billing_detail: 청구 세부 정보
+        quotes: 견적
         invoices: 인보이스
-        stripe_live_customer_id: Stripe live customer ID
-        stripe_test_customer_id: Stripe test customer ID
+        stripe_live_customer_id: Stripe 라이브 고객 ID
+        stripe_test_customer_id: Stripe 테스트 고객 ID
         management_modes:
           budget: 예산
           buy: 판매
@@ -3945,7 +3945,7 @@ ko:
         greeting: "%{customer_name}님, 안녕하세요!"
         message: "%{learning_items_titles} 교육에 대한 요청이 승인되었습니다. 이제 교육에 액세스할 수 있습니다"
         button_text: "교육 액세스"
-        organization_message: "You can now assign the seats to your team members. Please visit your organization dashboard to check it out : <a href=\"%{organization_dashboard_url}\">Organization Dashboard</a>"
+        organization_message: "이제 팀원에게 시트를 할당할 수 있습니다. 조직 대시보드를 방문하여 확인하세요. <a href=\"%{organization_dashboard_url}\">조직 대시보드</a>"
       request_rejected:
         subject: "요청이 거부되었습니다"
         title: "요청이 거부되었습니다"

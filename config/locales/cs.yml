@@ -599,8 +599,8 @@ cs:
       billing_detail: Podrobnosti fakturace
       quotes: Nabídky
       invoices: Faktury
-      stripe_live_customer_id: Stripe live customer ID
-      stripe_test_customer_id: Stripe test customer ID
+      stripe_live_customer_id: ID zákazníka Stripe live
+      stripe_test_customer_id: ID zákazníka Stripe test
       management_modes:
         budget: Rozpočet
         buy: Prodej
@@ -1424,12 +1424,12 @@ cs:
         three_sixty_learning_group_items: Přiřazené skupiny
         rise_up_group_items: Přiřazené skupiny
         collaborators_count: Počet spolupracovníků
-        collaborators: Collaborators
-        billing_detail: Billing details
-        quotes: Quotes
+        collaborators: Spolupracovníci
+        billing_detail: Detaily fakturace
+        quotes: Nabídky
         invoices: Faktury
-        stripe_live_customer_id: Stripe live customer ID
-        stripe_test_customer_id: Stripe test customer ID
+        stripe_live_customer_id: ID zákazníka Stripe live
+        stripe_test_customer_id: ID zákazníka Stripe test
         management_modes:
           budget: Rozpočet
           buy: Prodej
@@ -2259,12 +2259,12 @@ cs:
         three_sixty_learning_group_items: Přidružené skupiny
         rise_up_group_items: Přidružené skupiny
         collaborators_count: Počet spolupracovníků
-        collaborators: Collaborators
-        billing_detail: Billing details
-        quotes: Quotes
+        collaborators: Spolupracovníci
+        billing_detail: Detaily fakturace
+        quotes: Nabídky
         invoices: Faktury
-        stripe_live_customer_id: Stripe live customer ID
-        stripe_test_customer_id: Stripe test customer ID
+        stripe_live_customer_id: ID zákazníka Stripe live
+        stripe_test_customer_id: ID zákazníka Stripe test
         management_modes:
           budget: Rozpočet
           buy: Prodej
@@ -3426,12 +3426,12 @@ cs:
         three_sixty_learning_group_items: Přiřazené skupiny
         rise_up_group_items: Přiřazené skupiny
         collaborators_count: Počet spolupracovníků
-        collaborators: Collaborators
-        billing_detail: Billing details
-        quotes: Quotes
+        collaborators: Spolupracovníci
+        billing_detail: Detaily fakturace
+        quotes: Nabídky
         invoices: Faktury
-        stripe_live_customer_id: Stripe live customer ID
-        stripe_test_customer_id: Stripe test customer ID
+        stripe_live_customer_id: ID zákazníka Stripe live
+        stripe_test_customer_id: ID zákazníka Stripe test
         management_modes:
           budget: Rozpočet
           buy: Prodej
@@ -4119,7 +4119,7 @@ cs:
         greeting: "Dobrý den, %{customer_name},"
         message: "Váš požadavek na školení %{learning_items_titles} byl schválen. Nyní máte přístup ke školení"
         button_text: "Přístup ke školení"
-        organization_message: "You can now assign the seats to your team members. Please visit your organization dashboard to check it out : <a href=\"%{organization_dashboard_url}\">Organization Dashboard</a>"
+        organization_message: "Nyní můžete přiřadit sedadla členům svého týmu. Navštivte prosím svou organizační nástěnku a podívejte se na ni: <a href=\"%{organization_dashboard_url}\">Organizační Nástěnka</a>"
       request_rejected:
         subject: "Váš požadavek byl zamítnut"
         title: "Váš požadavek byl zamítnut"

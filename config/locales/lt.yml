@@ -599,8 +599,8 @@ lt:
       billing_detail: Atsiskaitymo informacija
       quotes: Pasiūlymai
       invoices: Sąskaitos faktūros
-      stripe_live_customer_id: Stripe live customer ID
-      stripe_test_customer_id: Stripe test customer ID
+      stripe_live_customer_id: '„Stripe“ tiesioginio kliento ID'
+      stripe_test_customer_id: '„Stripe“ testo kliento ID'
       management_modes:
         budget: Biudžetas
         buy: Pardavimas
@@ -628,7 +628,7 @@ lt:
       swappable: Keičiamas
       organization: Organizacija
       product: Produktas
-      product_id: Product
+      product_id: Produktas
       registration: Registracija
       quantity: Kiekis
       kind: Tipas
@@ -1424,12 +1424,12 @@ lt:
         three_sixty_learning_group_items: Susijusios grupės
         rise_up_group_items: Susijusios grupės
         collaborators_count: Bendradarbių skaičius
-        collaborators: Collaborators
-        billing_detail: Billing details
-        quotes: Quotes
-        invoices: Invoices
-        stripe_live_customer_id: Stripe live customer ID
-        stripe_test_customer_id: Stripe test customer ID
+        collaborators: Bendradarbiai
+        billing_detail: Atsiskaitymo informacija
+        quotes: Pasiūlymai
+        invoices: Sąskaitos faktūros
+        stripe_live_customer_id: '„Stripe“ tiesioginio kliento ID'
+        stripe_test_customer_id: '„Stripe“ testo kliento ID'
         management_modes:
           budget: Biudžetas
           buy: Pardavimas
@@ -1457,7 +1457,7 @@ lt:
         swappable: Keičiamas
         organization: Organizacija
         product: Produktas
-        product_id: Product
+        product_id: Produktas
         registration: Registracija
         quantity: Kiekis
         kind: Tipas
@@ -2259,12 +2259,12 @@ lt:
         three_sixty_learning_group_items: Susijusios grupės
         rise_up_group_items: Susijusios grupės
         collaborators_count: Bendradarbių skaičius
-        collaborators: Collaborators
-        billing_detail: Billing details
-        quotes: Quotes
-        invoices: Invoices
-        stripe_live_customer_id: Stripe live customer ID
-        stripe_test_customer_id: Stripe test customer ID
+        collaborators: Bendradarbiai
+        billing_detail: Atsiskaitymo informacija
+        quotes: Pasiūlymai
+        invoices: Sąskaitos faktūros
+        stripe_live_customer_id: '„Stripe“ tiesioginio kliento ID'
+        stripe_test_customer_id: '„Stripe“ testo kliento ID'
         management_modes:
           budget: Biudžetas
           buy: Pardavimas
@@ -2292,7 +2292,7 @@ lt:
         swappable: Keičiamos vietos
         organization: Organizacija
         product: Produktas
-        product_id: Product
+        product_id: Produktas
         registration: Registracija
         quantity: Kiekis
         kind: Rūšis
@@ -3426,12 +3426,12 @@ lt:
         three_sixty_learning_group_items: Susijusios grupės
         rise_up_group_items: Susijusios grupės
         collaborators_count: Bendradarbių skaičius
-        collaborators: Collaborators
-        billing_detail: Billing details
-        quotes: Quotes
-        invoices: Invoices
-        stripe_live_customer_id: Stripe live customer ID
-        stripe_test_customer_id: Stripe test customer ID
+        collaborators: Bendradarbiai
+        billing_detail: Atsiskaitymo informacija
+        quotes: Pasiūlymai
+        invoices: Sąskaitos faktūros
+        stripe_live_customer_id: '„Stripe“ tiesioginio kliento ID'
+        stripe_test_customer_id: '„Stripe“ testo kliento ID'
         management_modes:
           budget: Biudžetas
           buy: Pardavimas
@@ -3459,7 +3459,7 @@ lt:
         swappable: Keičiamas
         organization: Organizacija
         product: Produktas
-        product_id: Product
+        product_id: Produktas
         registration: Registracija
         quantity: Kiekis
         kind: Tipas
@@ -4119,7 +4119,7 @@ lt:
         greeting: "Sveiki, %{customer_name},"
         message: "Jūsų užklausa dėl mokymų %{learning_items_titles} buvo patvirtinta. Dabar galite pasiekti savo mokymus"
         button_text: "Pasiekti mokymus"
-        organization_message: "You can now assign the seats to your team members. Please visit your organization dashboard to check it out : <a href=\"%{organization_dashboard_url}\">Organization Dashboard</a>"
+        organization_message: "Dabar galite priskirti vietas savo komandos nariams. Apsilankykite organizacijos prietaisų skyde ir peržiūrėkite jį: <a href=\"%{organization_dashboard_url}\">Organizacijos prietaisų skydelis</a>"
       request_rejected:
         subject: "Jūsų užklausa buvo atmesta"
         title: "Jūsų užklausa buvo atmesta"

@@ -4003,7 +4003,7 @@ fr:
         greeting: "Bonjour %{customer_name},"
         message: "Votre demande pour le contenu %{learning_items_titles} a été approuvée. Vous pouvez maintenant y accéder"
         button_text: "Accéder au contenu"
-        organization_message: "Vous pouvez désormais attribuer les places à vos membres d9 equipes. Veuillez visiter votre tableau de bord organisationnel pour le consulter : <a href=\"%{organization_dashboard_url}\">Tableau de bord de l9organisation</a>"
+        organization_message: "Vous pouvez désormais attribuer les places à vos membres d'équipe. Veuillez visiter votre tableau de bord organisationnel pour le consulter : <a href=\"%{organization_dashboard_url}\">Tableau de bord de l'organisation</a>"
       request_rejected:
         subject: "Votre demande a été refusée"
         title: "Votre demande a été refusée"

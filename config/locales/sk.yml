@@ -599,8 +599,8 @@ sk:
       billing_detail: Podrobnosti fakturácie
       quotes: Cenové ponuky
       invoices: Faktúry
-      stripe_live_customer_id: Stripe live customer ID
-      stripe_test_customer_id: Stripe test customer ID
+      stripe_live_customer_id: Stripe live zákaznícke ID
+      stripe_test_customer_id: Stripe testovacie zákaznícke ID
       management_modes:
         budget: Rozpočet
         buy: Predaj
@@ -628,7 +628,7 @@ sk:
       swappable: Vymeniteľné
       organization: Organizácia
       product: Produkt
-      product_id: Product
+      product_id: Produkt
       registration: Registrácia
       quantity: Množstvo
       kind: Druh
@@ -1424,12 +1424,12 @@ sk:
         three_sixty_learning_group_items: Priradené skupiny
         rise_up_group_items: Priradené skupiny
         collaborators_count: Počet spolupracovníkov
-        collaborators: Collaborators
-        billing_detail: Billing details
-        quotes: Quotes
-        invoices: Invoices
-        stripe_live_customer_id: Stripe live customer ID
-        stripe_test_customer_id: Stripe test customer ID
+        collaborators: Spolupracovníci
+        billing_detail: Podrobnosti fakturácie
+        quotes: Cenové ponuky
+        invoices: Faktúry
+        stripe_live_customer_id: Stripe live zákaznícke ID
+        stripe_test_customer_id: Stripe testovacie zákaznícke ID
         management_modes:
           budget: Rozpočet
           buy: Predaj
@@ -1457,7 +1457,7 @@ sk:
         swappable: Vymeniteľné
         organization: Organizácia
         product: Produkt
-        product_id: Product
+        product_id: Produkt
         registration: Registrácia
         quantity: Množstvo
         kind: Druh
@@ -2259,12 +2259,12 @@ sk:
         three_sixty_learning_group_items: Priradené skupiny
         rise_up_group_items: Priradené skupiny
         collaborators_count: Počet spolupracovníkov
-        collaborators: Collaborators
-        billing_detail: Billing details
-        quotes: Quotes
-        invoices: Invoices
-        stripe_live_customer_id: Stripe live customer ID
-        stripe_test_customer_id: Stripe test customer ID
+        collaborators: Spolupracovníci
+        billing_detail: Podrobnosti fakturácie
+        quotes: Cenové ponuky
+        invoices: Faktúry
+        stripe_live_customer_id: Stripe live zákaznícke ID
+        stripe_test_customer_id: Stripe testovacie zákaznícke ID
         management_modes:
           budget: Rozpočet
           buy: Predaj
@@ -2292,7 +2292,7 @@ sk:
         swappable: Vymeniteľné
         organization: Organizácia
         product: Produkt
-        product_id: Product
+        product_id: Produkt
         registration: Registrácia
         quantity: Množstvo
         kind: Druh
@@ -3426,12 +3426,12 @@ sk:
         three_sixty_learning_group_items: Priradené skupiny
         rise_up_group_items: Priradené skupiny
         collaborators_count: Počet spolupracovníkov
-        collaborators: Collaborators
-        billing_detail: Billing details
-        quotes: Quotes
-        invoices: Invoices
-        stripe_live_customer_id: Stripe live customer ID
-        stripe_test_customer_id: Stripe test customer ID
+        collaborators: Spolupracovníci
+        billing_detail: Podrobnosti fakturácie
+        quotes: Cenové ponuky
+        invoices: Faktúry
+        stripe_live_customer_id: Stripe live zákaznícke ID
+        stripe_test_customer_id: Stripe testovacie zákaznícke ID
         management_modes:
           budget: Rozpočet
           buy: Predaj
@@ -3459,7 +3459,7 @@ sk:
         swappable: Vymeniteľné
         organization: Organizácia
         product: Produkt
-        product_id: Product
+        product_id: Produkt
         registration: Registrácia
         quantity: Množstvo
         kind: Druh
@@ -4119,7 +4119,7 @@ sk:
         greeting: "Dobrý deň, %{customer_name},"
         message: "Vaša žiadosť o školenie %{learning_items_titles} bola schválená. Teraz máte prístup k vášmu školeniu"
         button_text: "Prístup k školeniu"
-        organization_message: "You can now assign the seats to your team members. Please visit your organization dashboard to check it out : <a href=\"%{organization_dashboard_url}\">Organization Dashboard</a>"
+        organization_message: "Teraz môžete priradiť miesta členom svojho tímu. Navštívte Dashboard vašej organizácie a pozrite si ho: <a href=\"%{organization_dashboard_url}\">Dashboard organizácie</a>"
       request_rejected:
         subject: "Vaša žiadosť bola zamietnutá"
         title: "Vaša žiadosť bola zamietnutá"
