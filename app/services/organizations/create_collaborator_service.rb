@@ -63,16 +63,18 @@ module Organizations
     def add_collaborator_to_organization!
       # creating collaborator on lms
       # and in organization (extract to service)
-      ActiveRecord::Base.transaction do
-        OrganizationsUser.create!(
-          organization:,
-          user: collaborator,
-          account:
-        )
-        # if collaborator already exists on 360Learning we stop here
-        next if collaborator.lms_id
+      ActsAsTenant.with_tenant(organization.account) do
+        ActiveRecord::Base.transaction do
+          OrganizationsUser.create!(
+            organization:,
+            user: collaborator,
+            account: account
+          )
+          # if collaborator already exists on 360Learning we stop here
+          next if collaborator.lms_id
 
-        find_or_create_user_on_lms if organization.create_collaborator_on_lms_from_import
+          find_or_create_user_on_lms if organization.create_collaborator_on_lms_from_import
+        end
       end
     end
 
