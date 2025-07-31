@@ -14,7 +14,7 @@ it:
           contents:
             name: "Contenuti"
           ctas:
-            name: "Call to Actions"
+            name: "Invito all'azione"
           features:
             name: "Funzionalità"
           footers:
@@ -26,7 +26,7 @@ it:
           highlights:
             name: "In evidenza"
           logo_clouds:
-            name: "Logo Clouds"
+            name: "Logo cloud"
           navbars:
             name: "Barre di navigazione"
           news:

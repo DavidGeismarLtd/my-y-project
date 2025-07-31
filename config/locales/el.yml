@@ -595,6 +595,12 @@ el:
       three_sixty_learning_group_items: Συσχετιζόμενες ομάδες
       rise_up_group_items: Συσχετιζόμενες ομάδες
       collaborators_count: Αριθμός συνεργατών
+      collaborators: Συνεργάτες
+      billing_detail: Λεπτομέρειες τιμολόγησης
+      quotes: Προσφορές
+      invoices: Τιμολόγια
+      stripe_live_customer_id: Stripe ID πελάτη σε λειτουργία
+      stripe_test_customer_id: ID πελάτη δοκιμής Stripe
       management_modes:
         budget: Προϋπολογισμός
         buy: Πώληση
@@ -622,6 +628,7 @@ el:
       swappable: Ανταλλάξιμο
       organization: Οργανισμός
       product: Προϊόν
+      product_id: Προϊόν
       registration: Εγγραφή
       quantity: Ποσότητα
       kind: Τύπος
@@ -1417,6 +1424,12 @@ el:
         three_sixty_learning_group_items: Συσχετισμένες ομάδες
         rise_up_group_items: Συσχετισμένες ομάδες
         collaborators_count: Αριθμός συνεργατών
+        collaborators: Συνεργάτες
+        billing_detail: Λεπτομέρειες τιμολόγησης
+        quotes: Προσφορές
+        invoices: Τιμολόγια
+        stripe_live_customer_id: ID πελάτη σε πραγματικό χρόνο Stripe
+        stripe_test_customer_id: ID πελάτη δοκιμής Stripe
         management_modes:
           budget: Προϋπολογισμός
           buy: Πώληση
@@ -1444,6 +1457,7 @@ el:
         swappable: Ανταλλάξιμο
         organization: Οργανισμός
         product: Προϊόν
+        product_id: Προϊόν
         registration: Εγγραφή
         quantity: Ποσότητα
         kind: Είδος
@@ -2245,6 +2259,12 @@ el:
         three_sixty_learning_group_items: Συνδεδεμένες Ομάδες
         rise_up_group_items: Συνδεδεμένες Ομάδες
         collaborators_count: Αριθμός συνεργατών
+        collaborators: Συνεργάτες
+        billing_detail: Λεπτομέρειες τιμολόγησης
+        quotes: Προσφορές
+        invoices: Τιμολόγια
+        stripe_live_customer_id: ID πελάτη σε πραγματικό χρόνο Stripe
+        stripe_test_customer_id: ID πελάτη δοκιμής Stripe
         management_modes:
           budget: Προϋπολογισμός
           buy: Πώληση
@@ -2272,6 +2292,7 @@ el:
         swappable: Ανταλλάξιμο
         organization: Οργανισμός
         product: Προϊόν
+        product_id: Προϊόν
         registration: Εγγραφή
         quantity: Ποσότητα
         kind: Τύπος
@@ -3289,6 +3310,12 @@ el:
         three_sixty_learning_group_items: Συνδεδεμένες Ομάδες
         rise_up_group_items: Συνδεδεμένες Ομάδες
         collaborators_count: Αριθμός συνεργατών
+        collaborators: Συνεργάτες
+        billing_detail: Λεπτομέρειες τιμολόγησης
+        quotes: Προσφορές
+        invoices: Τιμολόγια
+        stripe_live_customer_id: ID πελάτη σε πραγματικό χρόνο Stripe
+        stripe_test_customer_id: ID πελάτη δοκιμής Stripe
         management_modes:
           budget: Προϋπολογισμός
           buy: Πώληση
@@ -3316,6 +3343,7 @@ el:
         swappable: Ανταλλάξιμο
         organization: Οργανισμός
         product: Προϊόν
+        product_id: Προϊόν
         registration: Εγγραφή
         quantity: Ποσότητα
         kind: Είδος
@@ -3970,10 +3998,12 @@ el:
         message: "Το αίτημά σας για το training %{learning_items_titles} εγκρίθηκε. Τώρα μπορείτε να προχωρήσετε στην πληρωμή για να έχετε πρόσβαση στο training σας"
         button_text: "Πληρώστε τώρα"
       request_approved:
+        subject: "Το αίτημά σας εγκρίθηκε"
         title: "Το αίτημά σας εγκρίθηκε"
         greeting: "Γεια %{customer_name},"
         message: "Το αίτημά σας για το training %{learning_items_titles} εγκρίθηκε. Τώρα μπορείτε να έχετε πρόσβαση στο training σας"
         button_text: "Προσπέλαση κατάρτισης"
+        organization_message: "Τώρα μπορείτε να αναθέσετε τις θέσεις στα μέλη της ομάδας σας. Παρακαλούμε επισκεφθείτε τον πίνακα επισκόπησης της οργάνωσής σας για να το δείτε: <a href=\"%{organization_dashboard_url}\">Πίνακας επισκόπησης οργάνωσης</a>"
       request_rejected:
         subject: "Το αίτημά σας απορρίφθηκε"
         title: "Το αίτημά σας απορρίφθηκε"

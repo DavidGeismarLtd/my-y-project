@@ -595,6 +595,12 @@ bg:
       three_sixty_learning_group_items: Свързани групи
       rise_up_group_items: Свързани групи
       collaborators_count: Брой сътрудници
+      collaborators: Сътрудници
+      billing_detail: Детайли за фактуриране
+      quotes: Оферти
+      invoices: Фактури
+      stripe_live_customer_id: Идентификационен номер на активен клиент в Stripe
+      stripe_test_customer_id: Идентификационен номер на тестов клиент в Stripe
       management_modes:
         budget: Бюджет
         buy: Продажба
@@ -622,6 +628,7 @@ bg:
       swappable: Разменяем
       organization: Организация
       product: Продукт
+      product_id: Продукт
       registration: Регистрация
       quantity: Количество
       kind: Вид
@@ -1417,6 +1424,12 @@ bg:
         three_sixty_learning_group_items: Свързани групи
         rise_up_group_items: Свързани групи
         collaborators_count: Брой сътрудници
+        collaborators: Сътрудници
+        billing_detail: Информация за фактуриране
+        quotes: Оферти
+        invoices: Фактури
+        stripe_live_customer_id: Идентификационен номер на активен клиент в Stripe
+        stripe_test_customer_id: Идентификационен номер на тестов клиент в Stripe
         management_modes:
           budget: Бюджет
           buy: Продажба
@@ -1444,6 +1457,7 @@ bg:
         swappable: Разменяем
         organization: Организация
         product: Продукт
+        product_id: Продукт
         registration: Регистрация
         quantity: Количество
         kind: Вид
@@ -2245,6 +2259,12 @@ bg:
         three_sixty_learning_group_items: Свързани групи
         rise_up_group_items: Свързани групи
         collaborators_count: Брой сътрудници
+        collaborators: Сътрудници
+        billing_detail: Информация за фактуриране
+        quotes: Оферти
+        invoices: Фактури
+        stripe_live_customer_id: Идентификационен номер на активен клиент в Stripe
+        stripe_test_customer_id: Идентификационен номер на тестов клиент в Stripe
         management_modes:
           budget: Бюджет
           buy: Продажба
@@ -2272,6 +2292,7 @@ bg:
         swappable: Разменяем
         organization: Организация
         product: Продукт
+        product_id: Продукт
         registration: Регистрация
         quantity: Количество
         kind: Вид
@@ -3289,6 +3310,12 @@ bg:
         three_sixty_learning_group_items: Свързани групи
         rise_up_group_items: Свързани групи
         collaborators_count: Брой сътрудници
+        collaborators: Сътрудници
+        billing_detail: Информация за фактуриране
+        quotes: Оферти
+        invoices: Фактури
+        stripe_live_customer_id: Идентификационен номер на активен клиент в Stripe
+        stripe_test_customer_id: Идентификационен номер на тестов клиент в Stripe
         management_modes:
           budget: Бюджет
           buy: Продажба
@@ -3316,6 +3343,7 @@ bg:
         swappable: Заменяем
         organization: Организация
         product: Продукт
+        product_id: Продукт
         registration: Регистрация
         quantity: Количество
         kind: Вид
@@ -3970,10 +3998,12 @@ bg:
         message: "Вашето искане за обучението %{learning_items_titles} е одобрено. Вече можете да продължите към плащане, за да получите достъп до вашето обучение"
         button_text: "Платете сега"
       request_approved:
+        subject: "Вашето искане беше одобрено"
         title: "Вашето искане е одобрено"
         greeting: "Здравейте, %{customer_name},"
         message: "Вашето искане за обучението %{learning_items_titles} е одобрено. Вече имате достъп до обучението си"
         button_text: "Достъп до обучение"
+        organization_message: "Вече можете да присвоите места на членовете на екипа си. Моля, посетете таблото на вашата организация, за да го проверите: <a href=\"%{organization_dashboard_url}\">Табло на организацията</a>"
       request_rejected:
         subject: "Вашето искане беше отхвърлено"
         title: "Вашето искане беше отхвърлено"

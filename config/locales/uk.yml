@@ -595,6 +595,12 @@ uk:
       three_sixty_learning_group_items: Пов'язані групи
       rise_up_group_items: Пов'язані групи
       collaborators_count: Кількість співробітників
+      collaborators: Співробітники
+      billing_detail: Деталі виставлення рахунків
+      quotes: Комерційні пропозиції
+      invoices: Рахунки
+      stripe_live_customer_id: Stripe live customer ID
+      stripe_test_customer_id: Stripe test customer ID
       management_modes:
         budget: Бюджет
         buy: Продаж
@@ -622,6 +628,7 @@ uk:
       swappable: Взаємозамінні
       organization: Організація
       product: Продукт
+      product_id: Продукт
       registration: Реєстрація
       quantity: Кількість
       kind: Вид
@@ -1417,6 +1424,12 @@ uk:
         three_sixty_learning_group_items: Пов'язані групи
         rise_up_group_items: Пов'язані групи
         collaborators_count: Кількість співавторів
+        collaborators: Collaborators
+        billing_detail: Billing details
+        quotes: Quotes
+        invoices: Рахунки
+        stripe_live_customer_id: Stripe live customer ID
+        stripe_test_customer_id: Stripe test customer ID
         management_modes:
           budget: Бюджет
           buy: Продаж
@@ -1444,6 +1457,7 @@ uk:
         swappable: Взаємозамінний
         organization: Організація
         product: Продукт
+        product_id: Продукт
         registration: Реєстрація
         quantity: Кількість
         kind: Тип
@@ -2245,6 +2259,12 @@ uk:
         three_sixty_learning_group_items: Пов’язані групи
         rise_up_group_items: Пов’язані групи
         collaborators_count: Кількість співавторів
+        collaborators: Collaborators
+        billing_detail: Billing details
+        quotes: Quotes
+        invoices: Рахунки
+        stripe_live_customer_id: Stripe live customer ID
+        stripe_test_customer_id: Stripe test customer ID
         management_modes:
           budget: Бюджет
           buy: Продаж
@@ -2272,6 +2292,7 @@ uk:
         swappable: Взаємозамінний
         organization: Організація
         product: Продукт
+        product_id: Продукт
         registration: Реєстрація
         quantity: Кількість
         kind: Вид
@@ -3405,6 +3426,12 @@ uk:
         three_sixty_learning_group_items: Пов’язані групи
         rise_up_group_items: Пов’язані групи
         collaborators_count: Кількість співавторів
+        collaborators: Collaborators
+        billing_detail: Billing details
+        quotes: Quotes
+        invoices: Рахунки
+        stripe_live_customer_id: Stripe live customer ID
+        stripe_test_customer_id: Stripe test customer ID
         management_modes:
           budget: Бюджет
           buy: Продаж
@@ -3432,6 +3459,7 @@ uk:
         swappable: Взаємозамінний
         organization: Організація
         product: Продукт
+        product_id: Продукт
         registration: Реєстрація
         quantity: Кількість
         kind: Тип
@@ -4086,10 +4114,12 @@ uk:
         message: "Ваш запит на тренінг %{learning_items_titles} схвалено. Тепер ви можете здійснити оплату, щоб отримати доступ до навчання"
         button_text: "Оплатити зараз"
       request_approved:
+        subject: "Ваш запит було схвалено"
         title: "Ваш запит схвалено"
         greeting: "Вітаємо, %{customer_name},"
         message: "Ваш запит на тренінг %{learning_items_titles} схвалено. Тепер ви можете отримати доступ до навчання"
         button_text: "Доступ до тренінгу"
+        organization_message: "You can now assign the seats to your team members. Please visit your organization dashboard to check it out : <a href=\"%{organization_dashboard_url}\">Organization Dashboard</a>"
       request_rejected:
         subject: "Ваш запит відхилено"
         title: "Ваш запит відхилено"

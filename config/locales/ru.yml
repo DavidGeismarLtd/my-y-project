@@ -595,6 +595,12 @@ ru:
       three_sixty_learning_group_items: Связанные группы
       rise_up_group_items: Связанные группы
       collaborators_count: Количество сотрудников
+      collaborators: Сотрудники
+      billing_detail: Платежная информация
+      quotes: Предложения
+      invoices: Счета-фактуры
+      stripe_live_customer_id: Stripe live customer ID
+      stripe_test_customer_id: Stripe test customer ID
       management_modes:
         budget: Бюджет
         buy: Продажа
@@ -622,6 +628,7 @@ ru:
       swappable: Перераспределяемый
       organization: Организация
       product: Товар
+      product_id: Товар
       registration: Регистрация
       quantity: Количество
       kind: Тип
@@ -1417,6 +1424,12 @@ ru:
         three_sixty_learning_group_items: Связанные группы
         rise_up_group_items: Связанные группы
         collaborators_count: Количество участников
+        collaborators: Collaborators
+        billing_detail: Billing details
+        quotes: Quotes
+        invoices: Счета-фактуры
+        stripe_live_customer_id: Stripe live customer ID
+        stripe_test_customer_id: Stripe test customer ID
         management_modes:
           budget: Бюджет
           buy: Продажа
@@ -1444,6 +1457,7 @@ ru:
         swappable: Взаимозаменяемый
         organization: Организация
         product: Товар
+        product_id: Товар
         registration: Регистрация
         quantity: Количество
         kind: Тип
@@ -2245,6 +2259,12 @@ ru:
         three_sixty_learning_group_items: Связанные группы
         rise_up_group_items: Связанные группы
         collaborators_count: Количество сотрудников
+        collaborators: Collaborators
+        billing_detail: Billing details
+        quotes: Quotes
+        invoices: Счета-фактуры
+        stripe_live_customer_id: Stripe live customer ID
+        stripe_test_customer_id: Stripe test customer ID
         management_modes:
           budget: Бюджет
           buy: Продажа
@@ -2272,6 +2292,7 @@ ru:
         swappable: Взаимозаменяемый
         organization: Организация
         product: Товар
+        product_id: Товар
         registration: Регистрация
         quantity: Количество
         kind: Вид
@@ -3405,6 +3426,12 @@ ru:
         three_sixty_learning_group_items: Связанные группы
         rise_up_group_items: Связанные группы
         collaborators_count: Количество сотрудников
+        collaborators: Collaborators
+        billing_detail: Billing details
+        quotes: Quotes
+        invoices: Счета-фактуры
+        stripe_live_customer_id: Stripe live customer ID
+        stripe_test_customer_id: Stripe test customer ID
         management_modes:
           budget: Бюджет
           buy: Продажа
@@ -3432,6 +3459,7 @@ ru:
         swappable: Взаимозаменяемый
         organization: Организация
         product: Товар
+        product_id: Товар
         registration: Регистрация
         quantity: Количество
         kind: Тип
@@ -4086,10 +4114,12 @@ ru:
         message: "Ваш запрос на training %{learning_items_titles} одобрен. Теперь вы можете перейти к оплате, чтобы получить доступ к вашему training"
         button_text: "Оплатить сейчас"
       request_approved:
+        subject: "Ваш запрос был одобрен"
         title: "Ваш запрос был одобрен"
         greeting: "Привет, %{customer_name},"
         message: "Ваш запрос на training %{learning_items_titles} одобрен. Теперь вы можете получить доступ к своему training"
         button_text: "Доступ к тренингу"
+        organization_message: "You can now assign the seats to your team members. Please visit your organization dashboard to check it out : <a href=\"%{organization_dashboard_url}\">Organization Dashboard</a>"
       request_rejected:
         subject: "Ваш запрос отклонен"
         title: "Ваш запрос отклонен"

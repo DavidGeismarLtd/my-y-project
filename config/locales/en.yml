@@ -603,6 +603,12 @@ en:
       three_sixty_learning_group_items: Associated Groups
       rise_up_group_items: Associated Groups
       collaborators_count: Collaborators count
+      collaborators: Collaborators
+      billing_detail: Billing details
+      quotes: Quotes
+      invoices: Invoices
+      stripe_live_customer_id: Stripe live customer ID
+      stripe_test_customer_id: Stripe test customer ID
       management_modes:
         budget: Budget
         buy: Sale
@@ -630,6 +636,7 @@ en:
       swappable: Swappable
       organization: Organization
       product: Product
+      product_id: Product
       registration: Registration
       quantity: Quantity
       kind: Kind
@@ -1529,10 +1536,12 @@ en:
         message: "Your request for the training %{learning_items_titles} has been approved. You can now proceed to payment to get access to your training"
         button_text: "Pay now"
       request_approved:
+        subject: "Your request was approved"
         title: "Your request was approved"
         greeting: "Hello %{customer_name},"
         message: "Your request for the training %{learning_items_titles} has been approved. You can now access your training"
         button_text: "Access training"
+        organization_message: "You can now assign the seats to your team members. Please visit your organization dashboard to check it out : <a href=\"%{organization_dashboard_url}\">Organization Dashboard</a>"
       request_rejected:
         subject: "Your request was rejected"
         title: "Your request was rejected"

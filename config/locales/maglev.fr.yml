@@ -155,7 +155,7 @@ fr:
                 label: "Étiquette"
                 link: "URL"
               social_media_settings:
-                icon: "Icone"
+                icon: "Icône"
                 url: "URL"
           hero_split_with_image:
             name: "Séparation avec image"

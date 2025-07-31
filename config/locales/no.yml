@@ -595,6 +595,12 @@
       three_sixty_learning_group_items: Tilknyttede grupper
       rise_up_group_items: Tilknyttede grupper
       collaborators_count: Antall samarbeidspartnere
+      collaborators: Samarbeidspartnere
+      billing_detail: Faktureringsdetaljer
+      quotes: Tilbud
+      invoices: Fakturaer
+      stripe_live_customer_id: Stripe live customer ID
+      stripe_test_customer_id: Stripe test customer ID
       management_modes:
         budget: Budsjett
         buy: Salg
@@ -622,6 +628,7 @@
       swappable: Byttbar
       organization: Organisasjon
       product: Produkt
+      product_id: Produkt
       registration: Registrering
       quantity: Mengde
       kind: Vennlig
@@ -1417,6 +1424,12 @@
         three_sixty_learning_group_items: Tilknyttede grupper
         rise_up_group_items: Tilknyttede grupper
         collaborators_count: Antall samarbeidspartnere
+        collaborators: Collaborators
+        billing_detail: Billing details
+        quotes: Quotes
+        invoices: Fakturaer
+        stripe_live_customer_id: Stripe live customer ID
+        stripe_test_customer_id: Stripe test customer ID
         management_modes:
           budget: Budsjett
           buy: Salg
@@ -1444,6 +1457,7 @@
         swappable: Byttbar
         organization: Organisasjon
         product: Produkt
+        product_id: Produkt
         registration: Registrering
         quantity: Mengde
         kind: Vennlig
@@ -2245,6 +2259,12 @@
         three_sixty_learning_group_items: Tilknyttede grupper
         rise_up_group_items: Tilknyttede grupper
         collaborators_count: Antall samarbeidspartnere
+        collaborators: Collaborators
+        billing_detail: Billing details
+        quotes: Quotes
+        invoices: Fakturaer
+        stripe_live_customer_id: Stripe live customer ID
+        stripe_test_customer_id: Stripe test customer ID
         management_modes:
           budget: Budsjett
           buy: Salg
@@ -2272,6 +2292,7 @@
         swappable: Byttbar
         organization: Organisasjon
         product: Produkt
+        product_id: Produkt
         registration: Registrering
         quantity: Mengde
         kind: Vennlig
@@ -3289,6 +3310,12 @@
         three_sixty_learning_group_items: Tilknyttede grupper
         rise_up_group_items: Tilknyttede grupper
         collaborators_count: Antall samarbeidspartnere
+        collaborators: Collaborators
+        billing_detail: Billing details
+        quotes: Quotes
+        invoices: Fakturaer
+        stripe_live_customer_id: Stripe live customer ID
+        stripe_test_customer_id: Stripe test customer ID
         management_modes:
           budget: Budsjett
           buy: Salg
@@ -3316,6 +3343,7 @@
         swappable: Byttbar
         organization: Organisasjon
         product: Produkt
+        product_id: Produkt
         registration: Registrering
         quantity: Mengde
         kind: Vennlig
@@ -3970,10 +3998,12 @@
         message: "Din forespørsel om trening %{learning_items_titles} har blitt godkjent. Du kan nå fortsette med å betale for å få tilgang til trening"
         button_text: "Betal nå"
       request_approved:
+        subject: "Forespørselen din ble godkjent"
         title: "Forespørselen din ble godkjent"
         greeting: "Hei %{customer_name},"
         message: "Din forespørsel om trening %{learning_items_titles} har blitt godkjent. Du kan nå få tilgang til treningen din"
         button_text: "Tilgang til trening"
+        organization_message: "You can now assign the seats to your team members. Please visit your organization dashboard to check it out : <a href=\"%{organization_dashboard_url}\">Organization Dashboard</a>"
       request_rejected:
         subject: "Forespørselen din ble avvist"
         title: "Forespørselen din ble avvist"

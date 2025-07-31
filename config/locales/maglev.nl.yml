@@ -24,9 +24,9 @@ nl:
           heroes:
             name: "Helden"
           highlights:
-            name: "Eenvoudige markering"
+            name: "Markeringen"
           logo_clouds:
-            name: "Logo-wolken"
+            name: "Logowolken"
           navbars:
             name: "Navigatiebalken"
           news:
@@ -222,7 +222,7 @@ nl:
               gradient_opacity: "Verloopdekking"
               video_url: "Video-URL"
           text_and_image:
-            name: "Tekst en afbeelding"
+            name: "Tekst en media"
             settings:
               gradient_start: "Start verloop"
               gradient_end: "Einde verloop"

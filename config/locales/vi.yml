@@ -595,6 +595,12 @@ vi:
       three_sixty_learning_group_items: Nhóm liên kết
       rise_up_group_items: Nhóm liên kết
       collaborators_count: Đếm cộng tác viên
+      collaborators: Cộng tác viên
+      billing_detail: Chi tiết thanh toán
+      quotes: Báo giá
+      invoices: Hóa đơn
+      stripe_live_customer_id: ID khách hàng Stripe trực tiếp
+      stripe_test_customer_id: ID khách hàng thử nghiệm Stripe
       management_modes:
         budget: Ngân sách
         buy: Bán hàng
@@ -622,6 +628,7 @@ vi:
       swappable: Có thể hoán đổi
       organization: Tổ chức
       product: Sản phẩm
+      product_id: Sản phẩm
       registration: Đăng ký
       quantity: Số lượng
       kind: Loại
@@ -1417,6 +1424,12 @@ vi:
         three_sixty_learning_group_items: Nhóm Liên kết
         rise_up_group_items: Nhóm Liên kết
         collaborators_count: Số lượng Cộng tác viên
+        collaborators: Cộng tác viên
+        billing_detail: Chi tiết thanh toán
+        quotes: Báo giá
+        invoices: Hóa đơn
+        stripe_live_customer_id: ID khách hàng Stripe bản chính thức
+        stripe_test_customer_id: ID khách hàng thử nghiệm Stripe
         management_modes:
           budget: Ngân sách
           buy: Bán
@@ -1444,6 +1457,7 @@ vi:
         swappable: Có thể hoán đổi
         organization: Tổ chức
         product: Sản phẩm
+        product_id: Sản phẩm
         registration: Đăng ký
         quantity: Số lượng
         kind: Loại
@@ -2245,6 +2259,12 @@ vi:
         three_sixty_learning_group_items: Nhóm liên kết
         rise_up_group_items: Nhóm liên kết
         collaborators_count: Số lượng Cộng tác
+        collaborators: Cộng tác viên
+        billing_detail: Chi tiết thanh toán
+        quotes: Báo giá
+        invoices: Hóa đơn
+        stripe_live_customer_id: ID khách hàng Stripe bản chính thức
+        stripe_test_customer_id: ID khách hàng thử nghiệm Stripe
         management_modes:
           budget: Ngân sách
           buy: Bán hàng
@@ -2272,6 +2292,7 @@ vi:
         swappable: Có thể hoán đổi
         organization: Tổ chức
         product: Sản phẩm
+        product_id: Sản phẩm
         registration: Đăng ký
         quantity: Số lượng
         kind: Loại
@@ -3231,6 +3252,12 @@ vi:
         three_sixty_learning_group_items: Nhóm liên kết
         rise_up_group_items: Nhóm liên kết
         collaborators_count: Số lượng cộng tác viên
+        collaborators: Cộng tác viên
+        billing_detail: Chi tiết thanh toán
+        quotes: Báo giá
+        invoices: Hóa đơn
+        stripe_live_customer_id: ID khách hàng Stripe bản chính thức
+        stripe_test_customer_id: ID khách hàng thử nghiệm Stripe
         management_modes:
           budget: Ngân sách
           buy: Bán
@@ -3258,6 +3285,7 @@ vi:
         swappable: Có thể trao đổi
         organization: Tổ chức
         product: Sản phẩm
+        product_id: Sản phẩm
         registration: Đăng ký
         quantity: Số lượng
         kind: Loại
@@ -3912,10 +3940,12 @@ vi:
         message: "Yêu cầu của bạn cho training %{learning_items_titles} đã được phê duyệt. Bạn có thể tiến hành thanh toán để truy cập training của bạn"
         button_text: "Thanh toán ngay"
       request_approved:
+        subject: "Yêu cầu của bạn đã được phê duyệt"
         title: "Yêu cầu của bạn đã được phê duyệt"
         greeting: "Xin chào %{customer_name},"
         message: "Yêu cầu của bạn cho training %{learning_items_titles} đã được phê duyệt. Bạn có thể truy cập training của bạn ngay bây giờ"
         button_text: "Truy cập vào khóa học"
+        organization_message: "Bạn có thể phân bổ ghế cho các thành viên trong nhóm ngay bây giờ. Vui lòng truy cập <a href=\"%{organization_dashboard_url}\">Bảng điều khiển tổ chức</a> để kiểm tra."
       request_rejected:
         subject: "Yêu cầu của bạn đã bị từ chối"
         title: "Yêu cầu của bạn đã bị từ chối"

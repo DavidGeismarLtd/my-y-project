@@ -595,6 +595,12 @@ cs:
       three_sixty_learning_group_items: Přidružené skupiny
       rise_up_group_items: Přidružené skupiny
       collaborators_count: Počet spolupracovníků
+      collaborators: Spolupracovníci
+      billing_detail: Podrobnosti fakturace
+      quotes: Nabídky
+      invoices: Faktury
+      stripe_live_customer_id: Stripe live customer ID
+      stripe_test_customer_id: Stripe test customer ID
       management_modes:
         budget: Rozpočet
         buy: Prodej
@@ -622,6 +628,7 @@ cs:
       swappable: Vyměnitelný
       organization: Organizace
       product: Produkt
+      product_id: Produkt
       registration: Registrace
       quantity: Množství
       kind: Druh
@@ -1417,6 +1424,12 @@ cs:
         three_sixty_learning_group_items: Přiřazené skupiny
         rise_up_group_items: Přiřazené skupiny
         collaborators_count: Počet spolupracovníků
+        collaborators: Collaborators
+        billing_detail: Billing details
+        quotes: Quotes
+        invoices: Faktury
+        stripe_live_customer_id: Stripe live customer ID
+        stripe_test_customer_id: Stripe test customer ID
         management_modes:
           budget: Rozpočet
           buy: Prodej
@@ -1444,6 +1457,7 @@ cs:
         swappable: Vyměnitelné
         organization: Organizace
         product: Produkt
+        product_id: Produkt
         registration: Registrace
         quantity: Množství
         kind: Druh
@@ -2245,6 +2259,12 @@ cs:
         three_sixty_learning_group_items: Přidružené skupiny
         rise_up_group_items: Přidružené skupiny
         collaborators_count: Počet spolupracovníků
+        collaborators: Collaborators
+        billing_detail: Billing details
+        quotes: Quotes
+        invoices: Faktury
+        stripe_live_customer_id: Stripe live customer ID
+        stripe_test_customer_id: Stripe test customer ID
         management_modes:
           budget: Rozpočet
           buy: Prodej
@@ -2272,6 +2292,7 @@ cs:
         swappable: Vyměnitelné
         organization: Organizace
         product: Produkt
+        product_id: Produkt
         registration: Registrace
         quantity: Množství
         kind: Typ
@@ -3405,6 +3426,12 @@ cs:
         three_sixty_learning_group_items: Přiřazené skupiny
         rise_up_group_items: Přiřazené skupiny
         collaborators_count: Počet spolupracovníků
+        collaborators: Collaborators
+        billing_detail: Billing details
+        quotes: Quotes
+        invoices: Faktury
+        stripe_live_customer_id: Stripe live customer ID
+        stripe_test_customer_id: Stripe test customer ID
         management_modes:
           budget: Rozpočet
           buy: Prodej
@@ -3432,6 +3459,7 @@ cs:
         swappable: Vyměnitelné
         organization: Organizace
         product: Produkt
+        product_id: Produkt
         registration: Registrace
         quantity: Množství
         kind: Druh
@@ -4086,10 +4114,12 @@ cs:
         message: "Váš požadavek na školení %{learning_items_titles} byl schválen. Nyní můžete provést platbu a získat přístup ke školení"
         button_text: "Zaplatit nyní"
       request_approved:
+        subject: "Váš požadavek byl schválen"
         title: "Váš požadavek byl schválen"
         greeting: "Dobrý den, %{customer_name},"
         message: "Váš požadavek na školení %{learning_items_titles} byl schválen. Nyní máte přístup ke školení"
         button_text: "Přístup ke školení"
+        organization_message: "You can now assign the seats to your team members. Please visit your organization dashboard to check it out : <a href=\"%{organization_dashboard_url}\">Organization Dashboard</a>"
       request_rejected:
         subject: "Váš požadavek byl zamítnut"
         title: "Váš požadavek byl zamítnut"

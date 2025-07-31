@@ -595,6 +595,12 @@ he:
       three_sixty_learning_group_items: קבוצות מקושרות
       rise_up_group_items: קבוצות מקושרות
       collaborators_count: מספר משתפי פעולה
+      collaborators: משתפי פעולה
+      billing_detail: פרטי חיוב
+      quotes: הצעות מחיר
+      invoices: חשבוניות
+      stripe_live_customer_id: מזהה לקוח חי ב-Stripe
+      stripe_test_customer_id: מספר זיהוי לקוח בדיקה ב-Stripe
       management_modes:
         budget: תקציב
         buy: מכירה
@@ -622,6 +628,7 @@ he:
       swappable: ניתן להחלפה
       organization: ארגון
       product: מוצר
+      product_id: מוצר
       registration: רישום
       quantity: כמות
       kind: סוג
@@ -1417,6 +1424,12 @@ he:
         three_sixty_learning_group_items: קבוצות מקושרות
         rise_up_group_items: קבוצות מקושרות
         collaborators_count: מספר שותפים
+        collaborators: משתפי פעולה
+        billing_detail: פרטי חיוב
+        quotes: הצעות מחיר
+        invoices: חשבוניות
+        stripe_live_customer_id: מספר זיהוי לקוח חי ב-Stripe
+        stripe_test_customer_id: מספר זיהוי לקוח בדיקה ב-Stripe
         management_modes:
           budget: תקציב
           buy: מכירה
@@ -1444,6 +1457,7 @@ he:
         swappable: ניתן להחלפה
         organization: ארגון
         product: מוצר
+        product_id: מוצר
         registration: רישום
         quantity: כמות
         kind: סוג
@@ -2245,6 +2259,12 @@ he:
         three_sixty_learning_group_items: קבוצות קשורות
         rise_up_group_items: קבוצות קשורות
         collaborators_count: מספר משתפי פעולה
+        collaborators: משתפי פעולה
+        billing_detail: פרטי חיוב
+        quotes: הצעות מחיר
+        invoices: חשבוניות
+        stripe_live_customer_id: מספר זיהוי לקוח חי ב-Stripe
+        stripe_test_customer_id: מספר זיהוי לקוח בדיקה ב-Stripe
         management_modes:
           budget: תקציב
           buy: מכירה
@@ -2272,6 +2292,7 @@ he:
         swappable: ניתן להחלפה
         organization: ארגון
         product: מוצר
+        product_id: מוצר
         registration: רישום
         quantity: כמות
         kind: סוג
@@ -3405,6 +3426,12 @@ he:
         three_sixty_learning_group_items: קבוצות מקושרות
         rise_up_group_items: קבוצות מקושרות
         collaborators_count: מספר משתפי פעולה
+        collaborators: משתפי פעולה
+        billing_detail: פרטי חיוב
+        quotes: הצעות מחיר
+        invoices: חשבוניות
+        stripe_live_customer_id: מספר זיהוי לקוח חי ב-Stripe
+        stripe_test_customer_id: מספר זיהוי לקוח בדיקה ב-Stripe
         management_modes:
           budget: תקציב
           buy: מכירה
@@ -3432,6 +3459,7 @@ he:
         swappable: ניתן להחלפה
         organization: ארגון
         product: מוצר
+        product_id: מוצר
         registration: רישום
         quantity: כמות
         kind: סוג
@@ -4086,10 +4114,12 @@ he:
         message: "בקשתך עבור ההכשרה %{learning_items_titles} אושרה. כעת תוכל להמשיך בתשלום כדי לקבל גישה להכשרתך"
         button_text: "שלם עכשיו"
       request_approved:
+        subject: "הבקשה שלך אושרה"
         title: "בקשתך אושרה"
         greeting: "שלום %{customer_name},"
         message: "בקשתך עבור ההכשרה %{learning_items_titles} אושרה. כעת תוכל לגשת להכשרתך"
         button_text: "גש להכשרה"
+        organization_message: "כעת ניתן להקצות את המושבים לחברי הצוות שלך. יש לבקר בלוח המחוונים של הארגון שלך כדי לבדוק זאת: <a href=\"%{organization_dashboard_url}\">לוח מחוונים של הארגון</a>"
       request_rejected:
         subject: "בקשתך נדחתה"
         title: "בקשתך נדחתה"

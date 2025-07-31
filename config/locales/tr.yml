@@ -595,6 +595,12 @@ tr:
       three_sixty_learning_group_items: İlişkili Gruplar
       rise_up_group_items: İlişkili Gruplar
       collaborators_count: İş Birlikçi sayısı
+      collaborators: İş Birliği Yapanlar
+      billing_detail: Faturalandırma detayları
+      quotes: Teklifler
+      invoices: Faturalar
+      stripe_live_customer_id: Stripe live customer ID
+      stripe_test_customer_id: Stripe test customer ID
       management_modes:
         budget: Bütçe
         buy: Satış
@@ -622,6 +628,7 @@ tr:
       swappable: Değiştirilebilir
       organization: Organizasyon
       product: Ürün
+      product_id: Ürün
       registration: Kayıt
       quantity: Miktar
       kind: Tür
@@ -1417,6 +1424,12 @@ tr:
         three_sixty_learning_group_items: İlişkili Gruplar
         rise_up_group_items: İlişkili Gruplar
         collaborators_count: İş Birlikçi sayısı
+        collaborators: Collaborators
+        billing_detail: Billing details
+        quotes: Quotes
+        invoices: Faturalar
+        stripe_live_customer_id: Stripe live customer ID
+        stripe_test_customer_id: Stripe test customer ID
         management_modes:
           budget: Bütçe
           buy: Satış
@@ -1444,6 +1457,7 @@ tr:
         swappable: Değiştirilebilir
         organization: Organizasyon
         product: Ürün
+        product_id: Ürün
         registration: Kayıt
         quantity: Miktar
         kind: Tür
@@ -2245,6 +2259,12 @@ tr:
         three_sixty_learning_group_items: İlişkilendirilmiş Gruplar
         rise_up_group_items: İlişkilendirilmiş Gruplar
         collaborators_count: İş Birliği Yapanların sayısı
+        collaborators: Collaborators
+        billing_detail: Billing details
+        quotes: Quotes
+        invoices: Faturalar
+        stripe_live_customer_id: Stripe live customer ID
+        stripe_test_customer_id: Stripe test customer ID
         management_modes:
           budget: Bütçe
           buy: Satış
@@ -2272,6 +2292,7 @@ tr:
         swappable: Değiştirilebilir
         organization: Organizasyon
         product: Ürün
+        product_id: Ürün
         registration: Kayıt
         quantity: Miktar
         kind: Tür
@@ -3289,6 +3310,12 @@ tr:
         three_sixty_learning_group_items: İlişkili Gruplar
         rise_up_group_items: İlişkili Gruplar
         collaborators_count: İş birlikçi sayısı
+        collaborators: Collaborators
+        billing_detail: Billing details
+        quotes: Quotes
+        invoices: Faturalar
+        stripe_live_customer_id: Stripe live customer ID
+        stripe_test_customer_id: Stripe test customer ID
         management_modes:
           budget: Bütçe
           buy: Satış
@@ -3316,6 +3343,7 @@ tr:
         swappable: Takas Edilebilir
         organization: Organizasyon
         product: Ürün
+        product_id: Ürün
         registration: Kayıt
         quantity: Miktar
         kind: Tür
@@ -3970,10 +3998,12 @@ tr:
         message: "%{learning_items_titles} eğitimi için isteğiniz onaylandı. Eğitiminize erişim sağlamak için şimdi ödeme işlemine geçebilirsiniz"
         button_text: "Şimdi öde"
       request_approved:
+        subject: "İsteğiniz onaylandı"
         title: "Talebiniz onaylandı"
         greeting: "Merhaba %{customer_name},"
         message: "%{learning_items_titles} eğitimi için isteğiniz onaylandı. Artık eğitiminize erişebilirsiniz"
         button_text: "Eğitime gir"
+        organization_message: "You can now assign the seats to your team members. Please visit your organization dashboard to check it out : <a href=\"%{organization_dashboard_url}\">Organization Dashboard</a>"
       request_rejected:
         subject: "Talebiniz reddedildi"
         title: "Talebiniz reddedildi"

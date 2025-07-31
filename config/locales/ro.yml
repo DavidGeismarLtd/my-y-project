@@ -595,6 +595,12 @@ ro:
       three_sixty_learning_group_items: Grupuri asociate
       rise_up_group_items: Grupuri asociate
       collaborators_count: Număr de colaboratori
+      collaborators: Colaboratori
+      billing_detail: Detalii de facturare
+      quotes: Citate
+      invoices: Facturi
+      stripe_live_customer_id: ID client Stripe live
+      stripe_test_customer_id: ID client Stripe test
       management_modes:
         budget: Buget
         buy: Vânzare
@@ -622,6 +628,7 @@ ro:
       swappable: Interșanjabil
       organization: Organizație
       product: Produs
+      product_id: Produs
       registration: Înregistrare
       quantity: Cantitate
       kind: Tip
@@ -1417,6 +1424,12 @@ ro:
         three_sixty_learning_group_items: Grupuri asociate
         rise_up_group_items: Grupuri asociate
         collaborators_count: Număr de colaboratori
+        collaborators: Colaboratori
+        billing_detail: Detalii de facturare
+        quotes: Cotații
+        invoices: Facturi
+        stripe_live_customer_id: ID client Stripe live
+        stripe_test_customer_id: ID client Stripe test
         management_modes:
           budget: Buget
           buy: Vânzare
@@ -1444,6 +1457,7 @@ ro:
         swappable: Interșanjabil
         organization: Organizație
         product: Produs
+        product_id: Produs
         registration: Înregistrare
         quantity: Cantitate
         kind: Tip
@@ -2245,6 +2259,12 @@ ro:
         three_sixty_learning_group_items: Grupuri asociate
         rise_up_group_items: Grupuri asociate
         collaborators_count: Număr de colaboratori
+        collaborators: Colaboratori
+        billing_detail: Detalii de facturare
+        quotes: Cotații
+        invoices: Facturi
+        stripe_live_customer_id: ID client Stripe live
+        stripe_test_customer_id: ID client Stripe test
         management_modes:
           budget: Buget
           buy: Vânzare
@@ -2272,6 +2292,7 @@ ro:
         swappable: Interșanjabil
         organization: Organizație
         product: Produs
+        product_id: Produs
         registration: Înregistrare
         quantity: Cantitate
         kind: Tip
@@ -3347,6 +3368,12 @@ ro:
         three_sixty_learning_group_items: Grupuri asociate
         rise_up_group_items: Grupuri asociate
         collaborators_count: Număr de colaboratori
+        collaborators: Colaboratori
+        billing_detail: Detalii de facturare
+        quotes: Cotații
+        invoices: Facturi
+        stripe_live_customer_id: ID client Stripe live
+        stripe_test_customer_id: ID client Stripe test
         management_modes:
           budget: Buget
           buy: Vânzare
@@ -3374,6 +3401,7 @@ ro:
         swappable: Schimbabil
         organization: Organizație
         product: Produs
+        product_id: Produs
         registration: Înregistrare
         quantity: Cantitate
         kind: Tip
@@ -4028,10 +4056,12 @@ ro:
         message: "Solicitarea dvs. pentru instruirea %{learning_items_titles} a fost aprobată. Acum puteți efectua plata pentru a obține acces la instruire"
         button_text: "Plătește acum"
       request_approved:
+        subject: "Solicitarea dumneavoastră a fost aprobată"
         title: "Solicitarea ta a fost aprobată"
         greeting: "Bună %{customer_name},"
         message: "Solicitarea dvs. pentru instruirea %{learning_items_titles} a fost aprobată. Acum puteți accesa instruirea"
         button_text: "Accesați instruirea"
+        organization_message: "Acum puteți atribui locurile membrilor echipei dumneavoastră. Vă rugăm să vizitați panoul de bord al organizației dumneavoastră pentru a verifica: <a href=\"%{organization_dashboard_url}\">Panoul de bord al organizației</a>"
       request_rejected:
         subject: "Solicitarea ta a fost respinsă"
         title: "Solicitarea ta a fost respinsă"

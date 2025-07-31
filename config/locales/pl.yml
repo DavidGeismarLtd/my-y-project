@@ -595,6 +595,12 @@ pl:
       three_sixty_learning_group_items: Grupy powiązane
       rise_up_group_items: Grupy powiązane
       collaborators_count: Liczba współpracowników
+      collaborators: Współpracownicy
+      billing_detail: Szczegóły rozliczenia
+      quotes: Wyceny
+      invoices: Faktury
+      stripe_live_customer_id: ID klienta Stripe w trybie produkcyjnym
+      stripe_test_customer_id: ID testowego klienta Stripe
       management_modes:
         budget: Budżet
         buy: Sprzedaż
@@ -622,6 +628,7 @@ pl:
       swappable: Wymienny
       organization: Organizacja
       product: Produkt
+      product_id: Produkt
       registration: Rejestracja
       quantity: Ilość
       kind: Rodzaj
@@ -1417,6 +1424,12 @@ pl:
         three_sixty_learning_group_items: Grupy powiązane
         rise_up_group_items: Grupy powiązane
         collaborators_count: Liczba Współpracowników
+        collaborators: Współpracownicy
+        billing_detail: Informacje o rozliczeniu
+        quotes: Wyceny
+        invoices: Faktury
+        stripe_live_customer_id: ID aktywnego klienta Stripe
+        stripe_test_customer_id: ID testowego klienta Stripe
         management_modes:
           budget: Budżet
           buy: Sprzedaż
@@ -1444,6 +1457,7 @@ pl:
         swappable: Zamienny
         organization: Organizacja
         product: Produkt
+        product_id: Produkt
         registration: Rejestracja
         quantity: Ilość
         kind: Rodzaj
@@ -2245,6 +2259,12 @@ pl:
         three_sixty_learning_group_items: Powiązane grupy
         rise_up_group_items: Powiązane grupy
         collaborators_count: Liczba współpracowników
+        collaborators: Współpracownicy
+        billing_detail: Informacje o rozliczeniu
+        quotes: Wyceny
+        invoices: Faktury
+        stripe_live_customer_id: ID aktywnego klienta Stripe
+        stripe_test_customer_id: ID testowego klienta Stripe
         management_modes:
           budget: Budżet
           buy: Sprzedaż
@@ -2272,6 +2292,7 @@ pl:
         swappable: Wymienne
         organization: Organizacja
         product: Produkt
+        product_id: Produkt
         registration: Rejestracja
         quantity: Ilość
         kind: Rodzaj
@@ -3405,6 +3426,12 @@ pl:
         three_sixty_learning_group_items: Powiązane grupy
         rise_up_group_items: Powiązane grupy
         collaborators_count: Liczba współpracowników
+        collaborators: Współpracownicy
+        billing_detail: Informacje o rozliczeniu
+        quotes: Wyceny
+        invoices: Faktury
+        stripe_live_customer_id: ID aktywnego klienta Stripe
+        stripe_test_customer_id: ID testowego klienta Stripe
         management_modes:
           budget: Budżet
           buy: Sprzedaż
@@ -3432,6 +3459,7 @@ pl:
         swappable: Wymienny
         organization: Organizacja
         product: Produkt
+        product_id: Produkt
         registration: Rejestracja
         quantity: Ilość
         kind: Rodzaj
@@ -4086,10 +4114,12 @@ pl:
         message: "Twoje Żądanie na klasy %{learning_items_titles} zostało zatwierdzone. Możesz teraz dokonać płatności, aby uzyskać dostęp do klasy"
         button_text: "Zapłać teraz"
       request_approved:
+        subject: "Twoja prośba została zatwierdzona"
         title: "Twoje Żądanie zostało zatwierdzone"
         greeting: "Witaj %{customer_name},"
         message: "Twoje Żądanie na klasy %{learning_items_titles} zostało zatwierdzone. Możesz teraz uzyskać dostęp do klasy"
         button_text: "Uzyskaj dostęp do szkolenia"
+        organization_message: "Możesz teraz przypisać miejsca członkom swojego zespołu. Proszę odwiedź <a href=\"%{organization_dashboard_url}\">Tablicę organizacji</a>, aby to sprawdzić."
       request_rejected:
         subject: "Twoje Żądanie zostało odrzucone"
         title: "Twoje Żądanie zostało odrzucone"

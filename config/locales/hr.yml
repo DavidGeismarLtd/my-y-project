@@ -595,6 +595,12 @@ hr:
       three_sixty_learning_group_items: Povezane grupe
       rise_up_group_items: Povezane grupe
       collaborators_count: Broj suradnika
+      collaborators: Suradnici
+      billing_detail: Detalji billinga
+      quotes: Ponude
+      invoices: Fakture
+      stripe_live_customer_id: Stripe live customer ID
+      stripe_test_customer_id: Stripe test customer ID
       management_modes:
         budget: Proračun
         buy: Prodaja
@@ -622,6 +628,7 @@ hr:
       swappable: Zamjenjivo
       organization: Organizacija
       product: Proizvod
+      product_id: Product
       registration: Registracija
       quantity: Količina
       kind: Vrsta
@@ -1417,6 +1424,12 @@ hr:
         three_sixty_learning_group_items: Povezane grupe
         rise_up_group_items: Povezane grupe
         collaborators_count: Broj suradnika
+        collaborators: Collaborators
+        billing_detail: Billing details
+        quotes: Quotes
+        invoices: Invoices
+        stripe_live_customer_id: Stripe live customer ID
+        stripe_test_customer_id: Stripe test customer ID
         management_modes:
           budget: Proračun
           buy: Prodaja
@@ -1444,6 +1457,7 @@ hr:
         swappable: Zamjenjivo
         organization: Organizacija
         product: Proizvod
+        product_id: Product
         registration: Registracija
         quantity: Količina
         kind: Vrsta
@@ -2245,6 +2259,12 @@ hr:
         three_sixty_learning_group_items: Povezane grupe
         rise_up_group_items: Povezane grupe
         collaborators_count: Broj suradnika
+        collaborators: Collaborators
+        billing_detail: Billing details
+        quotes: Quotes
+        invoices: Invoices
+        stripe_live_customer_id: Stripe live customer ID
+        stripe_test_customer_id: Stripe test customer ID
         management_modes:
           budget: Proračun
           buy: Prodaja
@@ -2272,6 +2292,7 @@ hr:
         swappable: Zamjenjivo
         organization: Organizacija
         product: Proizvod
+        product_id: Product
         registration: Registracija
         quantity: Količina
         kind: Vrsta
@@ -3347,6 +3368,12 @@ hr:
         three_sixty_learning_group_items: Povezane grupe
         rise_up_group_items: Povezane grupe
         collaborators_count: Broj suradnika
+        collaborators: Collaborators
+        billing_detail: Billing details
+        quotes: Quotes
+        invoices: Invoices
+        stripe_live_customer_id: Stripe live customer ID
+        stripe_test_customer_id: Stripe test customer ID
         management_modes:
           budget: Proračun
           buy: Prodaja
@@ -3374,6 +3401,7 @@ hr:
         swappable: Zamjenjivo
         organization: Tvrtka
         product: Proizvod
+        product_id: Product
         registration: Registracija
         quantity: Količina
         kind: Vrsta
@@ -4028,10 +4056,12 @@ hr:
         message: "Vaš zahtjev za trening %{learning_items_titles} je odobren. Sada možete izvršiti plaćanje kako biste dobili pristup svojoj obuci"
         button_text: "Plati odmah"
       request_approved:
+        subject: "Vaš je zahtjev odobren"
         title: "Vaš zahtjev je odobren"
         greeting: "Pozdrav %{customer_name},"
         message: "Vaš zahtjev za trening %{learning_items_titles} je odobren. Sada možete pristupiti svojoj obuci"
         button_text: "Pristupi treningu"
+        organization_message: "You can now assign the seats to your team members. Please visit your organization dashboard to check it out : <a href=\"%{organization_dashboard_url}\">Organization Dashboard</a>"
       request_rejected:
         subject: "Vaš zahtjev je odbijen"
         title: "Vaš zahtjev je odbijen"

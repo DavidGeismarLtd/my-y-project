@@ -595,6 +595,12 @@ th:
       three_sixty_learning_group_items: กลุ่มที่เชื่อมโยง
       rise_up_group_items: กลุ่มที่เชื่อมโยง
       collaborators_count: จำนวนผู้ร่วมมือ
+      collaborators: ผู้ร่วมมือ
+      billing_detail: รายละเอียดการเรียกเก็บเงิน
+      quotes: ใบเสนอราคา
+      invoices: ใบแจ้งหนี้
+      stripe_live_customer_id: Stripe live customer ID
+      stripe_test_customer_id: Stripe test customer ID
       management_modes:
         budget: งบประมาณ
         buy: ขาย
@@ -622,6 +628,7 @@ th:
       swappable: แลกเปลี่ยนได้
       organization: องค์กร
       product: ผลิตภัณฑ์
+      product_id: ผลิตภัณฑ์
       registration: การลงทะเบียน
       quantity: ปริมาณ
       kind: ชนิด
@@ -1417,6 +1424,12 @@ th:
         three_sixty_learning_group_items: กลุ่มที่เกี่ยวข้อง
         rise_up_group_items: กลุ่มที่เกี่ยวข้อง
         collaborators_count: จำนวนผู้ทำงานร่วมกัน
+        collaborators: Collaborators
+        billing_detail: Billing details
+        quotes: Quotes
+        invoices: ใบแจ้งหนี้
+        stripe_live_customer_id: Stripe live customer ID
+        stripe_test_customer_id: Stripe test customer ID
         management_modes:
           budget: งบประมาณ
           buy: การขาย
@@ -1444,6 +1457,7 @@ th:
         swappable: แลกเปลี่ยนได้
         organization: องค์กร
         product: ผลิตภัณฑ์
+        product_id: ผลิตภัณฑ์
         registration: การลงทะเบียน
         quantity: ปริมาณ
         kind: ชนิด
@@ -2245,6 +2259,12 @@ th:
         three_sixty_learning_group_items: กลุ่มที่เชื่อมโยง
         rise_up_group_items: กลุ่มที่เชื่อมโยง
         collaborators_count: จำนวนผู้ทำงานร่วมกัน
+        collaborators: Collaborators
+        billing_detail: Billing details
+        quotes: Quotes
+        invoices: ใบแจ้งหนี้
+        stripe_live_customer_id: Stripe live customer ID
+        stripe_test_customer_id: Stripe test customer ID
         management_modes:
           budget: งบประมาณ
           buy: ขาย
@@ -2272,6 +2292,7 @@ th:
         swappable: สามารถสลับเปลี่ยนได้
         organization: องค์กร
         product: ผลิตภัณฑ์
+        product_id: ผลิตภัณฑ์
         registration: การลงทะเบียน
         quantity: ปริมาณ
         kind: ชนิด
@@ -3231,6 +3252,12 @@ th:
         three_sixty_learning_group_items: กลุ่มที่เชื่อมโยง
         rise_up_group_items: กลุ่มที่เชื่อมโยง
         collaborators_count: จำนวนผู้ทำงานร่วมกัน
+        collaborators: Collaborators
+        billing_detail: Billing details
+        quotes: Quotes
+        invoices: ใบแจ้งหนี้
+        stripe_live_customer_id: Stripe live customer ID
+        stripe_test_customer_id: Stripe test customer ID
         management_modes:
           budget: งบประมาณ
           buy: ขาย
@@ -3258,6 +3285,7 @@ th:
         swappable: แลกเปลี่ยนได้
         organization: องค์กร
         product: ผลิตภัณฑ์
+        product_id: ผลิตภัณฑ์
         registration: การลงทะเบียน
         quantity: ปริมาณ
         kind: ประเภท
@@ -3912,10 +3940,12 @@ th:
         message: "คำขอการฝึกอบรม %{learning_items_titles} ได้รับการอนุมัติแล้ว ตอนนี้คุณสามารถดำเนินการชำระเงินเพื่อเข้าถึงการฝึกอบรมของคุณได้แล้ว"
         button_text: "ชำระเงินทันที"
       request_approved:
+        subject: "คำขอของคุณได้รับการอนุมัติ"
         title: "คำขอของคุณได้รับการอนุมัติแล้ว"
         greeting: "สวัสดี %{customer_name}"
         message: "คำขอการฝึกอบรม %{learning_items_titles} ของคุณได้รับการอนุมัติแล้ว คุณสามารถเข้าถึงการฝึกอบรมได้แล้วในขณะนี้"
         button_text: "เข้าถึงการฝึกอบรม"
+        organization_message: "You can now assign the seats to your team members. Please visit your organization dashboard to check it out : <a href=\"%{organization_dashboard_url}\">Organization Dashboard</a>"
       request_rejected:
         subject: "คำขอของคุณถูกปฏิเสธ"
         title: "คำขอของคุณถูกปฏิเสธ"

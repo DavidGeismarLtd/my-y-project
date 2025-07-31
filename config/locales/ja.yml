@@ -595,6 +595,12 @@ ja:
       three_sixty_learning_group_items: 関連付けられているグループ
       rise_up_group_items: 関連付けられているグループ
       collaborators_count: コラボレーター数
+      collaborators: 協力者
+      billing_detail: 請求先の詳細
+      quotes: 見積もり
+      invoices: 請求書
+      stripe_live_customer_id: Stripe live customer ID
+      stripe_test_customer_id: Stripe test customer ID
       management_modes:
         budget: 予算
         buy: 販売
@@ -622,6 +628,7 @@ ja:
       swappable: 交換可能
       organization: 組織
       product: 製品
+      product_id: 製品
       registration: 登録
       quantity: 数量
       kind: 種類
@@ -1417,6 +1424,12 @@ ja:
         three_sixty_learning_group_items: 関連グループ
         rise_up_group_items: 関連グループ
         collaborators_count: コラボレーター数
+        collaborators: Collaborators
+        billing_detail: Billing details
+        quotes: Quotes
+        invoices: 請求書
+        stripe_live_customer_id: Stripe live customer ID
+        stripe_test_customer_id: Stripe test customer ID
         management_modes:
           budget: 予算
           buy: 販売
@@ -1444,6 +1457,7 @@ ja:
         swappable: 交換可能
         organization: 組織
         product: 製品
+        product_id: 製品
         registration: 登録
         quantity: 数量
         kind: 種類
@@ -2245,6 +2259,12 @@ ja:
         three_sixty_learning_group_items: 関連付けられたグループ
         rise_up_group_items: 関連付けられたグループ
         collaborators_count: コラボレーター数
+        collaborators: Collaborators
+        billing_detail: Billing details
+        quotes: Quotes
+        invoices: 請求書
+        stripe_live_customer_id: Stripe live customer ID
+        stripe_test_customer_id: Stripe test customer ID
         management_modes:
           budget: 予算
           buy: 販売
@@ -2272,6 +2292,7 @@ ja:
         swappable: 交換可能
         organization: 組織
         product: 製品
+        product_id: 製品
         registration: 登録
         quantity: 数量
         kind: 種類
@@ -3231,6 +3252,12 @@ ja:
         three_sixty_learning_group_items: 関連付けられたグループ
         rise_up_group_items: 関連付けられたグループ
         collaborators_count: コラボレーター数
+        collaborators: Collaborators
+        billing_detail: Billing details
+        quotes: Quotes
+        invoices: 請求書
+        stripe_live_customer_id: Stripe live customer ID
+        stripe_test_customer_id: Stripe test customer ID
         management_modes:
           budget: 予算
           buy: 販売
@@ -3258,6 +3285,7 @@ ja:
         swappable: 交換可能
         organization: 組織
         product: 製品
+        product_id: 製品
         registration: 登録
         quantity: 数量
         kind: 種類
@@ -3912,10 +3940,12 @@ ja:
         message: "%{learning_items_titles} trainingのリクエストが承認されました。支払い手続きに進むと、トレーニングにアクセスできるようになります。"
         button_text: "今すぐ支払う"
       request_approved:
+        subject: "リクエストは承認されました"
         title: "リクエストは承認されました"
         greeting: "%{customer_name}さん、こんにちは"
         message: "%{learning_items_titles} trainingのリクエストは承認されました。トレーニングにアクセスできるようになりました。"
         button_text: "トレーニングへアクセス"
+        organization_message: "You can now assign the seats to your team members. Please visit your organization dashboard to check it out : <a href=\"%{organization_dashboard_url}\">Organization Dashboard</a>"
       request_rejected:
         subject: "リクエストは承認されませんでした"
         title: "リクエストは承認されませんでした"

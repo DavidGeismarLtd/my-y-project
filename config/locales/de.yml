@@ -251,10 +251,10 @@ de:
         publication_status: "Die Sprachen, in denen das Produkt veröffentlicht wird."
         catalogs: "Die Kataloge, in denen dieses Produkt angezeigt wird."
       global_config:
-        email_recipients: "E-Mail-Empfänger für Benachrichtigungen (Kontoerstellung, Käufe, usw.), max. 3 E-Mails."
+        email_recipients: "E-Mail-Empfänger für Benachrichtigungen (Kontoerstellung, Käufe, usw.), max. 3 E-Mails. Bitte trennen Sie E-Mail-Adressen mit einem Komma."
         live_stripe_webhook_signature: "Die Signatur des Webhooks, der von Stripe gesendet wurde, um die Echtheit der Anfrage im Live-Modus zu überprüfen."
         test_stripe_webhook_signature: "Die Signatur des Webhooks, der von Stripe gesendet wurde, um die Echtheit der Anfrage im Testmodus zu überprüfen."
-        timezone: "Zeitzone – Ihre Lernenden werden im LMS mit dieser Zeitzone erstellt."
+        timezone: "Die Zeitzone, in der Ihre Lernenden im LMS angelegt werden."
         email_recipient: "E-Mail-Adresse des Benachrichtigungsempfängers (Kontoerstellung, Einkäufe usw.)."
         backoffice_language: "Backoffice-Sprache."
         activate_authors_module: "Im Katalog wird eine eigene Seite für Autoren angelegt."
@@ -595,6 +595,12 @@ de:
       three_sixty_learning_group_items: Zugehörige Gruppen
       rise_up_group_items: Zugehörige Gruppen
       collaborators_count: Mitarbeiteranzahl
+      collaborators: Mitarbeiter
+      billing_detail: Rechnungsdetails
+      quotes: Angebote
+      invoices: Rechnungen
+      stripe_live_customer_id: Stripe Live-Kunden-ID
+      stripe_test_customer_id: Stripe Testkunden-ID
       management_modes:
         budget: Haushalt
         buy: Verkauf
@@ -622,6 +628,7 @@ de:
       swappable: Austauschbar
       organization: Organisation
       product: Produkt
+      product_id: Produkt
       registration: Anmeldung
       quantity: Menge
       kind: Art
@@ -665,15 +672,15 @@ de:
     global_config:
       stripe_checkout_allow_promo_code: Rabattgutschein zulassen
       global_config: Globale Konfiguration
-      active_duration_filter: Aktiver Dauer-Filter
-      active_google_login: Aktiver Google-Login
-      active_facebook_login: Aktiver Facebook-Login
+      active_duration_filter: Filter für aktive Dauer
+      active_google_login: Aktive Google-Anmeldung
+      active_facebook_login: Aktive Facebook-Anmeldung
       rise_up_sso_secret: Rise Up SSO-Geheimnis
-      rise_up_private_api_key: Rise Up privater API-Schlüssel
-      rise_up_public_api_key: Rise Up öffentlicher API-Schlüssel
-      test_stripe_account_api_key: Test Stripe-Konto-API-Schlüssel
+      rise_up_private_api_key: Privater Rise Up API-Schlüssel
+      rise_up_public_api_key: Öffentlicher Rise Up API-Schlüssel
+      test_stripe_account_api_key: Test Stripe-Konto API-Schlüssel
       stripe_tax: Stripe-Steuer aktivieren
-      active_categories_filter: Aktiver Kategorien-Filter
+      active_categories_filter: Filter für aktive Kategorien
       timezone: Zeitzone
       email_recipients: E-Mail-Empfänger für Benachrichtigungen
       rise_up_base_url: Rise Up Basis-URL
@@ -1417,6 +1424,12 @@ de:
         three_sixty_learning_group_items: Zugehörige Gruppen
         rise_up_group_items: Zugehörige Gruppen
         collaborators_count: Mitarbeiteranzahl
+        collaborators: Mitarbeiter
+        billing_detail: Rechnungsdetails
+        quotes: Angebote
+        invoices: Rechnungen
+        stripe_live_customer_id: Stripe Live-Kunden-ID
+        stripe_test_customer_id: Stripe Testkunden-ID
         management_modes:
           budget: Budget
           buy: Verkauf
@@ -1444,6 +1457,7 @@ de:
         swappable: Austauschbar
         organization: Organisation
         product: Produkt
+        product_id: Produkt
         registration: Anmeldung
         quantity: Menge
         kind: Art
@@ -1487,15 +1501,15 @@ de:
       global_config:
         stripe_checkout_allow_promo_code: Rabattgutschein zulassen
         global_config: Globale Konfiguration
-        active_duration_filter: Aktiver Dauer-Filter
+        active_duration_filter: Filter für aktive Dauer
         active_google_login: Aktive Google-Anmeldung
         active_facebook_login: Aktive Facebook-Anmeldung
         rise_up_sso_secret: Rise Up SSO-Geheimnis
-        rise_up_private_api_key: Rise Up privater API-Schlüssel
-        rise_up_public_api_key: Rise Up öffentlicher API-Schlüssel
-        test_stripe_account_api_key: Test Stripe-Konto-API-Schlüssel
+        rise_up_private_api_key: Privater Rise Up API-Schlüssel
+        rise_up_public_api_key: Öffentlicher Rise Up API-Schlüssel
+        test_stripe_account_api_key: Test Stripe-Konto API-Schlüssel
         stripe_tax: Stripe-Steuer aktivieren
-        active_categories_filter: Aktiver Kategorien-Filter
+        active_categories_filter: Filter für aktive Kategorien
         timezone: Zeitzone
         email_recipients: E-Mail-Empfänger für Benachrichtigungen
         rise_up_base_url: Rise Up Basis-URL
@@ -2245,6 +2259,12 @@ de:
         three_sixty_learning_group_items: Zugehörige Gruppen
         rise_up_group_items: Zugehörige Gruppen
         collaborators_count: Mitarbeiteranzahl
+        collaborators: Mitarbeiter
+        billing_detail: Rechnungsdetails
+        quotes: Angebote
+        invoices: Rechnungen
+        stripe_live_customer_id: Stripe Live-Kunden-ID
+        stripe_test_customer_id: Stripe Testkunden-ID
         management_modes:
           budget: Budget
           buy: Verkauf
@@ -2272,6 +2292,7 @@ de:
         swappable: Austauschbar
         organization: Organisation
         product: Produkt
+        product_id: Produkt
         registration: Anmeldung
         quantity: Menge
         kind: Art
@@ -2315,15 +2336,15 @@ de:
       global_config:
         stripe_checkout_allow_promo_code: Rabattgutschein zulassen
         global_config: Globale Konfiguration
-        active_duration_filter: Aktiver Dauer-Filter
+        active_duration_filter: Filter für aktive Dauer
         active_google_login: Aktive Google-Anmeldung
         active_facebook_login: Aktive Facebook-Anmeldung
         rise_up_sso_secret: Rise Up SSO-Geheimnis
-        rise_up_private_api_key: Rise Up privater API-Schlüssel
-        rise_up_public_api_key: Rise Up öffentlicher API-Schlüssel
-        test_stripe_account_api_key: Test Stripe-Konto-API-Schlüssel
+        rise_up_private_api_key: Privater Rise Up API-Schlüssel
+        rise_up_public_api_key: Öffentlicher Rise Up API-Schlüssel
+        test_stripe_account_api_key: Test Stripe-Konto API-Schlüssel
         stripe_tax: Stripe-Steuer aktivieren
-        active_categories_filter: Aktiver Kategorien-Filter
+        active_categories_filter: Filter für aktive Kategorien
         timezone: Zeitzone
         email_recipients: E-Mail-Empfänger für Benachrichtigungen
         rise_up_base_url: Rise Up Basis-URL
@@ -3289,6 +3310,12 @@ de:
         three_sixty_learning_group_items: Zugehörige Gruppen
         rise_up_group_items: Zugehörige Gruppen
         collaborators_count: Anzahl der Mitarbeiter
+        collaborators: Mitarbeiter
+        billing_detail: Rechnungsdetails
+        quotes: Angebote
+        invoices: Rechnungen
+        stripe_live_customer_id: Stripe Live-Kunden-ID
+        stripe_test_customer_id: Stripe Testkunden-ID
         management_modes:
           budget: Budget
           buy: Verkauf
@@ -3316,6 +3343,7 @@ de:
         swappable: Austauschbar
         organization: Organisation
         product: Produkt
+        product_id: Produkt
         registration: Anmeldung
         quantity: Menge
         kind: Art
@@ -3359,15 +3387,15 @@ de:
       global_config:
         stripe_checkout_allow_promo_code: Rabattgutschein zulassen
         global_config: Globale Konfiguration
-        active_duration_filter: Aktiver Dauer-Filter
+        active_duration_filter: Filter für aktive Dauer
         active_google_login: Aktive Google-Anmeldung
         active_facebook_login: Aktive Facebook-Anmeldung
         rise_up_sso_secret: Rise Up SSO-Geheimnis
-        rise_up_private_api_key: Rise Up privater API-Schlüssel
-        rise_up_public_api_key: Rise Up öffentlicher API-Schlüssel
-        test_stripe_account_api_key: Test Stripe-Konto-API-Schlüssel
+        rise_up_private_api_key: Privater Rise Up API-Schlüssel
+        rise_up_public_api_key: Öffentlicher Rise Up API-Schlüssel
+        test_stripe_account_api_key: Test Stripe-Konto API-Schlüssel
         stripe_tax: Stripe-Steuer aktivieren
-        active_categories_filter: Aktiver Kategorien-Filter
+        active_categories_filter: Filter für aktive Kategorien
         timezone: Zeitzone
         email_recipients: E-Mail-Empfänger für Benachrichtigungen
         rise_up_base_url: Rise Up Basis-URL
@@ -3970,10 +3998,12 @@ de:
         message: "Ihre Anfrage für das Training%{learning_items_titles} wurde genehmigt. Sie können nun mit der Zahlung fortfahren, um Zugang zu Ihrem Training zu erhalten"
         button_text: "Jetzt bezahlen"
       request_approved:
+        subject: "Ihre Anfrage wurde genehmigt"
         title: "Ihre Anfrage wurde genehmigt"
         greeting: "Hallo %{customer_name},"
         message: "Ihre Anfrage für das Training %{learning_items_titles} wurde genehmigt. Sie können jetzt auf Ihre Trainings zugreifen"
         button_text: "Auf Training zugreifen"
+        organization_message: "Sie können jetzt die Plätze Ihren Teammitgliedern zuweisen. Bitte besuchen Sie Ihr Organisations-Dashboard, um es sich anzusehen: <a href=\"%{organization_dashboard_url}\">Organisations-Dashboard</a>"
       request_rejected:
         subject: "Ihre Anfrage wurde abgelehnt"
         title: "Ihre Anfrage wurde abgelehnt"
@@ -4220,7 +4250,7 @@ de:
         get_back: Zurück
         finalize_registration_request:
           title: "Ihre Anfrage abschließen"
-          description: "Wir melden uns in Kürze bei Ihnen."
+          description: "Wir werden uns in Kürze bei Ihnen melden."
         company_or_individual:
           title: "Sind Sie ein Unternehmen oder eine Einzelperson?"
         personal_informations:

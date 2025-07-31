@@ -595,6 +595,12 @@ ar:
       three_sixty_learning_group_items: المجموعات المرتبطة
       rise_up_group_items: المجموعات المرتبطة
       collaborators_count: عدد المتعاونين
+      collaborators: المتعاونون
+      billing_detail: تفاصيل الفوترة
+      quotes: عروض الأسعار
+      invoices: الفواتير
+      stripe_live_customer_id: معرّف عميل Stripe المباشر
+      stripe_test_customer_id: معرّف عميل Stripe للاختبار
       management_modes:
         budget: الميزانية
         buy: بيع
@@ -622,6 +628,7 @@ ar:
       swappable: قابلة للتبديل
       organization: المنظمة
       product: المُنتج
+      product_id: المُنتج
       registration: التسجيل
       quantity: الكمية
       kind: نوع
@@ -1417,6 +1424,12 @@ ar:
         three_sixty_learning_group_items: المجموعات المرتبطة
         rise_up_group_items: المجموعات المرتبطة
         collaborators_count: عدد المتعاونين
+        collaborators: المتعاونون
+        billing_detail: تفاصيل الفوترة
+        quotes: عروض الأسعار
+        invoices: الفواتير
+        stripe_live_customer_id: معرّف عميل Stripe المباشر
+        stripe_test_customer_id: معرّف عميل Stripe للاختبار
         management_modes:
           budget: الميزانية
           buy: بيع
@@ -1444,6 +1457,7 @@ ar:
         swappable: قابلة للتبديل
         organization: المنظمة
         product: المُنتج
+        product_id: المُنتج
         registration: التسجيل
         quantity: الكمية
         kind: نوع
@@ -2245,6 +2259,12 @@ ar:
         three_sixty_learning_group_items: المجموعات المقترنة
         rise_up_group_items: المجموعات المقترنة
         collaborators_count: عدد المتعاونين
+        collaborators: المتعاونون
+        billing_detail: تفاصيل الفوترة
+        quotes: عروض الأسعار
+        invoices: الفواتير
+        stripe_live_customer_id: معرّف عميل Stripe المباشر
+        stripe_test_customer_id: معرّف عميل Stripe للاختبار
         management_modes:
           budget: الميزانية
           buy: بيع
@@ -2272,6 +2292,7 @@ ar:
         swappable: قابلة للتبديل
         organization: المنظمة
         product: المُنتج
+        product_id: المُنتج
         registration: التسجيل
         quantity: الكمية
         kind: النوع
@@ -3521,6 +3542,12 @@ ar:
         three_sixty_learning_group_items: المجموعات المرتبطة
         rise_up_group_items: المجموعات المرتبطة
         collaborators_count: عدد المتعاونين
+        collaborators: المتعاونون
+        billing_detail: تفاصيل الفوترة
+        quotes: عروض الأسعار
+        invoices: الفواتير
+        stripe_live_customer_id: معرّف عميل Stripe المباشر
+        stripe_test_customer_id: معرّف عميل Stripe للاختبار
         management_modes:
           budget: الميزانية
           buy: البيع
@@ -3548,6 +3575,7 @@ ar:
         swappable: قابلة للتبديل
         organization: المنظمة
         product: المُنتج
+        product_id: المُنتج
         registration: التسجيل
         quantity: الكمية
         kind: نوع
@@ -4202,10 +4230,12 @@ ar:
         message: "تمت الموافقة على طلبك للتدريب %{learning_items_titles}. يمكنك الآن المتابعة للدفع للوصول إلى تدريبك"
         button_text: "ادفع الآن"
       request_approved:
+        subject: "تمت الموافقة على طلبك"
         title: "تمت الموافقة على طلبك"
         greeting: "مرحبا %{customer_name},"
         message: "تمت الموافقة على طلبك للتدريب %{learning_items_titles}. يمكنك الآن الوصول إلى تدريبك"
         button_text: "وصول التدريب"
+        organization_message: "يمكنك الآن تعيين المقاعد لأعضاء فريقك. يرجى زيارة لوحة معلومات مؤسستك للتحقق من ذلك: <a href=\"%{organization_dashboard_url}\">لوحة معلومات المؤسسة</a>"
       request_rejected:
         subject: "تم رفض طلبك"
         title: "تم رفض طلبك"
