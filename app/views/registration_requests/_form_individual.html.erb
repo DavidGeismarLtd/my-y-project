@@ -245,11 +245,7 @@
     </div>
     <%= content_tag(
         :div,
-        class: "space-y-12 container",
-        data: {
-          controller: "line-items",
-          products: available_products_for_invoicing.to_json
-        }
+        class: "space-y-12 container"
       ) do %>
       <div class="grid grid-cols-1 gap-x-8 gap-y-10 border-b border-gray-900/10 pb-12 md:grid-cols-3">
         <div>
