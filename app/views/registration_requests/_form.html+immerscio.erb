@@ -229,8 +229,8 @@
             <div class="mt-1 field-unit__field min-w-3">
               <% registration_request.line_items.each do |line_item| %>
                 <%= form.fields_for :line_items, line_item do |line_item_form| %>
-                  <%= form.hidden_field :product_id, value: @product.id %>
-                  <%= form.number_field :quantity, value: line_item.quantity, min: 1, class: "w-full" %>
+                  <%= line_item_form.hidden_field :product_id, value: @product.id %>
+                  <%= line_item_form.number_field :quantity, value: line_item.quantity, min: 1, class: "w-full" %>
                 <% end %>
               <% end %>
             </div>
