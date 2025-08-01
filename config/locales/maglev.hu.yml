@@ -94,7 +94,19 @@ hu:
             blocks:
               label: "Navigációs linkek"
               menu_link:
+                label: "Címke"
                 link: "Link"
+              child_link:
+                label: "Címke"
+                link: "Hivatkozás"
+                icon: "Ikon"
+              side_link:
+                label: "Címke"
+                link: "Hivatkozás"
+              side_child_link:
+                label: "Címke"
+                link: "Link"
+                icon: "Ikon"
           shop_all_products:
             name: "Minden termék"
             settings:
@@ -269,6 +281,7 @@ hu:
               address: "Cím"
               email: "E-mail"
               phone: "Telefon"
+              button_text: "Gomb szövege"
             form:
               first_name: "Keresztnév"
               last_name: "Vezetéknév"
@@ -333,6 +346,7 @@ hu:
               gradient_end: "Átmenet vége"
               title: "Cím"
               title_color: "Cím színe"
+              secondary_cta: "Másodlagos CTA"
           cta_split_with_image:
             name: "CTA elosztva képpel"
             settings:
@@ -360,6 +374,13 @@ hu:
               subtitle: "Felirat"
               title_color: "Cím színe"
               subtitle_color: "Felirat színe"
+            blocks:
+              label: "Funkció"
+              feature:
+                title: "Cím"
+                title_color: "Cím színe"
+                description: "Leírás"
+                description_color: "Leírás színe"
           header_simple:
             name: "Egyszerű fejléc"
             settings:
@@ -383,6 +404,11 @@ hu:
               gradient_opacity: "Átmenet átlátszatlansága"
               title_color: "Cím színe"
               subtitle_color: "Felirat színe"
+            blocks:
+              links:
+                link: "Link"
+              stat:
+                title: "Cím"
           highlight_simple:
             name: "Egyszerű kiemelés"
             settings:
@@ -390,6 +416,12 @@ hu:
               gradient_end: "Átmenet vége"
               title: "Cím"
               title_color: "Cím színe"
+            blocks:
+              label: "Kiemelés"
+              highlight:
+                title: "Cím"
+                title_color: "Cím színe"
+                background_color: "Háttérszín"
           logo_cloud_simple_with_heading:
             name: "Egyszerű logófelhő címmel"
             settings:
@@ -399,10 +431,24 @@ hu:
               with_title: "Cím megjelenítése"
               title: "Cím"
               title_color: "Cím színe"
+            blocks:
+              label: "Logó"
+              logo:
+                image: "Kép"
+                link: "Link"
           new_latest:
             name: "Legfrissebb hírek"
             settings:
               title: "Cím"
+            blocks:
+              label: "Hírek"
+              news:
+                image: "Kép"
+                title: "Cím"
+                category: "Kategória"
+                date: "Dátum"
+                title_color: "Cím színe"
+                link: "Link"
           our_latest_news:
             name: "Legfrissebb híreink"
             settings:
@@ -423,9 +469,26 @@ hu:
             settings:
               gradient_start: "Átmenet kezdete"
               gradient_end: "Átmenet vége"
+            blocks:
+              label: "Statisztika"
+              stat:
+                title_color: "Cím színe"
+                description_color: "Leírás színe"
+                icon_color: "Ikon színe"
+                icon: "Ikon"
+                title: "Cím"
+                description: "Leírás"
           testimonial_side_by_side:
             name: "Egymás melletti ajánlás"
             settings: { }
+            blocks:
+              label: "Vélemény"
+              testimonial:
+                content: "Tartalom"
+                avatar: "Avatar"
+                company_logo: "Vállalati logó"
+                full_name: "Teljes név"
+                job_title: "Beosztás"
           testimonial_with_large_avatar:
             name: "Ajánlás nagy avatarral"
             settings:
@@ -442,5 +505,8 @@ hu:
               title_color: "Cím színe"
               description_color: "Leírás színe"
               image: "Kép"
+              video_url: "Videó URL"
+              video_autoplay: "Videó automatikus lejátszása"
+              video_loop: "Videó hurok"
               title: "Cím"
               description: "Leírás"

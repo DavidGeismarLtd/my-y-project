@@ -61,14 +61,6 @@ settings:
     advanced: true
     default: false
 
-  - label: "Side link"
-    id: side_link
-    type: link
-    with_text: true
-    default:
-      text: "Learning space"
-      href: "#"
-
 # Definition of the blocks.
 # You can define as many types of blocks as you want.
 blocks:
@@ -87,6 +79,34 @@ blocks:
         default: "#"
   - name: "Child link"
     type: child_link
+    settings:
+      - label: "Label"
+        id: label
+        type: text
+        default: "Child item"
+      - label: "Link"
+        id: link
+        type: link
+        default: "#"
+      - label: "Icon"
+        id: icon
+        type: icon
+        default: "fas fa-fw fa-solid fa-phone"
+  - name: "Side link"
+    type: side_link
+    accept:
+      - side_child_link
+    settings:
+      - label: "Label"
+        id: label
+        type: text
+        default: "Learning space"
+      - label: "Link"
+        id: link
+        type: link
+        default: "#"
+  - name: "Side child link"
+    type: side_child_link
     settings:
       - label: "Label"
         id: label
@@ -149,9 +169,7 @@ sample:
     with_currency: true
     hide_login: false
     sticky_navbar: false
-    side_link:
-      text: "Log in"
-      href: "#"
+
   blocks:
     - type: menu_link
       settings:
@@ -183,3 +201,18 @@ sample:
             label: "Careers"
             link: "#"
             icon: "fas fa-fw fa-solid fa-briefcase"
+    - type: side_link
+      settings:
+        label: "Learning space"
+        link: "#"
+      children:
+        - type: side_child_link
+          settings:
+            label: "My courses"
+            link: "#"
+            icon: "fas fa-fw fa-solid fa-book"
+        - type: side_child_link
+          settings:
+            label: "My progress"
+            link: "#"
+            icon: "fas fa-fw fa-solid fa-chart-line"

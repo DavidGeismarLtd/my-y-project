@@ -94,7 +94,19 @@ ru:
             blocks:
               label: "Навигационные ссылки"
               menu_link:
+                label: "Метка"
                 link: "Ссылка"
+              child_link:
+                label: "Метка"
+                link: "Ссылка"
+                icon: "Значок"
+              side_link:
+                label: "Метка"
+                link: "Ссылка"
+              side_child_link:
+                label: "Метка"
+                link: "Ссылка"
+                icon: "Значок"
           shop_all_products:
             name: "Все товары"
             settings:
@@ -269,6 +281,7 @@ ru:
               address: "Адрес"
               email: "Эл. почта"
               phone: "Телефон"
+              button_text: "Текст кнопки"
             form:
               first_name: "Имя"
               last_name: "Фамилия"
@@ -333,6 +346,7 @@ ru:
               gradient_end: "Конец градиента"
               title: "Заглавие"
               title_color: "Цвет заголовка"
+              secondary_cta: "Второстепенный CTA"
           cta_split_with_image:
             name: "CTA, разделенный с изображением"
             settings:
@@ -360,6 +374,13 @@ ru:
               subtitle: "Подзаголовок"
               title_color: "Цвет заголовка"
               subtitle_color: "Цвет подзаголовка"
+            blocks:
+              label: "Функция"
+              feature:
+                title: "Заглавие"
+                title_color: "Цвет заголовка"
+                description: "Описание"
+                description_color: "Цвет описания"
           header_simple:
             name: "Простой заголовок"
             settings:
@@ -383,6 +404,11 @@ ru:
               gradient_opacity: "Непрозрачность градиента"
               title_color: "Цвет заголовка"
               subtitle_color: "Цвет подзаголовка"
+            blocks:
+              links:
+                link: "Ссылка"
+              stat:
+                title: "Заглавие"
           highlight_simple:
             name: "Простое выделение"
             settings:
@@ -390,6 +416,12 @@ ru:
               gradient_end: "Конец градиента"
               title: "Заглавие"
               title_color: "Цвет заголовка"
+            blocks:
+              label: "Выделение"
+              highlight:
+                title: "Заглавие"
+                title_color: "Цвет заголовка"
+                background_color: "Цвет фона"
           logo_cloud_simple_with_heading:
             name: "Простое облако логотипов с заголовком"
             settings:
@@ -399,10 +431,24 @@ ru:
               with_title: "Показать заголовок"
               title: "Заглавие"
               title_color: "Цвет заголовка"
+            blocks:
+              label: "Логотип"
+              logo:
+                image: "Изображение"
+                link: "Ссылка"
           new_latest:
             name: "Последние новости"
             settings:
               title: "Заглавие"
+            blocks:
+              label: "Новости"
+              news:
+                image: "Изображение"
+                title: "Заглавие"
+                category: "Категория"
+                date: "Дата"
+                title_color: "Цвет заголовка"
+                link: "Ссылка"
           our_latest_news:
             name: "Наши последние новости"
             settings:
@@ -423,9 +469,26 @@ ru:
             settings:
               gradient_start: "Начало градиента"
               gradient_end: "Конец градиента"
+            blocks:
+              label: "Статистика"
+              stat:
+                title_color: "Цвет заголовка"
+                description_color: "Цвет описания"
+                icon_color: "Цвет значка"
+                icon: "Значок"
+                title: "Заглавие"
+                description: "Описание"
           testimonial_side_by_side:
             name: "Отзыв рядом"
             settings: { }
+            blocks:
+              label: "Отзыв"
+              testimonial:
+                content: "Содержание"
+                avatar: "Аватар"
+                company_logo: "Логотип компании"
+                full_name: "ФИО"
+                job_title: "Должность"
           testimonial_with_large_avatar:
             name: "Отзыв с большим аватаром"
             settings:
@@ -442,5 +505,8 @@ ru:
               title_color: "Цвет заголовка"
               description_color: "Цвет описания"
               image: "Изображение"
+              video_url: "URL-адрес видео"
+              video_autoplay: "Автозапуск видео"
+              video_loop: "Зацикливание видео"
               title: "Заглавие"
               description: "Описание"

@@ -94,7 +94,19 @@ he:
             blocks:
               label: "קישורי ניווט"
               menu_link:
+                label: "תווית"
                 link: "קישור"
+              child_link:
+                label: "תווית"
+                link: "קישור"
+                icon: "אייקון"
+              side_link:
+                label: "תווית"
+                link: "קישור"
+              side_child_link:
+                label: "תווית"
+                link: "קישור"
+                icon: "אייקון"
           shop_all_products:
             name: "כל המוצרים"
             settings:
@@ -269,6 +281,7 @@ he:
               address: "כתובת"
               email: "דואר אלקטרוני"
               phone: "מספר טלפון"
+              button_text: "טקסט כפתור"
             form:
               first_name: "שם פרטי"
               last_name: "שם משפחה"
@@ -333,6 +346,7 @@ he:
               gradient_end: "סיום דהייה"
               title: "כותרת"
               title_color: "צבע כותרת"
+              secondary_cta: "קריאת פעולה משנית"
           cta_split_with_image:
             name: "חלוקה של קריאה לפעולה עם תמונה"
             settings:
@@ -360,6 +374,13 @@ he:
               subtitle: "כותרת משנה"
               title_color: "צבע כותרת"
               subtitle_color: "צבע כותרת משנה"
+            blocks:
+              label: "תכונה"
+              feature:
+                title: "כותרת"
+                title_color: "צבע הכותרת"
+                description: "תיאור"
+                description_color: "צבע התיאור"
           header_simple:
             name: "כותרת פשוטה"
             settings:
@@ -383,6 +404,11 @@ he:
               gradient_opacity: "אטימות דהייה"
               title_color: "צבע כותרת"
               subtitle_color: "צבע כותרת משנה"
+            blocks:
+              links:
+                link: "קישור"
+              stat:
+                title: "כותרת"
           highlight_simple:
             name: "הדגשה פשוטה"
             settings:
@@ -390,6 +416,12 @@ he:
               gradient_end: "סיום דהייה"
               title: "כותרת"
               title_color: "צבע כותרת"
+            blocks:
+              label: "הדגשה"
+              highlight:
+                title: "כותרת"
+                title_color: "צבע הכותרת"
+                background_color: "צבע הרקע"
           logo_cloud_simple_with_heading:
             name: "עיצוב ענן לוגו פשוט עם כותרת"
             settings:
@@ -399,10 +431,24 @@ he:
               with_title: "הצג כותרת"
               title: "כותרת"
               title_color: "צבע כותרת"
+            blocks:
+              label: "לוגו"
+              logo:
+                image: "תמונה"
+                link: "קישור"
           new_latest:
             name: "חדשות אחרונות"
             settings:
               title: "כותרת"
+            blocks:
+              label: "חדשות"
+              news:
+                image: "תמונה"
+                title: "כותרת"
+                category: "קטגוריה"
+                date: "תאריך"
+                title_color: "צבע הכותרת"
+                link: "קישור"
           our_latest_news:
             name: "החדשות האחרונות שלנו"
             settings:
@@ -423,9 +469,26 @@ he:
             settings:
               gradient_start: "תחילת דהייה"
               gradient_end: "סיום דהייה"
+            blocks:
+              label: "סטטיסטיקה"
+              stat:
+                title_color: "צבע הכותרת"
+                description_color: "צבע התיאור"
+                icon_color: "צבע האייקון"
+                icon: "אייקון"
+                title: "כותרת"
+                description: "תיאור"
           testimonial_side_by_side:
             name: "המלצה צמודה"
             settings: { }
+            blocks:
+              label: "עדות"
+              testimonial:
+                content: "תוכן"
+                avatar: "אווטאר"
+                company_logo: "לוגו החברה"
+                full_name: "שם מלא"
+                job_title: "תפקיד"
           testimonial_with_large_avatar:
             name: "המלצה עם אווטאר גדול"
             settings:
@@ -442,5 +505,8 @@ he:
               title_color: "צבע כותרת"
               description_color: "צבע תיאור"
               image: "תמונה"
+              video_url: "קישור לווידאו"
+              video_autoplay: "הפעלה אוטומטית של ווידאו"
+              video_loop: "לופ של ווידאו"
               title: "כותרת"
               description: "תיאור"

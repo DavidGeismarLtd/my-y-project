@@ -94,7 +94,19 @@ lt:
             blocks:
               label: "Navigacijos nuorodos"
               menu_link:
+                label: "Etiketė"
                 link: "Nuoroda"
+              child_link:
+                label: "Etiketė"
+                link: "Nuoroda"
+                icon: "Piktograma"
+              side_link:
+                label: "Etiketė"
+                link: "Nuoroda"
+              side_child_link:
+                label: "Etiketė"
+                link: "Nuoroda"
+                icon: "Piktograma"
           shop_all_products:
             name: "Visi produktai"
             settings:
@@ -269,6 +281,7 @@ lt:
               address: "Adresas"
               email: "El. paštas"
               phone: "Telefonas"
+              button_text: "Mygtuko tekstas"
             form:
               first_name: "Vardas"
               last_name: "Pavardė"
@@ -333,6 +346,7 @@ lt:
               gradient_end: "Pereinamasis pabaigimas"
               title: "Antraštė"
               title_color: "Antraštės spalva"
+              secondary_cta: "Antrinis CTA"
           cta_split_with_image:
             name: "CTA padalintas su vaizdu"
             settings:
@@ -360,6 +374,13 @@ lt:
               subtitle: "Antraštė"
               title_color: "Pavadinimo spalva"
               subtitle_color: "Antraštės spalva"
+            blocks:
+              label: "Funkcija"
+              feature:
+                title: "Pavadinimas"
+                title_color: "Pavadinimo spalva"
+                description: "Aprašymas"
+                description_color: "Aprašymo spalva"
           header_simple:
             name: "Paprasta antraštė"
             settings:
@@ -383,6 +404,11 @@ lt:
               gradient_opacity: "Gradianto nepermatomumas"
               title_color: "Pavadinimo spalva"
               subtitle_color: "Antraštės spalva"
+            blocks:
+              links:
+                link: "Nuoroda"
+              stat:
+                title: "Pavadinimas"
           highlight_simple:
             name: "Paprastas paryškinimas"
             settings:
@@ -390,6 +416,12 @@ lt:
               gradient_end: "Gradianto pabaiga"
               title: "Pavadinimas"
               title_color: "Pavadinimo spalva"
+            blocks:
+              label: "Paryškinimas"
+              highlight:
+                title: "Pavadinimas"
+                title_color: "Pavadinimo spalva"
+                background_color: "Fono spalva"
           logo_cloud_simple_with_heading:
             name: "Paprastas logotipų debesis su antrašte"
             settings:
@@ -399,10 +431,24 @@ lt:
               with_title: "Rodyti pavadinimą"
               title: "Pavadinimas"
               title_color: "Pavadinimo spalva"
+            blocks:
+              label: "Logotipas"
+              logo:
+                image: "Vaizdas"
+                link: "Nuoroda"
           new_latest:
             name: "Naujausios naujienos"
             settings:
               title: "Pavadinimas"
+            blocks:
+              label: "Naujienos"
+              news:
+                image: "Vaizdas"
+                title: "Pavadinimas"
+                category: "Kategorija"
+                date: "Data"
+                title_color: "Pavadinimo spalva"
+                link: "Nuoroda"
           our_latest_news:
             name: "Mūsų naujausios naujienos"
             settings:
@@ -423,9 +469,26 @@ lt:
             settings:
               gradient_start: "Gradianto pradžia"
               gradient_end: "Gradianto pabaiga"
+            blocks:
+              label: "Statistika"
+              stat:
+                title_color: "Pavadinimo spalva"
+                description_color: "Aprašymo spalva"
+                icon_color: "Piktogramos spalva"
+                icon: "Piktograma"
+                title: "Pavadinimas"
+                description: "Aprašymas"
           testimonial_side_by_side:
             name: "Atsiliepimas vienas šalia kito"
             settings: { }
+            blocks:
+              label: "Atsiliepimas"
+              testimonial:
+                content: "Turinys"
+                avatar: "Avataras"
+                company_logo: "Įmonės logotipas"
+                full_name: "Pilnas vardas"
+                job_title: "Pareigos"
           testimonial_with_large_avatar:
             name: "Atsiliepimas su dideliu avataru"
             settings:
@@ -442,5 +505,8 @@ lt:
               title_color: "Pavadinimo spalva"
               description_color: "Aprašymo spalva"
               image: "Vaizdas"
+              video_url: "Vaizdo įrašo URL"
+              video_autoplay: "Automatinis vaizdo įrašo paleidimas"
+              video_loop: "Vaizdo įrašo ciklas"
               title: "Pavadinimas"
               description: "Aprašymas"

@@ -94,7 +94,19 @@ hr:
             blocks:
               label: "Navigacijske poveznice"
               menu_link:
+                label: "Oznaka"
                 link: "Poveznica"
+              child_link:
+                label: "Label"
+                link: "Poveznica"
+                icon: "Ikona"
+              side_link:
+                label: "Label"
+                link: "Poveznica"
+              side_child_link:
+                label: "Label"
+                link: "Link"
+                icon: "Icon"
           shop_all_products:
             name: "Svi proizvodi"
             settings:
@@ -269,6 +281,7 @@ hr:
               address: "Adresa"
               email: "E-pošta"
               phone: "Telefon"
+              button_text: "Button text"
             form:
               first_name: "Ime"
               last_name: "Prezime"
@@ -333,6 +346,7 @@ hr:
               gradient_end: "Kraj gradijenta"
               title: "Naslov"
               title_color: "Boja naslova"
+              secondary_cta: "Secondary CTA"
           cta_split_with_image:
             name: "CTA podijeljeno sa slikom"
             settings:
@@ -360,6 +374,13 @@ hr:
               subtitle: "Podnaslov"
               title_color: "Boja naslova"
               subtitle_color: "Boja podnaslova"
+            blocks:
+              label: "Feature"
+              feature:
+                title: "Title"
+                title_color: "Title color"
+                description: "Description"
+                description_color: "Description color"
           header_simple:
             name: "Jednostavno zaglavlje"
             settings:
@@ -383,6 +404,11 @@ hr:
               gradient_opacity: "Neprozirnost gradijenta"
               title_color: "Boja naslova"
               subtitle_color: "Boja podnaslova"
+            blocks:
+              links:
+                link: "Link"
+              stat:
+                title: "Title"
           highlight_simple:
             name: "Jednostavno isticanje"
             settings:
@@ -390,6 +416,12 @@ hr:
               gradient_end: "Kraj gradijenta"
               title: "Naslov"
               title_color: "Boja naslova"
+            blocks:
+              label: "Highlight"
+              highlight:
+                title: "Title"
+                title_color: "Title color"
+                background_color: "Background color"
           logo_cloud_simple_with_heading:
             name: "Jednostavan oblak logotipa s naslovom"
             settings:
@@ -399,10 +431,24 @@ hr:
               with_title: "Prikaži naslov"
               title: "Naslov"
               title_color: "Boja naslova"
+            blocks:
+              label: "Logo"
+              logo:
+                image: "Image"
+                link: "Link"
           new_latest:
             name: "Najnovije vijesti"
             settings:
               title: "Naslov"
+            blocks:
+              label: "News"
+              news:
+                image: "Image"
+                title: "Title"
+                category: "Category"
+                date: "Date"
+                title_color: "Title color"
+                link: "Link"
           our_latest_news:
             name: "Naše najnovije vijesti"
             settings:
@@ -423,9 +469,26 @@ hr:
             settings:
               gradient_start: "Početak gradijenta"
               gradient_end: "Kraj gradijenta"
+            blocks:
+              label: "Stat"
+              stat:
+                title_color: "Title color"
+                description_color: "Description color"
+                icon_color: "Icon color"
+                icon: "Icon"
+                title: "Title"
+                description: "Description"
           testimonial_side_by_side:
             name: "Bočni prikaz preporuka"
             settings: { }
+            blocks:
+              label: "Testimonial"
+              testimonial:
+                content: "Content"
+                avatar: "Avatar"
+                company_logo: "Company logo"
+                full_name: "Full name"
+                job_title: "Job title"
           testimonial_with_large_avatar:
             name: "Preporuka s velikim avatarom"
             settings:
@@ -442,5 +505,8 @@ hr:
               title_color: "Boja naslova"
               description_color: "Boja opisa"
               image: "Slika"
+              video_url: "Video URL"
+              video_autoplay: "Video Autoplay"
+              video_loop: "Video Loop"
               title: "Naslov"
               description: "Opis"

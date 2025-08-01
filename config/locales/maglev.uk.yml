@@ -94,7 +94,19 @@ uk:
             blocks:
               label: "Посилання навігації"
               menu_link:
+                label: "Мітка"
                 link: "Посилання"
+              child_link:
+                label: "Мітка"
+                link: "Посилання"
+                icon: "Іконка"
+              side_link:
+                label: "Мітка"
+                link: "Посилання"
+              side_child_link:
+                label: "Мітка"
+                link: "Посилання"
+                icon: "Іконка"
           shop_all_products:
             name: "Всі продукти"
             settings:
@@ -269,6 +281,7 @@ uk:
               address: "Адреса"
               email: "Ел. адреса"
               phone: "Телефон"
+              button_text: "Текст кнопки"
             form:
               first_name: "Ім'я"
               last_name: "Прізвище"
@@ -333,6 +346,7 @@ uk:
               gradient_end: "Кінець градієнта"
               title: "Заголовок"
               title_color: "Колір заголовка"
+              secondary_cta: "Додатковий CTA"
           cta_split_with_image:
             name: "CTA, розділене із зображенням"
             settings:
@@ -360,6 +374,13 @@ uk:
               subtitle: "Субтитри"
               title_color: "Колір заголовка"
               subtitle_color: "Колір субтитрів"
+            blocks:
+              label: "Функція"
+              feature:
+                title: "Заголовок"
+                title_color: "Колір заголовка"
+                description: "Опис"
+                description_color: "Колір опису"
           header_simple:
             name: "Простий заголовок"
             settings:
@@ -383,6 +404,11 @@ uk:
               gradient_opacity: "Непрозорість градієнта"
               title_color: "Колір заголовка"
               subtitle_color: "Колір субтитрів"
+            blocks:
+              links:
+                link: "Посилання"
+              stat:
+                title: "Заголовок"
           highlight_simple:
             name: "Просте виділення"
             settings:
@@ -390,6 +416,12 @@ uk:
               gradient_end: "Кінець градієнта"
               title: "Заголовок"
               title_color: "Колір заголовка"
+            blocks:
+              label: "Підсвічування"
+              highlight:
+                title: "Заголовок"
+                title_color: "Колір заголовка"
+                background_color: "Колір тла"
           logo_cloud_simple_with_heading:
             name: "Проста хмара логотипів із заголовком"
             settings:
@@ -399,10 +431,24 @@ uk:
               with_title: "Показати заголовок"
               title: "Заголовок"
               title_color: "Колір заголовка"
+            blocks:
+              label: "Логотип"
+              logo:
+                image: "Зображення"
+                link: "Посилання"
           new_latest:
             name: "Останні новини"
             settings:
               title: "Заголовок"
+            blocks:
+              label: "Новини"
+              news:
+                image: "Зображення"
+                title: "Заголовок"
+                category: "Категорія"
+                date: "Дата"
+                title_color: "Колір заголовка"
+                link: "Посилання"
           our_latest_news:
             name: "Наші останні новини"
             settings:
@@ -423,9 +469,26 @@ uk:
             settings:
               gradient_start: "Початок градієнта"
               gradient_end: "Кінець градієнта"
+            blocks:
+              label: "Статистика"
+              stat:
+                title_color: "Колір заголовка"
+                description_color: "Колір опису"
+                icon_color: "Колір іконки"
+                icon: "Іконка"
+                title: "Заголовок"
+                description: "Опис"
           testimonial_side_by_side:
             name: "Відгук поруч"
             settings: { }
+            blocks:
+              label: "Відгук"
+              testimonial:
+                content: "Зміст"
+                avatar: "Аватар"
+                company_logo: "Логотип компанії"
+                full_name: "Ім'я та прізвище"
+                job_title: "Посада"
           testimonial_with_large_avatar:
             name: "Відгук із великим аватаром"
             settings:
@@ -442,5 +505,8 @@ uk:
               title_color: "Колір заголовка"
               description_color: "Колір опису"
               image: "Зображення"
+              video_url: "URL-адреса відео"
+              video_autoplay: "Автовідтворення відео"
+              video_loop: "Цикл відео"
               title: "Заголовок"
               description: "Опис"

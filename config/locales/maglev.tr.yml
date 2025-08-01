@@ -94,7 +94,19 @@ tr:
             blocks:
               label: "Gezinti bağlantıları"
               menu_link:
+                label: "Etiket"
                 link: "Link"
+              child_link:
+                label: "Etiket"
+                link: "Link"
+                icon: "Simge"
+              side_link:
+                label: "Etiket"
+                link: "Link"
+              side_child_link:
+                label: "Etiket"
+                link: "Link"
+                icon: "Simge"
           shop_all_products:
             name: "Tüm ürünler"
             settings:
@@ -269,6 +281,7 @@ tr:
               address: "Adres"
               email: "E-posta"
               phone: "Telefon"
+              button_text: "Buton metni"
             form:
               first_name: "Adı"
               last_name: "Soyadı"
@@ -333,6 +346,7 @@ tr:
               gradient_end: "Gradyan sonu"
               title: "Başlık"
               title_color: "Başlık rengi"
+              secondary_cta: "İkincil CTA"
           cta_split_with_image:
             name: "Resimli bölünmüş CTA"
             settings:
@@ -360,6 +374,13 @@ tr:
               subtitle: "Alt yazı"
               title_color: "Başlık rengi"
               subtitle_color: "Alt yazı rengi"
+            blocks:
+              label: "Özellik"
+              feature:
+                title: "Başlık"
+                title_color: "Başlık rengi"
+                description: "Açıklama"
+                description_color: "Açıklama rengi"
           header_simple:
             name: "Basit başlık"
             settings:
@@ -383,6 +404,11 @@ tr:
               gradient_opacity: "Gradyan opaklığı"
               title_color: "Başlık rengi"
               subtitle_color: "Alt yazı rengi"
+            blocks:
+              links:
+                link: "Link"
+              stat:
+                title: "Başlık"
           highlight_simple:
             name: "Basit vurgu"
             settings:
@@ -390,6 +416,12 @@ tr:
               gradient_end: "Gradyan sonu"
               title: "Başlık"
               title_color: "Başlık rengi"
+            blocks:
+              label: "Vurgu"
+              highlight:
+                title: "Başlık"
+                title_color: "Başlık rengi"
+                background_color: "Arka plan rengi"
           logo_cloud_simple_with_heading:
             name: "Başlıklı basit logo bulutu"
             settings:
@@ -399,10 +431,24 @@ tr:
               with_title: "Başlığı göster"
               title: "Başlık"
               title_color: "Başlık rengi"
+            blocks:
+              label: "Logo"
+              logo:
+                image: "Resim"
+                link: "Link"
           new_latest:
             name: "Son haberler"
             settings:
               title: "Başlık"
+            blocks:
+              label: "Haber"
+              news:
+                image: "Resim"
+                title: "Başlık"
+                category: "Kategori"
+                date: "Tarih"
+                title_color: "Başlık rengi"
+                link: "Link"
           our_latest_news:
             name: "En son haberlerimiz"
             settings:
@@ -423,9 +469,26 @@ tr:
             settings:
               gradient_start: "Gradyan başlangıcı"
               gradient_end: "Gradyan sonu"
+            blocks:
+              label: "İstatistik"
+              stat:
+                title_color: "Başlık rengi"
+                description_color: "Açıklama rengi"
+                icon_color: "Simge rengi"
+                icon: "Simge"
+                title: "Başlık"
+                description: "Açıklama"
           testimonial_side_by_side:
             name: "Yan yana referans"
             settings: { }
+            blocks:
+              label: "Referans"
+              testimonial:
+                content: "İçerik"
+                avatar: "Profil resmi"
+                company_logo: "Şirket logosu"
+                full_name: "Ad Soyad"
+                job_title: "İş unvanı"
           testimonial_with_large_avatar:
             name: "Büyük profil resimli referans"
             settings:
@@ -442,5 +505,8 @@ tr:
               title_color: "Başlık rengi"
               description_color: "Açıklama rengi"
               image: "Resim"
+              video_url: "Video URL'si"
+              video_autoplay: "Video Otomatik Oynatma"
+              video_loop: "Video Döngüsü"
               title: "Başlık"
               description: "Açıklama"

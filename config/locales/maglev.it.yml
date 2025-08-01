@@ -94,7 +94,19 @@ it:
             blocks:
               label: "Link barra di navigazione"
               menu_link:
+                label: "Etichetta"
                 link: "Link"
+              child_link:
+                label: "Etichetta"
+                link: "Link"
+                icon: "Icona"
+              side_link:
+                label: "Etichetta"
+                link: "Link"
+              side_child_link:
+                label: "Etichetta"
+                link: "Link"
+                icon: "Icona"
           shop_all_products:
             name: "Tutti i prodotti"
             settings:
@@ -269,6 +281,7 @@ it:
               address: "Indirizzo"
               email: "Email"
               phone: "Telefono"
+              button_text: "Testo del pulsante"
             form:
               first_name: "Nome"
               last_name: "Cognome"
@@ -333,6 +346,7 @@ it:
               gradient_end: "Fine sfumatura"
               title: "Titolo"
               title_color: "Colore titolo"
+              secondary_cta: "CTA secondario"
           cta_split_with_image:
             name: "CTA, separata con immagine"
             settings:
@@ -360,6 +374,13 @@ it:
               subtitle: "Sottotitolo"
               title_color: "Colore titolo"
               subtitle_color: "Colore sottotitolo"
+            blocks:
+              label: "Funzione"
+              feature:
+                title: "Titolo"
+                title_color: "Colore titolo"
+                description: "Descrizione"
+                description_color: "Colore descrizione"
           header_simple:
             name: "Intestazione semplice"
             settings:
@@ -383,6 +404,11 @@ it:
               gradient_opacity: "Opacità sfumatura"
               title_color: "Colore titolo"
               subtitle_color: "Colore sottotitolo"
+            blocks:
+              links:
+                link: "Link"
+              stat:
+                title: "Titolo"
           highlight_simple:
             name: "Evidenziazione semplice"
             settings:
@@ -390,6 +416,12 @@ it:
               gradient_end: "Fine sfumatura"
               title: "Titolo"
               title_color: "Colore titolo"
+            blocks:
+              label: "In evidenza"
+              highlight:
+                title: "Titolo"
+                title_color: "Colore titolo"
+                background_color: "Colore sfondo"
           logo_cloud_simple_with_heading:
             name: "Nuvola logo semplice con intestazione"
             settings:
@@ -399,10 +431,24 @@ it:
               with_title: "Mostra titolo"
               title: "Titolo"
               title_color: "Colore titolo"
+            blocks:
+              label: "Logo"
+              logo:
+                image: "Immagine"
+                link: "Link"
           new_latest:
             name: "Ultime notizie"
             settings:
               title: "Titolo"
+            blocks:
+              label: "Notizie"
+              news:
+                image: "Immagine"
+                title: "Titolo"
+                category: "Categoria"
+                date: "Data"
+                title_color: "Colore titolo"
+                link: "Link"
           our_latest_news:
             name: "Le nostre ultime notizie"
             settings:
@@ -423,9 +469,26 @@ it:
             settings:
               gradient_start: "Inizio sfumatura"
               gradient_end: "Fine sfumatura"
+            blocks:
+              label: "Statistica"
+              stat:
+                title_color: "Colore titolo"
+                description_color: "Colore descrizione"
+                icon_color: "Colore icona"
+                icon: "Icona"
+                title: "Titolo"
+                description: "Descrizione"
           testimonial_side_by_side:
             name: "Testimonianze affiancate"
             settings: { }
+            blocks:
+              label: "Testimonianza"
+              testimonial:
+                content: "Contenuto"
+                avatar: "Avatar"
+                company_logo: "Logo aziendale"
+                full_name: "Nome completo"
+                job_title: "Titolo professionale"
           testimonial_with_large_avatar:
             name: "Testimonianza con avatar grande"
             settings:
@@ -442,5 +505,8 @@ it:
               title_color: "Colore titolo"
               description_color: "Colore descrizione"
               image: "Immagine"
+              video_url: "URL video"
+              video_autoplay: "Riproduzione automatica del video"
+              video_loop: "Loop video"
               title: "Titolo"
               description: "Descrizione"

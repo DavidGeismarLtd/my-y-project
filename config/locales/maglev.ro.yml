@@ -94,7 +94,19 @@ ro:
             blocks:
               label: "Link-uri de navigare"
               menu_link:
+                label: "Etichetă"
                 link: "Link"
+              child_link:
+                label: "Etichetă"
+                link: "Link"
+                icon: "Iconiță"
+              side_link:
+                label: "Etichetă"
+                link: "Link"
+              side_child_link:
+                label: "Etichetă"
+                link: "Link"
+                icon: "Iconiță"
           shop_all_products:
             name: "Toate produsele"
             settings:
@@ -269,6 +281,7 @@ ro:
               address: "Adresă"
               email: "E-mail"
               phone: "Telefon"
+              button_text: "Textul butonului"
             form:
               first_name: "Prenume"
               last_name: "Nume"
@@ -333,6 +346,7 @@ ro:
               gradient_end: "Sfârșit gradient"
               title: "Titlu"
               title_color: "Culoare titlu"
+              secondary_cta: "CTA secundar"
           cta_split_with_image:
             name: "CTA împărțit cu imagine"
             settings:
@@ -360,6 +374,13 @@ ro:
               subtitle: "Subtitrare"
               title_color: "Culoare titlu"
               subtitle_color: "Culoare subtitlu"
+            blocks:
+              label: "Caracteristică"
+              feature:
+                title: "Titlu"
+                title_color: "Culoare titlu"
+                description: "Descriere"
+                description_color: "Culoare descriere"
           header_simple:
             name: "Antet simplu"
             settings:
@@ -383,6 +404,11 @@ ro:
               gradient_opacity: "Opacitate gradient"
               title_color: "Culoare titlu"
               subtitle_color: "Culoare subtitlu"
+            blocks:
+              links:
+                link: "Link"
+              stat:
+                title: "Titlu"
           highlight_simple:
             name: "Evidențiere simplă"
             settings:
@@ -390,6 +416,12 @@ ro:
               gradient_end: "Sfârșit gradient"
               title: "Titlu"
               title_color: "Culoare titlu"
+            blocks:
+              label: "Evidențiere"
+              highlight:
+                title: "Titlu"
+                title_color: "Culoare titlu"
+                background_color: "Culoare de fundal"
           logo_cloud_simple_with_heading:
             name: "Cloud logo simplu cu titlu"
             settings:
@@ -399,10 +431,24 @@ ro:
               with_title: "Afișează titlul"
               title: "Titlu"
               title_color: "Culoare titlu"
+            blocks:
+              label: "Logo"
+              logo:
+                image: "Imagine"
+                link: "Link"
           new_latest:
             name: "Ultimele știri"
             settings:
               title: "Titlu"
+            blocks:
+              label: "Știri"
+              news:
+                image: "Imagine"
+                title: "Titlu"
+                category: "Categorie"
+                date: "Dată"
+                title_color: "Culoare titlu"
+                link: "Link"
           our_latest_news:
             name: "Ultimele noastre știri"
             settings:
@@ -423,9 +469,26 @@ ro:
             settings:
               gradient_start: "Început gradient"
               gradient_end: "Sfârșit gradient"
+            blocks:
+              label: "Statistici"
+              stat:
+                title_color: "Culoare titlu"
+                description_color: "Culoare descriere"
+                icon_color: "Culoare pictogramă"
+                icon: "Iconiță"
+                title: "Titlu"
+                description: "Descriere"
           testimonial_side_by_side:
             name: "Mărturie alăturată"
             settings: { }
+            blocks:
+              label: "Mărturie"
+              testimonial:
+                content: "Conținut"
+                avatar: "Avatar"
+                company_logo: "Sigla companiei"
+                full_name: "Numele complet"
+                job_title: "Titlul postului"
           testimonial_with_large_avatar:
             name: "Mărturie cu avatar mare"
             settings:
@@ -442,5 +505,8 @@ ro:
               title_color: "Culoare titlu"
               description_color: "Culoare descriere"
               image: "Imagine"
+              video_url: "Adresă URL video"
+              video_autoplay: "Redare automată video"
+              video_loop: "Buclă video"
               title: "Titlu"
               description: "Descriere"

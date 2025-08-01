@@ -94,7 +94,19 @@ nl:
             blocks:
               label: "Navigatielinks"
               menu_link:
+                label: "Label"
                 link: "Link"
+              child_link:
+                label: "Label"
+                link: "Link"
+                icon: "Pictogram"
+              side_link:
+                label: "Label"
+                link: "Link"
+              side_child_link:
+                label: "Label"
+                link: "Link"
+                icon: "Pictogram"
           shop_all_products:
             name: "Alle producten"
             settings:
@@ -269,6 +281,7 @@ nl:
               address: "Adres"
               email: "E-mailadres"
               phone: "Telefoonnummer"
+              button_text: "Knoptekst"
             form:
               first_name: "Voornaam"
               last_name: "Achternaam"
@@ -333,6 +346,7 @@ nl:
               gradient_end: "Einde verloop"
               title: "Titel"
               title_color: "Titelkleur"
+              secondary_cta: "Secundaire CTA"
           cta_split_with_image:
             name: "CTA gesplitst met afbeelding"
             settings:
@@ -360,6 +374,13 @@ nl:
               subtitle: "Ondertitel"
               title_color: "Titelkleur"
               subtitle_color: "Ondertitelkleur"
+            blocks:
+              label: "Functie"
+              feature:
+                title: "Titel"
+                title_color: "Titelkleur"
+                description: "Beschrijving"
+                description_color: "Beschrijvingskleur"
           header_simple:
             name: "Eenvoudige koptekst"
             settings:
@@ -383,6 +404,11 @@ nl:
               gradient_opacity: "Verloopdekking"
               title_color: "Titelkleur"
               subtitle_color: "Ondertitelkleur"
+            blocks:
+              links:
+                link: "Link"
+              stat:
+                title: "Titel"
           highlight_simple:
             name: "Eenvoudige markering"
             settings:
@@ -390,6 +416,12 @@ nl:
               gradient_end: "Einde verloop"
               title: "Titel"
               title_color: "Titelkleur"
+            blocks:
+              label: "Markering"
+              highlight:
+                title: "Titel"
+                title_color: "Titelkleur"
+                background_color: "Achtergrondkleur"
           logo_cloud_simple_with_heading:
             name: "Eenvoudige logowolk met koptekst"
             settings:
@@ -399,10 +431,24 @@ nl:
               with_title: "Titel weergeven"
               title: "Titel"
               title_color: "Titelkleur"
+            blocks:
+              label: "Logo"
+              logo:
+                image: "Afbeelding"
+                link: "Link"
           new_latest:
             name: "Laatste nieuws"
             settings:
               title: "Titel"
+            blocks:
+              label: "Nieuws"
+              news:
+                image: "Afbeelding"
+                title: "Titel"
+                category: "Categorie"
+                date: "Datum"
+                title_color: "Titelkleur"
+                link: "Link"
           our_latest_news:
             name: "Ons laatste nieuws"
             settings:
@@ -423,9 +469,26 @@ nl:
             settings:
               gradient_start: "Start verloop"
               gradient_end: "Einde verloop"
+            blocks:
+              label: "Statistiek"
+              stat:
+                title_color: "Titelkleur"
+                description_color: "Beschrijvingskleur"
+                icon_color: "Pictogramkleur"
+                icon: "Pictogram"
+                title: "Titel"
+                description: "Beschrijving"
           testimonial_side_by_side:
             name: "Testimonial naast elkaar"
             settings: { }
+            blocks:
+              label: "Klantverhaal"
+              testimonial:
+                content: "Inhoud"
+                avatar: "Avatar"
+                company_logo: "Bedrijfslogo"
+                full_name: "Volledige naam"
+                job_title: "Functietitel"
           testimonial_with_large_avatar:
             name: "Testimonial met grote avatar"
             settings:
@@ -442,5 +505,8 @@ nl:
               title_color: "Titelkleur"
               description_color: "Beschrijvingskleur"
               image: "Afbeelding"
+              video_url: "Video-URL"
+              video_autoplay: "Video automatisch afspelen"
+              video_loop: "Videoloop"
               title: "Titel"
               description: "Beschrijving"

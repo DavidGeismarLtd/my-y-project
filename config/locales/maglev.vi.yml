@@ -94,7 +94,19 @@ vi:
             blocks:
               label: "Liên kết điều hướng"
               menu_link:
+                label: "Nhãn"
                 link: "Liên kết"
+              child_link:
+                label: "Nhãn"
+                link: "Liên kết"
+                icon: "Biểu tượng"
+              side_link:
+                label: "Nhãn"
+                link: "Liên kết"
+              side_child_link:
+                label: "Nhãn"
+                link: "Liên kết"
+                icon: "Biểu tượng"
           shop_all_products:
             name: "Tất cả sản phẩm"
             settings:
@@ -269,6 +281,7 @@ vi:
               address: "Địa chỉ"
               email: "Email"
               phone: "Điện thoại"
+              button_text: "Nội dung nút"
             form:
               first_name: "Tên"
               last_name: "Họ"
@@ -333,6 +346,7 @@ vi:
               gradient_end: "Kết thúc gradient"
               title: "Tiêu đề"
               title_color: "Màu tiêu đề"
+              secondary_cta: "Kêu gọi hành động phụ"
           cta_split_with_image:
             name: "CTA phân chia với hình ảnh"
             settings:
@@ -360,6 +374,13 @@ vi:
               subtitle: "Phụ đề"
               title_color: "Màu tiêu đề"
               subtitle_color: "Màu phụ đề"
+            blocks:
+              label: "Tính năng"
+              feature:
+                title: "Tiêu đề"
+                title_color: "Màu tiêu đề"
+                description: "Mô tả"
+                description_color: "Màu mô tả"
           header_simple:
             name: "Tiêu đề đơn giản"
             settings:
@@ -383,6 +404,11 @@ vi:
               gradient_opacity: "Độ mờ gradient"
               title_color: "Màu tiêu đề"
               subtitle_color: "Màu phụ đề"
+            blocks:
+              links:
+                link: "Liên kết"
+              stat:
+                title: "Tiêu đề"
           highlight_simple:
             name: "Nổi bật đơn giản"
             settings:
@@ -390,6 +416,12 @@ vi:
               gradient_end: "Kết thúc gradient"
               title: "Tiêu đề"
               title_color: "Màu tiêu đề"
+            blocks:
+              label: "Nổi bật"
+              highlight:
+                title: "Tiêu đề"
+                title_color: "Màu tiêu đề"
+                background_color: "Màu nền"
           logo_cloud_simple_with_heading:
             name: "Đám mây logo đơn giản với tiêu đề"
             settings:
@@ -399,10 +431,24 @@ vi:
               with_title: "Hiển thị tiêu đề"
               title: "Tiêu đề"
               title_color: "Màu tiêu đề"
+            blocks:
+              label: "Lô-gô"
+              logo:
+                image: "Hình ảnh"
+                link: "Liên kết"
           new_latest:
             name: "Tin tức mới nhất"
             settings:
               title: "Tiêu đề"
+            blocks:
+              label: "Tin tức"
+              news:
+                image: "Hình ảnh"
+                title: "Tiêu đề"
+                category: "Chuyên mục"
+                date: "Ngày"
+                title_color: "Màu tiêu đề"
+                link: "Liên kết"
           our_latest_news:
             name: "Tin tức mới nhất của chúng tôi"
             settings:
@@ -423,9 +469,26 @@ vi:
             settings:
               gradient_start: "Bắt đầu gradient"
               gradient_end: "Kết thúc gradient"
+            blocks:
+              label: "Thống kê"
+              stat:
+                title_color: "Màu tiêu đề"
+                description_color: "Màu mô tả"
+                icon_color: "Màu biểu tượng"
+                icon: "Biểu tượng"
+                title: "Tiêu đề"
+                description: "Mô tả"
           testimonial_side_by_side:
             name: "Lời chứng thực kề nhau"
             settings: { }
+            blocks:
+              label: "Lời chứng thực"
+              testimonial:
+                content: "Nội dung"
+                avatar: "Ảnh đại diện"
+                company_logo: "Logo của công ty"
+                full_name: "Họ và tên"
+                job_title: "Chức danh công việc"
           testimonial_with_large_avatar:
             name: "Lời chứng thực với ảnh đại diện lớn"
             settings:
@@ -442,5 +505,8 @@ vi:
               title_color: "Màu tiêu đề"
               description_color: "Màu mô tả"
               image: "Hình ảnh"
+              video_url: "URL video"
+              video_autoplay: "Tự động phát video"
+              video_loop: "Lặp video"
               title: "Tiêu đề"
               description: "Mô tả"

@@ -94,7 +94,19 @@ bg:
             blocks:
               label: "Навигационни връзки"
               menu_link:
+                label: "Етикет"
                 link: "Връзка"
+              child_link:
+                label: "Етикет"
+                link: "Връзка"
+                icon: "Икона"
+              side_link:
+                label: "Етикет"
+                link: "Връзка"
+              side_child_link:
+                label: "Етикет"
+                link: "Връзка"
+                icon: "Икона"
           shop_all_products:
             name: "Всички продукти"
             settings:
@@ -269,6 +281,7 @@ bg:
               address: "Адрес"
               email: "Имейл"
               phone: "Телефон"
+              button_text: "Текст на бутона"
             form:
               first_name: "Собствено име"
               last_name: "Фамилия"
@@ -333,6 +346,7 @@ bg:
               gradient_end: "Край на градиента"
               title: "Заглавие"
               title_color: "Цвят на заглавието"
+              secondary_cta: "Вторичен CTA"
           cta_split_with_image:
             name: "CTA, разделен с изображение"
             settings:
@@ -360,6 +374,13 @@ bg:
               subtitle: "Субтитри"
               title_color: "Цвят на заглавието"
               subtitle_color: "Цвят на субтитрите"
+            blocks:
+              label: "Функция"
+              feature:
+                title: "Заглавие"
+                title_color: "Цвят на заглавието"
+                description: "Описание"
+                description_color: "Цвят на описанието"
           header_simple:
             name: "Опростен заглавен блок"
             settings:
@@ -383,6 +404,11 @@ bg:
               gradient_opacity: "Непрозрачност на градиента"
               title_color: "Цвят на заглавието"
               subtitle_color: "Цвят на субтитрите"
+            blocks:
+              links:
+                link: "Връзка"
+              stat:
+                title: "Заглавие"
           highlight_simple:
             name: "Опростено открояване"
             settings:
@@ -390,6 +416,12 @@ bg:
               gradient_end: "Край на градиента"
               title: "Заглавие"
               title_color: "Цвят на заглавието"
+            blocks:
+              label: "Подчертаване"
+              highlight:
+                title: "Заглавие"
+                title_color: "Цвят на заглавието"
+                background_color: "Цвят на фона"
           logo_cloud_simple_with_heading:
             name: "Опростен облак от лога със заглавие"
             settings:
@@ -399,10 +431,24 @@ bg:
               with_title: "Показване на заглавие"
               title: "Заглавие"
               title_color: "Цвят на заглавието"
+            blocks:
+              label: "Лого"
+              logo:
+                image: "Изображение"
+                link: "Връзка"
           new_latest:
             name: "Последни новини"
             settings:
               title: "Заглавие"
+            blocks:
+              label: "Новини"
+              news:
+                image: "Изображение"
+                title: "Заглавие"
+                category: "Категория"
+                date: "Дата"
+                title_color: "Цвят на заглавието"
+                link: "Връзка"
           our_latest_news:
             name: "Нашите последни новини"
             settings:
@@ -423,9 +469,26 @@ bg:
             settings:
               gradient_start: "Начало на градиента"
               gradient_end: "Край на градиента"
+            blocks:
+              label: "Статистика"
+              stat:
+                title_color: "Цвят на заглавието"
+                description_color: "Цвят на описанието"
+                icon_color: "Цвят на иконата"
+                icon: "Икона"
+                title: "Заглавие"
+                description: "Описание"
           testimonial_side_by_side:
             name: "Препоръка една до друга"
             settings: { }
+            blocks:
+              label: "Отзив"
+              testimonial:
+                content: "Съдържание"
+                avatar: "Аватар"
+                company_logo: "Фирмено лого"
+                full_name: "Пълно име"
+                job_title: "Длъжност"
           testimonial_with_large_avatar:
             name: "Препоръка с голям аватар"
             settings:
@@ -442,5 +505,8 @@ bg:
               title_color: "Цвят на заглавието"
               description_color: "Цвят на описанието"
               image: "Изображение"
+              video_url: "URL адрес на видеоклипа"
+              video_autoplay: "Автоматично пускане на видеоклипа"
+              video_loop: "Повтаряне на видеоклипа"
               title: "Заглавие"
               description: "Описание"

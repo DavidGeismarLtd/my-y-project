@@ -92,9 +92,21 @@ en:
               hide_login: "Hide login"
               sticky_navbar: "Sticky navbar"
             blocks:
-              label: "Nav links"
+              label: "Menu"
               menu_link:
+                label: "Label"
                 link: "Link"
+              child_link:
+                label: "Label"
+                link: "Link"
+                icon: "Icon"
+              side_link:
+                label: "Label"
+                link: "Link"
+              side_child_link:
+                label: "Label"
+                link: "Link"
+                icon: "Icon"
           shop_all_products:
             name: "All products"
             settings:
@@ -269,6 +281,7 @@ en:
               address: "Address"
               email: "Email"
               phone: "Phone"
+              button_text: "Button text"
             form:
               first_name: "First name"
               last_name: "Last name"
@@ -333,6 +346,7 @@ en:
               gradient_end: "Gradient end"
               title: "Title"
               title_color: "Title color"
+              secondary_cta: "Secondary CTA"
           cta_split_with_image:
             name: "CTA split with image"
             settings:
@@ -360,6 +374,13 @@ en:
               subtitle: "Subtitle"
               title_color: "Title color"
               subtitle_color: "Subtitle color"
+            blocks:
+              label: "Feature"
+              feature:
+                title: "Title"
+                title_color: "Title color"
+                description: "Description"
+                description_color: "Description color"
           header_simple:
             name: "Header simple"
             settings:
@@ -383,6 +404,11 @@ en:
               gradient_opacity: "Gradient opacity"
               title_color: "Title color"
               subtitle_color: "Subtitle color"
+            blocks:
+              links:
+                link: "Link"
+              stat:
+                title: "Title"
           highlight_simple:
             name: "Highlight simple"
             settings:
@@ -390,6 +416,12 @@ en:
               gradient_end: "Gradient end"
               title: "Title"
               title_color: "Title color"
+            blocks:
+              label: "Highlight"
+              highlight:
+                title: "Title"
+                title_color: "Title color"
+                background_color: "Background color"
           logo_cloud_simple_with_heading:
             name: "Logo cloud simple with heading"
             settings:
@@ -399,10 +431,24 @@ en:
               with_title: "Show title"
               title: "Title"
               title_color: "Title color"
+            blocks:
+              label: "Logo"
+              logo:
+                image: "Image"
+                link: "Link"
           new_latest:
             name: "Latest news"
             settings:
               title: "Title"
+            blocks:
+              label: "News"
+              news:
+                image: "Image"
+                title: "Title"
+                category: "Category"
+                date: "Date"
+                title_color: "Title color"
+                link: "Link"
           our_latest_news:
             name: "Our latest news"
             settings:
@@ -423,9 +469,26 @@ en:
             settings:
               gradient_start: "Gradient start"
               gradient_end: "Gradient end"
+            blocks:
+              label: "Stat"
+              stat:
+                title_color: "Title color"
+                description_color: "Description color"
+                icon_color: "Icon color"
+                icon: "Icon"
+                title: "Title"
+                description: "Description"
           testimonial_side_by_side:
             name: "Testimonial side by side"
             settings: {}
+            blocks:
+              label: "Testimonial"
+              testimonial:
+                content: "Content"
+                avatar: "Avatar"
+                company_logo: "Company logo"
+                full_name: "Full name"
+                job_title: "Job title"
           testimonial_with_large_avatar:
             name: "Testimonial with large avatar"
             settings:
@@ -442,5 +505,8 @@ en:
               title_color: "Title color"
               description_color: "Description color"
               image: "Image"
+              video_url: "Video URL"
+              video_autoplay: "Video Autoplay"
+              video_loop: "Video Loop"
               title: "Title"
               description: "Description"

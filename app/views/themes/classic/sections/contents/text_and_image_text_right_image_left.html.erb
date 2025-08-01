@@ -1,16 +1,35 @@
 <%= maglev_section.wrapper_tag.section class: 'py-12', style: "background-image: linear-gradient(to right, #{section.settings.gradient_start}, #{section.settings.gradient_end});" do %>
   <div class="container mx-auto max-w-7xl px-6 lg:px-8 flex flex-col lg:flex-row items-center space-y-8 lg:space-y-0 lg:space-x-8">
-    
-    <!-- Image on the left -->
+
+    <!-- Image/Video on the left -->
     <div class="w-full lg:w-1/2">
-      <%= maglev_section.setting_tag :image, class: "w-full h-auto object-cover rounded-lg" %>
+      <div class="w-full" style="aspect-ratio: <%= maglev_section.settings.video_url.present? && maglev_section.settings.video_url.to_s.strip != '' ? '16/9' : 'auto' %>;">
+        <% if maglev_section.settings.video_url.present? && maglev_section.settings.video_url.to_s.strip != "" %>
+          <%
+            video_url = get_video_url(
+              maglev_section.settings.video_url.to_s.strip,
+              maglev_section.settings.video_autoplay.true?,
+              maglev_section.settings.video_loop.true?
+            )
+          %>
+          <iframe
+            src="<%= video_url %>"
+            class="w-full h-full object-cover rounded-lg"
+            frameborder="0"
+            allowfullscreen
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture">
+          </iframe>
+        <% else %>
+          <%= maglev_section.setting_tag :image, class: "w-full h-auto object-cover rounded-lg" %>
+        <% end %>
+      </div>
     </div>
-    
+
     <!-- Text on the right -->
     <div class="w-full lg:w-1/2 space-y-6">
       <!-- Title -->
       <%= maglev_section.setting_tag :title, html_tag: "h2", class: "text-3xl font-serif font-bold leading-tight text-gray-900", style: "color: #{section.settings.title_color}" %>
-  
+
 
       <!-- Paragraphs (Description) -->
       <%= maglev_section.setting_tag :description, html_tag: "div", class: "text-gray-700 text-lg space-y-4 leading-7", style: "color: #{section.settings.description_color}" %>

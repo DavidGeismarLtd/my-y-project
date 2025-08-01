@@ -94,7 +94,19 @@ th:
             blocks:
               label: "ลิงก์นำทาง"
               menu_link:
+                label: "ป้าย"
                 link: "ลิงก์"
+              child_link:
+                label: "ป้าย"
+                link: "ลิงก์"
+                icon: "ไอคอน"
+              side_link:
+                label: "ป้าย"
+                link: "ลิงก์"
+              side_child_link:
+                label: "ป้าย"
+                link: "ลิงก์"
+                icon: "Icon"
           shop_all_products:
             name: "สินค้าทั้งหมด"
             settings:
@@ -269,6 +281,7 @@ th:
               address: "ที่อยู่"
               email: "อีเมล"
               phone: "โทรศัพท์"
+              button_text: "Button text"
             form:
               first_name: "ชื่อ"
               last_name: "นามสกุล"
@@ -333,6 +346,7 @@ th:
               gradient_end: "จุดสิ้นสุดการไล่ระดับสี"
               title: "ชื่อ"
               title_color: "สีของชื่อเรื่อง"
+              secondary_cta: "Secondary CTA"
           cta_split_with_image:
             name: "CTA แยกส่วนพร้อมรูปภาพ"
             settings:
@@ -360,6 +374,13 @@ th:
               subtitle: "คำบรรยาย"
               title_color: "สีของชื่อเรื่อง"
               subtitle_color: "สีของคำบรรยาย"
+            blocks:
+              label: "Feature"
+              feature:
+                title: "ชื่อ"
+                title_color: "Title color"
+                description: "คำอธิบาย"
+                description_color: "Description color"
           header_simple:
             name: "ส่วนหัวแบบง่าย"
             settings:
@@ -383,6 +404,11 @@ th:
               gradient_opacity: "ความทึบของการไล่ระดับสี"
               title_color: "สีของชื่อเรื่อง"
               subtitle_color: "สีของคำบรรยาย"
+            blocks:
+              links:
+                link: "ลิงก์"
+              stat:
+                title: "ชื่อ"
           highlight_simple:
             name: "ไฮไลต์แบบง่าย"
             settings:
@@ -390,6 +416,12 @@ th:
               gradient_end: "จุดสิ้นสุดการไล่ระดับสี"
               title: "ชื่อ"
               title_color: "สีของชื่อเรื่อง"
+            blocks:
+              label: "Highlight"
+              highlight:
+                title: "ชื่อ"
+                title_color: "Title color"
+                background_color: "สีพื้นหลัง"
           logo_cloud_simple_with_heading:
             name: "โลโก้คลาวด์แบบง่ายพร้อมส่วนหัว"
             settings:
@@ -399,10 +431,24 @@ th:
               with_title: "แสดงชื่อเรื่อง"
               title: "ชื่อ"
               title_color: "สีของชื่อเรื่อง"
+            blocks:
+              label: "โลโก้"
+              logo:
+                image: "รูปภาพ"
+                link: "ลิงก์"
           new_latest:
             name: "ข่าวสารล่าสุด"
             settings:
               title: "ชื่อ"
+            blocks:
+              label: "ข่าว"
+              news:
+                image: "รูปภาพ"
+                title: "ชื่อ"
+                category: "หมวดหมู่"
+                date: "วันที่"
+                title_color: "Title color"
+                link: "ลิงก์"
           our_latest_news:
             name: "ข่าวสารล่าสุดของเรา"
             settings:
@@ -423,9 +469,26 @@ th:
             settings:
               gradient_start: "จุดเริ่มต้นการไล่ระดับสี"
               gradient_end: "จุดสิ้นสุดการไล่ระดับสี"
+            blocks:
+              label: "Stat"
+              stat:
+                title_color: "Title color"
+                description_color: "Description color"
+                icon_color: "Icon color"
+                icon: "Icon"
+                title: "ชื่อ"
+                description: "คำอธิบาย"
           testimonial_side_by_side:
             name: "คำนิยมแบบเคียงข้างกัน"
             settings: { }
+            blocks:
+              label: "Testimonial"
+              testimonial:
+                content: "เนื้อหา"
+                avatar: "ภาพประจำตัว"
+                company_logo: "โลโก้บริษัท"
+                full_name: "ชื่อเต็ม"
+                job_title: "Job title"
           testimonial_with_large_avatar:
             name: "คำนิยมพร้อมอวาตาร์ขนาดใหญ่"
             settings:
@@ -442,5 +505,8 @@ th:
               title_color: "สีของชื่อเรื่อง"
               description_color: "สีของคำอธิบาย"
               image: "รูปภาพ"
+              video_url: "Video URL"
+              video_autoplay: "Video Autoplay"
+              video_loop: "Video Loop"
               title: "ชื่อ"
               description: "คำอธิบาย"
