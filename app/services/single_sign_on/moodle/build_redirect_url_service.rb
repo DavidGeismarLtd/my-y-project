@@ -6,7 +6,7 @@ module SingleSignOn
     class BuildRedirectUrlService < ApplicationService
       attr_accessor :user, :learning_item, :account
 
-      def initialize(user, learning_item)
+      def initialize(user:, learning_item:)
         self.user = user
         self.account = user.account
         self.learning_item = learning_item
