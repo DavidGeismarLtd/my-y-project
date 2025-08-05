@@ -159,6 +159,9 @@ class SingleSignOnController < ApplicationController
   end
 
   def lms_learning_item_url
+    Rails.logger.info("Building LMS learning item URL for user: #{current_user.id} and learning_item_global_id: #{params[:lms_learning_item_global_id]}")
+    return lms_base_url unless params[:lms_learning_item_global_id].present?
+    
     SingleSignOn::BuildRedirectUrlService.call(
       user: current_user,
       learning_item_global_id: params[:lms_learning_item_global_id]

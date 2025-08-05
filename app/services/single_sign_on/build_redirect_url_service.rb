@@ -6,6 +6,7 @@ module SingleSignOn
     attr_accessor :user, :learning_item, :account
 
     def initialize(user:, learning_item_global_id: nil)
+      Rails.logger.info("Initializing BuildRedirectUrlService with user: #{user.id} and learning_item_global_id: #{learning_item_global_id}")
       self.user = user
       self.account = user.account
       self.learning_item = GlobalID::Locator.locate learning_item_global_id
