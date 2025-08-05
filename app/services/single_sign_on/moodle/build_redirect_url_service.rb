@@ -18,6 +18,7 @@ module SingleSignOn
           "#{lms_base_url}/?tenantid=#{learning_item.lms_id}&jwttoken=#{token}"
         when 'Moodle::Course'
           encoded_redirect_url = CGI.escape("#{lms_base_url}/course/view.php?id=#{learning_item.lms_id}")
+          Rails.logger.info("Building Moodle course redirect URL: #{encoded_redirect_url} token #{token}")
           "#{lms_base_url}/login/index.php?jwttoken=#{token}&redirecturl=#{encoded_redirect_url}"
         else
           "#{lms_base_url}/login/index.php?jwttoken=#{token}"
