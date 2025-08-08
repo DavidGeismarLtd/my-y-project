@@ -69,8 +69,8 @@ nl:
               logo: "Logo"
               mobile_logo: "Mobiel logo"
               display_search: "Zoeken weergeven"
-              hide_login: "Verberg inloggen"
-              sticky_navbar: "Plakkerige navigatiebalk"
+              hide_login: "Inloggen verbergen"
+              sticky_navbar: "Vastgezette navigatiebalk"
             blocks:
               label: "Menu"
               menu_link:
@@ -89,8 +89,8 @@ nl:
               display_search: "Zoeken weergeven"
               with_currency: "Met valuta"
               login_link: "Inloglink"
-              hide_login: "Verberg inloggen"
-              sticky_navbar: "Plakkerige navigatiebalk"
+              hide_login: "Inloggen verbergen"
+              sticky_navbar: "Vastgezette navigatiebalk"
             blocks:
               label: "Navigatielinks"
               menu_link:
@@ -243,12 +243,19 @@ nl:
               subtitle: "Ondertitel"
               text: "Beschrijving"
               image: "Afbeelding"
+              video_url: "Video-URL"
+              video_autoplay: "Video automatisch afspelen"
+              video_loop: "Video herhalen"
               size: "Grootte"
               show_primary_cta: "Primaire CTA weergeven"
               primary_cta_link: "Primaire CTA-link"
               title_color: "Titelkleur"
               subtitle_color: "Ondertitelkleur"
               text_color: "Tekstkleur"
+            select_options:
+              layout:
+                image-right: "Afbeelding(en) rechts"
+                image-left: "Afbeelding(en) links"
           title_and_paragraph:
             name: "Titel en alinea"
             settings:
@@ -267,7 +274,7 @@ nl:
               gradient_end: "Einde verloop"
               image: "Afbeelding"
               image_fit: "Afbeelding aanpassen"
-              image_alignment: "Uitlijning afbeelding"
+              image_alignment: "Afbeelding uitlijnen"
           new_organization:
             name: "Nieuwe organisatie"
             settings:

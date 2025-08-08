@@ -1,16 +1,16 @@
 <% wrapper_klasses = maglev_section.settings.with_large_padding.true? ? "px-6 py-24 sm:px-6 sm:py-32 lg:px-8"  : "px-3 py-12 sm:px-3 sm:py-16 lg:px-4" %>
-<% title_klasses = maglev_section.settings.with_large_padding.true? ? "text-5xl sm:text-7xl" : "text-4xl sm:text-6xl"  %>
-<% subtitle_klasses = maglev_section.settings.with_large_padding.true? ? "text-2xl" : "text-xl"  %>
+<% title_klasses = maglev_section.settings.with_large_padding.true? ? "text-2xl font-bold leading-[normal] mb-[8px]" : "text-2xl font-bold leading-[normal] mb-[8px]"  %>
+<% subtitle_klasses = maglev_section.settings.with_large_padding.true? ? "text-base font-normal leading-[normal]" : "text-base font-normal leading-[normal]"  %>
 
 <%= maglev_section.wrapper_tag.section class: wrapper_klasses, style: "background-image: linear-gradient(to right, #{section.settings.gradient_start}, #{section.settings.gradient_end});" do %>
   <div class="px-6 sm:px-6 lg:px-8">
     <div class="mx-auto max-w-2xl text-center">
       <%= maglev_section.setting_tag :title, html_tag: "h2", class: "#{title_klasses} font-bold tracking-tight text-black", style: "color: #{section.settings.title_color}" %>
-      <%= maglev_section.setting_tag :subtitle, html_tag: "div", class: "#{subtitle_klasses} mx-auto mt-6 max-w-xl leading-8 text-black", style: "color: #{section.settings.subtitle_color}"%>
-      <div class="mt-10 flex items-center justify-center gap-x-6">
-        <%= maglev_section.setting_tag :primary_cta, html_tag: "a", class: "btn btn-primary rounded-md bg-white px-5 py-3 text-lg font-semibold shadow-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white" if maglev_section.settings.show_primary_cta.true? %>
+      <%= maglev_section.setting_tag :subtitle, html_tag: "div", class: "#{subtitle_klasses} mx-auto mt-4 max-w-xl text-black", style: "color: #{section.settings.subtitle_color}"%>
+      <div class="mt-[24px] flex items-center justify-center gap-x-6">
+        <%= maglev_section.setting_tag :primary_cta, html_tag: "a", class: "btn btn-primary" if maglev_section.settings.show_primary_cta.true? %>
         <% if maglev_section.settings.show_secondary_cta.true? %>
-          <a href="<%= section.settings.secondary_cta.href %>" class="text-lg font-semibold leading-6"><%= section.settings.secondary_cta.text %> <span aria-hidden="true">→</span></a>
+          <a href="<%= section.settings.secondary_cta.href %>" class="text-base font-semibold leading-[normal]"><%= section.settings.secondary_cta.text %> <span aria-hidden="true">→</span></a>
         <% end %>
       </div>
     </div>

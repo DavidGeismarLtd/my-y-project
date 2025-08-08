@@ -13,8 +13,8 @@
       <div class="<%= maglev_section.settings.layout.to_s.strip == 'image-left' ? 'order-2' : 'order-1' %>">
         <!-- Title and Subtitle above form -->
         <div class="mb-8">
-          <%= maglev_section.setting_tag :title, html_tag: "h2", class: "text-[40px] font-bold leading-[48px] mb-4", style: "color: #{section.settings.title_color}" %>
-          <%= maglev_section.setting_tag :subtitle, html_tag: "div", class: "text-[var(--btn-primary-background-color)] text-xl leading-6" %>
+          <%= maglev_section.setting_tag :title, html_tag: "h2", class: "text-2xl font-bold leading-[normal] mb-[8px] mb-4", style: "color: #{section.settings.title_color}" %>
+          <%= maglev_section.setting_tag :subtitle, html_tag: "div", class: "text-[var(--btn-primary-background-color)] text-base font-semibold leading-[normal] mb-[16px]" %>
         </div>
 
         <%= form_with local: true, model: Ticket.new, url: main_app.tickets_path, class: "grid grid-cols-1 gap-x-8 gap-y-6 sm:grid-cols-2" do |f| %>

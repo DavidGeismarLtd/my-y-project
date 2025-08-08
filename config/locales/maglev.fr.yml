@@ -243,12 +243,19 @@ fr:
               subtitle: "Sous-titre"
               text: "Description"
               image: "Image"
+              video_url: "URL de la vidéo"
+              video_autoplay: "Lecture automatique de vidéo"
+              video_loop: "Boucle vidéo"
               size: "Taille"
               show_primary_cta: "Afficher l'appel à l'action principal"
               primary_cta_link: "Lien de l'appel à l'action principal"
               title_color: "Couleur du titre"
               subtitle_color: "Couleur du sous-titre"
               text_color: "Couleur du texte"
+            select_options:
+              layout:
+                image-right: "Image(s) à droite"
+                image-left: "Image(s) à gauche"
           title_and_paragraph:
             name: "Titre et paragraphe"
             settings:

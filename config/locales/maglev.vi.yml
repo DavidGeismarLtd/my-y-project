@@ -243,12 +243,19 @@ vi:
               subtitle: "Phụ đề"
               text: "Mô tả"
               image: "Hình ảnh"
+              video_url: "URL video"
+              video_autoplay: "Tự động phát video"
+              video_loop: "Lặp lại video"
               size: "Kích thước"
               show_primary_cta: "Hiển thị nút CTA chính"
               primary_cta_link: "Liên kết nút CTA chính"
               title_color: "Màu tiêu đề"
               subtitle_color: "Màu phụ đề"
               text_color: "Màu chữ"
+            select_options:
+              layout:
+                image-right: "Hình ảnh ở bên phải"
+                image-left: "Hình ảnh bên trái"
           title_and_paragraph:
             name: "Tiêu đề và đoạn văn"
             settings:

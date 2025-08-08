@@ -243,12 +243,19 @@
               subtitle: "Undertittel"
               text: "Beskrivelse"
               image: "Bilde"
+              video_url: "Video URL"
+              video_autoplay: "Video spiller av automatisk"
+              video_loop: "Video Loop"
               size: "Størrelse"
               show_primary_cta: "Vis primær CTA"
               primary_cta_link: "Primær CTA-lenke"
               title_color: "Tittelfarge"
               subtitle_color: "Undertittelfarge"
               text_color: "Tekstfarge"
+            select_options:
+              layout:
+                image-right: "Bilde(r) Høyre"
+                image-left: "<pluralForm> one {bilde til venstre} other {bilder til venstre}</pluralForm>"
           title_and_paragraph:
             name: "Tittel og avsnitt"
             settings:

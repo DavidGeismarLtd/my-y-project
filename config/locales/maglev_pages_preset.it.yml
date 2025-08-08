@@ -21,7 +21,7 @@ it:
           hero_header_title:
             image: "https://res.cloudinary.com/dockcyr0z/image/upload/v1742209280/samples/maglev/rise%20up%20content/Holding_Note_with_Elements_EN_whcpgk.png"
             title: "Rise Up Content <b>Playlist</b> Il miglior e-learning in un'unica offerta!"
-            subtitle: "Con l'offerta di abbonamento Rise Up Content, puoi migliorare l'esperienza di apprendimento dei tuoi studenti attraverso una formazione online mirata e interattiva."
+            subtitle: "Con l'offerta di abbonamento Contenuti Rise Up, puoi migliorare l'esperienza di apprendimento dei tuoi studenti attraverso una formazione online mirata e interattiva."
             cta: "Altro su di noi"
             cta_primary: "Scopri i nostri corsi"
           content_image_description_list:
@@ -146,7 +146,7 @@ it:
             individual_account_title: "Crea un account individuale"
             individual_account_body: "L'account individuale permette di consultare il catalogo e acquistare corsi di formazione per allenarsi."
             team_account_title: "Crea un account business"
-            team_account_body: "<strong>Perché creare un account business? </strong> In qualità di Team Leader, un account business consente di acquistare diversi corsi e di assegnare ogni corso ai vari dipendenti interessati. <br> <strong>Come registrare il tuo team?</strong>Tutti i corsi di formazione acquistati sono elencati nel tuo account. Una volta che avrai inserito le informazioni riguardanti i membri del tuo team (nome, cognome, indirizzo email), questi riceveranno un'email per poter seguire i corsi che gli hai assegnato"
+            team_account_body: "<strong>Perché creare un account business? </strong> L'account business ti consente, come team leader, di acquistare diversi corsi e di assegnarli ai dipendenti interessati. <br> <strong>Come registrare il tuo team?</strong>Tutti i corsi di formazione acquistati sono elencati nel tuo account. Quando avrai inserito le informazioni sui membri del tuo team (nome, cognome, indirizzo email), essi riceveranno un'email per poter seguire i corsi che gli hai assegnato"
             existing_account_title: "Hai già un account? Accedi"
             existing_account_body: ""
           account_01:

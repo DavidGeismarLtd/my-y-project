@@ -243,12 +243,19 @@ sk:
               subtitle: "Podnadpis"
               text: "Popis"
               image: "Obrázok"
+              video_url: "URL adresa videa"
+              video_autoplay: "Automatické prehrávanie videa"
+              video_loop: "Slučka videa"
               size: "Veľkosť"
               show_primary_cta: "Zobraziť primárne CTA"
               primary_cta_link: "Odkaz na primárne CTA"
               title_color: "Farba názvu"
               subtitle_color: "Farba titulkov"
               text_color: "Farba textu"
+            select_options:
+              layout:
+                image-right: "Obrázok(y) vpravo"
+                image-left: "Obrázok(y) vľavo"
           title_and_paragraph:
             name: "Názov a odsek"
             settings:

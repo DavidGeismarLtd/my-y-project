@@ -243,12 +243,19 @@ cs:
               subtitle: "Podnadpis"
               text: "Popis"
               image: "Obrázek"
+              video_url: "URL adresa videa"
+              video_autoplay: "Automatické přehrávání videa"
+              video_loop: "Smyčka videa"
               size: "Velikost"
               show_primary_cta: "Zobrazit primární CTA"
               primary_cta_link: "Primární odkaz CTA"
               title_color: "Barva nadpisu"
               subtitle_color: "Barva titulků"
               text_color: "Barva textu"
+            select_options:
+              layout:
+                image-right: "Obrázek(y) vpravo"
+                image-left: "Obrázek(y) vlevo"
           title_and_paragraph:
             name: "Nadpis a odstavec"
             settings:

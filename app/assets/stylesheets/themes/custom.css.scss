@@ -1812,3 +1812,40 @@ div:has(> input[type="radio"]) {
         position: fixed !important;
     }
 }
+
+.btn-wrapper {
+    &.btn-xl {
+        .btn {
+            display: flex !important;
+            min-height: 47px !important;
+            padding: 11px 1.25rem !important;
+            justify-content: center;
+            align-items: center;
+        }
+    }
+
+    &.btn-lg {
+        .btn {
+            display: flex !important;
+            min-height: 43px !important;
+            padding: 10px 16px !important;
+            justify-content: center;
+            align-items: center;
+        }
+    }
+
+    &.btn-sm {
+        box-shadow: none;
+        border-radius: none;
+        padding: 0px;
+
+        .btn {
+            display: flex !important;
+            min-height: 38px !important;
+            padding: 9px 12px !important;
+            font-size: 12px !important;
+            justify-content: center;
+            align-items: center;
+        }
+    }
+}

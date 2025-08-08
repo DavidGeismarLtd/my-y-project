@@ -243,12 +243,19 @@ ru:
               subtitle: "Подзаголовок"
               text: "Описание"
               image: "Изображение"
+              video_url: "URL \">видео"
+              video_autoplay: "Автозапуск видео"
+              video_loop: "Цикл \">видео"
               size: "Размер"
               show_primary_cta: "Показать основную CTA"
               primary_cta_link: "Основная ссылка CTA"
               title_color: "Цвет заголовка"
               subtitle_color: "Цвет субтитров"
               text_color: "Цвет текста"
+            select_options:
+              layout:
+                image-right: "Изображение(я) справа"
+                image-left: "Изображение(я) слева"
           title_and_paragraph:
             name: "Заголовок и параграф"
             settings:

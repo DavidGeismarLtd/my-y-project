@@ -243,12 +243,19 @@ en:
               subtitle: "Subtitle"
               text: "Description"
               image: "Image"
+              video_url: "Video URL"
+              video_autoplay: "Video Autoplay"
+              video_loop: "Video Loop"
               size: "Size"
               show_primary_cta: "Show primary CTA"
               primary_cta_link: "Primary CTA link"
               title_color: "Title color"
               subtitle_color: "Subtitle color"
               text_color: "Text color"
+            select_options:
+              layout:
+                image-right: "Image(s) Right"
+                image-left: "Image(s) Left"
           title_and_paragraph:
             name: "Title and paragraph"
             settings:

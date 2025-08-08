@@ -1,0 +1,519 @@
+sr-Latn:
+  maglev:
+    themes:
+      classic:
+        categories:
+          accounts:
+            name: "Nalozi"
+          authors:
+            name: "Autori"
+          categories:
+            name: "Kategorije"
+          contacts:
+            name: "Kontakti"
+          contents:
+            name: "Sadržaji"
+          ctas:
+            name: "Pozivi na akciju"
+          features:
+            name: "Mogućnosti"
+          footers:
+            name: "Fusnote"
+          headers:
+            name: "Zaglavlja"
+          heroes:
+            name: "Heroji"
+          highlights:
+            name: "Istaknuto"
+          logo_clouds:
+            name: "Logo Oblaci"
+          navbars:
+            name: "Navigacijske trake"
+          news:
+            name: "Vesti"
+          shop:
+            name: "Prodavnica"
+          stats:
+            name: "Statistika"
+          testimonials:
+            name: "Svedočenja"
+        style:
+          settings:
+            primary_font: "Primarni font"
+            tag_background_color: "Boja pozadine za oznaku (uskoro dostupno)"
+            tag_text_color: "Boja teksta za oznaku (uskoro dostupno)"
+            callback_modal_divider: "Modalan"
+            base_text_color: "Osnovna boja teksta"
+            btn_primary_divider: "Primarno dugme"
+            btn_primary_hint: "Primeri primarnih dugmića: Otkrij, kupi sada"
+            btn_primary_background_color: "Boja pozadine"
+            btn_primary_text_color: "Boja teksta"
+            btn_secondary_divider: "Sekundarno dugme"
+            btn_secondary_hint: "Primer sekundarnog dugmeta: Dodaj u korpu"
+            btn_secondary_background_color: "Boja pozadine"
+            btn_secondary_text_color: "Boja teksta"
+            btn_tertiary_divider: "Tercijarno dugme"
+            btn_tertiary_hint: "Primer tercijarnog dugmeta: Idi na korpu"
+            btn_tertiary_background_color: "Boja pozadine"
+            btn_tertiary_text_color: "Boja teksta"
+            background_gradient_divider: "Gradijent"
+            background_gradient_hint: "Stranice primer: početna stranica, kartica sa ciljevima obuke"
+            background_gradient_start: "Početna boja"
+            background_gradient_end: "Krajnja boja"
+            text_color_on_gradient: "Boja teksta na gradijentu"
+        sections:
+          navbar_simple:
+            name: "Zaglavlje"
+            settings:
+              with_cart: "Sa korpom"
+              logo: "Logo"
+              mobile_logo: "Mobilni logo"
+              display_search: "Prikaz pretrage"
+              hide_login: "Sakrij prijavu"
+              sticky_navbar: "Lepljiva navigaciona traka"
+            blocks:
+              label: "Meni"
+              menu_link:
+                label: "Oznaka"
+                link: "Link"
+              child_link:
+                label: "Oznaka"
+                link: "Link"
+                icon: "Ikona"
+          navbar_constrained:
+            name: "Ograničeni navigacioni bar"
+            settings:
+              with_cart: "Sa korpom"
+              logo: "Logo"
+              mobile_logo: "Mobilni logo"
+              display_search: "Prikaz pretrage"
+              with_currency: "Sa valutom"
+              login_link: "Veza za prijavu"
+              hide_login: "Sakrij prijavu"
+              sticky_navbar: "Lepljiva navigaciona traka"
+            blocks:
+              label: "Navigacioni linkovi"
+              menu_link:
+                label: "Oznaka"
+                link: "Link"
+              child_link:
+                label: "Oznaka"
+                link: "Link"
+                icon: "Ikona"
+              side_link:
+                label: "Oznaka"
+                link: "Link"
+              side_child_link:
+                label: "Oznaka"
+                link: "Link"
+                icon: "Ikonica"
+          shop_all_products:
+            name: "Svi proizvodi"
+            settings:
+              header_gradient_start: "Početak gradijenta zaglavlja"
+              header_gradient_end: "Kraj gradijenta zaglavlja"
+              title_color: "Boja naslova"
+              subtitle_color: "Boja podnaslova"
+              with_text: "Sa tekstom"
+              title: "Naslov"
+              subtitle: "Titlovi"
+              display_filters: "Prikazati filter?"
+            blocks:
+              label: "Proizvodi"
+              list_item:
+                settings:
+                  product: "Proizvod"
+          content_text_left:
+            name: "Jednostavni tekst"
+            settings:
+              with_large_padding: "Sa velikim razmakom"
+              gradient_start: "Gradient start"
+              gradient_end: "Krajnja boja"
+              title: "Naslov"
+              background_image: "Pozadinska slika"
+              gradient_opacity: "Prozirnost gradijenta"
+              title_color: "Boja naslova"
+              body: "Telo"
+              body_color: "Boja teksta"
+          select_account:
+            name: "Izaberite nalog"
+            settings:
+              title: "Glavni naslov"
+              individual_account_divider: "Individualni nalog"
+              individual_account_title: "Naslov"
+              individual_account_body: "Tekst"
+              team_account_divider: "Timски nalog"
+              team_account_title: "Naslov"
+              team_account_body: "Tekst"
+              existing_account_divider: "Postojeći nalog"
+              existing_account_title: "Naslov"
+              existing_account_body: "Tekst"
+          contact_simple:
+            name: "Kontaktirajte nas"
+            settings:
+              title: "Levi naslov"
+              body: "Levi tekst"
+              form_title: "Naslov forme"
+          footer_01:
+            name: "Futer"
+            settings:
+              text_color: "Boja teksta"
+              catch_phrase: "Slogan"
+              logo: "Logo"
+            blocks:
+              menu_link: "Meni link"
+              social_media: "Društvene mreže"
+              menu_link_settings:
+                label: "Oznaka"
+                link: "URL"
+              social_media_settings:
+                icon: "Ikona"
+                url: "URL"
+          hero_split_with_image:
+            name: "Podeljeno sa slikom"
+            settings:
+              gradient_start: "Početak gradijenta"
+              gradient_end: "Kraj gradijenta"
+              show_primary_cta: "Prikaži primarni CTA"
+              show_secondary_cta: "Prikaži sekundarni CTA"
+              primary_cta_link: "Veza primarnog CTA"
+              secondary_cta_link: "Veza sekundarnog CTA"
+              image: "Slika"
+              image_contained: "Slika sadržana"
+              title: "Naslov"
+              subtitle: "Podnaslov"
+              body: "Tekst"
+              title_color: "Boja naslova"
+              subtitle_color: "Boja podnaslova"
+              body_color: "Boja teksta"
+          author_simple:
+            name: "Autori #1"
+            settings:
+              gradient_start: "Početak gradijenta"
+              gradient_end: "Kraj gradijenta"
+              title_color: "Boja naslova"
+              subtitle_color: "Boja podnaslova"
+              title: "Naslov"
+              subtitle: "Podnaslov"
+          all_categories:
+            name: "Sve kategorije"
+            settings:
+              with_text: "Sa tekstom"
+              title: "Naslov"
+              subtitle: "Podnaslov"
+          shop_featured_products:
+            name: "Istaknuti proizvodi"
+            settings:
+              gradient_start: "Početak gradijenta"
+              gradient_end: "Kraj gradijenta"
+              header_gradient_start: "Početak gradijenta zaglavlja"
+              header_gradient_end: "Kraj gradijenta zaglavlja"
+              with_text: "Sa tekstom"
+              title: "Naslov"
+              title_color: "Boja naslova"
+              subtitle: "Podnaslov"
+              subtitle_color: "Boja podnaslova"
+          content_text_centered:
+            name: "Tekst centriran"
+            settings:
+              with_large_padding: "Sa velikim marginama"
+              gradient_start: "Početak gradijenta"
+              gradient_end: "Kraj gradijenta"
+              background_image: "Pozadinska slika"
+              gradient_opacity: "Prozirnost gradijenta"
+              title: "Naslov"
+              body: "Tekst"
+              title_color: "Boja naslova"
+              body_color: "Boja teksta"
+          content_video:
+            name: "Video sadržaj"
+            settings:
+              with_large_padding: "Sa velikim marginama"
+              gradient_start: "Početak gradijenta"
+              gradient_end: "Kraj gradijenta"
+              gradient_opacity: "Prozirnost gradijenta"
+              video_url: "URL video zapisa"
+          text_and_image:
+            name: "Tekst i slika"
+            settings:
+              gradient_start: "Početak gradijenta"
+              gradient_end: "Kraj gradijenta"
+              layout: "Izgled"
+              title: "Naslov"
+              subtitle: "Podnaslov"
+              text: "Opis"
+              image: "Slika"
+              video_url: "URL video zapisa"
+              video_autoplay: "Automatska reprodukcija video zapisa"
+              video_loop: "Petlja video zapisa"
+              size: "Veličina"
+              show_primary_cta: "Prikaži primarni CTA"
+              primary_cta_link: "Veza primarnog CTA"
+              title_color: "Boja naslova"
+              subtitle_color: "Boja titlova"
+              text_color: "Boja teksta"
+            select_options:
+              layout:
+                image-right: "Slika(s) desno"
+                image-left: "Slika(e) levo"
+          title_and_paragraph:
+            name: "Naslov i paragraf"
+            settings:
+              gradient_start: "Početak gradijenta"
+              gradient_end: "Kraj gradijenta"
+              title: "Naslov"
+              center_text: "Centriraj tekst"
+              text: "Tekst"
+              title_color: "Boja naslova"
+              text_color: "Boja teksta"
+              size: "Veličina"
+          full_width_image:
+            name: "Slika pune širine"
+            settings:
+              gradient_start: "Početak gradijenta"
+              gradient_end: "Kraj gradijenta"
+              image: "Slika"
+              image_fit: "Prilagođavanje slike"
+              image_alignment: "Poravnanje slike"
+          new_organization:
+            name: "Nova organizacija"
+            settings:
+              title: "Naslov"
+              body: "Tekst"
+          contact_split_with_pattern:
+            name: "Kontakt podeljen sa šablonom"
+            settings:
+              title: "Naslov"
+              subtitle: "Podnaslov"
+              address: "Adresa"
+              email: "E-pošta"
+              phone: "Telefon"
+              button_text: "Tekst dugmeta"
+            form:
+              first_name: "Ime"
+              last_name: "Prezime"
+              email: "E-pošta"
+              phone_number: "Broj telefona"
+              message: "Poruka"
+          contact_with_image:
+            name: "Kontakt sa slikom"
+            settings:
+              gradient_start: "Početak gradijenta"
+              gradient_end: "Kraj gradijenta"
+              title: "Naslov"
+              subtitle: "Podnaslov"
+              layout: "Izgled"
+              image: "Slika"
+              button_text: "Tekst dugmeta"
+              title_color: "Boja naslova"
+              subtitle_color: "Boja titlova"
+              text_color: "Boja teksta"
+            form:
+              first_name: "Ime"
+              last_name: "Prezime"
+              email: "E-pošta"
+              phone_number: "Broj telefona"
+              message: "Poruka"
+              send_message: "Pošalji poruku"
+          footer_02:
+            name: "Fusnota #2"
+            settings:
+              caption: "Natpis"
+              gradient_start: "Početak gradijenta"
+              gradient_end: "Kraj gradijenta"
+          cta_simple_centered:
+            name: "CTA jednostavan centriran"
+            settings:
+              with_large_padding: "Sa velikim marginama"
+              gradient_start: "Početak gradijenta"
+              gradient_end: "Kraj gradijenta"
+              show_primary_cta: "Prikaži primarni CTA"
+              show_secondary_cta: "Prikaži sekundarni CTA"
+              title: "Naslov"
+              title_color: "Boja naslova"
+              subtitle_color: "Boja podnaslova"
+              subtitle: "Podnaslov"
+          cta_simple_centered_on_light_brand:
+            name: "CTA jednostavan centriran na svetlom brendu"
+            settings:
+              with_large_padding: "Sa velikim marginama"
+              gradient_start: "Početak gradijenta"
+              gradient_end: "Kraj gradijenta"
+              show_primary_cta: "Prikaži primarni CTA"
+              show_secondary_cta: "Prikaži sekundarni CTA"
+              title: "Naslov"
+              title_color: "Boja naslova"
+              subtitle_color: "Boja podnaslova"
+              subtitle: "Podnaslov"
+          cta_simple_justified_on_light_brand:
+            name: "CTA jednostavan poravnat na svetlom brendu"
+            settings:
+              with_large_padding: "Sa velikim marginama"
+              gradient_start: "Početak gradijenta"
+              gradient_end: "Kraj gradijenta"
+              title: "Naslov"
+              title_color: "Boja naslova"
+              secondary_cta: "Sekundarni CTA"
+          cta_split_with_image:
+            name: "CTA podeljen sa slikom"
+            settings:
+              with_large_padding: "Sa velikim marginama"
+              gradient_start: "Početak gradijenta"
+              gradient_end: "Kraj gradijenta"
+              show_primary_cta: "Prikaži primarni CTA"
+              show_secondary_cta: "Prikaži sekundarni CTA"
+              title_color: "Boja naslova"
+              title: "Naslov"
+          underline_cta:
+            name: "Podvuci CTA"
+            blocks:
+              label: "CTA blokovi"
+              list_item:
+                title: "Naslov"
+                description: "Opis"
+                link: "Link"
+          feature_simple:
+            name: "Jednostavna funkcionalnost"
+            settings:
+              gradient_start: "Početak gradijenta"
+              gradient_end: "Kraj gradijenta"
+              title: "Naslov"
+              subtitle: "Podnaslov"
+              title_color: "Boja naslova"
+              subtitle_color: "Boja podnaslova"
+            blocks:
+              label: "Mogućnost"
+              feature:
+                title: "Naslov"
+                title_color: "Boja naslova"
+                description: "Opis"
+                description_color: "Boja opisa"
+          header_simple:
+            name: "Jednostavan zaglavlje"
+            settings:
+              gradient_start: "Početak gradijenta"
+              gradient_end: "Kraj gradijenta"
+              gradient_opacity: "Prozirnost gradijenta"
+              title_color: "Boja naslova"
+              subtitle_color: "Boja podnaslova"
+              background_image: "Pozadinska slika"
+              title: "Naslov"
+              with_large_padding: "Sa velikim marginama"
+              subtitle: "Podnaslov"
+          header_with_stats:
+            name: "Zaglavlje sa statistikom"
+            settings:
+              title: "Naslov"
+              subtitle: "Podnaslov"
+              background_image: "Pozadinska slika"
+              gradient_start: "Početak gradijenta"
+              gradient_end: "Kraj gradijenta"
+              gradient_opacity: "Prozirnost gradijenta"
+              title_color: "Boja naslova"
+              subtitle_color: "Boja podnaslova"
+            blocks:
+              links:
+                link: "Link"
+              stat:
+                title: "Naslov"
+          highlight_simple:
+            name: "Isticanje jednostavno"
+            settings:
+              gradient_start: "Početak gradijenta"
+              gradient_end: "Kraj gradijenta"
+              title: "Naslov"
+              title_color: "Boja naslova"
+            blocks:
+              label: "Isticanje"
+              highlight:
+                title: "Naslov"
+                title_color: "Boja naslova"
+                background_color: "Boja pozadine"
+          logo_cloud_simple_with_heading:
+            name: "Jednostavan oblak logotipa sa naslovom"
+            settings:
+              with_large_padding: "Sa velikim marginama"
+              gradient_start: "Početak gradijenta"
+              gradient_end: "Kraj gradijenta"
+              with_title: "Prikaži naslov"
+              title: "Naslov"
+              title_color: "Boja naslova"
+            blocks:
+              label: "Logo"
+              logo:
+                image: "Slika"
+                link: "Link"
+          new_latest:
+            name: "Najnovije vesti"
+            settings:
+              title: "Naslov"
+            blocks:
+              label: "Vesti"
+              news:
+                image: "Slika"
+                title: "Naslov"
+                category: "Kategorija"
+                date: "Datum"
+                title_color: "Boja naslova"
+                link: "Link"
+          our_latest_news:
+            name: "Naše najnovije vesti"
+            settings:
+              title: "Naslov"
+            blocks:
+              label: "Vesti"
+              list_item:
+                image: "Slika"
+                date: "Datum"
+                tag: "Oznaka"
+                title: "Naslov"
+                description: "Opis"
+                profile_picture: "Profilna slika"
+                author_name: "Ime autora"
+                author_function: "Funkcija autora"
+          stat_simple:
+            name: "Statistika jednostavna"
+            settings:
+              gradient_start: "Početak gradijenta"
+              gradient_end: "Kraj gradijenta"
+            blocks:
+              label: "Statistika"
+              stat:
+                title_color: "Boja naslova"
+                description_color: "Boja opisa"
+                icon_color: "Boja ikone"
+                icon: "Ikonica"
+                title: "Naslov"
+                description: "Opis"
+          testimonial_side_by_side:
+            name: "Iskustva jedan pored drugog"
+            settings: { }
+            blocks:
+              label: "Iskustvo korisnika"
+              testimonial:
+                content: "Sadržaj"
+                avatar: "Avatar"
+                company_logo: "Logo kompanije"
+                full_name: "Puno ime"
+                job_title: "Naziv radnog mesta"
+          testimonial_with_large_avatar:
+            name: "Iskustvo sa velikim avatarom"
+            settings:
+              with_large_padding: "Sa velikim marginama"
+              content: "Sadržaj"
+              avatar: "Avatar"
+              full_name: "Puno ime"
+              job_title: "Naziv radnog mesta"
+          text_and_image_text_right_image_left:
+            name: "Tekst i slika - tekst desno, slika levo"
+            settings:
+              gradient_start: "Početak gradijenta"
+              gradient_end: "Kraj gradijenta"
+              title_color: "Boja naslova"
+              description_color: "Boja opisa"
+              image: "Slika"
+              video_url: "URL video zapisa"
+              video_autoplay: "Automatska reprodukcija video zapisa"
+              video_loop: "Petlja video zapisa"
+              title: "Naslov"
+              description: "Opis"

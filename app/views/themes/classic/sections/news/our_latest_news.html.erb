@@ -1,11 +1,11 @@
 <%= maglev_section.wrapper_tag.section class: "bg-white py-12" do %>
   <div class="mx-auto max-w-7xl px-6 lg:px-8">
     <div class="mx-auto max-w-2xl text-center">
-      <%= maglev_section.setting_tag :title, html_tag: "h2", class: "text-center text-[40px] font-bold leading-[48px] mb-12" %>
+      <%= maglev_section.setting_tag :title, html_tag: "h2", class: "text-center text-2xl font-bold leading-[normal] mb-[8px]" %>
     </div>
-    <div class="mx-auto mt-16 grid max-w-2xl grid-cols-1 gap-x-8 gap-y-20 lg:mx-0 lg:max-w-none lg:grid-cols-3">
+    <div class="mx-auto grid max-w-2xl grid-cols-1 gap-x-8 gap-y-20 lg:mx-0 lg:max-w-none lg:grid-cols-3">
       <% maglev_section.blocks.each do |maglev_block| %>
-        <%= maglev_block.wrapper_tag.div class: "flex flex-col items-start justify-between" do %>
+        <%= maglev_block.wrapper_tag.div class: "flex flex-col items-start" do %>
           <div class="relative w-full">
             <%= maglev_block.setting_tag :image, class: "aspect-video w-full rounded-2xl bg-gray-100 object-cover sm:aspect-[2/1] lg:aspect-[3/2]" %>
             <div class="absolute inset-0 rounded-2xl ring-1 ring-inset ring-gray-900/10 pointer-events-none"></div>

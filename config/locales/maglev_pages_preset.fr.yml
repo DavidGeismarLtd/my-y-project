@@ -146,7 +146,7 @@ fr:
             individual_account_title: "Créer un compte individuel"
             individual_account_body: "Le compte individuel vous permet de consulter le catalogue et d'acheter des contenus pour vous vous-même."
             team_account_title: "Créer un compte entreprise"
-            team_account_body: "<strong>Pourquoi créer un compte entreprise ?</strong> En tant que responsable d'équipe, un compte entreprise permet d'acheter plusieurs formations et d'attribuer chaque formation aux collaborateurs concernés. <br> <strong>Comment inscrire votre équipe ?</strong> Toutes les formations achetées sont listées sur votre compte. Une fois que vous aurez renseigné les informations concernant les membres de votre équipe (nom, prénom, adresse e-mail), ceux-ci recevront alors un e-mail pour pouvoir suivre les formations que vous leur avez attribuées"
+            team_account_body: "<strong>Pourquoi créer un compte professionnel ?</strong> En tant que responsable d'équipe, un compte professionnel permet d'acheter plusieures formations et d'attribuer chacune aux collaborateurs concernés. <br> <strong>Comment inscrire votre équipe ?</strong> Toutes les formations achetées sont listées sur votre compte. Une fois que vous aurez renseigné les informations concernant les membres de votre équipe (nom, prénom, adresse e-mail), ceux-ci recevront alors un e-mail pour pouvoir suivre les formations que vous leur avez attribuées"
             existing_account_title: "Vous avez déjà un compte ? Connectez-vous"
             existing_account_body: ""
           account_01:

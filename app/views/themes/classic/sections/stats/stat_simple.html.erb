@@ -6,7 +6,7 @@
           <div class="flex flex-col gap-y-4">
             <%= maglev_block.setting_tag :icon, class: 'stat-icon text-3xl', style: "color: #{maglev_block.settings.icon_color}" %>
             <%= maglev_block.setting_tag :title, html_tag: 'div', class: "text-base leading-7", style: "color: #{maglev_block.settings.title_color}" %>
-            <%= maglev_block.setting_tag :description, html_tag: 'div', class: "order-first text-3xl font-semibold tracking-tight sm:text-5xl", style: "color: #{maglev_block.settings.description_color}" %>
+            <%= maglev_block.setting_tag :description, html_tag: 'div', class: "order-first text-xl font-semibold", style: "color: #{maglev_block.settings.description_color}" %>
           </div>
           <style>
             .stat-icon {

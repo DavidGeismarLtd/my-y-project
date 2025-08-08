@@ -1,10 +1,10 @@
 <%= maglev_section.wrapper_tag.section class: "py-12", style: "background-image: linear-gradient(to right, #{section.settings.gradient_start}, #{section.settings.gradient_end});" do %>
   <div class="mx-auto max-w-7xl px-6 lg:px-8">
     <div class="mx-auto max-w-2xl lg:mx-0">
-      <%= maglev_section.setting_tag :title, html_tag: "h2", class: "text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl", style: "color: #{section.settings.title_color};" %>
-      <%= maglev_section.setting_tag :subtitle, html_tag: "div", class: "mt-6 text-lg leading-8 text-gray-600", style: "color: #{section.settings.subtitle_color};" %>
+      <%= maglev_section.setting_tag :title, html_tag: "h2", class: "text-2xl font-bold leading-[normal] mb-[8px]", style: "color: #{section.settings.title_color};" %>
+      <%= maglev_section.setting_tag :subtitle, html_tag: "div", class: "text-base font-normal leading-[normal]", style: "color: #{section.settings.subtitle_color};" %>
     </div>
-    <dl class="mx-auto mt-16 grid max-w-2xl grid-cols-1 gap-x-8 gap-y-16 text-base leading-7 sm:grid-cols-2 lg:mx-0 lg:max-w-none lg:grid-cols-3">
+    <dl class="mx-auto mt-16 grid max-w-2xl grid-cols-1 gap-x-8 gap-y-16 text-base leading- 7 sm:grid-cols-2 lg:mx-0 lg:max-w-none lg:grid-cols-3">
       <% maglev_section.blocks.each do |maglev_block| %>
         <%= maglev_block.wrapper_tag.div do %>
           <%= maglev_block.setting_tag :title, html_tag: "dt", class: "font-semibold text-gray-900", style: "color:  #{maglev_block.settings.title_color};" %>

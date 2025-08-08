@@ -243,12 +243,19 @@ he:
               subtitle: "כותרת משנה"
               text: "תיאור"
               image: "תמונה"
+              video_url: "קישור וידאו"
+              video_autoplay: "השמעת וידאו אוטומטית"
+              video_loop: "לולאת וידאו"
               size: "גודל"
               show_primary_cta: "הצג קריאה לפעולה ראשית"
               primary_cta_link: "קישור קריאה לפעולה ראשית"
               title_color: "צבע כותרת"
               subtitle_color: "צבע כותרת משנה"
               text_color: "צבע טקסט"
+            select_options:
+              layout:
+                image-right: "תמונה בצד ימין"
+                image-left: "תמונה(ות) משמאל"
           title_and_paragraph:
             name: "כותרת ופסקה"
             settings:

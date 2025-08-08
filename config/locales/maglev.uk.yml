@@ -243,12 +243,19 @@ uk:
               subtitle: "Субтитри"
               text: "Опис"
               image: "Зображення"
+              video_url: "URL-адреса відео"
+              video_autoplay: "Автовідтворення відео"
+              video_loop: "Зациклювання відео"
               size: "Розмір"
               show_primary_cta: "Показати основний CTA"
               primary_cta_link: "Основне посилання CTA"
               title_color: "Колір заголовка"
               subtitle_color: "Колір субтитрів"
               text_color: "Колір тексту"
+            select_options:
+              layout:
+                image-right: "Зображення праворуч"
+                image-left: "Зображення ліворуч"
           title_and_paragraph:
             name: "Заголовок і абзац"
             settings:

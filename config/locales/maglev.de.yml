@@ -70,7 +70,7 @@ de:
               mobile_logo: "Handy-Logo"
               display_search: "Suche anzeigen"
               hide_login: "Login ausblenden"
-              sticky_navbar: "Sticky Navbar"
+              sticky_navbar: "Fixierte Navigationsleiste"
             blocks:
               label: "Menü"
               menu_link:
@@ -90,7 +90,7 @@ de:
               with_currency: "Mit Währung"
               login_link: "Login-Link"
               hide_login: "Login ausblenden"
-              sticky_navbar: "Sticky Navbar"
+              sticky_navbar: "Fixierte Navigationsleiste"
             blocks:
               label: "Nav-Links"
               menu_link:
@@ -243,12 +243,19 @@ de:
               subtitle: "Untertitel"
               text: "Beschreibung"
               image: "Bild"
+              video_url: "Video-URL"
+              video_autoplay: "Video-Autoplay"
+              video_loop: "Video-Loop"
               size: "Größe"
               show_primary_cta: "Primären CTA anzeigen"
               primary_cta_link: "Primärer CTA-Link"
               title_color: "Titelfarbe"
               subtitle_color: "Untertitelfarbe"
               text_color: "Textfarbe"
+            select_options:
+              layout:
+                image-right: "Bild(er) rechts"
+                image-left: "Bild(er) links"
           title_and_paragraph:
             name: "Titel und Absatz"
             settings:

@@ -243,12 +243,19 @@ lt:
               subtitle: "Antraštė"
               text: "Aprašymas"
               image: "Vaizdas"
+              video_url: "Vaizdo įrašo URL"
+              video_autoplay: "Vaizdo įrašo automatinis paleidimas"
+              video_loop: "Vaizdo įrašo ciklas"
               size: "Dydis"
               show_primary_cta: "Rodyti pagrindinį CTA"
               primary_cta_link: "Pirminė CTA nuoroda"
               title_color: "Pavadinimo spalva"
               subtitle_color: "<keyword>Antraštės</keyword> spalva"
               text_color: "Teksto spalva"
+            select_options:
+              layout:
+                image-right: "Vaizdas (-ai) dešinėje"
+                image-left: "Vaizdas (-ai) kairėje"
           title_and_paragraph:
             name: "Antraštė ir pastraipa"
             settings:

@@ -69,8 +69,8 @@ it:
               logo: "Logo"
               mobile_logo: "Logo mobile"
               display_search: "Mostra ricerca"
-              hide_login: "Nascondi accesso"
-              sticky_navbar: "Navbar permanente"
+              hide_login: "Nascondi nome di login"
+              sticky_navbar: "Barra di navigazione fissa"
             blocks:
               label: "Menu"
               menu_link:
@@ -89,8 +89,8 @@ it:
               display_search: "Mostra ricerca"
               with_currency: "Con valuta"
               login_link: "Link di accesso"
-              hide_login: "Nascondi accesso"
-              sticky_navbar: "Navbar permanente"
+              hide_login: "Nascondi nome di login"
+              sticky_navbar: "Barra di navigazione fissa"
             blocks:
               label: "Link barra di navigazione"
               menu_link:
@@ -243,12 +243,19 @@ it:
               subtitle: "Sottotitolo"
               text: "Descrizione"
               image: "Immagine"
+              video_url: "URL video"
+              video_autoplay: "Riproduzione automatica del video"
+              video_loop: "Loop video"
               size: "Dimensione"
               show_primary_cta: "Mostra CTA principale"
               primary_cta_link: "Link CTA principale"
               title_color: "Colore titolo"
               subtitle_color: "Colore sottotitolo"
               text_color: "Colore testo"
+            select_options:
+              layout:
+                image-right: "Immagine/i a destra"
+                image-left: "Immagine/i a sinistra"
           title_and_paragraph:
             name: "Titolo e paragrafo"
             settings:
@@ -266,7 +273,7 @@ it:
               gradient_start: "Inizio sfumatura"
               gradient_end: "Fine sfumatura"
               image: "Immagine"
-              image_fit: "Adatta immagine"
+              image_fit: "Adattamento immagine"
               image_alignment: "Allineamento immagine"
           new_organization:
             name: "Nuova organizzazione"

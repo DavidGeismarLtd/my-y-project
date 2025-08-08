@@ -243,12 +243,19 @@ sl:
               subtitle: "Podnapis"
               text: "Opis"
               image: "Slika"
+              video_url: "URL video posnetka"
+              video_autoplay: "Samodejno predvajanje videa"
+              video_loop: "Zanka video posnetka"
               size: "Velikost"
               show_primary_cta: "Pokaži primarni CTA"
               primary_cta_link: "Povezava primarnega CTA"
               title_color: "Barva naslova"
               subtitle_color: "Barva podnapisa"
               text_color: "Barva besedila"
+            select_options:
+              layout:
+                image-right: "Slika(e) na desni"
+                image-left: "Levi položaj slik"
           title_and_paragraph:
             name: "Naslov in odstavek"
             settings:

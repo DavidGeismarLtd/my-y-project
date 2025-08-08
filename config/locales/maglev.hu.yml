@@ -243,12 +243,19 @@ hu:
               subtitle: "Felirat"
               text: "Leírás"
               image: "Kép"
+              video_url: "Videó URL"
+              video_autoplay: "Videó automatikus lejátszása"
+              video_loop: "Videó ismétlése"
               size: "Méret"
               show_primary_cta: "Elsődleges CTA megjelenítése"
               primary_cta_link: "Elsődleges CTA-hivatkozás"
               title_color: "Cím színe"
               subtitle_color: "Alcím színe"
               text_color: "Szöveg színe"
+            select_options:
+              layout:
+                image-right: "Kép(ek) Jobbra"
+                image-left: "Kép(ek) balra"
           title_and_paragraph:
             name: "Cím és bekezdés"
             settings:

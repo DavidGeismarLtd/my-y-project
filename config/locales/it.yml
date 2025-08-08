@@ -1058,7 +1058,7 @@ it:
       last_name: Cognome
       access_control_list: Autorizzazioni
     product:
-      allow_registration_on_rise_up_waiting_list: Consenti la registrazione nella lista d'attesa RiseUp
+      allow_registration_on_rise_up_waiting_list: Consenti la registrazione nella lista d'attesa Rise Up
       show_learning_item_content: Mostra i contenuti del corso
       position: Luogo
       registration_form_url: URL modulo di registrazione
@@ -1887,7 +1887,7 @@ it:
         last_name: Cognome
         access_control_list: Autorizzazioni
       product:
-        allow_registration_on_rise_up_waiting_list: Consenti la registrazione nella lista d'attesa RiseUp
+        allow_registration_on_rise_up_waiting_list: Consenti la registrazione nella lista d'attesa Rise Up
         show_learning_item_content: Mostra i contenuti del corso
         position: Luogo
         registration_form_url: URL modulo di registrazione
@@ -2722,7 +2722,7 @@ it:
         last_name: Cognome
         access_control_list: Autorizzazioni
       product:
-        allow_registration_on_rise_up_waiting_list: Consenti la registrazione nella lista d'attesa RiseUp
+        allow_registration_on_rise_up_waiting_list: Consenti la registrazione nella lista d'attesa Rise Up
         show_learning_item_content: Mostra i contenuti del corso
         position: Luogo
         registration_form_url: URL modulo di registrazione
@@ -3773,7 +3773,7 @@ it:
         last_name: Cognome
         access_control_list: Autorizzazioni
       product:
-        allow_registration_on_rise_up_waiting_list: Consenti la registrazione nella lista d'attesa RiseUp
+        allow_registration_on_rise_up_waiting_list: Consenti la registrazione nella lista d'attesa Rise Up
         show_learning_item_content: Mostra i contenuti del corso
         position: Luogo
         registration_form_url: URL modulo di registrazione
@@ -4382,7 +4382,7 @@ it:
         description: ''
       team_account:
         title: Crea un account business
-        description: "<strong>Perché creare un account business? </strong> In qualità di Team Leader, un account business consente di acquistare diversi corsi e di assegnare ogni corso ai vari dipendenti interessati. <br> <strong>Come registrare il tuo team?</strong>Tutti i corsi di formazione acquistati sono elencati nel tuo account. Una volta che avrai inserito le informazioni riguardanti i membri del tuo team (nome, cognome, indirizzo email), questi riceveranno un'email per poter seguire i corsi che gli hai assegnato"
+        description: "<strong>Perché creare un account business? </strong> L'account business ti consente, come team leader, di acquistare diversi corsi e di assegnarli ai dipendenti interessati. <br> <strong>Come registrare il tuo team?</strong>Tutti i corsi di formazione acquistati sono elencati nel tuo account. Quando avrai inserito le informazioni sui membri del tuo team (nome, cognome, indirizzo email), essi riceveranno un'email per poter seguire i corsi che gli hai assegnato"
     organization_form:
       submit: Crea un account aziendale
     layouts:

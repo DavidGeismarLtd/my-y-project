@@ -243,12 +243,19 @@ tr:
               subtitle: "Alt yazı"
               text: "Açıklama"
               image: "Resim"
+              video_url: "Video URL"
+              video_autoplay: "Video Otomatik Oynatma"
+              video_loop: "Video Döngüsü"
               size: "Boyut"
               show_primary_cta: "Birincil CTA'yı göster"
               primary_cta_link: "Birincil CTA bağlantısı"
               title_color: "Başlık rengi"
               subtitle_color: "Alt yazı rengi"
               text_color: "Metin rengi"
+            select_options:
+              layout:
+                image-right: "Resim(ler) Sağ"
+                image-left: "Resim(ler) Solda"
           title_and_paragraph:
             name: "Başlık ve paragraf"
             settings:

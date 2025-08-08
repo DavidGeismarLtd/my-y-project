@@ -243,12 +243,19 @@ ar:
               subtitle: "ترجمة الشاشة"
               text: "الوصف"
               image: "صورة"
+              video_url: "عنوان URL للفيديو"
+              video_autoplay: "التشغيل التلقائي للفيديو"
+              video_loop: "تكرار الفيديو"
               size: "الحجم"
               show_primary_cta: "إظهار CTA الأساسي"
               primary_cta_link: "رابط CTA الأساسي"
               title_color: "لون العنوان"
               subtitle_color: "لون ترجمة الشاشة"
               text_color: "لون النص"
+            select_options:
+              layout:
+                image-right: "صورة على اليمين"
+                image-left: "صورة (صور) يسار"
           title_and_paragraph:
             name: "العنوان والفقرة"
             settings:

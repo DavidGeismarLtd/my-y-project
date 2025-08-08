@@ -1058,7 +1058,7 @@ nl:
       last_name: Achternaam
       access_control_list: Machtigingen
     product:
-      allow_registration_on_rise_up_waiting_list: Registratie toestaan op de wachtlijst van RiseUp
+      allow_registration_on_rise_up_waiting_list: Registratie op wachtlijst van Rise Up toestaan
       show_learning_item_content: Cursusinhoud weergeven
       position: Positie
       registration_form_url: URL van registratieformulier
@@ -1887,7 +1887,7 @@ nl:
         last_name: Achternaam
         access_control_list: Machtigingen
       product:
-        allow_registration_on_rise_up_waiting_list: Registratie toestaan op de wachtlijst van RiseUp
+        allow_registration_on_rise_up_waiting_list: Registratie op wachtlijst van Rise Up toestaan
         show_learning_item_content: Cursusinhoud weergeven
         position: Positie
         registration_form_url: URL van registratieformulier
@@ -2722,7 +2722,7 @@ nl:
         last_name: Achternaam
         access_control_list: Machtigingen
       product:
-        allow_registration_on_rise_up_waiting_list: Registratie toestaan op de wachtlijst van RiseUp
+        allow_registration_on_rise_up_waiting_list: Registratie op wachtlijst van Rise Up toestaan
         show_learning_item_content: Cursusinhoud weergeven
         position: Positie
         registration_form_url: URL van registratieformulier
@@ -3773,7 +3773,7 @@ nl:
         last_name: Achternaam
         access_control_list: Machtigingen
       product:
-        allow_registration_on_rise_up_waiting_list: Registratie toestaan op de wachtlijst van RiseUp
+        allow_registration_on_rise_up_waiting_list: Registratie op wachtlijst van Rise Up toestaan
         show_learning_item_content: Cursusinhoud weergeven
         position: Positie
         registration_form_url: URL van registratieformulier
@@ -4271,7 +4271,7 @@ nl:
           select_product: "Selecteer een product"
           title: "Productselectie"
           description: "Selecteer de producten die u in uw registratieaanvraag wilt opnemen."
-          description_with_quantities: "Selecteer producten en geef de hoeveelheden op voor uw registratieaanvraag."
+          description_with_quantities: "Selecteer de producten en geef de hoeveelheden op voor uw registratieaanvraag."
           remove: "Verwijderen"
         choose_items:
           title: "Items kiezen"
@@ -4382,7 +4382,7 @@ nl:
         description: ''
       team_account:
         title: Bedrijfsaccount aanmaken
-        description: "<strong>Waarom een zakelijk account aanmaken?</strong> Met een zakelijk account kunt u als teamleider meerdere trainingscursussen kopen en deze toewijzen aan de betreffende medewerkers. <br> <strong>Hoe registreert u uw team?</strong> Alle aangeschafte trainingscursussen worden vermeld in uw account. Zodra u de informatie over de teamleden (achternaam, voornaam, e-mailadres) heeft ingevoerd, ontvangen zij een e-mail zodat ze de trainingscursussen kunnen volgen die u aan hen heeft toegewezen"
+        description: "<strong>Waarom een bedrijfsaccount aanmaken?</strong> Met een bedrijfsaccount kunt u als teamleider meerdere trainingscursussen kopen en deze toewijzen aan de betreffende medewerkers. <br> <strong>Hoe registreert u uw team?</strong> Alle aangeschafte trainingscursussen worden vermeld in uw account. Zodra u de informatie over de teamleden (achternaam, voornaam, e-mailadres) heeft ingevoerd, ontvangen zij een e-mail zodat ze de trainingscursussen kunnen volgen die u aan hen heeft toegewezen"
     organization_form:
       submit: Enterprise-account aanmaken
     layouts:
@@ -4758,7 +4758,7 @@ nl:
           title_ruc: Welkom bij Rise Up Content! Hoe wilt u inloggen?
           login_as_client:
             title: Inloggen als klant
-            description: Voor toegang tot uw content, logt u in via uw platform. Voer hieronder de URL van het platform in, dan leiden we u naar de inlogpagina.
+            description: Voor toegang tot uw content moet u inloggen via uw platform. Voer hieronder de URL van het platform in, dan sturen we u door naar de inlogpagina.
             platform_url: Uw Platform-URL
           not_a_client:
             title: Nog geen klant?

@@ -243,12 +243,19 @@ ko:
               subtitle: "자막"
               text: "설명"
               image: "이미지"
+              video_url: "동영상 URL"
+              video_autoplay: "동영상 자동 재생"
+              video_loop: "동영상 반복"
               size: "크기"
               show_primary_cta: "기본 CTA 표시"
               primary_cta_link: "기본 CTA 링크"
               title_color: "제목 색상"
               subtitle_color: "자막 색상"
               text_color: "텍스트 색상"
+            select_options:
+              layout:
+                image-right: "이미지(들) 오른쪽"
+                image-left: "이미지 왼쪽"
           title_and_paragraph:
             name: "제목 및 단락"
             settings:

@@ -243,12 +243,19 @@ ja:
               subtitle: "字幕"
               text: "説明"
               image: "画像"
+              video_url: "ビデオ URL"
+              video_autoplay: "ビデオの自動再生"
+              video_loop: "ビデオループ"
               size: "サイズ"
               show_primary_cta: "プライマリCTAを表示"
               primary_cta_link: "プライマリCTAリンク"
               title_color: "タイトルの色"
               subtitle_color: "字幕の色"
               text_color: "テキストの色"
+            select_options:
+              layout:
+                image-right: "画像（複数可）右"
+                image-left: "画像（左）"
           title_and_paragraph:
             name: "タイトルと段落"
             settings:

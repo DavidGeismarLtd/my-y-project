@@ -243,12 +243,19 @@ bg:
               subtitle: "Субтитри"
               text: "Описание"
               image: "Изображение"
+              video_url: "Видео URL адрес"
+              video_autoplay: "Автоматично възпроизвеждане на видеоклипове"
+              video_loop: "Видео цикъл"
               size: "Размер"
               show_primary_cta: "Показване на основния CTA"
               primary_cta_link: "Връзка за основния CTA"
               title_color: "Цвят на заглавието"
               subtitle_color: "Цвят на субтитрите"
               text_color: "Цвят на текста"
+            select_options:
+              layout:
+                image-right: "Изображение(я) вдясно"
+                image-left: "Изображение(я) вляво"
           title_and_paragraph:
             name: "Заглавие и параграф"
             settings:

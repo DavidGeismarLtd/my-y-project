@@ -243,12 +243,19 @@ ro:
               subtitle: "Subtitlu"
               text: "Descriere"
               image: "Imagine"
+              video_url: "URL video"
+              video_autoplay: "Redare automată video"
+              video_loop: "Buclă video"
               size: "Dimensiune"
               show_primary_cta: "Arată CTA principal"
               primary_cta_link: "Link CTA principal"
               title_color: "Culoare titlu"
               subtitle_color: "Culoare subtitlu"
               text_color: "Culoare text"
+            select_options:
+              layout:
+                image-right: "Imagine(i) în dreapta"
+                image-left: "Imagine(i) în stânga"
           title_and_paragraph:
             name: "Titlu și paragraf"
             settings:
