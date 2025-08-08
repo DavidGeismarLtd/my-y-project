@@ -1,6 +1,6 @@
 
 
-<%= maglev_section.wrapper_tag.section class: "text-and-image-section #{maglev_section_spacing(maglev_section.settings.size)}", style: "background-image: linear-gradient(to right, #{section.settings.gradient_start}, #{section.settings.gradient_end});" do %>
+<%= maglev_section.wrapper_tag.section class: "text-and-image-section py-16", style: "background-image: linear-gradient(to right, #{section.settings.gradient_start}, #{section.settings.gradient_end});" do %>
   <div class="mx-auto max-w-7xl px-6 lg:px-8">
     <div class="flex flex-col xl:flex-row items-center <%= maglev_element_gap(maglev_section.settings.size) %> <%= maglev_section.settings.layout.to_s.strip == 'image-left' ? 'xl:flex-row-reverse' : '' %>">
       <div class="flex-1 text-center xl:text-left">
