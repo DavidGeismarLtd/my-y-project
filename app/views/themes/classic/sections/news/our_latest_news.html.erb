@@ -1,7 +1,7 @@
-<%= maglev_section.wrapper_tag.section class: "bg-white py-12" do %>
+<%= maglev_section.wrapper_tag.section class: "bg-white py-20" do %>
   <div class="mx-auto max-w-7xl px-6 lg:px-8">
     <div class="mx-auto max-w-2xl text-center">
-      <%= maglev_section.setting_tag :title, html_tag: "h2", class: "text-center text-2xl font-bold leading-[normal] mb-[8px]" %>
+      <%= maglev_section.setting_tag :title, html_tag: "h2", class: "text-center text-2xl font-bold leading-[normal] mb-8" %>
     </div>
     <div class="mx-auto grid max-w-2xl grid-cols-1 gap-x-8 gap-y-20 lg:mx-0 lg:max-w-none lg:grid-cols-3">
       <% maglev_section.blocks.each do |maglev_block| %>
@@ -22,7 +22,9 @@
               <%= maglev_block.setting_tag :description, html_tag: "div", class: "mt-5 line-clamp-3 text-sm/6 text-gray-600" %>
             </div>
             <div class="relative mt-8 flex items-center gap-x-4">
-              <%= maglev_block.setting_tag :profile_picture, class: "size-10 rounded-full bg-gray-100" %>
+              <% if maglev_block.settings.profile_picture.present? %>
+                <%= maglev_block.setting_tag :profile_picture, class: "size-10 rounded-full bg-gray-100" %>
+              <% end %>
               <div class="text-sm/6">
                 <%= maglev_block.setting_tag :author_name, html_tag: "div", class: "font-semibold text-gray-900" %>
                 <%= maglev_block.setting_tag :author_function, html_tag: "div", class: "text-gray-600" %>

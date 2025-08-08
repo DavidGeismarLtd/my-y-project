@@ -11,7 +11,7 @@ module Maglev::SizingHelper
     when 'extra_large'
       'py-20'
     else # medium (default)
-      'py-12'
+      'py-20'
     end
   end
 

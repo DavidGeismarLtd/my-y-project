@@ -1,8 +1,8 @@
 
-<% wrapper_klasses = maglev_section.settings.with_large_padding.true? ? "py-32" : "py-12" %>
+<% wrapper_klasses = maglev_section.settings.with_large_padding.true? ? "py-32" : "py-20" %>
 <% title_klasses = maglev_section.settings.with_large_padding.true? ? "text-2xl font-bold leading-[normal] mb-[8px]" : "text-2xl font-bold leading-[normal] mb-[8px]"  %>
 
-<%= maglev_section.wrapper_tag.section class: "py-12 #{wrapper_klasses}", style: "background-image: linear-gradient(to right, #{section.settings.gradient_start}, #{section.settings.gradient_end});" do %>
+<%= maglev_section.wrapper_tag.section class: "py-20 #{wrapper_klasses}", style: "background-image: linear-gradient(to right, #{section.settings.gradient_start}, #{section.settings.gradient_end});" do %>
   <div class="mx-auto max-w-7xl px-6 lg:px-8">
     <%= maglev_section.setting_tag :title, html_tag: "h2", class: "text-center #{title_klasses}", style: "color: #{section.settings.title_color};" if maglev_section.settings.with_title.true? %>
     <div class="mx-auto mt-10 flex flex-wrap justify-center items-center gap-x-8 gap-y-10 sm:gap-x-10">
