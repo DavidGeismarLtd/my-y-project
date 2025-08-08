@@ -7,6 +7,7 @@ html {
 
 body {
     height: 100%;
+    color: var(--text-default);
 
     >div.flex {
         min-height: 100%;
@@ -570,7 +571,8 @@ select {
         &:focus,
         &.focus {
             box-shadow: var(--box-shadow-focus);
-            border-color: var(--focus-border-color-dark);
+            border-color: var(--border-color);
+            outline: none !important;
             background-color: #fff;
         }
 

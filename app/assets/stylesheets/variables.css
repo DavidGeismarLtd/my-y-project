@@ -108,7 +108,7 @@
   color: var(--btn-primary-text-color);
 }
 
-.hover\:text-color-primary:hover > i{
+.hover\:text-color-primary:hover>i {
   color: var(--btn-primary-text-color);
 }
 
@@ -200,16 +200,13 @@
   background: var(--btn-primary-background-color) !important;
   color: var(--btn-primary-text-color) !important;
 }
-.active-tag:hover {
-  background: var(--btn-primary-background-color-darken) !important;
-}
 
 .btn-secondary {
   background: var(--btn-secondary-background-color);
   color: var(--btn-secondary-text-color);
 }
 
-.btn-secondary > span {
+.btn-secondary>span {
   color: var(--btn-secondary-text-color);
 }
 
@@ -280,4 +277,3 @@
 .icon-light-gray-color path {
   @apply fill-riseup-text-light-gray;
 }
-
