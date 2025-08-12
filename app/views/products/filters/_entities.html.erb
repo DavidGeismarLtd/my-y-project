@@ -1,13 +1,14 @@
 <% entities.sort_by(&:name).each do |entity| %>
   <div class="flex items-center" data-accordion-target="subitem">
     <%= f.check_box(
-      :entity_ids, 
-      { 
-        multiple: true, 
-        class: "h-4 w-4 rounded border-gray-300 bg-primary-as-text focus:bg-primary-as-text", 
-        checked: filter_checked?(entity, params[:entity_ids])  
+      :entity_ids,
+      {
+        multiple: true,
+        id: "filter-#{entity.slug}",
+        class: "h-4 w-4 rounded border-gray-300 bg-primary-as-text focus:bg-primary-as-text",
+        checked: filter_checked?(entity, params[:entity_ids])
       }, entity.slug, nil) %>
-    <label class="ml-2 text-sm" title="<%= entity.name %>">
+    <label for="filter-<%= entity.slug %>" class="ml-2 text-sm" title="<%= entity.name %>">
       <%= entity.name %>
     </label>
   </div>

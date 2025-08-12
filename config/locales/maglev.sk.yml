@@ -94,7 +94,19 @@ sk:
             blocks:
               label: "Navigačné odkazy"
               menu_link:
+                label: "Označenie"
                 link: "Odkaz"
+              child_link:
+                label: "Označenie"
+                link: "Odkaz"
+                icon: "Ikona"
+              side_link:
+                label: "Označenie"
+                link: "Odkaz"
+              side_child_link:
+                label: "Označenie"
+                link: "Odkaz"
+                icon: "Ikona"
           shop_all_products:
             name: "Všetky produkty"
             settings:
@@ -231,12 +243,19 @@ sk:
               subtitle: "Podnadpis"
               text: "Popis"
               image: "Obrázok"
+              video_url: "URL adresa videa"
+              video_autoplay: "Automatické prehrávanie videa"
+              video_loop: "Slučka videa"
               size: "Veľkosť"
               show_primary_cta: "Zobraziť primárne CTA"
               primary_cta_link: "Odkaz na primárne CTA"
               title_color: "Farba názvu"
               subtitle_color: "Farba titulkov"
               text_color: "Farba textu"
+            select_options:
+              layout:
+                image-right: "Obrázok(y) vpravo"
+                image-left: "Obrázok(y) vľavo"
           title_and_paragraph:
             name: "Názov a odsek"
             settings:
@@ -269,6 +288,7 @@ sk:
               address: "Adresa"
               email: "E-mail"
               phone: "Telefón"
+              button_text: "Text tlačidla"
             form:
               first_name: "Meno"
               last_name: "Priezvisko"
@@ -333,6 +353,7 @@ sk:
               gradient_end: "Koniec prechodu"
               title: "Názov"
               title_color: "Farba názvu"
+              secondary_cta: "Sekundárne CTA"
           cta_split_with_image:
             name: "CTA rozdelené s obrázkom"
             settings:
@@ -360,6 +381,13 @@ sk:
               subtitle: "Podnadpis"
               title_color: "Farba názvu"
               subtitle_color: "Farba podnadpisu"
+            blocks:
+              label: "Funkcia"
+              feature:
+                title: "Názov"
+                title_color: "Farba názvu"
+                description: "Popis"
+                description_color: "Farba popisu"
           header_simple:
             name: "Jednoduchá hlavička"
             settings:
@@ -383,6 +411,11 @@ sk:
               gradient_opacity: "Nepriehľadnosť prechodu"
               title_color: "Farba názvu"
               subtitle_color: "Farba podnadpisu"
+            blocks:
+              links:
+                link: "Odkaz"
+              stat:
+                title: "Názov"
           highlight_simple:
             name: "Jednoduché zvýraznenie"
             settings:
@@ -390,6 +423,12 @@ sk:
               gradient_end: "Koniec prechodu"
               title: "Názov"
               title_color: "Farba názvu"
+            blocks:
+              label: "Zvýraznenie"
+              highlight:
+                title: "Názov"
+                title_color: "Farba názvu"
+                background_color: "Farba pozadia"
           logo_cloud_simple_with_heading:
             name: "Jednoduchý cloud log s nadpisom"
             settings:
@@ -399,10 +438,24 @@ sk:
               with_title: "Zobraziť názov"
               title: "Názov"
               title_color: "Farba názvu"
+            blocks:
+              label: "Logo"
+              logo:
+                image: "Obrázok"
+                link: "Odkaz"
           new_latest:
             name: "Najnovšie správy"
             settings:
               title: "Názov"
+            blocks:
+              label: "Novinky"
+              news:
+                image: "Obrázok"
+                title: "Názov"
+                category: "Kategória"
+                date: "Dátum"
+                title_color: "Farba názvu"
+                link: "Odkaz"
           our_latest_news:
             name: "Naše najnovšie správy"
             settings:
@@ -423,9 +476,26 @@ sk:
             settings:
               gradient_start: "Začiatok prechodu"
               gradient_end: "Koniec prechodu"
+            blocks:
+              label: "Štatistika"
+              stat:
+                title_color: "Farba názvu"
+                description_color: "Farba popisu"
+                icon_color: "Farba ikony"
+                icon: "Ikona"
+                title: "Názov"
+                description: "Popis"
           testimonial_side_by_side:
             name: "Referencia vedľa seba"
             settings: { }
+            blocks:
+              label: "Referencia"
+              testimonial:
+                content: "Obsah"
+                avatar: "Avatar"
+                company_logo: "Logo spoločnosti"
+                full_name: "Celé meno"
+                job_title: "Pracovná pozícia"
           testimonial_with_large_avatar:
             name: "Referencia s veľkým avatarom"
             settings:
@@ -442,5 +512,8 @@ sk:
               title_color: "Farba názvu"
               description_color: "Farba popisu"
               image: "Obrázok"
+              video_url: "URL adresa videa"
+              video_autoplay: "Automatické prehrávanie videa"
+              video_loop: "Slučka videa"
               title: "Názov"
               description: "Popis"

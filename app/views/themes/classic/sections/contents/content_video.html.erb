@@ -1,13 +1,13 @@
-<% wrapper_klasses = maglev_section.settings.with_large_padding.true? ? "p-32" : "p-6" %>
-<% title_klasses = maglev_section.settings.with_large_padding.true? ? "text-5xl sm:text-7xl" : "text-4xl sm:text-6xl"  %>
+<% wrapper_klasses = maglev_section.settings.with_large_padding.true? ? "py-32" : "py-16" %>
+<% title_klasses = maglev_section.settings.with_large_padding.true? ? "text-2xl font-bold leading-[normal] mb-[8px]" : "text-2xl font-bold leading-[normal] mb-[8px]"  %>
 <% subtitle_klasses = maglev_section.settings.with_large_padding.true? ? "text-xl" : "text-lg"  %>
 
 <%= maglev_section.wrapper_tag.section class: "bg-white #{wrapper_klasses} relative" do %>
   <!-- Gradient Background -->
   <div class="absolute inset-0 z-0" style="background-image: linear-gradient(to right, <%= section.settings.gradient_start %>, <%= section.settings.gradient_end %>); opacity: <%= section.settings.gradient_opacity %>;"></div>
-  
+
   <!-- Content Wrapper -->
-  <div class="relative z-10 mx-auto ">
+  <div class="container relative z-10 mx-auto max-w-7xl px-6 lg:px-8">
       <iframe
         src="<%= section.settings.video_url %>"
         style='width: 100%; aspect-ratio: 16 / 9;'

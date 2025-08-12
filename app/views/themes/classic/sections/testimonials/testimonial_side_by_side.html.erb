@@ -1,11 +1,11 @@
-<%= maglev_section.wrapper_tag.section class: "bg-white py-12" do %>
+<%= maglev_section.wrapper_tag.section class: "bg-white py-20" do %>
   <div class="mx-auto max-w-7xl px-6 lg:px-8">
     <div class="mx-auto grid max-w-2xl grid-cols-1 lg:mx-0 lg:max-w-none lg:grid-cols-2">
     <% maglev_section.blocks.each do |maglev_block| %>
         <%= maglev_block.wrapper_tag.div class: "flex flex-col pb-10 sm:pb-16 lg:pb-0 lg:pr-8 xl:pr-20" do %>
           <%= maglev_block.setting_tag :company_logo, class: "h-12 self-start" %>
           <figure class="mt-10 flex flex-auto flex-col justify-between">
-            <blockquote class="text-lg leading-8 <%= 'text-gray-900' %>">
+            <blockquote class="text-base font-normal leading-[normal] <%= 'text-gray-900' %>">
               <%= maglev_block.setting_tag :content, html_tag: "div" %>
             </blockquote>
             <figcaption class="mt-10 flex items-center gap-x-6">

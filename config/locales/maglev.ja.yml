@@ -94,7 +94,19 @@ ja:
             blocks:
               label: "ナビリンク"
               menu_link:
+                label: "ラベル"
                 link: "リンク"
+              child_link:
+                label: "ラベル"
+                link: "リンク"
+                icon: "アイコン"
+              side_link:
+                label: "ラベル"
+                link: "リンク"
+              side_child_link:
+                label: "ラベル"
+                link: "リンク"
+                icon: "アイコン"
           shop_all_products:
             name: "すべての製品"
             settings:
@@ -231,12 +243,19 @@ ja:
               subtitle: "字幕"
               text: "説明"
               image: "画像"
+              video_url: "ビデオ URL"
+              video_autoplay: "ビデオの自動再生"
+              video_loop: "ビデオループ"
               size: "サイズ"
               show_primary_cta: "プライマリCTAを表示"
               primary_cta_link: "プライマリCTAリンク"
               title_color: "タイトルの色"
               subtitle_color: "字幕の色"
               text_color: "テキストの色"
+            select_options:
+              layout:
+                image-right: "画像（複数可）右"
+                image-left: "画像（左）"
           title_and_paragraph:
             name: "タイトルと段落"
             settings:
@@ -269,6 +288,7 @@ ja:
               address: "住所"
               email: "メール"
               phone: "電話"
+              button_text: "ボタンのテキスト"
             form:
               first_name: "名"
               last_name: "姓"
@@ -333,6 +353,7 @@ ja:
               gradient_end: "グラデーション終了"
               title: "タイトル"
               title_color: "タイトルの色"
+              secondary_cta: "セカンダリCTA"
           cta_split_with_image:
             name: "画像とCTA分割"
             settings:
@@ -360,6 +381,13 @@ ja:
               subtitle: "字幕"
               title_color: "タイトルの色"
               subtitle_color: "サブタイトルの色"
+            blocks:
+              label: "機能"
+              feature:
+                title: "タイトル"
+                title_color: "タイトルの色"
+                description: "説明"
+                description_color: "説明の色"
           header_simple:
             name: "ヘッダーシンプル"
             settings:
@@ -383,6 +411,11 @@ ja:
               gradient_opacity: "グラデーションの不透明度"
               title_color: "タイトルの色"
               subtitle_color: "サブタイトルの色"
+            blocks:
+              links:
+                link: "リンク"
+              stat:
+                title: "タイトル"
           highlight_simple:
             name: "ハイライトシンプル"
             settings:
@@ -390,6 +423,12 @@ ja:
               gradient_end: "グラデーション終了"
               title: "タイトル"
               title_color: "タイトルの色"
+            blocks:
+              label: "ハイライト"
+              highlight:
+                title: "タイトル"
+                title_color: "タイトルの色"
+                background_color: "背景色"
           logo_cloud_simple_with_heading:
             name: "見出し付きロゴクラウドシンプル"
             settings:
@@ -399,10 +438,24 @@ ja:
               with_title: "タイトルを表示"
               title: "タイトル"
               title_color: "タイトルの色"
+            blocks:
+              label: "ロゴ"
+              logo:
+                image: "画像"
+                link: "リンク"
           new_latest:
             name: "最新ニュース"
             settings:
               title: "タイトル"
+            blocks:
+              label: "ニュース"
+              news:
+                image: "画像"
+                title: "タイトル"
+                category: "カテゴリ"
+                date: "日付"
+                title_color: "タイトルの色"
+                link: "リンク"
           our_latest_news:
             name: "最新ニュース"
             settings:
@@ -423,9 +476,26 @@ ja:
             settings:
               gradient_start: "グラデーションの開始"
               gradient_end: "グラデーションの終了"
+            blocks:
+              label: "統計"
+              stat:
+                title_color: "タイトルの色"
+                description_color: "説明の色"
+                icon_color: "アイコンの色"
+                icon: "アイコン"
+                title: "タイトル"
+                description: "説明"
           testimonial_side_by_side:
             name: "並んだお客様の声"
             settings: { }
+            blocks:
+              label: "お客様の声"
+              testimonial:
+                content: "コンテンツ"
+                avatar: "アイコン"
+                company_logo: "会社のロゴ"
+                full_name: "フルネーム"
+                job_title: "役職"
           testimonial_with_large_avatar:
             name: "大きなアイコン付きのお客様の声"
             settings:
@@ -442,5 +512,8 @@ ja:
               title_color: "タイトルの色"
               description_color: "説明の色"
               image: "画像"
+              video_url: "ビデオURL"
+              video_autoplay: "ビデオの自動再生"
+              video_loop: "ビデオのループ"
               title: "タイトル"
               description: "説明"

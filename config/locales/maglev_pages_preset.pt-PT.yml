@@ -1,0 +1,171 @@
+pt:
+  maglev_preset:
+    pages:
+      new_organization:
+        title: "Nova organização"
+        sections:
+          new_organization:
+            body: "Crie a sua organização para gerir a jornada de learning da sua equipa."
+      authors:
+        title: "Autores"
+        sections:
+          author_simple:
+            title: "Os nossos Autores"
+            subtitle: "Conheça os especialistas por detrás do nosso conteúdo"
+      index:
+        title: "Início"
+        sections:
+          shop_all_products:
+            title: "Todos os Produtos"
+            subtitle: "Descubra o nosso catálogo completo de formações"
+          hero_header_title:
+            image: "https://res.cloudinary.com/dockcyr0z/image/upload/v1742209280/samples/maglev/rise%20up%20content/Holding_Note_with_Elements_EN_whcpgk.png"
+            title: "Criar uma <b>cultura de learning</b> continuamente"
+            subtitle: "Com a oferta de assinatura Rise Up Content, melhore a experiência de learning dos seus formandos através de formação online direcionada e interativa."
+            cta: "Saiba mais sobre nós"
+            cta_primary: "Veja nossos cursos"
+          content_image_description_list:
+            list_item_1:
+              title: "O que é isso?"
+              description: "Uma oferta exclusiva da Rise Up que permite criar sua lista de reprodução ideal selecionando o melhor conteúdo de vários provedores—<b>tudo em uma única oferta!</b>"
+            list_item_2:
+              title: "Para quem é?"
+              description: "Para clientes Rise Up que treinam seus funcionários internamente e estão à procura de uma solução de e-learning flexível, envolvente, e otimizada."
+          feature_process_list:
+            title: "Lista de Reprodução"
+            subtitle: "Como funcionam as listas de reprodução?"
+            description: "Ofereça conteúdo adaptado à linguagem, nível e ritmo de aprendizagem dos seus funcionários."
+            list_item_1:
+              title: "Selecione Seu Conteúdo"
+              description: "Procure e escolha um mínimo de 5 conteúdos que melhor atendam às suas necessidades."
+            list_item_2:
+              title: "Teste Suas Seleções"
+              description: "Experimente o conteúdo selecionado sem qualquer compromisso e veja como se adapta às suas necessidades."
+            list_item_3:
+              title: "Valide sua lista de reprodução"
+              description: "Confirme suas seleções e receba uma cotação personalizada. Se necessário, consulte nosso especialista para ajustar sua lista de reprodução."
+            list_item_4:
+              title: "Integração"
+              description: "Uma vez confirmado, a Rise Up integra sua lista de reprodução diretamente em sua plataforma para uso imediato."
+          content_logos_list:
+            title: "Nossos parceiros"
+            subtitle: "Nossos melhores provedores de conteúdo"
+            cta: "Ver todos os parceiros"
+          content_logos_list_2:
+            title: "Nossos clientes"
+            subtitle: "Confiado por"
+          feature_key_points:
+            title: "Os nossos valores fundamentais"
+            subtitle: "Explore todos os nossos serviços digitais de apresentação"
+            list_item_1:
+              title: "Universal e direcionado"
+              description: "Ofereça conteúdo adaptado ao idioma, nível e ritmo de aprendizagem dos seus colaboradores."
+            list_item_2:
+              title: "Pronto para usar"
+              description: "Beneficie de conteúdos integrados de forma rápida e fácil no seu Rise Up LMS/LXP."
+            list_item_3:
+              title: "Especialista"
+              description: "Beneficie da perícia dos nossos designers instrucionais e criadores de conteúdos."
+          feature_inline_details:
+            title: "Lista de reprodução"
+            subtitle: "Como funcionam as listas de reprodução?"
+            description: "Ofereça conteúdos adaptados à língua, ao nível e ao ritmo de aprendizagem dos seus colaboradores.Ofereça conteúdos adaptados à língua, ao nível e ao ritmo de aprendizagem dos seus colaboradores.Ofereça conteúdos adaptados à língua, ao nível e ao ritmo de aprendizagem dos seus colaboradores.Ofereça conteúdos adaptados à língua, ao nível e ao ritmo de aprendizagem dos seus colaboradores.Ofereça conteúdos adaptados à língua, ao nível e ao ritmo de aprendizagem dos seus colaboradores.Ofereça conteúdos adaptados à língua, ao nível e ao ritmo de aprendizagem dos seus colaboradores."
+          shop_spotlight_courses:
+            title: "Formações em destaque"
+            subtitle: "Saiba mais sobre os conteúdos mais populares dos nossos utilizadores do mês."
+            cta:
+              text: "Ver as minhas formações"
+              href: "#"
+            list_title: "Conformidade"
+            list_title_2: "Gestão & Liderança"
+            list_title_3: "Técnico"
+          shop_categories:
+            title: "Nossas categorias"
+            subtitle: "Conhecer todas as categorias"
+          feature_featured_course:
+            title: "Destaque para um <b>Curso de Topo</b>"
+            description: "Descubra e pratique técnicas de escuta para melhorar seu comportamento verbal e não verbal. Uma habilidade ultra transversal, útil em qualquer situação de comunicação interpessoal."
+            cta:
+              text: "Ler mais"
+              href: "#"
+          content_video_and_description:
+            title: "Melhor comunicação através da <b>escuta ativa</b>"
+            description: "Descubra e pratique técnicas de escuta para melhorar seu comportamento verbal e não verbal. Uma competência ultratransversal, útil em qualquer situação de comunicação interpessoal."
+            cta:
+              text: "Ler mais"
+              href: "javascript:void(0)"
+          all_products:
+            title: "Cloud Academy"
+            subtitle: "Temos treinado você em computação em nuvem há 30 anos!"
+          testimonial_slider:
+            title: "Depoimentos"
+            subtitle: "O que as pessoas dizem sobre nós"
+          contact_content_image:
+            title: "Encontre o curso certo para você"
+            body: "Encontre facilmente o curso perfeito para suas necessidades ou deixe que nossas recomendações inteligentes o guiem para a melhor experiência de aprendizagem."
+            cta_primary:
+              text: "Experimentar este conteúdo"
+              href: "javascript:void(0)"
+            cta_secondary:
+              text: "Contacte-nos"
+              href: "javascript:void(0)"
+            contact_function: "Consultor de seguros"
+            contact_us_title: "Contacte-nos"
+            skill_1:
+              title: "Competências sociais"
+            skill_2:
+              title: "Competências técnicas"
+            skill_3:
+              title: "Cursos Regulatórios"
+          navbar_constrained:
+            blocks:
+              product: "Produto"
+              product_1: "Produto 1"
+              product_2: "Produto 2"
+              team: "Equipa"
+          footer_01:
+            catch_phrase: "Preparando funcionários para mudanças de carreira por meio da qualificação profissional"
+            blocks:
+              ressources: "Recursos"
+              conditions_generales: "Termos e condições"
+              politique_confidentialite: "Política de Privacidade"
+              compte: "Conta"
+              deconnexion: "Sair"
+      contact:
+        title: "Contacte-nos"
+        sections:
+          contact_simple:
+            title: "Contacte-nos"
+            body: "Lorem ipsum..."
+            form_title: "Enviar uma mensagem"
+      select_account:
+        title: "Selecionar uma conta"
+        sections:
+          select_account:
+            title: "Selecione o tipo de conta que pretende criar"
+            individual_account_title: "Criar uma conta individual"
+            individual_account_body: "A conta individual permite que você consulte o Catálogo e compre cursos de treinamento para você mesmo."
+            team_account_title: "Criar uma conta empresarial"
+            team_account_body: "<strong>Por que criar uma conta empresarial?</strong>Uma conta empresarial permite que você, como Líder de Equipe, adquira diversos cursos de treinamento e atribua cada um deles aos funcionários Concerned. <br> <strong>Como registrar sua equipe?</strong> Todos os cursos de treinamento adquiridos são listados em sua conta. Assim que você inserir as informações de seus membros da equipe (sobrenome, nome, email address), eles receberão um email para que possam acompanhar os cursos de treinamento que você atribuiu a eles"
+            existing_account_title: "Já tem uma conta? Sign in"
+            existing_account_body: ""
+          account_01:
+            title: "Selecione o tipo de conta que pretende criar"
+            individual_account_title: "Criar uma conta individual"
+            individual_account_body: ""
+            team_account_title: "Criar uma conta empresarial"
+            team_account_body: ""
+            existing_account_title: "Já tem uma conta? Iniciar sessão"
+            existing_account_body: ""
+      terms:
+        title: "Termos e Condições"
+        sections:
+          text_left:
+            title: "Termos e Condições"
+            body: "Lorem ipsum..."
+      privacy_policy:
+        title: "Política de Privacidade"
+        sections:
+          text_left:
+            title: "Política de Privacidade"
+            body: "Lorem ipsum..."

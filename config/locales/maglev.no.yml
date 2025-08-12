@@ -94,7 +94,19 @@
             blocks:
               label: "Navigasjonslenker"
               menu_link:
+                label: "Etikett"
                 link: "Lenke"
+              child_link:
+                label: "Etikett"
+                link: "Lenke"
+                icon: "Ikon"
+              side_link:
+                label: "Etikett"
+                link: "Lenke"
+              side_child_link:
+                label: "Etikett"
+                link: "Lenke"
+                icon: "Ikon"
           shop_all_products:
             name: "Alle produkter"
             settings:
@@ -231,12 +243,19 @@
               subtitle: "Undertittel"
               text: "Beskrivelse"
               image: "Bilde"
+              video_url: "Video URL"
+              video_autoplay: "Video spiller av automatisk"
+              video_loop: "Video Loop"
               size: "Størrelse"
               show_primary_cta: "Vis primær CTA"
               primary_cta_link: "Primær CTA-lenke"
               title_color: "Tittelfarge"
               subtitle_color: "Undertittelfarge"
               text_color: "Tekstfarge"
+            select_options:
+              layout:
+                image-right: "Bilde(r) Høyre"
+                image-left: "<pluralForm> one {bilde til venstre} other {bilder til venstre}</pluralForm>"
           title_and_paragraph:
             name: "Tittel og avsnitt"
             settings:
@@ -269,6 +288,7 @@
               address: "Adresse"
               email: "E-post"
               phone: "Telefon"
+              button_text: "Knapptekst"
             form:
               first_name: "Fornavn"
               last_name: "Etternavn"
@@ -333,6 +353,7 @@
               gradient_end: "Gradient slutt"
               title: "Tittel"
               title_color: "Tittelfarge"
+              secondary_cta: "Sekundær CTA"
           cta_split_with_image:
             name: "CTA delt med bilde"
             settings:
@@ -360,6 +381,13 @@
               subtitle: "Undertittel"
               title_color: "Tittelfarge"
               subtitle_color: "Undertittelfarge"
+            blocks:
+              label: "Detalj"
+              feature:
+                title: "Tittel"
+                title_color: "Tittelfarge"
+                description: "Beskrivelse"
+                description_color: "Beskrivelsesfarge"
           header_simple:
             name: "Topptekst enkel"
             settings:
@@ -383,6 +411,11 @@
               gradient_opacity: "Gradient opasitet"
               title_color: "Tittelfarge"
               subtitle_color: "Undertittelfarge"
+            blocks:
+              links:
+                link: "Lenke"
+              stat:
+                title: "Tittel"
           highlight_simple:
             name: "Utheving enkel"
             settings:
@@ -390,6 +423,12 @@
               gradient_end: "Gradient slutt"
               title: "Tittel"
               title_color: "Tittelfarge"
+            blocks:
+              label: "Uthev"
+              highlight:
+                title: "Tittel"
+                title_color: "Tittelfarge"
+                background_color: "Bakgrunnsfarge"
           logo_cloud_simple_with_heading:
             name: "Logo sky enkel med overskrift"
             settings:
@@ -399,10 +438,24 @@
               with_title: "Vis tittel"
               title: "Tittel"
               title_color: "Tittelfarge"
+            blocks:
+              label: "Logo"
+              logo:
+                image: "Bilde"
+                link: "Lenke"
           new_latest:
             name: "Siste nytt"
             settings:
               title: "Tittel"
+            blocks:
+              label: "Nyheter"
+              news:
+                image: "Bilde"
+                title: "Tittel"
+                category: "Kategori"
+                date: "Dato"
+                title_color: "Tittelfarge"
+                link: "Lenke"
           our_latest_news:
             name: "Våre siste nyheter"
             settings:
@@ -423,9 +476,26 @@
             settings:
               gradient_start: "Gradientstart"
               gradient_end: "Gradient slutt"
+            blocks:
+              label: "Statistikk"
+              stat:
+                title_color: "Tittelfarge"
+                description_color: "Beskrivelsesfarge"
+                icon_color: "Ikonfarge"
+                icon: "Ikon"
+                title: "Tittel"
+                description: "Beskrivelse"
           testimonial_side_by_side:
             name: "Uttalelse side ved side"
             settings: { }
+            blocks:
+              label: "Uttalelse"
+              testimonial:
+                content: "Innhold"
+                avatar: "Profilbilde"
+                company_logo: "Bedriftslogo"
+                full_name: "Fullt navn"
+                job_title: "Stillingstittel"
           testimonial_with_large_avatar:
             name: "Uttalelse med stor profilbilde"
             settings:
@@ -442,5 +512,8 @@
               title_color: "Tittelfarge"
               description_color: "Beskrivelsesfarge"
               image: "Bilde"
+              video_url: "Video-URL"
+              video_autoplay: "Video Autoplay"
+              video_loop: "Video Loop"
               title: "Tittel"
               description: "Beskrivelse"

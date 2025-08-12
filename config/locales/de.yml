@@ -4382,7 +4382,7 @@ de:
         description: ''
       team_account:
         title: Ein Geschäftskonto erstellen
-        description: "<strong>Warum ein Geschäftskonto erstellen?</strong> Mit einem Geschäftskonto können Sie als Teamleiter mehrere Trainings erwerben und diese jeweils den entsprechenden Angestellten zuweisen. <br> <strong>Wie registriere ich mein Team?</strong> Alle gekauften Trainings werden in Ihrem Konto aufgelistet. Sobald Sie die Informationen Ihrer Teammitglieder (Nachname, Vorname, E-Mail-Adresse) eingegeben haben, erhalten diese eine E-Mail, damit sie die von Ihnen zugewiesenen Trainings verfolgen können"
+        description: "<strong>Warum ein Geschäftskonto erstellen?</strong> Mit einem Geschäftskonto können Sie als Teamleiter mehrere Trainingskurse erwerben und diese jeweils den betreffenden Mitarbeitern zuweisen. <br> <strong>Wie registriere ich mein Team?</strong> Alle gekauften Trainingskurse werden in Ihrem Konto aufgelistet. Sobald Sie die Informationen Ihrer Teammitglieder (Nachname, Vorname, E-Mail-Adresse) eingegeben haben, erhalten diese eine E-Mail, damit sie die von Ihnen zugewiesenen Trainingskurse folgen können"
     organization_form:
       submit: Unternehmenskonto erstellen
     layouts:

@@ -7,6 +7,7 @@ html {
 
 body {
     height: 100%;
+    color: var(--text-default);
 
     >div.flex {
         min-height: 100%;
@@ -570,7 +571,8 @@ select {
         &:focus,
         &.focus {
             box-shadow: var(--box-shadow-focus);
-            border-color: var(--focus-border-color-dark);
+            border-color: var(--border-color);
+            outline: none !important;
             background-color: #fff;
         }
 
@@ -1810,5 +1812,42 @@ div:has(> input[type="radio"]) {
     .navbar-sticky {
         /* Ensure mobile menu works properly when sticky */
         position: fixed !important;
+    }
+}
+
+.btn-wrapper {
+    &.btn-xl {
+        .btn {
+            display: flex !important;
+            min-height: 47px !important;
+            padding: 11px 1.25rem !important;
+            justify-content: center;
+            align-items: center;
+        }
+    }
+
+    &.btn-lg {
+        .btn {
+            display: flex !important;
+            min-height: 43px !important;
+            padding: 10px 16px !important;
+            justify-content: center;
+            align-items: center;
+        }
+    }
+
+    &.btn-sm {
+        box-shadow: none;
+        border-radius: none;
+        padding: 0px;
+
+        .btn {
+            display: flex !important;
+            min-height: 38px !important;
+            padding: 9px 12px !important;
+            font-size: 12px !important;
+            justify-content: center;
+            align-items: center;
+        }
     }
 }

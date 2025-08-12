@@ -94,7 +94,19 @@ ar:
             blocks:
               label: "روابط التنقل"
               menu_link:
+                label: "تسمية"
                 link: "الرابط"
+              child_link:
+                label: "تسمية"
+                link: "الرابط"
+                icon: "أيقونة"
+              side_link:
+                label: "تسمية"
+                link: "الرابط"
+              side_child_link:
+                label: "تسمية"
+                link: "الرابط"
+                icon: "أيقونة"
           shop_all_products:
             name: "جميع المُنتجات"
             settings:
@@ -231,12 +243,19 @@ ar:
               subtitle: "ترجمة الشاشة"
               text: "الوصف"
               image: "صورة"
+              video_url: "عنوان URL للفيديو"
+              video_autoplay: "التشغيل التلقائي للفيديو"
+              video_loop: "تكرار الفيديو"
               size: "الحجم"
               show_primary_cta: "إظهار CTA الأساسي"
               primary_cta_link: "رابط CTA الأساسي"
               title_color: "لون العنوان"
               subtitle_color: "لون ترجمة الشاشة"
               text_color: "لون النص"
+            select_options:
+              layout:
+                image-right: "صورة على اليمين"
+                image-left: "صورة (صور) يسار"
           title_and_paragraph:
             name: "العنوان والفقرة"
             settings:
@@ -269,6 +288,7 @@ ar:
               address: "العنوان"
               email: "البريد الإلكتروني"
               phone: "الهاتف"
+              button_text: "نص الزر"
             form:
               first_name: "الاسم الأول"
               last_name: "الاسم الأخير"
@@ -333,6 +353,7 @@ ar:
               gradient_end: "نهاية التدرج"
               title: "العنوان"
               title_color: "لون العنوان"
+              secondary_cta: "CTA ثانوي"
           cta_split_with_image:
             name: "CTA مقسم مع صورة"
             settings:
@@ -360,6 +381,13 @@ ar:
               subtitle: "ترجمة الشاشة"
               title_color: "لون العنوان"
               subtitle_color: "لون العنوان الفرعي"
+            blocks:
+              label: "ميزة"
+              feature:
+                title: "العنوان"
+                title_color: "لون العنوان"
+                description: "الوصف"
+                description_color: "لون الوصف"
           header_simple:
             name: "رأس بسيط"
             settings:
@@ -383,6 +411,11 @@ ar:
               gradient_opacity: "تعتيم التدرج"
               title_color: "لون العنوان"
               subtitle_color: "لون العنوان الفرعي"
+            blocks:
+              links:
+                link: "الرابط"
+              stat:
+                title: "العنوان"
           highlight_simple:
             name: "تمييز بسيط"
             settings:
@@ -390,6 +423,12 @@ ar:
               gradient_end: "نهاية التدرج"
               title: "العنوان"
               title_color: "لون العنوان"
+            blocks:
+              label: "تمييز"
+              highlight:
+                title: "العنوان"
+                title_color: "لون العنوان"
+                background_color: "لون الخلفية"
           logo_cloud_simple_with_heading:
             name: "سحابة شعار بسيطة مع عنوان"
             settings:
@@ -399,10 +438,24 @@ ar:
               with_title: "إظهار العنوان"
               title: "العنوان"
               title_color: "لون العنوان"
+            blocks:
+              label: "شعار"
+              logo:
+                image: "صورة"
+                link: "الرابط"
           new_latest:
             name: "آخر الأخبار"
             settings:
               title: "العنوان"
+            blocks:
+              label: "الأخبار"
+              news:
+                image: "صورة"
+                title: "العنوان"
+                category: "الفئة"
+                date: "التاريخ"
+                title_color: "لون العنوان"
+                link: "الرابط"
           our_latest_news:
             name: "آخر أخبارنا"
             settings:
@@ -423,9 +476,26 @@ ar:
             settings:
               gradient_start: "بداية التدرج"
               gradient_end: "نهاية التدرج"
+            blocks:
+              label: "إحصائية"
+              stat:
+                title_color: "لون العنوان"
+                description_color: "لون الوصف"
+                icon_color: "لون الأيقونة"
+                icon: "أيقونة"
+                title: "العنوان"
+                description: "الوصف"
           testimonial_side_by_side:
             name: "شهادة جنبًا إلى جنب"
             settings: { }
+            blocks:
+              label: "شهادة"
+              testimonial:
+                content: "محتوى"
+                avatar: "الصورة الرمزية"
+                company_logo: "شعار الشركة"
+                full_name: "الاسم بالكامل"
+                job_title: "المسمى الوظيفي"
           testimonial_with_large_avatar:
             name: "شهادة مع الصورة الرمزية الكبيرة"
             settings:
@@ -442,5 +512,8 @@ ar:
               title_color: "لون العنوان"
               description_color: "لون الوصف"
               image: "صورة"
+              video_url: "عنوان الفيديو"
+              video_autoplay: "التشغيل التلقائي للفيديو"
+              video_loop: "تكرار الفيديو"
               title: "العنوان"
               description: "الوصف"

@@ -4003,7 +4003,7 @@ fr:
         greeting: "Bonjour %{customer_name},"
         message: "Votre demande pour le contenu %{learning_items_titles} a été approuvée. Vous pouvez maintenant y accéder"
         button_text: "Accéder au contenu"
-        organization_message: "Vous pouvez désormais attribuer les places à vos membres d'équipe. Veuillez visiter votre tableau de bord organisationnel pour le consulter : <a href=\"%{organization_dashboard_url}\">Tableau de bord de l'organisation</a>"
+        organization_message: "Vous pouvez maintenant assigner les sièges aux membres de votre équipe. Veuillez visiter le tableau de bord de votre organisation pour le vérifier : <a href=\"%{organization_dashboard_url}\">Tableau de bord de l'organisation</a>"
       request_rejected:
         subject: "Votre demande a été refusée"
         title: "Votre demande a été refusée"
@@ -4373,7 +4373,7 @@ fr:
         description: ''
       team_account:
         title: Créer un compte entreprise
-        description: "<strong>Pourquoi créer un compte entreprise ?</strong> En tant que responsable d'équipe, un compte entreprise permet d'acheter plusieurs cours et d'attribuer chaque cours aux collaborateurs concernés. </br> <strong>Comment inscrire votre équipe ?</strong> Toutes les cours achetés sont listées sur votre compte. Une fois que vous aurez renseigné les informations concernant les membres de votre équipe (nom, prénom, e-mail), ceux-ci recevront alors un e-mail pour pouvoir suivre les cours que vous leur avez attribuées."
+        description: "<strong>Pourquoi créer un compte professionnel ?</strong> En tant que responsable d'équipe, un compte professionnel permet d'acheter plusieures formations et d'attribuer chacune aux collaborateurs concernés. <br> <strong>Comment inscrire votre équipe ?</strong> Toutes les formations achetées sont listées sur votre compte. Une fois que vous aurez renseigné les informations concernant les membres de votre équipe (nom, prénom, adresse e-mail), ceux-ci recevront alors un e-mail pour pouvoir suivre les formations que vous leur avez attribuées"
     organization_form:
       submit: Créer un compte entreprise
     layouts:

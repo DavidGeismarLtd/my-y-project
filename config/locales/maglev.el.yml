@@ -94,7 +94,19 @@ el:
             blocks:
               label: "Σύνδεσμοι πλοήγησης"
               menu_link:
+                label: "Ετικέτα"
                 link: "Σύνδεσμος"
+              child_link:
+                label: "Ετικέτα"
+                link: "Σύνδεσμος"
+                icon: "Εικονίδιο"
+              side_link:
+                label: "Ετικέτα"
+                link: "Σύνδεσμος"
+              side_child_link:
+                label: "Ετικέτα"
+                link: "Σύνδεσμος"
+                icon: "Εικονίδιο"
           shop_all_products:
             name: "Όλα τα προϊόντα"
             settings:
@@ -231,12 +243,19 @@ el:
               subtitle: "Υπότιτλος"
               text: "Περιγραφή"
               image: "Εικόνα"
+              video_url: "Διεύθυνση URL βίντεο"
+              video_autoplay: "Αυτόματη αναπαραγωγή βίντεο"
+              video_loop: "Επανάληψη βίντεο"
               size: "Μέγεθος"
               show_primary_cta: "Εμφάνιση βασικής κύριας ενέργειας (CTA)"
               primary_cta_link: "Σύνδεσμος βασικής κύριας ενέργειας (CTA)"
               title_color: "Χρώμα τίτλου"
               subtitle_color: "Χρώμα υπότιτλου"
               text_color: "Χρώμα κειμένου"
+            select_options:
+              layout:
+                image-right: "Εικόνα(ες) δεξιά"
+                image-left: "Εικόνα(ες) αριστερά"
           title_and_paragraph:
             name: "Τίτλος και παράγραφος"
             settings:
@@ -269,6 +288,7 @@ el:
               address: "Διεύθυνση"
               email: "Email"
               phone: "Τηλέφωνο"
+              button_text: "Κείμενο κουμπιού"
             form:
               first_name: "Όνομα"
               last_name: "Επώνυμο"
@@ -333,6 +353,7 @@ el:
               gradient_end: "Λήξη διαβάθμισης"
               title: "Τίτλος"
               title_color: "Χρώμα τίτλου"
+              secondary_cta: "Δευτερεύουσα CTA"
           cta_split_with_image:
             name: "Διαίρεση CTA με εικόνα"
             settings:
@@ -360,6 +381,13 @@ el:
               subtitle: "Υπότιτλος"
               title_color: "Χρώμα τίτλου"
               subtitle_color: "Χρώμα υπότιτλου"
+            blocks:
+              label: "Χαρακτηριστικό"
+              feature:
+                title: "Τίτλος"
+                title_color: "Χρώμα τίτλου"
+                description: "Περιγραφή"
+                description_color: "Χρώμα περιγραφής"
           header_simple:
             name: "Απλή κεφαλίδα"
             settings:
@@ -383,6 +411,11 @@ el:
               gradient_opacity: "Διαφάνεια διαβάθμισης"
               title_color: "Χρώμα τίτλου"
               subtitle_color: "Χρώμα υπότιτλου"
+            blocks:
+              links:
+                link: "Σύνδεσμος"
+              stat:
+                title: "Τίτλος"
           highlight_simple:
             name: "Απλό τονισμένο"
             settings:
@@ -390,6 +423,12 @@ el:
               gradient_end: "Λήξη διαβάθμισης"
               title: "Τίτλος"
               title_color: "Χρώμα τίτλου"
+            blocks:
+              label: "Έμφαση"
+              highlight:
+                title: "Τίτλος"
+                title_color: "Χρώμα τίτλου"
+                background_color: "Χρώμα φόντου"
           logo_cloud_simple_with_heading:
             name: "Απλό σύννεφο λογότυπων με κεφαλίδα"
             settings:
@@ -399,10 +438,24 @@ el:
               with_title: "Εμφάνιση τίτλου"
               title: "Τίτλος"
               title_color: "Χρώμα τίτλου"
+            blocks:
+              label: "Λογότυπο"
+              logo:
+                image: "Εικόνα"
+                link: "Σύνδεσμος"
           new_latest:
             name: "Τελευταία νέα"
             settings:
               title: "Τίτλος"
+            blocks:
+              label: "Νέα"
+              news:
+                image: "Εικόνα"
+                title: "Τίτλος"
+                category: "Κατηγορία"
+                date: "Ημερομηνία"
+                title_color: "Χρώμα τίτλου"
+                link: "Σύνδεσμος"
           our_latest_news:
             name: "Τα τελευταία νέα μας"
             settings:
@@ -423,9 +476,26 @@ el:
             settings:
               gradient_start: "Έναρξη διαβάθμισης"
               gradient_end: "Λήξη διαβάθμισης"
+            blocks:
+              label: "Στατιστικό"
+              stat:
+                title_color: "Χρώμα τίτλου"
+                description_color: "Χρώμα περιγραφής"
+                icon_color: "Χρώμα εικονιδίου"
+                icon: "Εικονίδιο"
+                title: "Τίτλος"
+                description: "Περιγραφή"
           testimonial_side_by_side:
             name: "Μαρτυρία δίπλα-δίπλα"
             settings: { }
+            blocks:
+              label: "Μαρτυρία"
+              testimonial:
+                content: "Περιεχόμενο"
+                avatar: "Άβαταρ"
+                company_logo: "Λογότυπο εταιρείας"
+                full_name: "Πλήρες όνομα"
+                job_title: "Τίτλος θέσης εργασίας"
           testimonial_with_large_avatar:
             name: "Μαρτυρία με μεγάλο άβαταρ"
             settings:
@@ -442,5 +512,8 @@ el:
               title_color: "Χρώμα τίτλου"
               description_color: "Χρώμα περιγραφής"
               image: "Εικόνα"
+              video_url: "URL βίντεο"
+              video_autoplay: "Αυτόματη αναπαραγωγή βίντεο"
+              video_loop: "Επανάληψη βίντεο"
               title: "Τίτλος"
               description: "Περιγραφή"

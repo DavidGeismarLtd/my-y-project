@@ -94,7 +94,19 @@ fr:
             blocks:
               label: "Liens de navigation"
               menu_link:
+                label: "Étiquette"
                 link: "Lien"
+              child_link:
+                label: "Étiquette"
+                link: "Lien"
+                icon: "Icone"
+              side_link:
+                label: "Étiquette"
+                link: "Lien"
+              side_child_link:
+                label: "Étiquette"
+                link: "Lien"
+                icon: "Icone"
           shop_all_products:
             name: "Tous les produits"
             settings:
@@ -231,12 +243,19 @@ fr:
               subtitle: "Sous-titre"
               text: "Description"
               image: "Image"
+              video_url: "URL de la vidéo"
+              video_autoplay: "Lecture automatique de vidéo"
+              video_loop: "Boucle vidéo"
               size: "Taille"
               show_primary_cta: "Afficher l'appel à l'action principal"
               primary_cta_link: "Lien de l'appel à l'action principal"
               title_color: "Couleur du titre"
               subtitle_color: "Couleur du sous-titre"
               text_color: "Couleur du texte"
+            select_options:
+              layout:
+                image-right: "Image(s) à droite"
+                image-left: "Image(s) à gauche"
           title_and_paragraph:
             name: "Titre et paragraphe"
             settings:
@@ -269,6 +288,7 @@ fr:
               address: "Adresse de facturation"
               email: "Adresse e-mail"
               phone: "Téléphone"
+              button_text: "Texte du bouton"
             form:
               first_name: "Prénom"
               last_name: "Nom"
@@ -333,6 +353,7 @@ fr:
               gradient_end: "Fin du dégradé"
               title: "Titre"
               title_color: "Couleur du titre"
+              secondary_cta: "CTA Secondaire"
           cta_split_with_image:
             name: "Appel à l'action divisé avec image"
             settings:
@@ -360,6 +381,13 @@ fr:
               subtitle: "Sous-titre"
               title_color: "Couleur du titre"
               subtitle_color: "Couleur du sous-titre"
+            blocks:
+              label: "Fonctionnalité"
+              feature:
+                title: "Titre"
+                title_color: "Couleur du titre"
+                description: "Description"
+                description_color: "Couleur de la description"
           header_simple:
             name: "En-tête simple"
             settings:
@@ -383,6 +411,11 @@ fr:
               gradient_opacity: "Opacité du dégradé"
               title_color: "Couleur du titre"
               subtitle_color: "Couleur du sous-titre"
+            blocks:
+              links:
+                link: "Lien"
+              stat:
+                title: "Titre"
           highlight_simple:
             name: "Mise en valeur simple"
             settings:
@@ -390,6 +423,12 @@ fr:
               gradient_end: "Fin du dégradé"
               title: "Titre"
               title_color: "Couleur du titre"
+            blocks:
+              label: "Mise en valeur simple"
+              highlight:
+                title: "Titre"
+                title_color: "Couleur du titre"
+                background_color: "Couleur d’arrière-plan"
           logo_cloud_simple_with_heading:
             name: "Nuage de logos simple avec titre"
             settings:
@@ -399,10 +438,24 @@ fr:
               with_title: "Afficher le titre"
               title: "Titre"
               title_color: "Couleur du titre"
+            blocks:
+              label: "Logo"
+              logo:
+                image: "Image"
+                link: "Lien"
           new_latest:
             name: "Dernières actualités"
             settings:
               title: "Titre"
+            blocks:
+              label: "Actualités"
+              news:
+                image: "Image"
+                title: "Titre"
+                category: "Catégorie"
+                date: "Date"
+                title_color: "Couleur du titre"
+                link: "Lien"
           our_latest_news:
             name: "Nos dernières actualités"
             settings:
@@ -423,9 +476,26 @@ fr:
             settings:
               gradient_start: "Début du dégradé"
               gradient_end: "Fin du dégradé"
+            blocks:
+              label: "Statistique"
+              stat:
+                title_color: "Couleur du titre"
+                description_color: "Couleur de la description"
+                icon_color: "Couleur de l'icône"
+                icon: "Icone"
+                title: "Titre"
+                description: "Description"
           testimonial_side_by_side:
             name: "Témoignage côte à côte"
             settings: { }
+            blocks:
+              label: "Témoignage"
+              testimonial:
+                content: "Contenu"
+                avatar: "avatar"
+                company_logo: "Logo de l'entreprise"
+                full_name: "Nom et prénom"
+                job_title: "Intitulé du poste"
           testimonial_with_large_avatar:
             name: "Témoignage avec grand avatar"
             settings:
@@ -442,5 +512,8 @@ fr:
               title_color: "Couleur du titre"
               description_color: "Couleur de la description"
               image: "Image"
+              video_url: "URL de la vidéo"
+              video_autoplay: "Lecture automatique de la vidéo"
+              video_loop: "Boucle de la vidéo"
               title: "Titre"
               description: "Description"

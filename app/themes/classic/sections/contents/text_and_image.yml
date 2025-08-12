@@ -23,21 +23,25 @@ settings:
     select_options:
       - label: "Image(s) Right"
         value: "image-right"
+        id: image-right
       - label: "Image(s) Left"
         value: "image-left"
+        id: image-left
     default: "image-right"
 
-  # - label: "Size"
-  #   id: size
-  #   type: select
-  #   select_options:
-  #     - label: "Small"
-  #       value: "small"
-  #     - label: "Medium"
-  #       value: "medium"
-  #     - label: "Large"
-  #       value: "large"
-  #   default: "medium"
+  - label: "Size"
+    id: size
+    type: select
+    select_options:
+      - label: "Small"
+        value: "small"
+      - label: "Medium"
+        value: "medium"
+      - label: "Large"
+        value: "large"
+      - label: "Extra Large"
+        value: "extra_large"
+    default: "medium"
 
   - label: "Title"
     id: title

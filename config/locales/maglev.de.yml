@@ -70,7 +70,7 @@ de:
               mobile_logo: "Handy-Logo"
               display_search: "Suche anzeigen"
               hide_login: "Login ausblenden"
-              sticky_navbar: "Sticky Navbar"
+              sticky_navbar: "Fixierte Navigationsleiste"
             blocks:
               label: "Menü"
               menu_link:
@@ -90,11 +90,23 @@ de:
               with_currency: "Mit Währung"
               login_link: "Login-Link"
               hide_login: "Login ausblenden"
-              sticky_navbar: "Sticky Navbar"
+              sticky_navbar: "Fixierte Navigationsleiste"
             blocks:
               label: "Nav-Links"
               menu_link:
+                label: "Bezeichnung"
                 link: "Link"
+              child_link:
+                label: "Bezeichnung"
+                link: "Link"
+                icon: "Symbol"
+              side_link:
+                label: "Bezeichnung"
+                link: "Link"
+              side_child_link:
+                label: "Bezeichnung"
+                link: "Link"
+                icon: "Symbol"
           shop_all_products:
             name: "Alle Produkte"
             settings:
@@ -231,12 +243,19 @@ de:
               subtitle: "Untertitel"
               text: "Beschreibung"
               image: "Bild"
+              video_url: "Video-URL"
+              video_autoplay: "Video-Autoplay"
+              video_loop: "Video-Loop"
               size: "Größe"
               show_primary_cta: "Primären CTA anzeigen"
               primary_cta_link: "Primärer CTA-Link"
               title_color: "Titelfarbe"
               subtitle_color: "Untertitelfarbe"
               text_color: "Textfarbe"
+            select_options:
+              layout:
+                image-right: "Bild(er) rechts"
+                image-left: "Bild(er) links"
           title_and_paragraph:
             name: "Titel und Absatz"
             settings:
@@ -269,6 +288,7 @@ de:
               address: "Adresse"
               email: "E-Mail"
               phone: "Telefon"
+              button_text: "Schaltflächentext"
             form:
               first_name: "Vorname"
               last_name: "Nachname"
@@ -333,6 +353,7 @@ de:
               gradient_end: "Farbverlaufsende"
               title: "Titel"
               title_color: "Titelfarbe"
+              secondary_cta: "Sekundärer CTA"
           cta_split_with_image:
             name: "CTA, geteilt mit Bild"
             settings:
@@ -360,6 +381,13 @@ de:
               subtitle: "Untertitel"
               title_color: "Titelfarbe"
               subtitle_color: "Untertitelfarbe"
+            blocks:
+              label: "Funktion"
+              feature:
+                title: "Titel"
+                title_color: "Titelfarbe"
+                description: "Beschreibung"
+                description_color: "Beschreibungsfarbe"
           header_simple:
             name: "Einfache Kopfzeile"
             settings:
@@ -383,6 +411,11 @@ de:
               gradient_opacity: "Farbverlauf-Deckkraft"
               title_color: "Titelfarbe"
               subtitle_color: "Untertitelfarbe"
+            blocks:
+              links:
+                link: "Link"
+              stat:
+                title: "Titel"
           highlight_simple:
             name: "Einfache Hervorhebung"
             settings:
@@ -390,6 +423,12 @@ de:
               gradient_end: "Farbverlaufsende"
               title: "Titel"
               title_color: "Titelfarbe"
+            blocks:
+              label: "Highlight"
+              highlight:
+                title: "Titel"
+                title_color: "Titelfarbe"
+                background_color: "Hintergrundfarbe"
           logo_cloud_simple_with_heading:
             name: "Einfache Logo-Cloud mit Überschrift"
             settings:
@@ -399,10 +438,24 @@ de:
               with_title: "Titel anzeigen"
               title: "Titel"
               title_color: "Titelfarbe"
+            blocks:
+              label: "Logo"
+              logo:
+                image: "Bild"
+                link: "Link"
           new_latest:
             name: "Aktuelle Nachrichten"
             settings:
               title: "Titel"
+            blocks:
+              label: "Neuigkeiten"
+              news:
+                image: "Bild"
+                title: "Titel"
+                category: "Kategorie"
+                date: "Datum"
+                title_color: "Titelfarbe"
+                link: "Link"
           our_latest_news:
             name: "Unsere aktuellen Nachrichten"
             settings:
@@ -423,9 +476,26 @@ de:
             settings:
               gradient_start: "Farbverlaufsstart"
               gradient_end: "Farbverlaufsende"
+            blocks:
+              label: "Stat"
+              stat:
+                title_color: "Titelfarbe"
+                description_color: "Beschreibungsfarbe"
+                icon_color: "Symbolfarbe"
+                icon: "Symbol"
+                title: "Titel"
+                description: "Beschreibung"
           testimonial_side_by_side:
             name: "Erfahrungsbericht nebeneinander"
             settings: { }
+            blocks:
+              label: "Erfahrungsbericht"
+              testimonial:
+                content: "Inhalt"
+                avatar: "Avatar"
+                company_logo: "Unternehmenslogo"
+                full_name: "Vollständiger Name"
+                job_title: "Berufsbezeichnung"
           testimonial_with_large_avatar:
             name: "Erfahrungsbericht mit großem Avatar"
             settings:
@@ -442,5 +512,8 @@ de:
               title_color: "Titelfarbe"
               description_color: "Beschreibungsfarbe"
               image: "Bild"
+              video_url: "Video-URL"
+              video_autoplay: "Video-Autoplay"
+              video_loop: "Video-Wiederholung"
               title: "Titel"
               description: "Beschreibung"

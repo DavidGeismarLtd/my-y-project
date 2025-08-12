@@ -1,0 +1,519 @@
+zh-TW:
+  maglev:
+    themes:
+      classic:
+        categories:
+          accounts:
+            name: "帳戶"
+          authors:
+            name: "作者"
+          categories:
+            name: "分類"
+          contacts:
+            name: "聯絡人"
+          contents:
+            name: "內容"
+          ctas:
+            name: "呼籲性用語"
+          features:
+            name: "功能"
+          footers:
+            name: "頁尾"
+          headers:
+            name: "頁首"
+          heroes:
+            name: "焦點內容"
+          highlights:
+            name: "重點"
+          logo_clouds:
+            name: "標誌雲"
+          navbars:
+            name: "導覽列"
+          news:
+            name: "新聞"
+          shop:
+            name: "商店"
+          stats:
+            name: "統計資料"
+          testimonials:
+            name: "推薦"
+        style:
+          settings:
+            primary_font: "主要字體"
+            tag_background_color: "標籤背景顏色（即將推出）"
+            tag_text_color: "標籤文字顏色（即將推出）"
+            callback_modal_divider: "模態視窗"
+            base_text_color: "基本文字顏色"
+            btn_primary_divider: "主要按鈕"
+            btn_primary_hint: "主要按鈕範例：探索、立即購買"
+            btn_primary_background_color: "背景顏色"
+            btn_primary_text_color: "文字顏色"
+            btn_secondary_divider: "次要按鈕"
+            btn_secondary_hint: "次要按鈕範例：加入購物車"
+            btn_secondary_background_color: "背景顏色"
+            btn_secondary_text_color: "文字顏色"
+            btn_tertiary_divider: "第三按鈕"
+            btn_tertiary_hint: "第三按鈕範例：前往購物車"
+            btn_tertiary_background_color: "背景顏色"
+            btn_tertiary_text_color: "文字顏色"
+            background_gradient_divider: "漸層"
+            background_gradient_hint: "範例頁面：首頁、訓練目標卡片"
+            background_gradient_start: "起始顏色"
+            background_gradient_end: "結束顏色"
+            text_color_on_gradient: "漸層上的文字顏色"
+        sections:
+          navbar_simple:
+            name: "頁首"
+            settings:
+              with_cart: "使用購物車"
+              logo: "標誌"
+              mobile_logo: "行動版標誌"
+              display_search: "顯示搜尋"
+              hide_login: "隱藏登入"
+              sticky_navbar: "固定導覽列"
+            blocks:
+              label: "選單"
+              menu_link:
+                label: "標籤"
+                link: "連結"
+              child_link:
+                label: "標籤"
+                link: "連結"
+                icon: "圖示"
+          navbar_constrained:
+            name: "Navbar Constrained"
+            settings:
+              with_cart: "有購物車"
+              logo: "標誌"
+              mobile_logo: "行動裝置標誌"
+              display_search: "顯示搜尋"
+              with_currency: "有貨幣"
+              login_link: "登入連結"
+              hide_login: "隱藏登入"
+              sticky_navbar: "固定導覽列"
+            blocks:
+              label: "導覽連結"
+              menu_link:
+                label: "標籤"
+                link: "連結"
+              child_link:
+                label: "標籤"
+                link: "連結"
+                icon: "圖示"
+              side_link:
+                label: "標籤"
+                link: "連結"
+              side_child_link:
+                label: "標籤"
+                link: "連結"
+                icon: "圖示"
+          shop_all_products:
+            name: "所有產品"
+            settings:
+              header_gradient_start: "頁首漸層開始"
+              header_gradient_end: "頁首漸層結束"
+              title_color: "標題顏色"
+              subtitle_color: "字幕顏色"
+              with_text: "包含文字"
+              title: "標題"
+              subtitle: "副標題"
+              display_filters: "顯示篩選器？"
+            blocks:
+              label: "產品"
+              list_item:
+                settings:
+                  product: "產品"
+          content_text_left:
+            name: "純文字"
+            settings:
+              with_large_padding: "包含大型邊距"
+              gradient_start: "Gradient start"
+              gradient_end: "結束顏色"
+              title: "標題"
+              background_image: "背景影像"
+              gradient_opacity: "漸層不透明度"
+              title_color: "標題顏色"
+              body: "內文"
+              body_color: "內文顏色"
+          select_account:
+            name: "選擇帳戶"
+            settings:
+              title: "主標題"
+              individual_account_divider: "個人帳戶"
+              individual_account_title: "標題"
+              individual_account_body: "文字"
+              team_account_divider: "團隊帳戶"
+              team_account_title: "標題"
+              team_account_body: "文字"
+              existing_account_divider: "現有帳戶"
+              existing_account_title: "標題"
+              existing_account_body: "文字"
+          contact_simple:
+            name: "聯絡我們"
+            settings:
+              title: "左側標題"
+              body: "左側文字"
+              form_title: "表單標題"
+          footer_01:
+            name: "頁尾"
+            settings:
+              text_color: "文字顏色"
+              catch_phrase: "標語"
+              logo: "標誌"
+            blocks:
+              menu_link: "選單連結"
+              social_media: "社群媒體"
+              menu_link_settings:
+                label: "標籤"
+                link: "網址"
+              social_media_settings:
+                icon: "圖示"
+                url: "網址"
+          hero_split_with_image:
+            name: "分割與影像"
+            settings:
+              gradient_start: "漸層開始"
+              gradient_end: "漸層結束"
+              show_primary_cta: "顯示主要 CTA"
+              show_secondary_cta: "顯示次要 CTA"
+              primary_cta_link: "主要 CTA 連結"
+              secondary_cta_link: "次要 CTA 連結"
+              image: "影像"
+              image_contained: "包含影像"
+              title: "標題"
+              subtitle: "字幕"
+              body: "內文"
+              title_color: "標題顏色"
+              subtitle_color: "字幕顏色"
+              body_color: "內文顏色"
+          author_simple:
+            name: "作者 #1"
+            settings:
+              gradient_start: "漸層開始"
+              gradient_end: "漸層結束"
+              title_color: "標題顏色"
+              subtitle_color: "字幕顏色"
+              title: "標題"
+              subtitle: "字幕"
+          all_categories:
+            name: "所有類別"
+            settings:
+              with_text: "包含文字"
+              title: "標題"
+              subtitle: "字幕"
+          shop_featured_products:
+            name: "精選產品"
+            settings:
+              gradient_start: "漸層開始"
+              gradient_end: "漸層結束"
+              header_gradient_start: "頁首漸層開始"
+              header_gradient_end: "頁首漸層結束"
+              with_text: "包含文字"
+              title: "標題"
+              title_color: "標題顏色"
+              subtitle: "字幕"
+              subtitle_color: "字幕顏色"
+          content_text_centered:
+            name: "文字置中"
+            settings:
+              with_large_padding: "包含大型邊距"
+              gradient_start: "漸層開始"
+              gradient_end: "漸層結束"
+              background_image: "背景影像"
+              gradient_opacity: "漸層不透明度"
+              title: "標題"
+              body: "內文"
+              title_color: "標題顏色"
+              body_color: "內文顏色"
+          content_video:
+            name: "內容影片"
+            settings:
+              with_large_padding: "包含大型邊距"
+              gradient_start: "漸層開始"
+              gradient_end: "漸層結束"
+              gradient_opacity: "漸層不透明度"
+              video_url: "影片 URL"
+          text_and_image:
+            name: "文字和影像"
+            settings:
+              gradient_start: "漸層起點"
+              gradient_end: "漸層終點"
+              layout: "版面配置"
+              title: "標題"
+              subtitle: "字幕"
+              text: "描述"
+              image: "影像"
+              video_url: "影片網址"
+              video_autoplay: "影片自動播放"
+              video_loop: "影片循環播放"
+              size: "大小"
+              show_primary_cta: "顯示主要 CTA"
+              primary_cta_link: "主要 CTA 連結"
+              title_color: "標題顏色"
+              subtitle_color: "字幕顏色"
+              text_color: "文字顏色"
+            select_options:
+              layout:
+                image-right: "影像靠右"
+                image-left: "影像（靠左）"
+          title_and_paragraph:
+            name: "標題和段落"
+            settings:
+              gradient_start: "漸層起點"
+              gradient_end: "漸層終點"
+              title: "標題"
+              center_text: "文字置中"
+              text: "文字"
+              title_color: "標題顏色"
+              text_color: "文字顏色"
+              size: "大小"
+          full_width_image:
+            name: "全寬影像"
+            settings:
+              gradient_start: "漸層起點"
+              gradient_end: "漸層終點"
+              image: "影像"
+              image_fit: "影像符合"
+              image_alignment: "影像對齊"
+          new_organization:
+            name: "新增組織"
+            settings:
+              title: "標題"
+              body: "內文"
+          contact_split_with_pattern:
+            name: "聯絡方式分割與樣式"
+            settings:
+              title: "標題"
+              subtitle: "字幕"
+              address: "地址"
+              email: "電子郵件"
+              phone: "電話"
+              button_text: "按鈕文字"
+            form:
+              first_name: "名字"
+              last_name: "姓氏"
+              email: "電子郵件"
+              phone_number: "電話號碼"
+              message: "訊息"
+          contact_with_image:
+            name: "聯絡方式與影像"
+            settings:
+              gradient_start: "漸層起點"
+              gradient_end: "漸層終點"
+              title: "標題"
+              subtitle: "字幕"
+              layout: "版面配置"
+              image: "影像"
+              button_text: "按鈕文字"
+              title_color: "標題顏色"
+              subtitle_color: "字幕顏色"
+              text_color: "文字顏色"
+            form:
+              first_name: "名字"
+              last_name: "姓氏"
+              email: "電子郵件"
+              phone_number: "電話號碼"
+              message: "訊息"
+              send_message: "傳送訊息"
+          footer_02:
+            name: "頁尾 #2"
+            settings:
+              caption: "標題"
+              gradient_start: "漸層開始"
+              gradient_end: "漸層結束"
+          cta_simple_centered:
+            name: "CTA 簡單置中"
+            settings:
+              with_large_padding: "具有較大邊距"
+              gradient_start: "漸層開始"
+              gradient_end: "漸層結束"
+              show_primary_cta: "顯示主要 CTA"
+              show_secondary_cta: "顯示次要 CTA"
+              title: "標題"
+              title_color: "標題顏色"
+              subtitle_color: "字幕顏色"
+              subtitle: "字幕"
+          cta_simple_centered_on_light_brand:
+            name: "淺色品牌上的 CTA 簡單置中"
+            settings:
+              with_large_padding: "具有較大邊距"
+              gradient_start: "漸層開始"
+              gradient_end: "漸層結束"
+              show_primary_cta: "顯示主要 CTA"
+              show_secondary_cta: "顯示次要 CTA"
+              title: "標題"
+              title_color: "標題顏色"
+              subtitle_color: "字幕顏色"
+              subtitle: "字幕"
+          cta_simple_justified_on_light_brand:
+            name: "淺色品牌上的 CTA 簡單對齊"
+            settings:
+              with_large_padding: "具有較大邊距"
+              gradient_start: "漸層開始"
+              gradient_end: "漸層結束"
+              title: "標題"
+              title_color: "標題顏色"
+              secondary_cta: "次要 CTA"
+          cta_split_with_image:
+            name: "CTA 分割與影像"
+            settings:
+              with_large_padding: "具有較大邊距"
+              gradient_start: "漸層開始"
+              gradient_end: "漸層結束"
+              show_primary_cta: "顯示主要 CTA"
+              show_secondary_cta: "顯示次要 CTA"
+              title_color: "標題顏色"
+              title: "標題"
+          underline_cta:
+            name: "底線 CTA"
+            blocks:
+              label: "CTA 區塊"
+              list_item:
+                title: "標題"
+                description: "描述"
+                link: "連結"
+          feature_simple:
+            name: "簡單功能"
+            settings:
+              gradient_start: "漸層開始"
+              gradient_end: "漸層結束"
+              title: "標題"
+              subtitle: "字幕"
+              title_color: "標題顏色"
+              subtitle_color: "字幕顏色"
+            blocks:
+              label: "功能"
+              feature:
+                title: "標題"
+                title_color: "標題顏色"
+                description: "描述"
+                description_color: "描述顏色"
+          header_simple:
+            name: "簡易標頭"
+            settings:
+              gradient_start: "漸層開始"
+              gradient_end: "漸層結束"
+              gradient_opacity: "漸層不透明度"
+              title_color: "標題顏色"
+              subtitle_color: "字幕顏色"
+              background_image: "背景影像"
+              title: "標題"
+              with_large_padding: "使用大型邊距"
+              subtitle: "字幕"
+          header_with_stats:
+            name: "具有統計資訊的標頭"
+            settings:
+              title: "標題"
+              subtitle: "字幕"
+              background_image: "背景影像"
+              gradient_start: "漸層開始"
+              gradient_end: "漸層結束"
+              gradient_opacity: "漸層不透明度"
+              title_color: "標題顏色"
+              subtitle_color: "字幕顏色"
+            blocks:
+              links:
+                link: "連結"
+              stat:
+                title: "標題"
+          highlight_simple:
+            name: "簡易強調"
+            settings:
+              gradient_start: "漸層開始"
+              gradient_end: "漸層結束"
+              title: "標題"
+              title_color: "標題顏色"
+            blocks:
+              label: "醒目提示"
+              highlight:
+                title: "標題"
+                title_color: "標題顏色"
+                background_color: "背景顏色"
+          logo_cloud_simple_with_heading:
+            name: "具有標題的簡易標誌雲"
+            settings:
+              with_large_padding: "使用大型邊距"
+              gradient_start: "漸層開始"
+              gradient_end: "漸層結束"
+              with_title: "顯示標題"
+              title: "標題"
+              title_color: "標題顏色"
+            blocks:
+              label: "標誌"
+              logo:
+                image: "影像"
+                link: "連結"
+          new_latest:
+            name: "最新消息"
+            settings:
+              title: "標題"
+            blocks:
+              label: "新聞"
+              news:
+                image: "影像"
+                title: "標題"
+                category: "類別"
+                date: "日期"
+                title_color: "標題顏色"
+                link: "連結"
+          our_latest_news:
+            name: "我們的最新消息"
+            settings:
+              title: "標題"
+            blocks:
+              label: "新聞項目"
+              list_item:
+                image: "影像"
+                date: "日期"
+                tag: "標籤"
+                title: "標題"
+                description: "描述"
+                profile_picture: "個人檔案圖片"
+                author_name: "作者姓名"
+                author_function: "作者功能"
+          stat_simple:
+            name: "簡易統計資訊"
+            settings:
+              gradient_start: "漸層開始"
+              gradient_end: "漸層結束"
+            blocks:
+              label: "統計"
+              stat:
+                title_color: "標題顏色"
+                description_color: "描述顏色"
+                icon_color: "圖示顏色"
+                icon: "圖示"
+                title: "標題"
+                description: "描述"
+          testimonial_side_by_side:
+            name: "並排的推薦"
+            settings: { }
+            blocks:
+              label: "推薦文"
+              testimonial:
+                content: "內容"
+                avatar: "頭像"
+                company_logo: "公司標誌"
+                full_name: "全名"
+                job_title: "職稱"
+          testimonial_with_large_avatar:
+            name: "具有大型頭像的推薦"
+            settings:
+              with_large_padding: "使用大型邊距"
+              content: "內容"
+              avatar: "頭像"
+              full_name: "全名"
+              job_title: "職稱"
+          text_and_image_text_right_image_left:
+            name: "文字與影像 - 文字靠右，影像靠左"
+            settings:
+              gradient_start: "漸層開始"
+              gradient_end: "漸層結束"
+              title_color: "標題顏色"
+              description_color: "描述顏色"
+              image: "影像"
+              video_url: "影片網址"
+              video_autoplay: "影片自動播放"
+              video_loop: "影片循環播放"
+              title: "標題"
+              description: "描述"

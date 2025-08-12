@@ -1,13 +1,16 @@
 
 
-<%= maglev_section.wrapper_tag.section class: "text-and-image-section #{maglev_section_spacing(maglev_section.settings.size)}", style: "background-image: linear-gradient(to right, #{section.settings.gradient_start}, #{section.settings.gradient_end});" do %>
+<%= maglev_section.wrapper_tag.section class: "text-and-image-section py-16", style: "background-image: linear-gradient(to right, #{section.settings.gradient_start}, #{section.settings.gradient_end});" do %>
   <div class="mx-auto max-w-7xl px-6 lg:px-8">
     <div class="flex flex-col xl:flex-row items-center <%= maglev_element_gap(maglev_section.settings.size) %> <%= maglev_section.settings.layout.to_s.strip == 'image-left' ? 'xl:flex-row-reverse' : '' %>">
       <div class="flex-1 text-center xl:text-left">
         <%= maglev_section.setting_tag :title, html_tag: "h2", class: "section-title #{maglev_title_classes(maglev_section.settings.size)}", style: "color: #{section.settings.title_color}" %>
         <%= maglev_section.setting_tag :subtitle, html_tag: "h3", class: "section-subtitle text-[var(--btn-primary-background-color)] #{maglev_subtitle_classes(maglev_section.settings.size)}" %>
         <%= maglev_section.setting_tag :text, html_tag: "div", class: "section-text h6 #{maglev_text_classes(maglev_section.settings.size)}", style: "color: #{section.settings.text_color}" %>
-        <%= maglev_section.setting_tag :primary_cta_link, class: "btn btn-primary mt-8 !inline-flex" if maglev_section.settings.show_primary_cta.true? %>
+        <div class="<%= maglev_button_classes(maglev_section.settings.size) %>" <% if maglev_section.settings.show_primary_cta.true? %>>
+          <%= maglev_section.setting_tag :primary_cta_link, class: "btn btn-primary" %>
+        </div>
+        <% end %>
       </div>
       <div class="w-full xl:flex-1">
         <div class="w-full max-w-[630px] mx-auto" style="aspect-ratio: <%= maglev_section.settings.video_url.present? && maglev_section.settings.video_url.to_s.strip != '' ? '16/9' : '0.79/1' %>;">

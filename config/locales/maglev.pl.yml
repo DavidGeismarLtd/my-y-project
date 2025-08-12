@@ -94,7 +94,19 @@ pl:
             blocks:
               label: "Linki nawigacyjne"
               menu_link:
+                label: "Etykieta"
                 link: "Link"
+              child_link:
+                label: "Etykieta"
+                link: "Link"
+                icon: "Ikona"
+              side_link:
+                label: "Etykieta"
+                link: "Link"
+              side_child_link:
+                label: "Etykieta"
+                link: "Link"
+                icon: "Ikona"
           shop_all_products:
             name: "Wszystkie produkty"
             settings:
@@ -231,12 +243,19 @@ pl:
               subtitle: "Podtytuł"
               text: "Opis"
               image: "Obraz"
+              video_url: "URL wideo"
+              video_autoplay: "Autoodtwarzanie wideo"
+              video_loop: "Pętla wideo"
               size: "Rozmiar"
               show_primary_cta: "Pokaż główne CTA"
               primary_cta_link: "Link głównego CTA"
               title_color: "Kolor tytułu"
               subtitle_color: "Kolor napisów"
               text_color: "Kolor tekstu"
+            select_options:
+              layout:
+                image-right: "Obraz(y) po prawej"
+                image-left: "Obraz(y) po lewej"
           title_and_paragraph:
             name: "Tytuł i akapit"
             settings:
@@ -269,6 +288,7 @@ pl:
               address: "Adres"
               email: "Adres e-mail"
               phone: "Telefon"
+              button_text: "Tekst przycisku"
             form:
               first_name: "Imię"
               last_name: "Nazwisko"
@@ -333,6 +353,7 @@ pl:
               gradient_end: "Koniec gradientu"
               title: "Nazwa"
               title_color: "Kolor tytułu"
+              secondary_cta: "Drugie wezwanie do działania"
           cta_split_with_image:
             name: "CTA podzielone z obrazem"
             settings:
@@ -360,6 +381,13 @@ pl:
               subtitle: "Podtytuł"
               title_color: "Kolor tytułu"
               subtitle_color: "Kolor podtytułu"
+            blocks:
+              label: "Funkcja"
+              feature:
+                title: "Nazwa"
+                title_color: "Kolor tytułu"
+                description: "Opis"
+                description_color: "Kolor opisu"
           header_simple:
             name: "Nagłówek prosty"
             settings:
@@ -383,6 +411,11 @@ pl:
               gradient_opacity: "Przezroczystość gradientu"
               title_color: "Kolor tytułu"
               subtitle_color: "Kolor podtytułu"
+            blocks:
+              links:
+                link: "Link"
+              stat:
+                title: "Nazwa"
           highlight_simple:
             name: "Wyróżnienie proste"
             settings:
@@ -390,6 +423,12 @@ pl:
               gradient_end: "Koniec gradientu"
               title: "Nazwa"
               title_color: "Kolor tytułu"
+            blocks:
+              label: "Wyróżnienie"
+              highlight:
+                title: "Nazwa"
+                title_color: "Kolor tytułu"
+                background_color: "Kolor tła"
           logo_cloud_simple_with_heading:
             name: "Prosta chmura logotypów z nagłówkiem"
             settings:
@@ -399,10 +438,24 @@ pl:
               with_title: "Pokaż tytuł"
               title: "Nazwa"
               title_color: "Kolor tytułu"
+            blocks:
+              label: "Logo"
+              logo:
+                image: "Obraz"
+                link: "Link"
           new_latest:
             name: "Najnowsze wiadomości"
             settings:
               title: "Nazwa"
+            blocks:
+              label: "Aktualności"
+              news:
+                image: "Obraz"
+                title: "Nazwa"
+                category: "Kategoria"
+                date: "Data"
+                title_color: "Kolor tytułu"
+                link: "Link"
           our_latest_news:
             name: "Nasze najnowsze wiadomości"
             settings:
@@ -423,9 +476,26 @@ pl:
             settings:
               gradient_start: "Początek gradientu"
               gradient_end: "Koniec gradientu"
+            blocks:
+              label: "Statystyka"
+              stat:
+                title_color: "Kolor tytułu"
+                description_color: "Kolor opisu"
+                icon_color: "Kolor ikony"
+                icon: "Ikona"
+                title: "Nazwa"
+                description: "Opis"
           testimonial_side_by_side:
             name: "Referencje obok siebie"
             settings: { }
+            blocks:
+              label: "Referencja"
+              testimonial:
+                content: "Treści"
+                avatar: "Awatara"
+                company_logo: "Logo firmy"
+                full_name: "Nazwisko i imię"
+                job_title: "Stanowisko"
           testimonial_with_large_avatar:
             name: "Referencje z dużym awatarem"
             settings:
@@ -442,5 +512,8 @@ pl:
               title_color: "Kolor tytułu"
               description_color: "Kolor opisu"
               image: "Obraz"
+              video_url: "URL wideo"
+              video_autoplay: "Autoodtwarzanie wideo"
+              video_loop: "Pętla wideo"
               title: "Nazwa"
               description: "Opis"

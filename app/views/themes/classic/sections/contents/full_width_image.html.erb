@@ -25,7 +25,7 @@
   fit_class = maglev_section.settings.image_fit.to_s == 'contain' ? 'object-contain' : 'object-cover'
 %>
 
-<%= maglev_section.wrapper_tag.section class: "full-width-image-section py-12", style: "background-image: linear-gradient(to right, #{section.settings.gradient_start}, #{section.settings.gradient_end});" do %>
+<%= maglev_section.wrapper_tag.section class: "full-width-image-section py-20", style: "background-image: linear-gradient(to right, #{section.settings.gradient_start}, #{section.settings.gradient_end});" do %>
   <div class="mx-auto max-w-7xl px-6 lg:px-8">
     <div class="w-full h-[332px]">
       <%= maglev_section.setting_tag :image, class: "w-full h-full #{fit_class} #{alignment_class}" %>

@@ -8,8 +8,10 @@ module Maglev::SizingHelper
       'py-8'
     when 'large'
       'py-20'
+    when 'extra_large'
+      'py-20'
     else # medium (default)
-      'py-12'
+      'py-20'
     end
   end
 
@@ -17,11 +19,13 @@ module Maglev::SizingHelper
   def maglev_title_classes(size = 'medium')
     case size.to_s.downcase
     when 'small'
-      'text-2xl font-bold leading-8'
+      'text-lg font-bold leading-[normal] mb-[4px]'
     when 'large'
-      'text-5xl font-bold leading-[60px]'
+      'text-[32px] font-bold leading-[normal] mb-[12px]'
+    when 'extra_large'
+      'text-[40px] font-bold leading-[normal] mb-[12px]'
     else # medium (default)
-      'text-[40px] font-bold leading-[72px]'
+      'text-2xl font-bold leading-[normal] mb-[8px]'
     end
   end
 
@@ -29,11 +33,13 @@ module Maglev::SizingHelper
   def maglev_subtitle_classes(size = 'medium')
     case size.to_s.downcase
     when 'small'
-      'text-base font-normal leading-6 mb-2'
+      'text-sm font-semibold leading-[normal] mb-[12px]'
     when 'large'
-      'text-2xl font-normal leading-8 mb-6'
+      'text-xl font-semibold leading-[normal] mb-[16px]'
+    when 'extra_large'
+      'text-2xl font-semibold leading-[normal] mb-[16px]'
     else # medium (default)
-      'text-[20px] font-normal leading-[28px] mb-4'
+      'text-base font-semibold leading-[normal] mb-[16px]'
     end
   end
 
@@ -41,11 +47,27 @@ module Maglev::SizingHelper
   def maglev_text_classes(size = 'medium')
     case size.to_s.downcase
     when 'small'
-      'text-sm font-normal leading-6 mt-4'
+      'text-xs font-normal leading-[normal]'
     when 'large'
-      'text-xl font-normal leading-8 mt-12'
+      'text-base font-normal leading-[normal]'
+    when 'extra_large'
+      'text-xl font-normal leading-[normal]'
     else # medium (default)
-      'text-[20px] font-normal leading-8 mt-10'
+      'text-base font-normal leading-[normal]'
+    end
+  end
+
+  # Returns CSS classes for button styling based on size
+  def maglev_button_classes(size = 'medium')
+    case size.to_s.downcase
+    when 'small'
+      'btn-wrapper btn-sm mt-[16px] flex space-x-[12px]'
+    when 'large'
+      'btn-wrapper btn-lg mt-[24px] flex space-x-[16px]'
+    when 'extra_large'
+      'btn-wrapper btn-xl mt-[24px] flex space-x-[24px]'
+    else # medium (default)
+      'btn-wrapper btn-md mt-[24px] flex space-x-[16px]'
     end
   end
 
@@ -55,6 +77,8 @@ module Maglev::SizingHelper
     when 'small'
       'gap-8'
     when 'large'
+      'gap-20'
+    when 'extra_large'
       'gap-20'
     else # medium (default)
       'gap-16'
@@ -68,6 +92,7 @@ module Maglev::SizingHelper
       title_classes: maglev_title_classes(size),
       subtitle_classes: maglev_subtitle_classes(size),
       text_classes: maglev_text_classes(size),
+      button_classes: maglev_button_classes(size),
       element_gap: maglev_element_gap(size)
     }
   end
