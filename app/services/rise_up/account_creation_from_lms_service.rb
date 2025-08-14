@@ -52,7 +52,7 @@ module RiseUp
       text_color_on_gradient: nil,
       rise_up_company_id: nil,
       rise_up_hmac_webhook_signature_secret: nil,
-      riseup_cloud: 'aws',
+      riseup_cloud: 'aws'
     )
       super(
         subdomain: subdomain,
