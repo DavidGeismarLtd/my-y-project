@@ -92,7 +92,7 @@ de:
               hide_login: "Login ausblenden"
               sticky_navbar: "Fixierte Navigationsleiste"
             blocks:
-              label: "Nav-Links"
+              label: "Menü"
               menu_link:
                 label: "Bezeichnung"
                 link: "Link"
@@ -245,7 +245,7 @@ de:
               image: "Bild"
               video_url: "Video-URL"
               video_autoplay: "Video-Autoplay"
-              video_loop: "Video-Loop"
+              video_loop: "Videoschleife"
               size: "Größe"
               show_primary_cta: "Primären CTA anzeigen"
               primary_cta_link: "Primärer CTA-Link"
@@ -477,7 +477,7 @@ de:
               gradient_start: "Farbverlaufsstart"
               gradient_end: "Farbverlaufsende"
             blocks:
-              label: "Stat"
+              label: "Statistik"
               stat:
                 title_color: "Titelfarbe"
                 description_color: "Beschreibungsfarbe"
@@ -514,6 +514,6 @@ de:
               image: "Bild"
               video_url: "Video-URL"
               video_autoplay: "Video-Autoplay"
-              video_loop: "Video-Wiederholung"
+              video_loop: "Videoschleife"
               title: "Titel"
               description: "Beschreibung"

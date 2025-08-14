@@ -92,21 +92,21 @@ fr:
               hide_login: "Masquer l'identifiant"
               sticky_navbar: "Barre de navigation fixe"
             blocks:
-              label: "Liens de navigation"
+              label: "Menu"
               menu_link:
                 label: "Étiquette"
                 link: "Lien"
               child_link:
                 label: "Étiquette"
                 link: "Lien"
-                icon: "Icone"
+                icon: "Icône"
               side_link:
                 label: "Étiquette"
                 link: "Lien"
               side_child_link:
                 label: "Étiquette"
                 link: "Lien"
-                icon: "Icone"
+                icon: "Icône"
           shop_all_products:
             name: "Tous les produits"
             settings:
@@ -245,7 +245,7 @@ fr:
               image: "Image"
               video_url: "URL de la vidéo"
               video_autoplay: "Lecture automatique de vidéo"
-              video_loop: "Boucle vidéo"
+              video_loop: "Vidéo en boucle"
               size: "Taille"
               show_primary_cta: "Afficher l'appel à l'action principal"
               primary_cta_link: "Lien de l'appel à l'action principal"
@@ -353,7 +353,7 @@ fr:
               gradient_end: "Fin du dégradé"
               title: "Titre"
               title_color: "Couleur du titre"
-              secondary_cta: "CTA Secondaire"
+              secondary_cta: "CTA secondaire"
           cta_split_with_image:
             name: "Appel à l'action divisé avec image"
             settings:
@@ -424,7 +424,7 @@ fr:
               title: "Titre"
               title_color: "Couleur du titre"
             blocks:
-              label: "Mise en valeur simple"
+              label: "Surligner"
               highlight:
                 title: "Titre"
                 title_color: "Couleur du titre"
@@ -482,7 +482,7 @@ fr:
                 title_color: "Couleur du titre"
                 description_color: "Couleur de la description"
                 icon_color: "Couleur de l'icône"
-                icon: "Icone"
+                icon: "Icône"
                 title: "Titre"
                 description: "Description"
           testimonial_side_by_side:
@@ -492,7 +492,7 @@ fr:
               label: "Témoignage"
               testimonial:
                 content: "Contenu"
-                avatar: "avatar"
+                avatar: "Avatar"
                 company_logo: "Logo de l'entreprise"
                 full_name: "Nom et prénom"
                 job_title: "Intitulé du poste"
@@ -514,6 +514,6 @@ fr:
               image: "Image"
               video_url: "URL de la vidéo"
               video_autoplay: "Lecture automatique de la vidéo"
-              video_loop: "Boucle de la vidéo"
+              video_loop: "Vidéo en boucle"
               title: "Titre"
               description: "Description"

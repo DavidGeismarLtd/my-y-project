@@ -92,7 +92,7 @@ it:
               hide_login: "Nascondi nome di login"
               sticky_navbar: "Barra di navigazione fissa"
             blocks:
-              label: "Link barra di navigazione"
+              label: "Menu"
               menu_link:
                 label: "Etichetta"
                 link: "Link"
@@ -353,7 +353,7 @@ it:
               gradient_end: "Fine sfumatura"
               title: "Titolo"
               title_color: "Colore titolo"
-              secondary_cta: "CTA secondario"
+              secondary_cta: "CTA secondaria"
           cta_split_with_image:
             name: "CTA, separata con immagine"
             settings:

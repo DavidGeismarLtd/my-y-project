@@ -600,7 +600,7 @@ it:
       quotes: Preventivi
       invoices: Fatture
       stripe_live_customer_id: ID cliente Stripe live
-      stripe_test_customer_id: ID cliente Stripe test
+      stripe_test_customer_id: ID cliente Stripe di prova
       management_modes:
         budget: Budget
         buy: Vendita
@@ -1425,11 +1425,11 @@ it:
         rise_up_group_items: Gruppi associati
         collaborators_count: Numero di collaboratori
         collaborators: Collaboratori
-        billing_detail: Dettagli di fatturazione
+        billing_detail: Dati di fatturazione
         quotes: Preventivi
         invoices: Fatture
         stripe_live_customer_id: ID cliente Stripe live
-        stripe_test_customer_id: ID cliente Stripe test
+        stripe_test_customer_id: ID cliente Stripe di prova
         management_modes:
           budget: Budget
           buy: Vendita
@@ -2260,11 +2260,11 @@ it:
         rise_up_group_items: Gruppi associati
         collaborators_count: Numero di collaboratori
         collaborators: Collaboratori
-        billing_detail: Dettagli di fatturazione
+        billing_detail: Dati di fatturazione
         quotes: Preventivi
         invoices: Fatture
         stripe_live_customer_id: ID cliente Stripe live
-        stripe_test_customer_id: ID cliente Stripe test
+        stripe_test_customer_id: ID cliente Stripe di prova
         management_modes:
           budget: Budget
           buy: Vendita
@@ -3311,11 +3311,11 @@ it:
         rise_up_group_items: Gruppi associati
         collaborators_count: Numero di collaboratori
         collaborators: Collaboratori
-        billing_detail: Dettagli di fatturazione
+        billing_detail: Dati di fatturazione
         quotes: Preventivi
         invoices: Fatture
         stripe_live_customer_id: ID cliente Stripe live
-        stripe_test_customer_id: ID cliente Stripe test
+        stripe_test_customer_id: ID cliente Stripe di prova
         management_modes:
           budget: Budget
           buy: Vendita
@@ -4003,7 +4003,7 @@ it:
         greeting: "Ciao %{customer_name},"
         message: "La tua richiesta per la formazione %{learning_items_titles} è stata approvata. Ora puoi accedere alla tua formazione"
         button_text: "Accedi alla formazione"
-        organization_message: "Ora puoi assegnare i posti ai membri del tuo team. Visita il tuo pannello di controllo dell'organizzazione per scoprirlo: <a href=\"%{organization_dashboard_url}\">Pannello di controllo dell'organizzazione</a>"
+        organization_message: "Ora puoi assegnare i posti ai membri del tuo team. Visita il pannello di controllo della tua organizzazione per scoprirlo: <a href=\"%{organization_dashboard_url}\">Pannello di controllo dell'organizzazione</a>"
       request_rejected:
         subject: "La tua richiesta è stata rifiutata"
         title: "La tua richiesta è stata rifiutata"

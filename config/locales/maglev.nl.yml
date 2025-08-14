@@ -92,7 +92,7 @@ nl:
               hide_login: "Inloggen verbergen"
               sticky_navbar: "Vastgezette navigatiebalk"
             blocks:
-              label: "Navigatielinks"
+              label: "Menu"
               menu_link:
                 label: "Label"
                 link: "Link"
@@ -385,9 +385,9 @@ nl:
               label: "Functie"
               feature:
                 title: "Titel"
-                title_color: "Titelkleur"
+                title_color: "Kleur van titel"
                 description: "Beschrijving"
-                description_color: "Beschrijvingskleur"
+                description_color: "Kleur van beschrijving"
           header_simple:
             name: "Eenvoudige koptekst"
             settings:
@@ -424,10 +424,10 @@ nl:
               title: "Titel"
               title_color: "Titelkleur"
             blocks:
-              label: "Markering"
+              label: "Markeren"
               highlight:
                 title: "Titel"
-                title_color: "Titelkleur"
+                title_color: "Kleur van titel"
                 background_color: "Achtergrondkleur"
           logo_cloud_simple_with_heading:
             name: "Eenvoudige logowolk met koptekst"
@@ -454,7 +454,7 @@ nl:
                 title: "Titel"
                 category: "Categorie"
                 date: "Datum"
-                title_color: "Titelkleur"
+                title_color: "Kleur van titel"
                 link: "Link"
           our_latest_news:
             name: "Ons laatste nieuws"
@@ -477,11 +477,11 @@ nl:
               gradient_start: "Start verloop"
               gradient_end: "Einde verloop"
             blocks:
-              label: "Statistiek"
+              label: "Statistieken"
               stat:
-                title_color: "Titelkleur"
-                description_color: "Beschrijvingskleur"
-                icon_color: "Pictogramkleur"
+                title_color: "Kleur van titel"
+                description_color: "Kleur van beschrijving"
+                icon_color: "Kleur van pictogram"
                 icon: "Pictogram"
                 title: "Titel"
                 description: "Beschrijving"

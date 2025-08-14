@@ -92,7 +92,7 @@ es:
               hide_login: "Ocultar inicio de sesión"
               sticky_navbar: "Barra de navegación fija"
             blocks:
-              label: "Enlaces de navegación"
+              label: "Menú"
               menu_link:
                 label: "Etiqueta"
                 link: "Enlace"

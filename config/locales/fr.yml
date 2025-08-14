@@ -597,8 +597,8 @@ fr:
       collaborators_count: Nombre de collaborateurs
       collaborators: Collaborateurs
       billing_detail: Détails de facturation
-      quotes: Vos Devis
-      invoices: Vos factures
+      quotes: Devis
+      invoices: Factures
       stripe_live_customer_id: ID client Stripe en production
       stripe_test_customer_id: ID client Stripe en test
       management_modes:
@@ -1426,8 +1426,8 @@ fr:
         collaborators_count: Nombre de collaborateurs
         collaborators: Collaborateurs
         billing_detail: Détails de facturation
-        quotes: Vos Devis
-        invoices: Vos factures
+        quotes: Devis
+        invoices: Factures
         stripe_live_customer_id: ID client Stripe en production
         stripe_test_customer_id: ID client Stripe en test
         management_modes:
@@ -1887,7 +1887,7 @@ fr:
         last_name: Nom
         access_control_list: Permissions
       product:
-        allow_registration_on_rise_up_waiting_list: Autoriser l'inscription sur la liste d'attente RiseUp
+        allow_registration_on_rise_up_waiting_list: Autoriser l'inscription sur la liste d'attente Rise Up
         show_learning_item_content: Afficher le contenu de la formation
         position: Position
         registration_form_url: URL du formulaire d'inscription
@@ -2261,8 +2261,8 @@ fr:
         collaborators_count: Nombre de collaborateurs
         collaborators: Collaborateurs
         billing_detail: Détails de facturation
-        quotes: Vos Devis
-        invoices: Vos factures
+        quotes: Devis
+        invoices: Factures
         stripe_live_customer_id: ID client Stripe en production
         stripe_test_customer_id: ID client Stripe en test
         management_modes:
@@ -3312,8 +3312,8 @@ fr:
         collaborators_count: Nombre de collaborateurs
         collaborators: Collaborateurs
         billing_detail: Détails de facturation
-        quotes: Vos Devis
-        invoices: Vos factures
+        quotes: Devis
+        invoices: Factures
         stripe_live_customer_id: ID client Stripe en production
         stripe_test_customer_id: ID client Stripe en test
         management_modes:
@@ -4895,7 +4895,7 @@ fr:
         filter_by_acquisition_mode: Filtrer par offres
         filter_by_language: Filtrer par langues
         filter_by_skill: Filtrer par compétences
-        filter_by_category: Filter par catégories
+        filter_by_category: Filtrer par catégories
         filter_by_entity: Filtrer par partenaire
         filter_by_duration: Filtrer par durée (en minutes)
         featured_category: 'Contenus %{category}'

@@ -3998,7 +3998,7 @@ es:
         message: "Su solicitud para la formación %{learning_items_titles} ha sido aprobada. Ahora puede proceder al pago para obtener acceso a su formación"
         button_text: "Pagar ahora"
       request_approved:
-        subject: "Su solicitud fue aprobada"
+        subject: "Su solicitud se ha aprobado"
         title: "Su solicitud fue aprobada"
         greeting: "Hola, %{customer_name}:"
         message: "Su solicitud para la formación %{learning_items_titles} ha sido aprobada. Ahora puede acceder a su formación"

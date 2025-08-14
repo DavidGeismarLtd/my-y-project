@@ -599,8 +599,8 @@ nl:
       billing_detail: Factureringsgegevens
       quotes: Offertes
       invoices: Facturen
-      stripe_live_customer_id: Stripe live klant-ID
-      stripe_test_customer_id: Stripe test klant-ID
+      stripe_live_customer_id: Live klant-ID voor Stripe
+      stripe_test_customer_id: Testklant-ID voor Stripe
       management_modes:
         budget: Budget
         buy: Verkoop
@@ -1428,8 +1428,8 @@ nl:
         billing_detail: Factureringsgegevens
         quotes: Offertes
         invoices: Facturen
-        stripe_live_customer_id: Stripe live klant-ID
-        stripe_test_customer_id: Stripe test klant-ID
+        stripe_live_customer_id: Live klant-ID voor Stripe
+        stripe_test_customer_id: Testklant-ID voor Stripe
         management_modes:
           budget: Budget
           buy: Verkoop
@@ -2263,8 +2263,8 @@ nl:
         billing_detail: Factureringsgegevens
         quotes: Offertes
         invoices: Facturen
-        stripe_live_customer_id: Stripe live klant-ID
-        stripe_test_customer_id: Stripe test klant-ID
+        stripe_live_customer_id: Live klant-ID voor Stripe
+        stripe_test_customer_id: Testklant-ID voor Stripe
         management_modes:
           budget: Budget
           buy: Verkoop
@@ -3314,8 +3314,8 @@ nl:
         billing_detail: Factureringsgegevens
         quotes: Offertes
         invoices: Facturen
-        stripe_live_customer_id: Stripe live klant-ID
-        stripe_test_customer_id: Stripe test klant-ID
+        stripe_live_customer_id: Live klant-ID voor Stripe
+        stripe_test_customer_id: Testklant-ID voor Stripe
         management_modes:
           budget: Budget
           buy: Verkoop
@@ -4003,7 +4003,7 @@ nl:
         greeting: "Hallo %{customer_name},"
         message: "Uw aanvraag voor de training %{learning_items_titles} is goedgekeurd. U heeft nu toegang tot de training"
         button_text: "Toegang tot training"
-        organization_message: "U kunt nu de plaatsen toewijzen aan uw teamleden. Bezoek uw organisatiedashboard om dit te bekijken: <a href=\"%{organization_dashboard_url}\">Organisatiedashboard</a>"
+        organization_message: "U kunt nu de plaatsen toewijzen aan uw teamleden. Ga naar het dashboard van uw organisatie om het te bekijken: <a href=\"%{organization_dashboard_url}\">Organisatiedashboard</a>"
       request_rejected:
         subject: "Uw aanvraag is afgewezen"
         title: "Uw aanvraag is afgewezen"
