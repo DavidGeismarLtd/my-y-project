@@ -4,7 +4,7 @@
         # cancel = unregister on riseup
         def handle
           case params[:event_type]
-          when 'training_session_registration_created', 
+          when 'training_session_registration_created'
             create
           when 'training_session_registration_updated'
             update
