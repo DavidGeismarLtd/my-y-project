@@ -95,6 +95,15 @@ class Registration < ApplicationRecord
 
   #   errors.add(:status, 'Only one user learning item can have a status of granted at a time.')
   # end
+  # 
+  def state
+    case learning_item_type
+    when 'RiseUp::Session', 'RiseUp::TrainingPath', 'RiseUp::Training'
+      learning_item.lms_data['state'] || 'unknown'
+    else
+      'unknown'
+    end
+  end
 
   def get_user_stats
     LmsType.namespace_for(account.lms_type)::FetchRegistrationStatsService.call(registration: self)
