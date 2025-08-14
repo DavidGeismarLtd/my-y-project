@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.2].define(version: 2025_07_24_142803) do
+ActiveRecord::Schema[7.2].define(version: 2025_08_14_150757) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_stat_statements"
   enable_extension "plpgsql"
@@ -76,8 +76,11 @@ ActiveRecord::Schema[7.2].define(version: 2025_07_24_142803) do
     t.jsonb "stripe_invoice_data", default: {}
     t.boolean "entity_enabled", default: false, null: false
     t.boolean "b2b_only", default: false, null: false
+    t.string "rise_up_company_id", comment: "ID of the Rise Up company associated with the account"
+    t.text "rise_up_hmac_webhook_signature_secret_ciphertext"
     t.index ["account_owner_id"], name: "index_accounts_on_account_owner_id"
     t.index ["name"], name: "index_accounts_on_name", unique: true
+    t.index ["rise_up_company_id"], name: "index_accounts_on_rise_up_company_id", unique: true
     t.index ["subdomain", "domain"], name: "index_accounts_on_subdomain_and_domain", unique: true
   end
 

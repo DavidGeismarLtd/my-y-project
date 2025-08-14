@@ -45,6 +45,8 @@ class AccountCreationService < ApplicationService
     :bic,
     :bank_account_name,
     :riseup_mode,
+    :rise_up_company_id,
+    :rise_up_hmac_webhook_signature_secret,
     :riseup_cloud
   )
 
@@ -91,7 +93,9 @@ class AccountCreationService < ApplicationService
     google_map_api_key: nil,
     iban: nil,
     bic: nil,
-    bank_account_name: nil
+    bank_account_name: nil,
+    rise_up_hmac_webhook_signature_secret: nil,
+    rise_up_company_id: nil
   )
     @account = account # Set the provided account
     self.with_stripe_account = with_stripe_account
@@ -138,6 +142,8 @@ class AccountCreationService < ApplicationService
     self.bic = bic
     self.bank_account_name = bank_account_name
     self.theme = theme
+    self.rise_up_hmac_webhook_signature_secret = rise_up_hmac_webhook_signature_secret
+    self.rise_up_company_id = rise_up_company_id
   end
 
   def call
@@ -174,6 +180,8 @@ class AccountCreationService < ApplicationService
       rise_up_session_groups_enabled: rise_up_session_mode == 'session_group',
       riseup_mode:,
       riseup_cloud:,
+      rise_up_company_id:,
+      rise_up_hmac_webhook_signature_secret:,
     )
 
     @account.save!

@@ -15,6 +15,20 @@ Rails.application.routes.draw do
   end
 
   constraints(Constraint::IsYunooPlatform.new) do
+
+    namespace :rise_up do
+      namespace :webhooks do
+        # only one method accessible by POST #handle
+        post 'courses/handle', to: 'courses#handle'
+        post 'groups/handle', to: 'groups#handle'
+        post 'learning_paths/handle', to: 'learning_paths#handle'
+        post 'course_registrations/handle', to: 'course_registrations#handle'
+        post 'training_sessions/handle', to: 'training_sessions#handle'
+        post 'training_session_registrations/handle', to: 'training_session_registrations#handle'
+        post 'learning_path_registrations/handle', to: 'learning_path_registrations#handle'
+      end
+    end
+    
     namespace :stripe do
       get 'connected-accounts/registration-completed', to: 'connected_accounts#registration_completed', as: :connected_account_registration_completed
     end
@@ -50,19 +64,6 @@ Rails.application.routes.draw do
   draw(:organizations)
   draw(:api)
   draw(:ssls)
-
-  namespace :rise_up do
-    namespace :webhooks do
-      # only one method accessible by POST #handle
-      post 'courses/handle', to: 'courses#handle'
-      post 'groups/handle', to: 'groups#handle'
-      post 'learning_paths/handle', to: 'learning_paths#handle'
-      post 'course_registrations/handle', to: 'course_registrations#handle'
-      post 'training_sessions/handle', to: 'training_sessions#handle'
-      post 'training_session_registrations/handle', to: 'training_session_registrations#handle'
-      post 'learning_path_registrations/handle', to: 'learning_path_registrations#handle'
-    end
-  end
 
   namespace :stripe_webhooks do
     resources :events, only: [:create]

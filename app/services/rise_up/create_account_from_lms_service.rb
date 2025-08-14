@@ -96,6 +96,8 @@ module RiseUp
         with_lms_item: @decrypted_params['with_lms_item'] || false,
         rise_up_session_mode: @decrypted_params['rise_up_session_mode'] || 'session',
         riseup_mode: @decrypted_params['riseup_mode'] || 'production',
+        rise_up_company_id: @decrypted_params['rise_up_company_id'],
+        rise_up_hmac_webhook_signature_secret: @decrypted_params['rise_up_hmac_webhook_signature_secret'],
       }
     end
 
@@ -125,6 +127,8 @@ module RiseUp
         font_href: @decrypted_params[:font_href],
         text_color_on_gradient: @decrypted_params[:text_color_on_gradient],
         riseup_cloud: @decrypted_params[:riseup_cloud] || 'aws',
+        rise_up_company_id: @decrypted_params[:rise_up_company_id],
+        rise_up_hmac_webhook_signature_secret: @decrypted_params[:rise_up_hmac_webhook_signature_secret]
       }
     end
 

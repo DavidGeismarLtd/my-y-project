@@ -17,7 +17,9 @@ module RiseUp
                   :font_css_rule,
                   :font_href,
                   :text_color_on_gradient,
-                  :riseup_cloud
+                  :riseup_cloud,
+                  :rise_up_company_id,
+                  :rise_up_hmac_webhook_signature_secret
 
     def initialize(
       subdomain:,
@@ -48,7 +50,9 @@ module RiseUp
       font_css_rule: nil,
       font_href: nil,
       text_color_on_gradient: nil,
-      riseup_cloud: 'aws'
+      rise_up_company_id: nil,
+      rise_up_hmac_webhook_signature_secret: nil,
+      riseup_cloud: 'aws',
     )
       super(
         subdomain: subdomain,
@@ -65,7 +69,9 @@ module RiseUp
         with_stripe_account: with_stripe_account,
         rise_up_session_mode: rise_up_session_mode,
         theme: theme,
-        riseup_cloud: riseup_cloud
+        riseup_cloud: riseup_cloud,
+        rise_up_company_id: rise_up_company_id,
+        rise_up_hmac_webhook_signature_secret: rise_up_hmac_webhook_signature_secret
       )
       
       self.with_lms_sync = with_lms_sync
@@ -75,7 +81,9 @@ module RiseUp
       self.rise_up_public_api_key = rise_up_public_api_key
       self.rise_up_sso_secret = rise_up_sso_secret
       self.rise_up_partner_id = rise_up_partner_id
+      self.rise_up_hmac_webhook_signature_secret = rise_up_hmac_webhook_signature_secret
       self.riseup_cloud = riseup_cloud
+      self.rise_up_company_id = rise_up_company_id
     
       defaults = AccountDefaults.app_styles
     

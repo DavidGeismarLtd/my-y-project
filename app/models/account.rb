@@ -4,57 +4,60 @@
 #
 # Table name: accounts
 #
-#  id                                                       :bigint           not null, primary key
-#  auto_sync                                                :boolean          default(FALSE), not null
-#  b2b_only                                                 :boolean          default(FALSE), not null
-#  blocked                                                  :boolean          default(FALSE), not null
-#  catalog_mode                                             :string           default("single"), not null
-#  default_catalog_entity                                   :string           default("product"), not null
-#  demo_status                                              :boolean          default(FALSE), not null
-#  domain                                                   :string           default("yunoo.io")
-#  email                                                    :string
-#  end_free_trial_date                                      :date
-#  entity_enabled                                           :boolean          default(FALSE), not null
-#  human_name                                               :string
-#  invoicing_service                                        :string           default("stripe")
-#  last_lms_sync_date                                       :datetime
-#  lms_sync_status                                          :string           default("never_synced")
-#  lms_type                                                 :string
-#  moodle_competencies_activated                            :boolean          default(TRUE)
-#  name                                                     :string
-#  payment_mode                                             :string           default("test"), not null
-#  payment_processor                                        :string           default("stripe"), not null
-#  rise_up_session_groups_enabled                           :boolean          default(FALSE)
-#  rise_up_session_mode                                     :string           default("session"), not null
-#  riseup_cloud                                             :string           default("aws")
-#  riseup_mode                                              :string           default("production")
-#  self_register                                            :boolean          default(FALSE), not null
-#  sitemap_url                                              :string
-#  status                                                   :string           default("created")
-#  stripe_account_kind                                      :string           default("connected")
-#  stripe_account_mode                                      :string           default("live")
-#  stripe_active                                            :boolean          default(FALSE), not null
-#  stripe_checkout_custom_fields_company_configuration      :jsonb
-#  stripe_checkout_custom_fields_indidividual_configuration :jsonb
-#  stripe_checkout_phone_number_collection                  :boolean          default(FALSE)
-#  stripe_checkout_ui_mode                                  :string           default("hosted_page")
-#  stripe_invoice_data                                      :jsonb
-#  stripe_payment_data                                      :jsonb
-#  subdomain                                                :string
-#  subscription_active                                      :boolean          default(FALSE), not null
-#  sync_moodle_tenant                                       :boolean          default(FALSE), not null
-#  yunoo_subscription_model                                 :string           default("tokens")
-#  created_at                                               :datetime         not null
-#  updated_at                                               :datetime         not null
-#  account_owner_id                                         :integer
-#  individual_stripe_customer_portal_configuration_id       :string
-#  yunoo_google_analytics_measurement_id                    :string
-#  yunoo_google_tag_manager_container_id                    :string
+#  id                                                                        :bigint           not null, primary key
+#  auto_sync                                                                 :boolean          default(FALSE), not null
+#  b2b_only                                                                  :boolean          default(FALSE), not null
+#  blocked                                                                   :boolean          default(FALSE), not null
+#  catalog_mode                                                              :string           default("single"), not null
+#  default_catalog_entity                                                    :string           default("product"), not null
+#  demo_status                                                               :boolean          default(FALSE), not null
+#  domain                                                                    :string           default("yunoo.io")
+#  email                                                                     :string
+#  end_free_trial_date                                                       :date
+#  entity_enabled                                                            :boolean          default(FALSE), not null
+#  human_name                                                                :string
+#  invoicing_service                                                         :string           default("stripe")
+#  last_lms_sync_date                                                        :datetime
+#  lms_sync_status                                                           :string           default("never_synced")
+#  lms_type                                                                  :string
+#  moodle_competencies_activated                                             :boolean          default(TRUE)
+#  name                                                                      :string
+#  payment_mode                                                              :string           default("test"), not null
+#  payment_processor                                                         :string           default("stripe"), not null
+#  rise_up_hmac_webhook_signature_secret_ciphertext                          :text
+#  rise_up_session_groups_enabled                                            :boolean          default(FALSE)
+#  rise_up_session_mode                                                      :string           default("session"), not null
+#  riseup_cloud                                                              :string           default("aws")
+#  riseup_mode                                                               :string           default("production")
+#  self_register                                                             :boolean          default(FALSE), not null
+#  sitemap_url                                                               :string
+#  status                                                                    :string           default("created")
+#  stripe_account_kind                                                       :string           default("connected")
+#  stripe_account_mode                                                       :string           default("live")
+#  stripe_active                                                             :boolean          default(FALSE), not null
+#  stripe_checkout_custom_fields_company_configuration                       :jsonb
+#  stripe_checkout_custom_fields_indidividual_configuration                  :jsonb
+#  stripe_checkout_phone_number_collection                                   :boolean          default(FALSE)
+#  stripe_checkout_ui_mode                                                   :string           default("hosted_page")
+#  stripe_invoice_data                                                       :jsonb
+#  stripe_payment_data                                                       :jsonb
+#  subdomain                                                                 :string
+#  subscription_active                                                       :boolean          default(FALSE), not null
+#  sync_moodle_tenant                                                        :boolean          default(FALSE), not null
+#  yunoo_subscription_model                                                  :string           default("tokens")
+#  created_at                                                                :datetime         not null
+#  updated_at                                                                :datetime         not null
+#  account_owner_id                                                          :integer
+#  individual_stripe_customer_portal_configuration_id                        :string
+#  rise_up_company_id(ID of the Rise Up company associated with the account) :string
+#  yunoo_google_analytics_measurement_id                                     :string
+#  yunoo_google_tag_manager_container_id                                     :string
 #
 # Indexes
 #
 #  index_accounts_on_account_owner_id      (account_owner_id)
 #  index_accounts_on_name                  (name) UNIQUE
+#  index_accounts_on_rise_up_company_id    (rise_up_company_id) UNIQUE
 #  index_accounts_on_subdomain_and_domain  (subdomain,domain) UNIQUE
 #
 class Account < ApplicationRecord
@@ -87,6 +90,10 @@ class Account < ApplicationRecord
   validates :default_catalog_entity, presence: true, inclusion: { in: %w[product moodle_course] }
   validates :demo_status, inclusion: { in: [true, false] }
   validates :entity_enabled, inclusion: { in: [true, false] }
+  validates :rise_up_company_id, uniqueness: true, allow_nil: true, if: :lms_type_rise_up?
+
+  has_encrypted :rise_up_hmac_webhook_signature_secret
+
   enum catalog_mode: {
     single: 'single',
     multi: 'multi'
