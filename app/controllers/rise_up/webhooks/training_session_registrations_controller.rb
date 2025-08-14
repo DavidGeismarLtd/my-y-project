@@ -199,11 +199,12 @@
                     :deleted_date,
                     :title,
                     :language,
-                    skills: [],
+                    :edu_duration,
                     :reference,
+                    skills: [],
                     categories: [],
                     keywords: [],
-                    :edu_duration
+                    
                   ]
                 ]
               ],
@@ -214,11 +215,11 @@
                 :deleted_date,
                 :title,
                 :language,
-                skills: [],
+                :edu_duration,
                 :reference,
+                skills: [],
                 categories: [],
                 keywords: [],
-                :edu_duration
               ]
             ]
           )
