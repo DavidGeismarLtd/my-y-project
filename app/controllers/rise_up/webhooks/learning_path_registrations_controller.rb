@@ -1,13 +1,14 @@
   module RiseUp
     module Webhooks
       class LearningPathRegistrationsController < BaseController
+        # cancel = unregister on riseup
         def handle
           case params[:event_type]
           when 'learning_path_registration_created', 
             create
           when 'learning_path_registration_updated'
             update
-          when 'learning_path_registration_deleted', 'learning_path_registration_archived'
+          when 'learning_path_registration_deleted', 'learning_path_registration_archived', 'learning_path_registration_cancelled'
             archive
           else
             render json: { error: 'Unknown event type' }, status: :bad_request

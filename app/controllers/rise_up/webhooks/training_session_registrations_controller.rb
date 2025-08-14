@@ -1,13 +1,14 @@
   module RiseUp
     module Webhooks
       class TrainingSessionRegistrationsController < BaseController
+        # cancel = unregister on riseup
         def handle
           case params[:event_type]
           when 'training_session_registration_created', 
             create
           when 'training_session_registration_updated'
             update
-          when 'training_session_registration_deleted', 'training_session_registration_archived'
+          when 'training_session_registration_deleted', 'training_session_registration_archived', 'training_session_registration_cancelled'
             archive
           else
             render json: { error: 'Unknown event type' }, status: :bad_request
