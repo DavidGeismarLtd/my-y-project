@@ -82,4 +82,8 @@ class AccessHistory < ApplicationRecord
   }
 
   present_select_options(:status)
+
+  def revoked?
+    status_revoked? || status_canceled? || status_archived?
+  end
 end
