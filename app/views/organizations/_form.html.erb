@@ -26,6 +26,15 @@
     </div>
   </div>
 
+
+
+  <%# --- Custom fields --- %>
+  <%= f.fields_for :custom_field_values, @organization_form.custom_field_values do |cf| %>
+    <%= render_custom_field_input(cf) %>
+  <% end %>
+
+  <%# insert custom fields here %>
+
   <div class="field-unit mb-4">
     <div class="field-unit__label">
       <%= f.label :email %>

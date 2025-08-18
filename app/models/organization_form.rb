@@ -22,6 +22,17 @@ class OrganizationForm
     catalog_id
   ]
 
+
+
+
+  # allow form builder & controller to work with nested attributes transparently
+  def custom_field_values
+    organization.custom_field_values
+  end
+
+  def custom_field_values_attributes=(attrs)
+    organization.assign_attributes(custom_field_values_attributes: attrs)
+  end
  
   #'create_organization_owner'
   # When initializing, determine the form type based on the email presence
@@ -29,6 +40,10 @@ class OrganizationForm
   def initialize(params = {}, form_type = nil)
     # If no form type is provided, use 'invite_organization_owner' when an email is given,
     # or 'without_owner' when it is not.
+
+     # Let ActiveModel::Model assign params to any available writers,
+    # which includes `custom_field_values_attributes=`
+    super(params)
     self.form_type = form_type || (params[:email].present? ? 'invite_organization_owner' : 'without_owner')
     (OWNER_ATTRS + ORGANIZATION_ATTRS).each do |key|
       send("#{key}=", params[key])

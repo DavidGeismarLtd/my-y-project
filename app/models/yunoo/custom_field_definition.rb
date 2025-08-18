@@ -6,11 +6,13 @@
 #  entity_type :string           not null
 #  field_type  :string           not null
 #  name        :string           not null
+#  required    :boolean          default(FALSE), not null
 #  account_id  :bigint           not null
 #
 # Indexes
 #
 #  index_yunoo_custom_field_definitions_on_account_id  (account_id)
+#  index_yunoo_custom_field_definitions_on_required    (required)
 #
 module Yunoo
   class CustomFieldDefinition < ActiveRecord::Base
@@ -20,6 +22,8 @@ module Yunoo
     validates :name, uniqueness: { scope: %i[account_id entity_type] }
     validates :field_type, presence: true
     validates :entity_type, presence: true
+    validates :required, inclusion: { in: [true, false] }
+
     enum field_type: {
       string: 'string',
       text: 'text',

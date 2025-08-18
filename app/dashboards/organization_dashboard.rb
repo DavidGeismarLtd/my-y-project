@@ -65,7 +65,9 @@ class OrganizationDashboard < Administrate::BaseDashboard
       collection: Organization.present_management_modes
     ),
     stripe_live_customer_id: Field::String,
-    stripe_test_customer_id: Field::String
+    stripe_test_customer_id: Field::String,
+    custom_field_values: Field::HasMany.with_options(export: false),
+
   }.freeze
 
   # COLLECTION_ATTRIBUTES
@@ -88,6 +90,7 @@ class OrganizationDashboard < Administrate::BaseDashboard
       tax_number
       phone
       organization_owner
+      custom_field_values
     ],
     catalog_and_collaborators: %i[
       catalog

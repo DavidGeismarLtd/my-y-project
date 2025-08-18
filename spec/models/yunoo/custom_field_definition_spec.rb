@@ -6,13 +6,14 @@
 #  entity_type :string           not null
 #  field_type  :string           not null
 #  name        :string           not null
+#  required    :boolean          default(FALSE), not null
 #  account_id  :bigint           not null
 #
 # Indexes
 #
 #  index_yunoo_custom_field_definitions_on_account_id  (account_id)
+#  index_yunoo_custom_field_definitions_on_required    (required)
 #
-# spec/models/yunoo/custom_field_definition_spec.rb
 require 'rails_helper'
 
 RSpec.describe Yunoo::CustomFieldDefinition, type: :model do

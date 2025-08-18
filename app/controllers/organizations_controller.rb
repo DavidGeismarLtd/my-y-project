@@ -16,6 +16,7 @@ class OrganizationsController < ApplicationController
     @organization_form = OrganizationForm.new
     authorize :organization, :new?
     redirect_to root_path if current_user && !current_user&.admin?
+     ensure_custom_fields_for_form!(@organization_form)  # 👈 build for initial render
     fetch_maglev_dummy_page(path: 'new-organization') if maglev_site_enabled?
   end
 
@@ -32,6 +33,10 @@ class OrganizationsController < ApplicationController
         )
       )
     else
+
+      # 👇 Rebuild any missing CFVs so the form can render them again
+      ensure_custom_fields_for_form!(@organization_form)
+      
       fetch_maglev_dummy_page(path: 'new-organization') if maglev_site_enabled?
       render :new
     end
@@ -79,6 +84,26 @@ class OrganizationsController < ApplicationController
 
   private
 
+  def ensure_custom_fields_for_form!(form)
+    org = form.organization
+    # Preload definitions for the helper to avoid N+1
+    org.custom_field_values.includes(:custom_field_definition)
+    build_custom_field_values!(org)
+  end
+
+  # Build a CFV for each definition that applies to Organization and doesn't have a value yet
+  def build_custom_field_values!(org)
+    defs = Yunoo::CustomFieldDefinition.where(entity_type: "organization")
+
+    existing_def_ids = org.custom_field_values.map(&:custom_field_definition_id).compact
+    defs.where.not(id: existing_def_ids).each do |definition|
+      org.custom_field_values.build(
+        custom_field_definition: definition
+        # account_id: org.account_id || current_tenant&.id  # add if you need it explicitly
+      )
+    end
+  end
+
   def notify_tenant!
     AccountNotificationsMailer.with(
       organization_owner: @organization_form.organization_owner
@@ -114,7 +139,8 @@ class OrganizationsController < ApplicationController
         :first_name,
         :last_name,
         :email,
-        :password
+        :password,
+        custom_field_values_attributes: %i[id value custom_field_definition_id _destroy]
       )
   end
 end

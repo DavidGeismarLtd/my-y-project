@@ -25,8 +25,27 @@ module Yunoo
     belongs_to :custom_field_definition, class_name: 'Yunoo::CustomFieldDefinition'
     belongs_to :entity, polymorphic: true
 
+    validate :required_value_present
+
+
     def self.table_name_prefix
       'yunoo_'
+    end
+    
+    private
+
+    def required_value_present
+      return unless custom_field_definition&.required?
+
+      case custom_field_definition.field_type
+      when "boolean"
+        # If "required" for a boolean means it MUST be checked:
+        errors.add(:value, :accepted) unless ActiveModel::Type::Boolean.new.cast(value)
+        # If instead you only want “a value must be submitted” (0 or 1), replace the line above with:
+        # errors.add(:value, :blank) if value.nil?
+      else
+        errors.add(:value, :blank) if value.blank?
+      end
     end
   end
 end
