@@ -31,7 +31,8 @@ module Yunoo
       float: 'float',
       boolean: 'boolean',
       date: 'date',
-      datetime: 'datetime'
+      datetime: 'datetime',
+      select: 'select'
     }, _prefix: true
 
     enum entity_type: {
