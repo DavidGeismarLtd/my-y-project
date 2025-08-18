@@ -33,12 +33,12 @@
             I18n.t('menu.login'),
             new_user_session_path,
             class: 'p-4 text-sm inline-flex items-center hover:bg-primary-as-text transition'
-          ) if @catalog.signin_enabled? %>
+          ) if @catalog&.signin_enabled? %>
         <%= link_to(
             I18n.t('menu.sign_up'),
             sign_up_path,
             class: 'p-4 text-sm inline-flex items-center hover:bg-primary-as-text transition'
-          ) if @catalog.signup_enabled?%>
+          ) if @catalog&.signup_enabled?%>
       <% end %>
       <% if current_tenant.multicurrency? || current_tenant.multilingual? %>
         <div class="flex p-4 pt-2">

@@ -1,0 +1,35 @@
+<% main_menu_links_blocks.each do |maglev_block| %>
+    <%= maglev_block.wrapper_tag.div class: "block" do %>
+      <% if maglev_block.children? %>
+        <!-- Parent menu item with submenu -->
+        <div class="-mx-3 flex items-center rounded-lg hover:bg-gray-50">
+          <%= maglev_block.setting_tag :link, class: 'flex-1 block px-3 py-2 text-base/7 font-semibold text-gray-900' do %>
+            <%= maglev_block.setting_tag :label, html_tag: :span %>
+          <% end %>
+          <button type="button" class="p-2 text-gray-900" data-action="click->navbar-constrained#toggleMobileSubmenu">
+            <svg class="size-5 transition-transform duration-200" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
+              <path fill-rule="evenodd" d="M5.22 8.22a.75.75 0 0 1 1.06 0L10 11.94l3.72-3.72a.75.75 0 1 1 1.06 1.06l-4.25 4.25a.75.75 0 0 1-1.06 0L5.22 9.28a.75.75 0 0 1 0-1.06Z" clip-rule="evenodd" />
+            </svg>
+          </button>
+        </div>
+        <!-- Submenu items -->
+        <div class="hidden mt-2 ml-4 space-y-1" data-navbar-constrained-target="mobileSubmenu">
+          <% maglev_block.children.each do |nested_maglev_block| %>
+            <%= nested_maglev_block.wrapper_tag.div do %>
+              <%= nested_maglev_block.setting_tag :link, class: '-mx-3 flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-gray-700 hover:bg-gray-50' do %>
+                <% if nested_maglev_block.settings.icon.present? %>
+                  <%= nested_maglev_block.setting_tag :icon, class: 'h-5 w-5 text-gray-500' %>
+                <% end %>
+                <%= nested_maglev_block.setting_tag :label, html_tag: :span %>
+              <% end %>
+            <% end %>
+          <% end %>
+        </div>
+      <% else %>
+        <!-- Regular menu item without submenu -->
+        <%= maglev_block.setting_tag :link, class: '-mx-3 block rounded-lg px-3 py-2 text-base/7 font-semibold text-gray-900 hover:bg-gray-50' do %>
+          <%= maglev_block.setting_tag :label, html_tag: :span %>
+        <% end %>
+      <% end %>
+    <% end %>
+  <% end %>

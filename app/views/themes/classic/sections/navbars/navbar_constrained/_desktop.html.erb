@@ -1,0 +1,61 @@
+  <nav class="flex items-center justify-between p-6 lg:px-8" aria-label="Global" data-sticky-navbar-target="navbar">
+    <div class="mx-auto max-w-7xl w-full flex items-center justify-between">
+      <div class="flex">
+        <%= link_to maglev_site_link, class: "-m-1.5 p-1.5" do %>
+          <% if maglev_section.settings.logo.present? %>
+              <%= maglev_section.setting_tag :logo, class: 'h-8 w-auto' %>
+            <% else %>
+              <%= logo(raw_transformation: 'h_66', class: 'h-8 w-auto') %>
+            <% end %>
+        <% end %>
+      </div>
+      <div class="flex lg:hidden">
+        <button type="button" class="-m-2.5 inline-flex items-center justify-center rounded-md p-2.5 text-gray-700" data-action="click->navbar-constrained#openMenu">
+          <svg class="size-6" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" data-slot="icon">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
+          </svg>
+        </button>
+      </div>
+      <div class="hidden lg:flex lg:m-auto lg:gap-x-12">
+        <%= render "themes/classic/sections/navbars/navbar_constrained/desktop/main_menu_links", main_menu_links_blocks: main_menu_links_blocks, maglev_section: maglev_section%>
+      </div>
+      <div class="hidden lg:flex lg:justify-end lg:items-center lg:gap-4">
+        <% if maglev_section.settings.display_search.true? %>
+          <div data-controller='reveal' data-reveal-hidden-class='hidden' class='flex items-center'>
+            <%= render 'shared/search_bar_mobile' %>
+          </div>
+        <% end %>
+        <div class="flex">
+          <% if current_tenant.multicurrency? && current_tenant.currencies.length > 1 && maglev_section.settings.with_currency.true? %>
+            <% rounded_class = current_tenant.multilingual? && current_tenant.languages.length > 1 ? 'rounded-tl-md rounded-bl-md' : 'rounded-md' %>
+            <div class="shrink-0 <%= rounded_class %> border border-gray-300">
+              <%= render "shared/currency_selector" %>
+            </div>
+          <% end %>
+
+          <% if current_tenant.multilingual? && current_tenant.languages.length > 1 %>
+            <% rounded_class = current_tenant.multicurrency? && current_tenant.currencies.length > 1 && maglev_section.settings.with_currency.true? ? 'rounded-tr-md rounded-br-md border-l-0' : 'rounded-md' %>
+            <div class="<%= rounded_class %> shrink-0 border border-gray-300">
+              <%= render 'shared/lang_switch' %>
+            </div>
+          <% end %>
+        </div>
+
+        <% if current_tenant.should_display_cart? && maglev_section.settings.with_cart.true? %>
+          <%= link_to main_app.cart_path, class: 'cart btn btn-secondary btn-icon' do %>
+            <%= count_cart_items_tag %>
+            <i class="fas fa-shopping-cart"></i>
+          <% end %>
+        <% end %>
+
+        <% if current_user.present? %>
+          <%= render "themes/classic/sections/navbars/navbar_constrained/desktop/user_informations" %>
+        <% elsif !maglev_section.settings.hide_login.true? %>
+          <%= render "themes/classic/sections/navbars/navbar_constrained/desktop/authentication_links" %>
+        <% end %>
+        <% if side_link_block %>
+          <%= render "themes/classic/sections/navbars/navbar_constrained/desktop/side_link", side_link_block: side_link_block %>
+        <% end %>
+      </div>
+    </div>
+  </nav>

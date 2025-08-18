@@ -1,0 +1,12 @@
+<div class="py-6 border-t border-gray-200 space-y-2">
+  <%= link_to(
+      I18n.t('menu.login'),
+      main_app.new_user_session_path,
+      class: '-mx-3 block rounded-lg px-3 py-2 text-base/7 font-semibold text-gray-900 hover:bg-gray-50'
+    ) if @catalog.signin_enabled? %>
+  <%= link_to(
+      I18n.t('menu.sign_up'),
+      sign_up_path,
+      class: '-mx-3 block rounded-lg px-3 py-2 text-base/7 font-semibold text-gray-900 hover:bg-gray-50'
+    ) if @catalog&.signup_enabled? %>
+</div>

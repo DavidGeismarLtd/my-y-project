@@ -1,0 +1,12 @@
+<div class="flex items-center gap-2">
+  <%= link_to(
+      I18n.t('menu.sign_up'),
+      sign_up_path,
+      class: 'text-sm/6 font-semibold text-gray-900 hover:text-gray-700'
+    ) if @catalog&.signup_enabled? %>
+  <%= link_to(
+      I18n.t('menu.login'),
+      main_app.new_user_session_path,
+      class: 'text-sm/6 font-semibold bg-gray-900 text-white px-3 py-2 rounded-md hover:bg-gray-700 transition'
+    ) if @catalog.signin_enabled? %>
+</div>

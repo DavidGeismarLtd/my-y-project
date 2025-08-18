@@ -70,12 +70,12 @@
                   I18n.t('menu.sign_up'),
                   sign_up_path,
                   class: 'btn btn-secondary ml-4 md:!text-xs xl:!text-sm'
-                ) if @catalog.signup_enabled?%>
+                ) if @catalog&.signup_enabled?%>
               <%= link_to(
                   I18n.t('menu.login'),
                   new_user_session_path,
                   class: 'btn btn-primary ml-4 md:!text-xs xl:!text-sm'
-                ) if @catalog.signin_enabled? %>
+                ) if @catalog&.signin_enabled? %>
             </div>
           <% end %>
         </div>

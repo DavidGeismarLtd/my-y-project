@@ -1,0 +1,22 @@
+<div class="py-6 border-t border-gray-200">
+  <div class="relative cursor-pointer flex items-center gap-2" data-controller="floating-menu" data-floating-menu-target="trigger" data-floating-menu-trigger="user-settings" data-action="click->floating-menu#toggle">
+    <div class="user-initials-icon shrink-0 grow-0 font-bold w-[44px] h-[44px] rounded-full bg-primary text-white text-sm flex items-center justify-center">
+      <%= current_user.initials %>
+    </div>
+    <div class="user-info shrink-1 grow-1 overflow-hidden whitespace-nowrap flex flex-col">
+      <span class="user-name text-sm text-ellipsis overflow-hidden font-semibold" title="<%= current_user.full_name %>"><%= current_user.full_name %></span>
+      <span class="user-email text-sm text-gray-500 text-ellipsis overflow-hidden" title="<%= current_user.email %>"><%= current_user.email %></span>
+    </div>
+    <div class="toogle-icon min-w-[1.5rem] min-h-[1.5rem] flex items-center justify-center relative rounded-full hover:bg-gray-100 transition">
+      <svg class="w-4 h-4 text-gray-600" fill="currentColor" viewBox="0 0 20 20">
+        <path fill-rule="evenodd" d="M5.22 8.22a.75.75 0 0 1 1.06 0L10 11.94l3.72-3.72a.75.75 0 1 1 1.06 1.06l-4.25 4.25a.75.75 0 0 1-1.06 0L5.22 9.28a.75.75 0 0 1 0-1.06Z" clip-rule="evenodd" />
+      </svg>
+    </div>
+    <%= render(
+      partial: 'shared/floating_menu_user',
+      locals: {
+        partial_id: "account-items",
+        classes: "absolute right-0 top-18 z-[100] min-w-[12.5rem]"
+      }) %>
+  </div>
+</div>

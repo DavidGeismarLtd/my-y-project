@@ -4,7 +4,7 @@
     <%= link_to I18n.t('views.devise.shared.links.login'), new_session_path(resource_name, checkout_type: params[:checkout_type], checkout: params[:checkout]&.to_unsafe_h), class: "!text-sm inline-block bg-primary-as-text link mt-4" %><br />
   <% end %>
 
-  <%- if devise_mapping.registerable? && controller_name != 'registrations' && @catalog.signup_enabled? %>
+  <%- if devise_mapping.registerable? && controller_name != 'registrations' && @catalog&.signup_enabled? %>
     <span class="mr-2"><%= I18n.t('views.devise.shared.links.not_client_yet') %></span>
     <%= link_to I18n.t('views.devise.shared.links.create_account'), new_registration_path(resource_name, checkout_type: params[:checkout_type], checkout: params[:checkout]&.to_unsafe_h), class: "!text-sm inline-block bg-primary-as-text link mt-4" %><br />
   <% end %>

@@ -1,0 +1,76 @@
+  <!-- Mobile menu, show/hide based on menu open state. -->
+  <div class="lg:hidden hidden" role="dialog" aria-modal="true" data-navbar-constrained-target="mobileMenu">
+    <!-- Background backdrop, show/hide based on slide-over state. -->
+    <div class="fixed inset-0 z-50" data-action="click->navbar-constrained#closeMenu"></div>
+    <div class="fixed inset-y-0 right-0 z-50 w-full overflow-y-auto bg-white p-6 sm:max-w-sm sm:ring-1 sm:ring-gray-900/10">
+      <div class="flex items-center justify-between">
+        <%= link_to maglev_site_link, class: "-m-1.5 p-1.5" do %>
+          <% if maglev_section.settings.mobile_logo.present? %>
+            <%= maglev_section.setting_tag :mobile_logo, class: 'h-8 w-auto' %>
+          <% else %>
+            <%= logo(raw_transformation: 'h_66', class: 'h-8 w-auto') %>
+          <% end %>
+        <% end %>
+        <button type="button" class="-m-2.5 rounded-md p-2.5 text-gray-700" data-action="click->navbar-constrained#closeMenu">
+          <span class="sr-only">Close menu</span>
+          <svg class="size-6" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" data-slot="icon">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <div class="mt-6 flow-root">
+        <div class="-my-6 divide-y divide-gray-500/10">
+          <% if maglev_section.settings.display_search.true? %>
+            <div class="py-6">
+              <div data-controller='reveal' data-reveal-hidden-class='hidden' class='flex items-center'>
+                <%= render 'shared/search_bar_mobile' %>
+              </div>
+            </div>
+          <% end %>
+          <div class="space-y-2 py-6">
+            <%= render "themes/classic/sections/navbars/navbar_constrained/mobile/main_menu_links", main_menu_links_blocks: main_menu_links_blocks, maglev_section: maglev_section %>
+          </div>
+          <div class="py-6">
+            <% if side_link_block %>
+              <%= render "themes/classic/sections/navbars/navbar_constrained/mobile/side_link", side_link_block: side_link_block %>
+            <% end %>
+          </div>
+
+          <% if (current_tenant.multicurrency? && maglev_section.settings.with_currency.true?) || current_tenant.multilingual? %>
+            <div class="py-6 border-t border-gray-200">
+              <div class="flex">
+                <% if current_tenant.multicurrency? && current_tenant.currencies.length > 1 && maglev_section.settings.with_currency.true? %>
+                  <% rounded_class = current_tenant.multilingual? && current_tenant.languages.length > 1 ? 'rounded-tl-md rounded-bl-md' : 'rounded-md' %>
+                  <div class="<%= rounded_class %> border border-gray-300 flex">
+                    <%= render "shared/currency_selector", menu_position: "left-0" %>
+                  </div>
+                <% end %>
+
+                <% if current_tenant.multilingual? && current_tenant.languages.length > 1 %>
+                  <% rounded_class = current_tenant.multicurrency? && current_tenant.currencies.length > 1 && maglev_section.settings.with_currency.true? ? 'rounded-tr-md rounded-br-md border-l-0' : 'rounded-md' %>
+                  <div class="<%= rounded_class %> border border-gray-300 flex">
+                    <%= render 'shared/lang_switch' %>
+                  </div>
+                <% end %>
+              </div>
+            </div>
+          <% end %>
+
+          <% if current_tenant.should_display_cart? && maglev_section.settings.with_cart.true? %>
+            <div class="py-6 border-t border-gray-200">
+              <%= link_to main_app.cart_path, class: 'cart btn btn-secondary btn-icon w-full flex items-center justify-center gap-2' do %>
+                <%= count_cart_items_tag %>
+                <i class="fas fa-shopping-cart"></i>
+              <% end %>
+            </div>
+          <% end %>
+
+          <% if current_user.present? %>
+            <%= render "themes/classic/sections/navbars/navbar_constrained/mobile/user_informations" %>
+          <% elsif !maglev_section.settings.hide_login.true? %>
+            <%= render "themes/classic/sections/navbars/navbar_constrained/mobile/authentication_links" %>
+          <% end %>
+        </div>
+      </div>
+    </div>
+  </div>

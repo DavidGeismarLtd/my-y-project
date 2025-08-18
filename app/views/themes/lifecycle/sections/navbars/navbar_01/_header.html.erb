@@ -84,7 +84,7 @@
               items: account_items
             }) %>
         </div>
-      <% elsif @catalog.signup_enabled? %>
+      <% elsif @catalog&.signup_enabled? %>
         <%= link_to(
             I18n.t('menu.login'),
             main_app.new_user_session_path,
