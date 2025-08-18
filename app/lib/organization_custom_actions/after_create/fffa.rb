@@ -12,10 +12,18 @@ module OrganizationCustomActions
         @lms_client.retrieve_users({ CUSTOM_FIELD_NAME => @organization.club_number }).each do |user|
           next if user.email.blank? || user.email.downcase == @organization.organization_owner.email.downcase
 
-          collaborator = @organization.collaborators.find_or_initialize_by(email: user.email.downcase)
-          collaborator.first_name = user.firstname
-          collaborator.last_name = user.lastname
-          collaborator.save!
+          payload = {
+            'email'      => user.email.downcase,
+            'first_name' => user.firstname
+            'last_name'  => user.lastname
+          }.compact
+
+          begin
+            Organizations::CreateCollaboratorService.call(@organization, payload)
+          rescue Organizations::ExistingCollabatorError
+            Rails.logger.info("User #{user.email} already exists in organization #{@organization.name}")
+            # Already linked to this organization — safe to skip.
+          end
         end
       end
     end

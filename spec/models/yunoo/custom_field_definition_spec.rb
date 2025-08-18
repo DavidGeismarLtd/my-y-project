@@ -7,12 +7,14 @@
 #  field_type  :string           not null
 #  name        :string           not null
 #  required    :boolean          default(FALSE), not null
+#  unique      :boolean          default(FALSE), not null
 #  account_id  :bigint           not null
 #
 # Indexes
 #
 #  index_yunoo_custom_field_definitions_on_account_id  (account_id)
 #  index_yunoo_custom_field_definitions_on_required    (required)
+#  index_yunoo_custom_field_definitions_on_unique      (unique)
 #
 require 'rails_helper'
 

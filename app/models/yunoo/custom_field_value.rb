@@ -27,12 +27,31 @@ module Yunoo
 
     validate :required_value_present
 
+    validate :value_unique_within_account_for_definition,
+          if: -> { custom_field_definition&.unique? && value.present? }
 
     def self.table_name_prefix
       'yunoo_'
     end
-    
+
     private
+
+    # Ensure the value is unique within the account for this definition
+    def value_unique_within_account_for_definition
+      scope = self.class.where(
+        account_id: account_id,
+        custom_field_definition_id: custom_field_definition_id
+      ).where.not(id: id)
+
+      exists =
+        if %w[string text].include?(custom_field_definition.field_type)
+          scope.where('LOWER(value) = ?', value.downcase).exists? # case-insensitive for text
+        else
+          scope.where(value: value).exists?
+        end
+
+      errors.add(:value, :taken) if exists
+    end
 
     def required_value_present
       return unless custom_field_definition&.required?
