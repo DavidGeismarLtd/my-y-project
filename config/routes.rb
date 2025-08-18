@@ -19,6 +19,7 @@ Rails.application.routes.draw do
     namespace :rise_up do
       namespace :webhooks do
         # only one method accessible by POST #handle
+        post 'users/handle', to: 'users#handle'
         post 'courses/handle', to: 'courses#handle'
         post 'groups/handle', to: 'groups#handle'
         post 'learning_paths/handle', to: 'learning_paths#handle'
