@@ -32,7 +32,7 @@
 
           Rails.logger.info "Processing user update for LMS ID: #{params[:content][:id]}"
           if ACCOUNTS_WITH_CUSTOM_ACTIONS.include?(current_tenant.name.parameterize.underscore)
-            ::Users::Webhooks::OnRiseUpUpdate::CustomActionJob.perform_later(lms_user.to_h, current_tenant)
+            ::Users::Webhooks::OnRiseUpUpdate::CustomActionJob.perform_later(lms_user, current_tenant)
           end
 
           user = User.find_by(lms_id: params[:content][:id]) || User.find_by(email: params[:content][:email])
@@ -69,7 +69,7 @@
         private
 
         def lms_user
-          @lms_user ||= params[:content]
+          @lms_user ||= params[:content].to_h
         end
       end
     end
