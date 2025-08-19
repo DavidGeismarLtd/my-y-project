@@ -22,7 +22,7 @@ module UserCustomActions
             lms_id: @lms_user["id"]
           )
         else
-          Rails.logger.error("No user found with LMS ID #{@lms_user["id"]}, cannot update.")
+          Rails.logger.info("No user found with LMS ID #{@lms_user["id"]}, cannot update.")
           return
         end
       end

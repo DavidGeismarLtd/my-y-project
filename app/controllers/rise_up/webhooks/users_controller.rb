@@ -20,6 +20,8 @@
           if ACCOUNTS_WITH_CUSTOM_ACTIONS.include?(current_tenant.name.parameterize.underscore)
             ::Users::Webhooks::OnRiseUpCreate::CustomActionJob.perform_later(lms_user, current_tenant.id)
           end
+          # just render 200 # no message
+          render json: {}, status: :ok
         end
 
         def update
@@ -47,7 +49,7 @@
             )
             render json: { message: 'User updated successfully' }, status: :ok
           else
-            render json: { error: 'User not found' }, status: :not_found
+            render json: { error: 'User not found' }, status: :ok
           end
         end
 
@@ -63,6 +65,7 @@
             ::Users::Webhooks::OnRiseUpArchive::CustomActionJob.perform_later(lms_user, current_tenant.id)
           end
 
+          render json: {}, status: :ok
         end
 
 
