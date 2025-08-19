@@ -32,15 +32,18 @@
 
           Rails.logger.info "Processing user update for LMS ID: #{params[:content][:id]}"
           if ACCOUNTS_WITH_CUSTOM_ACTIONS.include?(current_tenant.name.parameterize.underscore)
-            ::Users::Webhooks::OnRiseUpUpdate::CustomActionJob.perform(lms_user, current_tenant)
+            ::Users::Webhooks::OnRiseUpUpdate::CustomActionJob.perform_later(lms_user, current_tenant)
           end
 
           user = User.find_by(lms_id: params[:content][:id]) || User.find_by(email: params[:content][:email])
           if user
             user.update(
-              lms_id: params[:content][:id],
-              lms_email: params[:content][:email],
-              lms_data: params[:content]
+              first_name: lms_user["firstname"],
+              last_name: lms_user["lastname"],
+              lms_email: lms_user["email"],
+              username: lms_user["username"],
+              lms_data: lms_user,
+              lms_id: lms_user["id"]
             )
             render json: { message: 'User updated successfully' }, status: :ok
           else
@@ -65,10 +68,8 @@
 
         private
 
-        def course_registration_params
-          params.require(:content).permit(
-            :id
-          )
+        def lms_user
+          @lms_user ||= params[:content]
         end
       end
     end
