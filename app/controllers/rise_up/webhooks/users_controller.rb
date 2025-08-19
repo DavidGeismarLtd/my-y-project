@@ -17,7 +17,7 @@
 
         def create
           Rails.logger.info "Processing user creation for LMS ID: #{params[:content][:id]}"
-          if ACCOUNTS_WITH_CUSTOM_ACTIONS.include?(account.name.parameterize.underscore)
+          if ACCOUNTS_WITH_CUSTOM_ACTIONS.include?(current_tenant.name.parameterize.underscore)
             ::Users::Webhooks::OnRiseUpCreate::CustomActionJob.perform(lms_user, current_tenant)
           end
         end
@@ -25,12 +25,13 @@
         def update
 
           Rails.logger.info "Processing user update for LMS ID: #{params[:content][:id]}"
+          Rails.logger.info "current tenant: #{current_tenant.name}"
 
           # log the all payload for debugging
           Rails.logger.info "Payload: #{params[:content].inspect}"
 
           Rails.logger.info "Processing user update for LMS ID: #{params[:content][:id]}"
-          if ACCOUNTS_WITH_CUSTOM_ACTIONS.include?(account.name.parameterize.underscore)
+          if ACCOUNTS_WITH_CUSTOM_ACTIONS.include?(current_tenant.name.parameterize.underscore)
             ::Users::Webhooks::OnRiseUpUpdate::CustomActionJob.perform(lms_user, current_tenant)
           end
 
@@ -55,7 +56,7 @@
           Rails.logger.info "Payload: #{params[:content].inspect}"
 
           Rails.logger.info "Processing user archive for LMS ID: #{params[:content][:id]}"
-          if ACCOUNTS_WITH_CUSTOM_ACTIONS.include?(account.name.parameterize.underscore)
+          if ACCOUNTS_WITH_CUSTOM_ACTIONS.include?(current_tenant.name.parameterize.underscore)
             ::Users::Webhooks::OnRiseUpArchive::CustomActionJob.perform(lms_user, current_tenant)
           end
 
