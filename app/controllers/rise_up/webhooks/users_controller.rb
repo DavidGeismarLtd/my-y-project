@@ -18,7 +18,7 @@
         def create
           Rails.logger.info "Processing user creation for LMS ID: #{params[:content][:id]}"
           if ACCOUNTS_WITH_CUSTOM_ACTIONS.include?(current_tenant.name.parameterize.underscore)
-            ::Users::Webhooks::OnRiseUpCreate::CustomActionJob.perform(lms_user, current_tenant)
+            ::Users::Webhooks::OnRiseUpCreate::CustomActionJob.perform_later(lms_user, current_tenant.id)
           end
         end
 
@@ -32,7 +32,7 @@
 
           Rails.logger.info "Processing user update for LMS ID: #{params[:content][:id]}"
           if ACCOUNTS_WITH_CUSTOM_ACTIONS.include?(current_tenant.name.parameterize.underscore)
-            ::Users::Webhooks::OnRiseUpUpdate::CustomActionJob.perform_later(lms_user, current_tenant)
+            ::Users::Webhooks::OnRiseUpUpdate::CustomActionJob.perform_later(lms_user, current_tenant.id)
           end
 
           user = User.find_by(lms_id: params[:content][:id]) || User.find_by(email: params[:content][:email])
@@ -60,7 +60,7 @@
 
           Rails.logger.info "Processing user archive for LMS ID: #{params[:content][:id]}"
           if ACCOUNTS_WITH_CUSTOM_ACTIONS.include?(current_tenant.name.parameterize.underscore)
-            ::Users::Webhooks::OnRiseUpArchive::CustomActionJob.perform(lms_user, current_tenant)
+            ::Users::Webhooks::OnRiseUpArchive::CustomActionJob.perform_later(lms_user, current_tenant.id)
           end
 
         end
