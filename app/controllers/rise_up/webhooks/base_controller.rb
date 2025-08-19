@@ -14,10 +14,10 @@ module RiseUp
         cid = params[:company_id] || parsed_body['company_id']
         Rails.logger.info "Setting tenant for company ID: #{cid.inspect}"
         # Adjust the lookup to your schema (e.g., company.lms_id or company.external_id)
-        company = Account.find_by(rise_up_company_id: cid.to_s)
-        return render json: { error: 'Unknown company' }, status: :unauthorized unless company
+        account = Account.find_by(rise_up_company_id: cid.to_s)
+        return render json: { error: 'Unknown company' }, status: :unauthorized unless account
 
-        ActsAsTenant.current_tenant = company
+        ActsAsTenant.current_tenant = account
       end
 
 
