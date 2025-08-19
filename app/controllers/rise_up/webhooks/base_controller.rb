@@ -59,7 +59,7 @@ module RiseUp
         # Adjust to where you store the secret. Examples:
         # Company.find_by(lms_id: company_id)&.webhook_secret
         # RiseUp::TenantSecret.find_by(company_id: company_id)&.secret
-        Account.find_by(rise_up_company_id: company_id.to_s)&.hmac_webhook_signature_secret
+        Account.find_by(rise_up_company_id: company_id.to_s)&.rise_up_hmac_webhook_signature_secret
       end
 
       def extract_signature_header
