@@ -69,7 +69,15 @@
         private
 
         def lms_user
-          @lms_user ||= params[:content].to_h
+          @lms_user ||= params
+            .require(:content)
+            .permit(
+              :created_date, :updated_date, :deleted_date, :id,
+              :firstname, :lastname, :email, :username, :role,
+              :id_partner, :language, :rhid
+            )
+            .to_h
+            .with_indifferent_access
         end
       end
     end
