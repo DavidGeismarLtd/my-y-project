@@ -13,7 +13,7 @@ module RiseUp
       def set_tenant_from_company_id!
         cid = params[:company_id] || parsed_body['company_id']
         # Adjust the lookup to your schema (e.g., company.lms_id or company.external_id)
-        company = Account.find_by(rise_up_company_id: cid)
+        company = Account.find_by(rise_up_company_id: cid.to_s)
         return render json: { error: 'Unknown company' }, status: :unauthorized unless company
 
         ActsAsTenant.current_tenant = company
@@ -39,7 +39,7 @@ module RiseUp
 
         # We need the company secret; use company_id from raw payload to avoid spoofing via params.
         cid = (JSON.parse(raw)['company_id'] rescue nil) || params[:company_id]
-         secret = webhook_secret_for_company_id(cid)
+         secret = webhook_secret_for_company_id(cid.to_s)
         return render json: { error: 'Unknown company' }, status: :unauthorized if secret.blank?
 
         expected = OpenSSL::HMAC.hexdigest('sha256', secret, raw)
@@ -55,6 +55,7 @@ module RiseUp
         # Adjust to where you store the secret. Examples:
         # Company.find_by(lms_id: company_id)&.webhook_secret
         # RiseUp::TenantSecret.find_by(company_id: company_id)&.secret
+        Rails.logger.info "Fetching webhook secret for company ID: #{company_id}"
         Account.find_by(lms_id: company_id)&.hmac_webhook_signature_secret
       end
 
