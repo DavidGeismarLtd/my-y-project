@@ -22,7 +22,7 @@ module Users
         # safe_constantize avoids raising if the class doesn't exist
         def call
           class_name = "UserCustomActions::OnRiseUpUpdate::#{@account.name.parameterize.underscore.camelize}"
-
+          klass = class_name.safe_constantize
           if klass
             klass.call(@lms_user, @account)
           elsif EXPECTED_ACCOUNTS.include?(@account.name.parameterize.underscore)
