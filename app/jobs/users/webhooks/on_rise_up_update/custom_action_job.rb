@@ -9,7 +9,7 @@ module Users
           account = Account.find(account_id)
           ::Users::Webhooks::OnRiseUpUpdate::CustomActionRunnerService.call(lms_user, account)
         rescue => e
-          Rails.logger.error("Custom user action failed for LMS User ID #{lms_user.id}: #{e.message}")
+          Rails.logger.error("Custom user action failed for LMS User ID #{lms_user["id"]}: #{e.message}")
           Sentry.capture_exception(e)
         end
       end
