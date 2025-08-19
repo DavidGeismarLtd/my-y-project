@@ -21,6 +21,7 @@ module Users
         # parameterize.underscore.camelize handles unexpected characters and formatting
         # safe_constantize avoids raising if the class doesn't exist
         def call
+          Rails.logger.info "In CustomActionRunnerService call for account: #{@account.name}"
           class_name = "UserCustomActions::OnRiseUpUpdate::#{@account.name.parameterize.underscore.camelize}"
           klass = class_name.safe_constantize
           if klass
