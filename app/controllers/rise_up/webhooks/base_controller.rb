@@ -63,8 +63,8 @@ module RiseUp
       end
 
       def extract_signature_header
-        Rails.logger.info "All headers: #{request.headers.to_h.inspect}"
-        header = request.headers['X_RISEUP_SIGNATURE']
+        # Rails.logger.info "All headers: #{request.headers.to_h.inspect}"
+        header = request.headers['HTTP_X_RISEUP_SIGNATURE']
         return if header.blank?
 
         # Accept either "sha256=<hex>" or just "<hex>"
