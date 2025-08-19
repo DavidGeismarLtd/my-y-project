@@ -63,6 +63,7 @@ module RiseUp
       end
 
       def extract_signature_header
+        Rails.logger.info "Extracting signature header from request headers: #{request.headers.inspect}"
         header = request.headers['X_RISEUP_SIGNATURE']
         return if header.blank?
 
