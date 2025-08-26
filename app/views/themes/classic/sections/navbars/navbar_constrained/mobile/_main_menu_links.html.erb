@@ -3,9 +3,10 @@
       <% if maglev_block.children? %>
         <!-- Parent menu item with submenu -->
         <div class="-mx-3 flex items-center rounded-lg hover:bg-gray-50">
-          <%= maglev_block.setting_tag :link, class: 'flex-1 block px-3 py-2 text-base/7 font-semibold text-gray-900' do %>
+          <!-- Parent items with children should only open submenu, never navigate -->
+          <button type="button" class="flex-1 block px-3 py-2 text-base/7 font-semibold text-gray-900 text-left" data-action="click->navbar-constrained#toggleMobileSubmenu">
             <%= maglev_block.setting_tag :label, html_tag: :span %>
-          <% end %>
+          </button>
           <button type="button" class="p-2 text-gray-900" data-action="click->navbar-constrained#toggleMobileSubmenu">
             <svg class="size-5 transition-transform duration-200" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
               <path fill-rule="evenodd" d="M5.22 8.22a.75.75 0 0 1 1.06 0L10 11.94l3.72-3.72a.75.75 0 1 1 1.06 1.06l-4.25 4.25a.75.75 0 0 1-1.06 0L5.22 9.28a.75.75 0 0 1 0-1.06Z" clip-rule="evenodd" />

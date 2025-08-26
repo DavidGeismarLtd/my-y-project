@@ -1,7 +1,14 @@
   <div class="relative">
       <%= side_link_block.wrapper_tag.div class: "flex items-center gap-x-1 text-sm/6 font-semibold text-gray-900", "aria-expanded": "false", data: { navbar_constrained_target: "dropdownTrigger", action: "mouseenter->navbar-constrained#showDropdown mouseleave->navbar-constrained#hideDropdown" } do %>
-        <%= side_link_block.setting_tag :link, class: 'text-sm/6 font-semibold text-gray-900' do %>
-          <%= side_link_block.setting_tag :label, html_tag: :span %>
+        <% if side_link_block.children? %>
+          <!-- Parent items with children should not navigate -->
+          <span class="text-sm/6 font-semibold text-gray-900">
+            <%= side_link_block.setting_tag :label, html_tag: :span %>
+          </span>
+        <% else %>
+          <%= side_link_block.setting_tag :link, class: 'text-sm/6 font-semibold text-gray-900' do %>
+            <%= side_link_block.setting_tag :label, html_tag: :span %>
+          <% end %>
         <% end %>
         <% if side_link_block.children? %>
           <svg class="size-5 flex-none text-gray-400" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
@@ -28,6 +35,8 @@
               </div>
             </div>
           </div>
+        <% else %>
+          <span class="pointer-events-none" aria-hidden="true">&rarr;</span>
         <% end %>
       <% end %>
     </div>
