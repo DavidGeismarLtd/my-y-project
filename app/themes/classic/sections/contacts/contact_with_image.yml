@@ -53,6 +53,7 @@ settings:
     id: subtitle
     type: text
     html: true
+    line_break: true
     nb_rows: 3
     default: "We'd love to hear from you. Send us a message and we'll respond as soon as possible."
 

@@ -63,6 +63,7 @@ settings:
     id: description
     type: text
     html: true
+    line_break: true
     nb_rows: 10
     default: |
       Knowledge is power. We are convinced of it. Better knowledge of your skin gives you the power to act at your best to preserve your youthful capital. Thanks to technology, we make our expertise available to everyone.

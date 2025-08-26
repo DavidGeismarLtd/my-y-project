@@ -71,6 +71,7 @@ settings:
     id: subtitle
     type: text
     html: true
+    line_break: true
     nb_rows: 3
     default: "Anim aute id magna aliqua ad ad non deserunt sunt. Qui irure qui lorem cupidatat commodo. Elit sunt amet fugiat veniam occaecat fugiat aliqua."
 # Definition of the blocks.
