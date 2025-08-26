@@ -32,6 +32,20 @@ settings:
     type: color
     default: "#FFFFFF"
     advanced: true
+
+  - label: "Size"
+    id: size
+    type: select
+    select_options:
+      - label: "Small"
+        value: "small"
+      - label: "Medium"
+        value: "medium"
+      - label: "Large"
+        value: "large"
+      - label: "Extra Large"
+        value: "extra_large"
+    default: "medium"
 # Definition of the blocks.
 # You can define as many types of blocks as you want.
 # Definition of the blocks.
@@ -74,6 +88,7 @@ sample:
   settings:
     gradient_start: "#ffffff"
     gradient_end: "#FFFFFF"
+    size: "medium"
   blocks:
     - type: stat
       settings:

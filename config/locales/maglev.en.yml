@@ -129,6 +129,7 @@ en:
               with_large_padding: "With large padding"
               gradient_start: "Gradient start"
               gradient_end: "Gradient end"
+              size: "Size"
               title: "Title"
               background_image: "Background image"
               gradient_opacity: "Gradient opacity"
@@ -174,6 +175,7 @@ en:
             settings:
               gradient_start: "Gradient start"
               gradient_end: "Gradient end"
+              size: "Size"
               show_primary_cta: "Show primary CTA"
               show_secondary_cta: "Show secondary CTA"
               primary_cta_link: "Primary CTA link"
@@ -191,6 +193,7 @@ en:
             settings:
               gradient_start: "Gradient start"
               gradient_end: "Gradient end"
+              size: "Size"
               title_color: "Title color"
               subtitle_color: "Subtitle color"
               title: "Title"
@@ -206,6 +209,7 @@ en:
             settings:
               gradient_start: "Gradient start"
               gradient_end: "Gradient end"
+              size: "Size"
               header_gradient_start: "Header gradient start"
               header_gradient_end: "Header gradient end"
               with_text: "With text"
@@ -219,6 +223,7 @@ en:
               with_large_padding: "With large padding"
               gradient_start: "Gradient start"
               gradient_end: "Gradient end"
+              size: "Size"
               background_image: "Background image"
               gradient_opacity: "Gradient opacity"
               title: "Title"
@@ -231,6 +236,7 @@ en:
               with_large_padding: "With large padding"
               gradient_start: "Gradient start"
               gradient_end: "Gradient end"
+              size: "Size"
               gradient_opacity: "Gradient opacity"
               video_url: "Video URL"
           text_and_image:
@@ -238,6 +244,7 @@ en:
             settings:
               gradient_start: "Gradient start"
               gradient_end: "Gradient end"
+              size: "Size"
               layout: "Layout"
               title: "Title"
               subtitle: "Subtitle"
@@ -246,7 +253,6 @@ en:
               video_url: "Video URL"
               video_autoplay: "Video Autoplay"
               video_loop: "Video Loop"
-              size: "Size"
               show_primary_cta: "Show primary CTA"
               primary_cta_link: "Primary CTA link"
               title_color: "Title color"
@@ -261,17 +267,18 @@ en:
             settings:
               gradient_start: "Gradient start"
               gradient_end: "Gradient end"
+              size: "Size"
               title: "Title"
               center_text: "Center text"
               text: "Text"
               title_color: "Title color"
               text_color: "Text color"
-              size: "Size"
           full_width_image:
             name: "Full width image"
             settings:
               gradient_start: "Gradient start"
               gradient_end: "Gradient end"
+              size: "Size"
               image: "Image"
               image_fit: "Image fit"
               image_alignment: "Image alignment"
@@ -283,6 +290,7 @@ en:
           contact_split_with_pattern:
             name: "Contact split with pattern"
             settings:
+              size: "Size"
               title: "Title"
               subtitle: "Subtitle"
               address: "Address"
@@ -300,6 +308,7 @@ en:
             settings:
               gradient_start: "Gradient start"
               gradient_end: "Gradient end"
+              size: "Size"
               title: "Title"
               subtitle: "Subtitle"
               layout: "Layout"
@@ -321,12 +330,14 @@ en:
               caption: "Caption"
               gradient_start: "Gradient start"
               gradient_end: "Gradient end"
+              size: "Size"
           cta_simple_centered:
             name: "CTA simple centered"
             settings:
               with_large_padding: "With large padding"
               gradient_start: "Gradient start"
               gradient_end: "Gradient end"
+              size: "Size"
               show_primary_cta: "Show primary CTA"
               show_secondary_cta: "Show secondary CTA"
               title: "Title"
@@ -339,6 +350,7 @@ en:
               with_large_padding: "With large padding"
               gradient_start: "Gradient start"
               gradient_end: "Gradient end"
+              size: "Size"
               show_primary_cta: "Show primary CTA"
               show_secondary_cta: "Show secondary CTA"
               title: "Title"
@@ -351,6 +363,7 @@ en:
               with_large_padding: "With large padding"
               gradient_start: "Gradient start"
               gradient_end: "Gradient end"
+              size: "Size"
               title: "Title"
               title_color: "Title color"
               secondary_cta: "Secondary CTA"
@@ -360,6 +373,7 @@ en:
               with_large_padding: "With large padding"
               gradient_start: "Gradient start"
               gradient_end: "Gradient end"
+              size: "Size"
               show_primary_cta: "Show primary CTA"
               show_secondary_cta: "Show secondary CTA"
               title_color: "Title color"
@@ -377,6 +391,7 @@ en:
             settings:
               gradient_start: "Gradient start"
               gradient_end: "Gradient end"
+              size: "Size"
               title: "Title"
               subtitle: "Subtitle"
               title_color: "Title color"
@@ -393,6 +408,7 @@ en:
             settings:
               gradient_start: "Gradient start"
               gradient_end: "Gradient end"
+              size: "Size"
               gradient_opacity: "Gradient opacity"
               title_color: "Title color"
               subtitle_color: "Subtitle color"
@@ -408,6 +424,7 @@ en:
               background_image: "Background image"
               gradient_start: "Gradient start"
               gradient_end: "Gradient end"
+              size: "Size"
               gradient_opacity: "Gradient opacity"
               title_color: "Title color"
               subtitle_color: "Subtitle color"
@@ -421,6 +438,7 @@ en:
             settings:
               gradient_start: "Gradient start"
               gradient_end: "Gradient end"
+              size: "Size"
               title: "Title"
               title_color: "Title color"
             blocks:
@@ -435,6 +453,7 @@ en:
               with_large_padding: "With large padding"
               gradient_start: "Gradient start"
               gradient_end: "Gradient end"
+              size: "Size"
               with_title: "Show title"
               title: "Title"
               title_color: "Title color"
@@ -476,6 +495,7 @@ en:
             settings:
               gradient_start: "Gradient start"
               gradient_end: "Gradient end"
+              size: "Size"
             blocks:
               label: "Stat"
               stat:
@@ -487,7 +507,8 @@ en:
                 description: "Description"
           testimonial_side_by_side:
             name: "Testimonial side by side"
-            settings: {}
+            settings:
+              size: "Size"
             blocks:
               label: "Testimonial"
               testimonial:
@@ -500,6 +521,7 @@ en:
             name: "Testimonial with large avatar"
             settings:
               with_large_padding: "With large padding"
+              size: "Size"
               content: "Content"
               avatar: "Avatar"
               full_name: "Full name"
@@ -509,6 +531,7 @@ en:
             settings:
               gradient_start: "Gradient start"
               gradient_end: "Gradient end"
+              size: "Size"
               title_color: "Title color"
               description_color: "Description color"
               image: "Image"

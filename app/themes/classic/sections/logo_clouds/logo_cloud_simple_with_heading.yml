@@ -12,7 +12,7 @@ category: logo_clouds
 # insert_button: false
 
 # Insert this section at the top or the bottom of the page (default: nil)
-# insert_at: top 
+# insert_at: top
 
 # one single instance per page?
 # singleton: true
@@ -21,63 +21,96 @@ category: logo_clouds
 # A setting type can be one of the following values: text, image, link, collection_item, checkbox, color and icon.
 # Please visit: https://docs.maglev.dev/concepts/setting for more explanation.
 settings:
-- label: "with large padding"
-  id: with_large_padding
-  type: checkbox
-  default: false
-  advanced: true
+  - label: "with large padding"
+    id: with_large_padding
+    type: checkbox
+    default: false
+    advanced: true
 
-- label: "Gradient Start"
-  id: gradient_start
-  type: color
-  default: '#ffffff'
-  advanced: true
+  - label: "Gradient Start"
+    id: gradient_start
+    type: color
+    default: "#ffffff"
+    advanced: true
 
-- label: "Gradient End"
-  id: gradient_end
-  type: color
-  default: '#FFFFFF'
-  advanced: true
+  - label: "Gradient End"
+    id: gradient_end
+    type: color
+    default: "#FFFFFF"
+    advanced: true
 
-- label: "Show title"
-  id: with_title
-  type: checkbox
-  advanced: true
-  default: true
-  
-- label: "Title"
-  id: title
-  type: text
-  default: "Data to enrich your online business"
+  - label: "Size"
+    id: size
+    type: select
+    select_options:
+      - label: "Small"
+        value: "small"
+      - label: "Medium"
+        value: "medium"
+      - label: "Large"
+        value: "large"
+      - label: "Extra Large"
+        value: "extra_large"
+    default: "medium"
 
-- label: "Title color"
-  id: title_color
-  type: color
-  default: "#000000" # Default to black
-  advanced: true
+  - label: "Show title"
+    id: with_title
+    type: checkbox
+    advanced: true
+    default: true
+
+  - label: "Title"
+    id: title
+    type: text
+    default: "Data to enrich your online business"
+
+  - label: "Title color"
+    id: title_color
+    type: color
+    default: "#000000" # Default to black
+    advanced: true
 
 blocks:
-- name: "Logo"
-  type: logo
-  settings:
-  - label: "Logo"
-    id: logo
-    type: image
-    default: https://tailwindcss.com/plus-assets/img/logos/158x48/transistor-logo-gray-900.svg
-  - label: "Link"
-    id: link
-    type: link
-    default: "#"
+  - name: "Logo"
+    type: logo
+    settings:
+      - label: "Logo"
+        id: logo
+        type: image
+        default: https://tailwindcss.com/plus-assets/img/logos/158x48/transistor-logo-gray-900.svg
+      - label: "Link"
+        id: link
+        type: link
+        default: "#"
 
 blocks_label: "Logo"
-
-
 # Definition of the blocks.
 # You can define as many types of blocks as you want.
 # Definition of the blocks.
 # You can define as many types of blocks as you want.
 
-
-# In order to get a section with "meaning" content for the editors, 
+# In order to get a section with "meaning" content for the editors,
 # you can set the default content of a new instance of this section.
 # (it's also be useful when taking a screenshot of the section).
+sample:
+  settings:
+    with_large_padding: false
+    gradient_start: "#ffffff"
+    gradient_end: "#FFFFFF"
+    size: "medium"
+    with_title: true
+    title: "Trusted by leading companies"
+    title_color: "#000000"
+  blocks:
+    - type: logo
+      settings:
+        logo: "https://tailwindcss.com/plus-assets/img/logos/158x48/transistor-logo-gray-900.svg"
+        link: "#"
+    - type: logo
+      settings:
+        logo: "https://tailwindcss.com/plus-assets/img/logos/158x48/reform-logo-gray-900.svg"
+        link: "#"
+    - type: logo
+      settings:
+        logo: "https://tailwindcss.com/plus-assets/img/logos/158x48/tuple-logo-gray-900.svg"
+        link: "#"

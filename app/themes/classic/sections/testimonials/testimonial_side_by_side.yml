@@ -18,7 +18,20 @@ category: testimonials
 # singleton: true
 
 # Please visit: https://docs.maglev.dev/concepts/setting for more explanation.
-settings: []
+settings:
+  - label: "Size"
+    id: size
+    type: select
+    select_options:
+      - label: "Small"
+        value: "small"
+      - label: "Medium"
+        value: "medium"
+      - label: "Large"
+        value: "large"
+      - label: "Extra Large"
+        value: "extra_large"
+    default: "medium"
 # Definition of the blocks.
 # You can define as many types of blocks as you want.
 # Definition of the blocks.
@@ -53,7 +66,8 @@ blocks_label: "testimonial"
 # you can set the default content of a new instance of this section.
 # (it's also be useful when taking a screenshot of the section).
 sample:
-  settings: {}
+  settings:
+    size: "medium"
   blocks:
     - type: testimonial
       settings:

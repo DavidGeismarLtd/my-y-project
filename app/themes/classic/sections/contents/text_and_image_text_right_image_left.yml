@@ -17,6 +17,20 @@ settings:
     default: "#FFFFFF"
     advanced: true
 
+  - label: "Size"
+    id: size
+    type: select
+    select_options:
+      - label: "Small"
+        value: "small"
+      - label: "Medium"
+        value: "medium"
+      - label: "Large"
+        value: "large"
+      - label: "Extra Large"
+        value: "extra_large"
+    default: "medium"
+
   - label: "Title color"
     id: title_color
     type: color
@@ -79,6 +93,7 @@ default:
     video_url: ""
     video_autoplay: false
     video_loop: false
+    size: "medium"
     title: "Use Tech to Promote Knowledge and Data-driven Innovation"
     description: |
       Knowledge is power. We are convinced of it. Better knowledge of your skin gives you the power to act at your best to preserve your youthful capital. Thanks to technology, we make our expertise available to everyone.
