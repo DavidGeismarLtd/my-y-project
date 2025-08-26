@@ -2,26 +2,26 @@
 <% title_klasses = maglev_section.settings.with_large_padding.true? ? "#{maglev_title_classes(maglev_section.settings.size)}" : "#{maglev_title_classes(maglev_section.settings.size)}"  %>
 <% subtitle_klasses = maglev_section.settings.with_large_padding.true? ? "#{maglev_text_classes(maglev_section.settings.size)}" : "#{maglev_text_classes(maglev_section.settings.size)}"  %>
 
-<%= maglev_section.wrapper_tag.section class: wrapper_klasses  do %>
+<%= maglev_section.wrapper_tag.section class: wrapper_klasses, role: "region", "aria-label": t('maglev.themes.classic.sections.cta_split_with_image.accessibility.section_label') do %>
   <div style="background-image: linear-gradient(to right, <%= section.settings.gradient_start %>, <%= section.settings.gradient_end %>);">
     <div class="mx-auto max-w-7xl px-6 lg:flex lg:items-center lg:justify-between lg:px-8 lg:gap-8">
       <div class="lg:flex lg:flex-grow lg:flex-col lg:items-start lg:justify-between lg:w-1/2">
         <%= maglev_section.setting_tag :title, html_tag: "h2", class: "#{title_klasses} font-bold tracking-tight text-black", style: "color: #{section.settings.title_color};"  %>
         <%= maglev_section.setting_tag :subtitle, html_tag: "div", class: "#{subtitle_klasses} leading-8 mt-4", style: "color: #{section.settings.subtitle_color};"  %>
-        <div class="flex items-center gap-x-6 lg:gap-x-8 <%= maglev_section.settings.size == 'small' ? 'mt-2' : 'mt-[24px]' %>">
+        <div class="flex items-center gap-x-6 lg:gap-x-8 <%= maglev_section.settings.size == 'small' ? 'mt-2' : 'mt-[24px]' %>" role="group" aria-label="<%= t('maglev.themes.classic.sections.cta_split_with_image.accessibility.buttons_group_label') %>">
           <% if maglev_section.settings.show_primary_cta.true? %>
             <div class="<%= maglev_button_classes(maglev_section.settings.size) %> !mt-0">
               <%= maglev_section.setting_tag :primary_cta, html_tag: "a", class: "btn btn-primary" %>
             </div>
           <% end %>
           <% if maglev_section.settings.show_secondary_cta.true? %>
-            <a href="<%= section.settings.secondary_cta.href %>" class="text-base leading-[normal] font-semibold"><%= section.settings.secondary_cta.text %> <span aria-hidden="true">→</span></a>
+            <a href="<%= section.settings.secondary_cta.href %>" class="text-base leading-[normal] font-semibold focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 rounded-sm"><%= section.settings.secondary_cta.text %> <span aria-hidden="true">→</span></a>
           <% end %>
         </div>
       </div>
       <% if maglev_section.settings.image.present? %>
         <div class="hidden lg:flex lg:flex-shrink-0 lg:w-1/2 lg:items-center lg:justify-end lg:pl-8">
-          <%= maglev_section.setting_tag :image, class: "w-full h-full object-cover rounded-md" %>
+          <%= maglev_section.setting_tag :image, class: "w-full h-full object-cover rounded-md", alt: t('maglev.themes.classic.sections.cta_split_with_image.accessibility.image_alt') %>
         </div>
       <% end %>
     </div>

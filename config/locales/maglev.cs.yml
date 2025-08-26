@@ -129,6 +129,7 @@ cs:
               with_large_padding: "S velkým odsazením"
               gradient_start: "Gradient start"
               gradient_end: "Koncová barva"
+              size: "Velikost"
               title: "Název"
               background_image: "Obrázek pozadí"
               gradient_opacity: "Krytí přechodu"
@@ -174,6 +175,7 @@ cs:
             settings:
               gradient_start: "Počáteční barva přechodu"
               gradient_end: "Koncová barva přechodu"
+              size: "Velikost"
               show_primary_cta: "Zobrazit primární CTA"
               show_secondary_cta: "Zobrazit sekundární CTA"
               primary_cta_link: "Primární odkaz CTA"
@@ -186,11 +188,16 @@ cs:
               title_color: "Barva nadpisu"
               subtitle_color: "Barva podnadpisu"
               body_color: "Barva textu"
+            accessibility:
+              section_label: "Sekce Hero"
+              buttons_group_label: "Akční tlačítka"
+              image_alt: "Ilustrace Hero"
           author_simple:
             name: "Autoři #1"
             settings:
               gradient_start: "Počáteční barva přechodu"
               gradient_end: "Koncová barva přechodu"
+              size: "Velikost"
               title_color: "Barva nadpisu"
               subtitle_color: "Barva podnadpisu"
               title: "Název"
@@ -206,6 +213,7 @@ cs:
             settings:
               gradient_start: "Počáteční barva přechodu"
               gradient_end: "Koncová barva přechodu"
+              size: "Velikost"
               header_gradient_start: "Počáteční barva přechodu záhlaví"
               header_gradient_end: "Koncová barva přechodu záhlaví"
               with_text: "S textem"
@@ -219,6 +227,7 @@ cs:
               with_large_padding: "S velkým odsazením"
               gradient_start: "Počáteční barva přechodu"
               gradient_end: "Koncová barva přechodu"
+              size: "Velikost"
               background_image: "Obrázek pozadí"
               gradient_opacity: "Krytí přechodu"
               title: "Název"
@@ -231,6 +240,7 @@ cs:
               with_large_padding: "S velkým odsazením"
               gradient_start: "Počáteční barva přechodu"
               gradient_end: "Koncová barva přechodu"
+              size: "Velikost"
               gradient_opacity: "Krytí přechodu"
               video_url: "URL adresa videa"
           text_and_image:
@@ -238,6 +248,7 @@ cs:
             settings:
               gradient_start: "Začátek přechodu"
               gradient_end: "Konec přechodu"
+              size: "Velikost"
               layout: "Rozložení"
               title: "Název"
               subtitle: "Podnadpis"
@@ -246,7 +257,6 @@ cs:
               video_url: "URL adresa videa"
               video_autoplay: "Automatické přehrávání videa"
               video_loop: "Smyčka videa"
-              size: "Velikost"
               show_primary_cta: "Zobrazit primární CTA"
               primary_cta_link: "Primární odkaz CTA"
               title_color: "Barva nadpisu"
@@ -256,22 +266,29 @@ cs:
               layout:
                 image-right: "Obrázek(y) vpravo"
                 image-left: "Obrázek(y) vlevo"
+            accessibility:
+              section_label: "Sekce obsahu"
+              image_alt: "Ilustrace obsahu"
+              video_title: "Video obsahu"
           title_and_paragraph:
             name: "Nadpis a odstavec"
             settings:
               gradient_start: "Začátek přechodu"
               gradient_end: "Konec přechodu"
+              size: "Velikost"
               title: "Název"
               center_text: "Střed textu"
               text: "Text"
               title_color: "Barva nadpisu"
               text_color: "Barva textu"
-              size: "Velikost"
+            accessibility:
+              section_label: "Sekce obsahu"
           full_width_image:
             name: "Obrázek přes celou šířku"
             settings:
               gradient_start: "Začátek přechodu"
               gradient_end: "Konec přechodu"
+              size: "Velikost"
               image: "Obrázek"
               image_fit: "Přizpůsobení obrázku"
               image_alignment: "Zarovnání obrázku"
@@ -283,6 +300,7 @@ cs:
           contact_split_with_pattern:
             name: "Kontakt rozdělený vzorem"
             settings:
+              size: "Velikost"
               title: "Název"
               subtitle: "Podnadpis"
               address: "Adresa"
@@ -295,11 +313,16 @@ cs:
               email: "E-mail"
               phone_number: "Telefonní číslo"
               message: "Zpráva"
+            accessibility:
+              section_label: "Kontaktní sekce"
+              contact_info_label: "Kontaktní informace"
+              form_label: "Kontaktní formulář"
           contact_with_image:
             name: "Kontakt s obrázkem"
             settings:
               gradient_start: "Začátek přechodu"
               gradient_end: "Konec přechodu"
+              size: "Velikost"
               title: "Název"
               subtitle: "Podnadpis"
               layout: "Rozložení"
@@ -315,55 +338,77 @@ cs:
               phone_number: "Telefonní číslo"
               message: "Zpráva"
               send_message: "Odeslat zprávu"
+            accessibility:
+              section_label: "Kontaktní sekce"
+              form_label: "Kontaktní formulář"
+              image_alt: "Kontaktní ilustrace"
           footer_02:
             name: "Zápatí #2"
             settings:
               caption: "Popisek"
               gradient_start: "Počáteční barva přechodu"
               gradient_end: "Konec přechodu"
+              size: "Velikost"
           cta_simple_centered:
             name: "CTA jednoduché centrované"
             settings:
               with_large_padding: "S velkým odsazením"
               gradient_start: "Začátek přechodu"
               gradient_end: "Konec přechodu"
+              size: "Velikost"
               show_primary_cta: "Zobrazit primární CTA"
               show_secondary_cta: "Zobrazit sekundární CTA"
               title: "Název"
               title_color: "Barva nadpisu"
               subtitle_color: "Barva podnadpisu"
               subtitle: "Podnadpis"
+            accessibility:
+              section_label: "Sekce s výzvou k akci"
+              buttons_group_label: "Tlačítka akcí"
           cta_simple_centered_on_light_brand:
             name: "CTA jednoduché centrované na světlé značce"
             settings:
               with_large_padding: "S velkým odsazením"
               gradient_start: "Začátek přechodu"
               gradient_end: "Konec přechodu"
+              size: "Velikost"
               show_primary_cta: "Zobrazit primární CTA"
               show_secondary_cta: "Zobrazit sekundární CTA"
               title: "Název"
               title_color: "Barva nadpisu"
               subtitle_color: "Barva podnadpisu"
               subtitle: "Podnadpis"
+            accessibility:
+              section_label: "Sekce s výzvou k akci"
+              buttons_group_label: "Tlačítka akcí"
           cta_simple_justified_on_light_brand:
             name: "CTA jednoduché zarovnané na světlé značce"
             settings:
               with_large_padding: "S velkým odsazením"
               gradient_start: "Začátek přechodu"
               gradient_end: "Konec přechodu"
+              size: "Velikost"
               title: "Název"
               title_color: "Barva nadpisu"
               secondary_cta: "Sekundární CTA"
+            accessibility:
+              section_label: "Sekce s výzvou k akci"
+              buttons_group_label: "Tlačítka akcí"
           cta_split_with_image:
             name: "CTA rozdělené s obrázkem"
             settings:
               with_large_padding: "S velkým odsazením"
               gradient_start: "Začátek přechodu"
               gradient_end: "Konec přechodu"
+              size: "Velikost"
               show_primary_cta: "Zobrazit primární CTA"
               show_secondary_cta: "Zobrazit sekundární CTA"
               title_color: "Barva nadpisu"
               title: "Název"
+            accessibility:
+              section_label: "Sekce s výzvou k akci"
+              buttons_group_label: "Tlačítka akcí"
+              image_alt: "Ilustrace výzvy k akci"
           underline_cta:
             name: "CTA s podtržením"
             blocks:
@@ -377,6 +422,7 @@ cs:
             settings:
               gradient_start: "Začátek přechodu"
               gradient_end: "Konec přechodu"
+              size: "Velikost"
               title: "Název"
               subtitle: "Podnadpis"
               title_color: "Barva nadpisu"
@@ -388,11 +434,15 @@ cs:
                 title_color: "Barva nadpisu"
                 description: "Popis"
                 description_color: "Barva popisu"
+            accessibility:
+              section_label: "Sekce funkcí"
+              features_list_label: "Seznam funkcí"
           header_simple:
             name: "Záhlaví jednoduché"
             settings:
               gradient_start: "Začátek přechodu"
               gradient_end: "Konec přechodu"
+              size: "Velikost"
               gradient_opacity: "Neprůhlednost přechodu"
               title_color: "Barva nadpisu"
               subtitle_color: "Barva podnadpisu"
@@ -400,6 +450,8 @@ cs:
               title: "Název"
               with_large_padding: "S velkým odsazením"
               subtitle: "Podnadpis"
+            accessibility:
+              section_label: "Záhlaví stránky"
           header_with_stats:
             name: "Záhlaví se statistikami"
             settings:
@@ -408,6 +460,7 @@ cs:
               background_image: "Obrázek pozadí"
               gradient_start: "Začátek přechodu"
               gradient_end: "Konec přechodu"
+              size: "Velikost"
               gradient_opacity: "Neprůhlednost přechodu"
               title_color: "Barva nadpisu"
               subtitle_color: "Barva podnadpisu"
@@ -421,6 +474,7 @@ cs:
             settings:
               gradient_start: "Začátek přechodu"
               gradient_end: "Konec přechodu"
+              size: "Velikost"
               title: "Název"
               title_color: "Barva nadpisu"
             blocks:
@@ -435,6 +489,7 @@ cs:
               with_large_padding: "S velkým odsazením"
               gradient_start: "Začátek přechodu"
               gradient_end: "Konec přechodu"
+              size: "Velikost"
               with_title: "Zobrazit nadpis"
               title: "Název"
               title_color: "Barva nadpisu"
@@ -443,6 +498,10 @@ cs:
               logo:
                 image: "Obrázek"
                 link: "Odkaz"
+            accessibility:
+              section_label: "Sekce log partnerů"
+              logos_list_label: "Seznam log partnerů"
+              logo_alt: "Logo partnera"
           new_latest:
             name: "Nejnovější zprávy"
             settings:
@@ -476,6 +535,7 @@ cs:
             settings:
               gradient_start: "Začátek přechodu"
               gradient_end: "Konec přechodu"
+              size: "Velikost"
             blocks:
               label: "Statistika"
               stat:
@@ -487,7 +547,8 @@ cs:
                 description: "Popis"
           testimonial_side_by_side:
             name: "Posudek vedle sebe"
-            settings: { }
+            settings:
+              size: "Velikost"
             blocks:
               label: "Reference"
               testimonial:
@@ -496,19 +557,29 @@ cs:
                 company_logo: "Logo společnosti"
                 full_name: "Celé jméno"
                 job_title: "Pracovní pozice"
+            accessibility:
+              section_label: "Sekce referencí"
+              testimonials_list_label: "Reference zákazníků"
+              company_logo_alt: "Logo společnosti"
+              avatar_alt: "Fotografie zákazníka"
           testimonial_with_large_avatar:
             name: "Posudek s velkým avatarem"
             settings:
               with_large_padding: "S velkým odsazením"
+              size: "Velikost"
               content: "Obsah"
               avatar: "Avatar"
               full_name: "Celé jméno"
               job_title: "Název pozice"
+            accessibility:
+              section_label: "Sekce referencí"
+              avatar_alt: "Fotografie zákazníka"
           text_and_image_text_right_image_left:
             name: "Text a obrázek – text vpravo, obrázek vlevo"
             settings:
               gradient_start: "Začátek přechodu"
               gradient_end: "Konec přechodu"
+              size: "Velikost"
               title_color: "Barva nadpisu"
               description_color: "Barva popisu"
               image: "Obrázek"
@@ -517,3 +588,7 @@ cs:
               video_loop: "Smyčka videa"
               title: "Název"
               description: "Popis"
+            accessibility:
+              section_label: "Sekce obsahu"
+              image_alt: "Ilustrace obsahu"
+              video_title: "Video obsahu"

@@ -12,7 +12,7 @@
   }
   ```
 -->
-<%= maglev_section.wrapper_tag.section class: "#{maglev_section_spacing(maglev_section.settings.size)} relative" do %>
+<%= maglev_section.wrapper_tag.section class: "#{maglev_section_spacing(maglev_section.settings.size)} relative", role: "region", "aria-label": t('maglev.themes.classic.sections.contact_split_with_pattern.accessibility.section_label') do %>
   <div class="mx-auto grid max-w-7xl grid-cols-1 lg:grid-cols-2">
     <div class="relative px-6  pt-12 sm:pt-16 lg:static lg:px-8">
       <div class="mx-auto max-w-xl lg:mx-0 lg:max-w-lg">
@@ -32,8 +32,8 @@
         </div>
         <%= maglev_section.setting_tag :title, html_tag: "h2", class: "#{maglev_title_classes(maglev_section.settings.size)} font-bold leading-[normal] mb-4" %>
         <%= maglev_section.setting_tag :subtitle, html_tag: "div", class: "#{maglev_text_classes(maglev_section.settings.size)} font-normal leading-[normal] text-gray-600"%>
-        <dl class="mt-10 space-y-4 text-base leading-7 text-gray-600">
-          <div class="flex gap-x-4">
+        <dl class="mt-10 space-y-4 text-base leading-7 text-gray-600" role="list" aria-label="<%= t('maglev.themes.classic.sections.contact_split_with_pattern.accessibility.contact_info_label') %>">
+          <div class="flex gap-x-4" role="listitem">
             <dt class="flex-none">
               <span class="sr-only"><%= t('screen_reader.contact.address') %></span>
               <svg class="h-7 w-6 text-gray-400" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true">
@@ -42,7 +42,7 @@
             </dt>
             <dd><%= maglev_section.setting_tag :address, class: "#{maglev_text_classes(maglev_section.settings.size)}" %></dd>
           </div>
-          <div class="flex gap-x-4">
+          <div class="flex gap-x-4" role="listitem">
             <dt class="flex-none">
               <span class="sr-only"><%= t('screen_reader.contact.phone') %></span>
               <svg class="h-7 w-6 text-gray-400" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true">
@@ -53,7 +53,7 @@
               <%= maglev_section.setting_tag :phone, class: "hover:text-gray-900 #{maglev_text_classes(maglev_section.settings.size)}"%>
             </dd>
           </div>
-          <div class="flex gap-x-4">
+          <div class="flex gap-x-4" role="listitem">
             <dt class="flex-none">
               <span class="sr-only"><%= t('screen_reader.contact.email') %></span>
               <svg class="h-7 w-6 text-gray-400" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true">
@@ -69,7 +69,7 @@
     </div>
     <div class="px-6 pb-24 pt-10 lg:px-8">
       <div class="mx-auto max-w-xl lg:mr-0 lg:max-w-lg">
-        <%= form_with local: true, model: Ticket.new, url: main_app.tickets_path, class: "grid grid-cols-1 gap-x-8 gap-y-6 sm:grid-cols-2" do |f| %>
+        <%= form_with local: true, model: Ticket.new, url: main_app.tickets_path, class: "grid grid-cols-1 gap-x-8 gap-y-6 sm:grid-cols-2", "aria-label": t('maglev.themes.classic.sections.contact_split_with_pattern.accessibility.form_label') do |f| %>
           <div>
             <label for="ticket_first_name" class="block text-sm font-semibold leading-6 text-gray-900">First name</label>
             <div class="mt-2.5">

@@ -129,6 +129,7 @@ vi:
               with_large_padding: "Với khoảng cách lớn"
               gradient_start: "Gradient start"
               gradient_end: "Màu kết thúc"
+              size: "Kích thước"
               title: "Tiêu đề"
               background_image: "Hình nền"
               gradient_opacity: "Độ mờ gradient"
@@ -174,6 +175,7 @@ vi:
             settings:
               gradient_start: "Bắt đầu gradient"
               gradient_end: "Kết thúc gradient"
+              size: "Kích thước"
               show_primary_cta: "Hiển thị nút CTA chính"
               show_secondary_cta: "Hiển thị nút CTA phụ"
               primary_cta_link: "Liên kết nút CTA chính"
@@ -186,11 +188,16 @@ vi:
               title_color: "Màu tiêu đề"
               subtitle_color: "Màu phụ đề"
               body_color: "Màu nội dung chính"
+            accessibility:
+              section_label: "Phần giới thiệu chính"
+              buttons_group_label: "Nút hành động"
+              image_alt: "Minh họa phần giới thiệu chính"
           author_simple:
             name: "Tác giả #1"
             settings:
               gradient_start: "Bắt đầu gradient"
               gradient_end: "Kết thúc gradient"
+              size: "Kích thước"
               title_color: "Màu tiêu đề"
               subtitle_color: "Màu phụ đề"
               title: "Tiêu đề"
@@ -206,6 +213,7 @@ vi:
             settings:
               gradient_start: "Bắt đầu gradient"
               gradient_end: "Kết thúc gradient"
+              size: "Kích thước"
               header_gradient_start: "Bắt đầu gradient tiêu đề"
               header_gradient_end: "Kết thúc gradient tiêu đề"
               with_text: "Có văn bản"
@@ -219,6 +227,7 @@ vi:
               with_large_padding: "Với khoảng cách lớn"
               gradient_start: "Bắt đầu gradient"
               gradient_end: "Kết thúc gradient"
+              size: "Kích thước"
               background_image: "Hình nền"
               gradient_opacity: "Độ mờ gradient"
               title: "Tiêu đề"
@@ -231,6 +240,7 @@ vi:
               with_large_padding: "Với khoảng cách lớn"
               gradient_start: "Bắt đầu gradient"
               gradient_end: "Kết thúc gradient"
+              size: "Kích thước"
               gradient_opacity: "Độ mờ gradient"
               video_url: "URL video"
           text_and_image:
@@ -238,6 +248,7 @@ vi:
             settings:
               gradient_start: "Vị trí bắt đầu màu Gradient"
               gradient_end: "Kết thúc gradient"
+              size: "Kích thước"
               layout: "Bố cục"
               title: "Tiêu đề"
               subtitle: "Phụ đề"
@@ -246,7 +257,6 @@ vi:
               video_url: "URL video"
               video_autoplay: "Tự động phát video"
               video_loop: "Lặp lại video"
-              size: "Kích thước"
               show_primary_cta: "Hiển thị nút CTA chính"
               primary_cta_link: "Liên kết nút CTA chính"
               title_color: "Màu tiêu đề"
@@ -256,22 +266,29 @@ vi:
               layout:
                 image-right: "Hình ảnh ở bên phải"
                 image-left: "Hình ảnh bên trái"
+            accessibility:
+              section_label: "Phần nội dung"
+              image_alt: "Minh họa nội dung"
+              video_title: "Video nội dung"
           title_and_paragraph:
             name: "Tiêu đề và đoạn văn"
             settings:
               gradient_start: "Bắt đầu gradient"
               gradient_end: "Kết thúc gradient"
+              size: "Kích thước"
               title: "Tiêu đề"
               center_text: "Căn giữa văn bản"
               text: "Văn bản"
               title_color: "Màu tiêu đề"
               text_color: "Màu chữ"
-              size: "Kích thước"
+            accessibility:
+              section_label: "Phần nội dung"
           full_width_image:
             name: "Hình ảnh toàn chiều rộng"
             settings:
               gradient_start: "Bắt đầu gradient"
               gradient_end: "Kết thúc gradient"
+              size: "Kích thước"
               image: "Hình ảnh"
               image_fit: "Phù hợp hình ảnh"
               image_alignment: "Căn chỉnh hình ảnh"
@@ -283,6 +300,7 @@ vi:
           contact_split_with_pattern:
             name: "Phân chia liên hệ với mẫu"
             settings:
+              size: "Kích thước"
               title: "Tiêu đề"
               subtitle: "Phụ đề"
               address: "Địa chỉ"
@@ -295,11 +313,16 @@ vi:
               email: "Email"
               phone_number: "Số điện thoại"
               message: "Tin nhắn"
+            accessibility:
+              section_label: "Phần liên hệ"
+              contact_info_label: "Thông tin liên hệ"
+              form_label: "Mẫu liên hệ"
           contact_with_image:
             name: "Liên hệ với hình ảnh"
             settings:
               gradient_start: "Bắt đầu gradient"
               gradient_end: "Kết thúc gradient"
+              size: "Kích thước"
               title: "Tiêu đề"
               subtitle: "Phụ đề"
               layout: "Bố cục"
@@ -315,55 +338,77 @@ vi:
               phone_number: "Số điện thoại"
               message: "Tin nhắn"
               send_message: "Gửi tin nhắn"
+            accessibility:
+              section_label: "Phần liên hệ"
+              form_label: "Mẫu liên hệ"
+              image_alt: "Minh họa liên hệ"
           footer_02:
             name: "Chân trang #2"
             settings:
               caption: "Chú thích"
               gradient_start: "Bắt đầu gradient"
               gradient_end: "Kết thúc gradient"
+              size: "Kích thước"
           cta_simple_centered:
             name: "CTA đơn giản căn giữa"
             settings:
               with_large_padding: "Với khoảng cách lớn"
               gradient_start: "Bắt đầu gradient"
               gradient_end: "Kết thúc gradient"
+              size: "Kích thước"
               show_primary_cta: "Hiển thị nút CTA chính"
               show_secondary_cta: "Hiển thị nút CTA phụ"
               title: "Tiêu đề"
               title_color: "Màu tiêu đề"
               subtitle_color: "Màu phụ đề"
               subtitle: "Phụ đề"
+            accessibility:
+              section_label: "Phần kêu gọi hành động"
+              buttons_group_label: "Nút hành động"
           cta_simple_centered_on_light_brand:
             name: "CTA đơn giản căn giữa trên nền thương hiệu sáng"
             settings:
               with_large_padding: "Với khoảng cách lớn"
               gradient_start: "Bắt đầu gradient"
               gradient_end: "Kết thúc gradient"
+              size: "Kích thước"
               show_primary_cta: "Hiển thị nút CTA chính"
               show_secondary_cta: "Hiển thị nút CTA phụ"
               title: "Tiêu đề"
               title_color: "Màu tiêu đề"
               subtitle_color: "Màu phụ đề"
               subtitle: "Phụ đề"
+            accessibility:
+              section_label: "Phần kêu gọi hành động"
+              buttons_group_label: "Nút hành động"
           cta_simple_justified_on_light_brand:
             name: "CTA đơn giản căn đều trên nền thương hiệu sáng"
             settings:
               with_large_padding: "Với khoảng cách lớn"
               gradient_start: "Bắt đầu gradient"
               gradient_end: "Kết thúc gradient"
+              size: "Kích thước"
               title: "Tiêu đề"
               title_color: "Màu tiêu đề"
               secondary_cta: "Kêu gọi hành động phụ"
+            accessibility:
+              section_label: "Phần kêu gọi hành động"
+              buttons_group_label: "Nút hành động"
           cta_split_with_image:
             name: "CTA phân chia với hình ảnh"
             settings:
               with_large_padding: "Với khoảng cách lớn"
               gradient_start: "Bắt đầu gradient"
               gradient_end: "Kết thúc gradient"
+              size: "Kích thước"
               show_primary_cta: "Hiển thị nút CTA chính"
               show_secondary_cta: "Hiển thị nút CTA phụ"
               title_color: "Màu tiêu đề"
               title: "Tiêu đề"
+            accessibility:
+              section_label: "Phần kêu gọi hành động"
+              buttons_group_label: "Nút hành động"
+              image_alt: "Minh họa kêu gọi hành động"
           underline_cta:
             name: "Gạch chân CTA"
             blocks:
@@ -377,6 +422,7 @@ vi:
             settings:
               gradient_start: "Bắt đầu gradient"
               gradient_end: "Kết thúc gradient"
+              size: "Kích thước"
               title: "Tiêu đề"
               subtitle: "Phụ đề"
               title_color: "Màu tiêu đề"
@@ -388,11 +434,15 @@ vi:
                 title_color: "Màu tiêu đề"
                 description: "Mô tả"
                 description_color: "Màu mô tả"
+            accessibility:
+              section_label: "Phần tính năng"
+              features_list_label: "Danh sách các tính năng"
           header_simple:
             name: "Tiêu đề đơn giản"
             settings:
               gradient_start: "Bắt đầu gradient"
               gradient_end: "Kết thúc gradient"
+              size: "Kích thước"
               gradient_opacity: "Độ mờ gradient"
               title_color: "Màu tiêu đề"
               subtitle_color: "Màu phụ đề"
@@ -400,6 +450,8 @@ vi:
               title: "Tiêu đề"
               with_large_padding: "Với khoảng cách lớn"
               subtitle: "Phụ đề"
+            accessibility:
+              section_label: "Đầu trang"
           header_with_stats:
             name: "Tiêu đề với số liệu"
             settings:
@@ -408,6 +460,7 @@ vi:
               background_image: "Hình nền"
               gradient_start: "Bắt đầu gradient"
               gradient_end: "Kết thúc gradient"
+              size: "Kích thước"
               gradient_opacity: "Độ mờ gradient"
               title_color: "Màu tiêu đề"
               subtitle_color: "Màu phụ đề"
@@ -421,6 +474,7 @@ vi:
             settings:
               gradient_start: "Bắt đầu gradient"
               gradient_end: "Kết thúc gradient"
+              size: "Kích thước"
               title: "Tiêu đề"
               title_color: "Màu tiêu đề"
             blocks:
@@ -435,6 +489,7 @@ vi:
               with_large_padding: "Với khoảng cách lớn"
               gradient_start: "Bắt đầu gradient"
               gradient_end: "Kết thúc gradient"
+              size: "Kích thước"
               with_title: "Hiển thị tiêu đề"
               title: "Tiêu đề"
               title_color: "Màu tiêu đề"
@@ -443,6 +498,10 @@ vi:
               logo:
                 image: "Hình ảnh"
                 link: "Liên kết"
+            accessibility:
+              section_label: "Phần logo đối tác"
+              logos_list_label: "Danh sách logo đối tác"
+              logo_alt: "Lô-gô của đối tác"
           new_latest:
             name: "Tin tức mới nhất"
             settings:
@@ -476,6 +535,7 @@ vi:
             settings:
               gradient_start: "Bắt đầu gradient"
               gradient_end: "Kết thúc gradient"
+              size: "Kích thước"
             blocks:
               label: "Thống kê"
               stat:
@@ -487,7 +547,8 @@ vi:
                 description: "Mô tả"
           testimonial_side_by_side:
             name: "Lời chứng thực kề nhau"
-            settings: { }
+            settings:
+              size: "Kích thước"
             blocks:
               label: "Lời chứng thực"
               testimonial:
@@ -496,19 +557,29 @@ vi:
                 company_logo: "Logo của công ty"
                 full_name: "Họ và tên"
                 job_title: "Chức danh công việc"
+            accessibility:
+              section_label: "Phần đánh giá"
+              testimonials_list_label: "Đánh giá của khách hàng"
+              company_logo_alt: "Logo của công ty"
+              avatar_alt: "Ảnh khách hàng"
           testimonial_with_large_avatar:
             name: "Lời chứng thực với ảnh đại diện lớn"
             settings:
               with_large_padding: "Với khoảng cách lớn"
+              size: "Kích thước"
               content: "Nội dung"
               avatar: "Ảnh đại diện"
               full_name: "Họ và tên"
               job_title: "Chức danh công việc"
+            accessibility:
+              section_label: "Phần đánh giá"
+              avatar_alt: "Ảnh khách hàng"
           text_and_image_text_right_image_left:
             name: "Văn bản và hình ảnh - văn bản bên phải, hình ảnh bên trái"
             settings:
               gradient_start: "Bắt đầu gradient"
               gradient_end: "Kết thúc gradient"
+              size: "Kích thước"
               title_color: "Màu tiêu đề"
               description_color: "Màu mô tả"
               image: "Hình ảnh"
@@ -517,3 +588,7 @@ vi:
               video_loop: "Lặp video"
               title: "Tiêu đề"
               description: "Mô tả"
+            accessibility:
+              section_label: "Phần nội dung"
+              image_alt: "Minh họa nội dung"
+              video_title: "Video nội dung"

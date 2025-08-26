@@ -129,6 +129,7 @@ sl:
               with_large_padding: "Z veliko notranjega oblazinjenja"
               gradient_start: "Gradient start"
               gradient_end: "Končna barva"
+              size: "Velikost"
               title: "Naslov"
               background_image: "Slika ozadja"
               gradient_opacity: "Prosojnost gradienta"
@@ -174,6 +175,7 @@ sl:
             settings:
               gradient_start: "Začetek gradienta"
               gradient_end: "Konec gradienta"
+              size: "Velikost"
               show_primary_cta: "Pokaži primarni CTA"
               show_secondary_cta: "Pokaži sekundarni CTA"
               primary_cta_link: "Povezava primarnega CTA"
@@ -186,11 +188,16 @@ sl:
               title_color: "Barva naslova"
               subtitle_color: "Barva podnapisa"
               body_color: "Barva besedila"
+            accessibility:
+              section_label: "Odsek s poudarkom"
+              buttons_group_label: "Gumbi za dejanja"
+              image_alt: "Ilustracija s poudarkom"
           author_simple:
             name: "Avtorji št. 1"
             settings:
               gradient_start: "Začetek gradienta"
               gradient_end: "Konec gradienta"
+              size: "Velikost"
               title_color: "Barva naslova"
               subtitle_color: "Barva podnapisa"
               title: "Naslov"
@@ -206,6 +213,7 @@ sl:
             settings:
               gradient_start: "Začetek gradienta"
               gradient_end: "Konec gradienta"
+              size: "Velikost"
               header_gradient_start: "Začetek gradienta glave"
               header_gradient_end: "Konec gradienta glave"
               with_text: "Z besedilom"
@@ -219,6 +227,7 @@ sl:
               with_large_padding: "Z veliko notranjega oblazinjenja"
               gradient_start: "Začetek gradienta"
               gradient_end: "Konec gradienta"
+              size: "Velikost"
               background_image: "Slika ozadja"
               gradient_opacity: "Prosojnost gradienta"
               title: "Naslov"
@@ -231,6 +240,7 @@ sl:
               with_large_padding: "Z veliko notranjega oblazinjenja"
               gradient_start: "Začetek gradienta"
               gradient_end: "Konec gradienta"
+              size: "Velikost"
               gradient_opacity: "Prosojnost gradienta"
               video_url: "URL videoposnetka"
           text_and_image:
@@ -238,6 +248,7 @@ sl:
             settings:
               gradient_start: "Začetek gradienta"
               gradient_end: "Konec gradienta"
+              size: "Velikost"
               layout: "Postavitev"
               title: "Naslov"
               subtitle: "Podnapis"
@@ -246,7 +257,6 @@ sl:
               video_url: "URL video posnetka"
               video_autoplay: "Samodejno predvajanje videa"
               video_loop: "Zanka video posnetka"
-              size: "Velikost"
               show_primary_cta: "Pokaži primarni CTA"
               primary_cta_link: "Povezava primarnega CTA"
               title_color: "Barva naslova"
@@ -256,22 +266,29 @@ sl:
               layout:
                 image-right: "Slika(e) na desni"
                 image-left: "Levi položaj slik"
+            accessibility:
+              section_label: "Odsek vsebine"
+              image_alt: "Ilustracija vsebine"
+              video_title: "Video vsebine"
           title_and_paragraph:
             name: "Naslov in odstavek"
             settings:
               gradient_start: "Začetek gradienta"
               gradient_end: "Konec gradienta"
+              size: "Velikost"
               title: "Naslov"
               center_text: "Sredinsko besedilo"
               text: "Besedilo"
               title_color: "Barva naslova"
               text_color: "Barva besedila"
-              size: "Velikost"
+            accessibility:
+              section_label: "Odsek vsebine"
           full_width_image:
             name: "Slika polne širine"
             settings:
               gradient_start: "Začetek gradienta"
               gradient_end: "Konec gradienta"
+              size: "Velikost"
               image: "Slika"
               image_fit: "Prilagajanje slike"
               image_alignment: "Poravnava slike"
@@ -283,6 +300,7 @@ sl:
           contact_split_with_pattern:
             name: "Kontaktna razdelitev z vzorcem"
             settings:
+              size: "Velikost"
               title: "Naslov"
               subtitle: "Podnapis"
               address: "Naslov"
@@ -295,11 +313,16 @@ sl:
               email: "E-pošta"
               phone_number: "Telefonska številka"
               message: "Sporočilo"
+            accessibility:
+              section_label: "Odsek za stik"
+              contact_info_label: "Kontaktni podatki"
+              form_label: "Kontaktni obrazec"
           contact_with_image:
             name: "Kontakt s sliko"
             settings:
               gradient_start: "Začetek gradienta"
               gradient_end: "Konec gradienta"
+              size: "Velikost"
               title: "Naslov"
               subtitle: "Podnapis"
               layout: "Postavitev"
@@ -315,55 +338,77 @@ sl:
               phone_number: "Telefonska številka"
               message: "Sporočilo"
               send_message: "Pošlji sporočilo"
+            accessibility:
+              section_label: "Odsek za stik"
+              form_label: "Kontaktni obrazec"
+              image_alt: "Ilustracija za stik"
           footer_02:
             name: "Noga #2"
             settings:
               caption: "Napis"
               gradient_start: "Začetek gradienta"
               gradient_end: "Konec gradienta"
+              size: "Velikost"
           cta_simple_centered:
             name: "CTA enostavno centrirano"
             settings:
               with_large_padding: "Z veliko notranjega oblazinjenja"
               gradient_start: "Začetek gradienta"
               gradient_end: "Konec gradienta"
+              size: "Velikost"
               show_primary_cta: "Pokaži primarni CTA"
               show_secondary_cta: "Pokaži sekundarni CTA"
               title: "Naslov"
               title_color: "Barva naslova"
               subtitle_color: "Barva podnapisa"
               subtitle: "Podnapis"
+            accessibility:
+              section_label: "Odsek poziva k dejanju"
+              buttons_group_label: "Gumbi za dejanja"
           cta_simple_centered_on_light_brand:
             name: "CTA enostavno centrirano na svetli blagovni znamki"
             settings:
               with_large_padding: "Z veliko notranjega oblazinjenja"
               gradient_start: "Začetek gradienta"
               gradient_end: "Konec gradienta"
+              size: "Velikost"
               show_primary_cta: "Pokaži primarni CTA"
               show_secondary_cta: "Pokaži sekundarni CTA"
               title: "Naslov"
               title_color: "Barva naslova"
               subtitle_color: "Barva podnapisa"
               subtitle: "Podnapis"
+            accessibility:
+              section_label: "Odsek poziva k dejanju"
+              buttons_group_label: "Gumbi za dejanja"
           cta_simple_justified_on_light_brand:
             name: "CTA enostavno poravnano na svetli blagovni znamki"
             settings:
               with_large_padding: "Z veliko notranjega oblazinjenja"
               gradient_start: "Začetek gradienta"
               gradient_end: "Konec gradienta"
+              size: "Velikost"
               title: "Naslov"
               title_color: "Barva naslova"
               secondary_cta: "Sekundarni CTA"
+            accessibility:
+              section_label: "Odsek poziva k dejanju"
+              buttons_group_label: "Gumbi za dejanja"
           cta_split_with_image:
             name: "CTA razdeljen s sliko"
             settings:
               with_large_padding: "Z veliko notranjega oblazinjenja"
               gradient_start: "Začetek gradienta"
               gradient_end: "Konec gradienta"
+              size: "Velikost"
               show_primary_cta: "Pokaži primarni CTA"
               show_secondary_cta: "Pokaži sekundarni CTA"
               title_color: "Barva naslova"
               title: "Naslov"
+            accessibility:
+              section_label: "Odsek poziva k dejanju"
+              buttons_group_label: "Gumbi za dejanja"
+              image_alt: "Ilustracija poziva k dejanju"
           underline_cta:
             name: "Podčrtaj CTA"
             blocks:
@@ -377,6 +422,7 @@ sl:
             settings:
               gradient_start: "Začetek gradienta"
               gradient_end: "Konec gradienta"
+              size: "Velikost"
               title: "Naslov"
               subtitle: "Podnapis"
               title_color: "Barva naslova"
@@ -388,11 +434,15 @@ sl:
                 title_color: "Barva naslova"
                 description: "Opis"
                 description_color: "Barva opisa"
+            accessibility:
+              section_label: "Odsek funkcij"
+              features_list_label: "Seznam funkcij"
           header_simple:
             name: "Preprost glavi"
             settings:
               gradient_start: "Začetek gradienta"
               gradient_end: "Konec gradienta"
+              size: "Velikost"
               gradient_opacity: "Prosojnost gradienta"
               title_color: "Barva naslova"
               subtitle_color: "Barva podnapisa"
@@ -400,6 +450,8 @@ sl:
               title: "Naslov"
               with_large_padding: "Z veliko notranjo obrobo"
               subtitle: "Podnapis"
+            accessibility:
+              section_label: "Glava strani"
           header_with_stats:
             name: "Glava s statistiko"
             settings:
@@ -408,6 +460,7 @@ sl:
               background_image: "Slika ozadja"
               gradient_start: "Začetek gradienta"
               gradient_end: "Konec gradienta"
+              size: "Velikost"
               gradient_opacity: "Prosojnost gradienta"
               title_color: "Barva naslova"
               subtitle_color: "Barva podnapisa"
@@ -421,6 +474,7 @@ sl:
             settings:
               gradient_start: "Začetek gradienta"
               gradient_end: "Konec gradienta"
+              size: "Velikost"
               title: "Naslov"
               title_color: "Barva naslova"
             blocks:
@@ -435,6 +489,7 @@ sl:
               with_large_padding: "Z veliko notranjo obrobo"
               gradient_start: "Začetek gradienta"
               gradient_end: "Konec gradienta"
+              size: "Velikost"
               with_title: "Pokaži naslov"
               title: "Naslov"
               title_color: "Barva naslova"
@@ -443,6 +498,10 @@ sl:
               logo:
                 image: "Slika"
                 link: "Povezava"
+            accessibility:
+              section_label: "Odsek logotipov partnerjev"
+              logos_list_label: "Seznam logotipov partnerjev"
+              logo_alt: "Logotip partnerja"
           new_latest:
             name: "Najnovejše novice"
             settings:
@@ -476,6 +535,7 @@ sl:
             settings:
               gradient_start: "Začetek gradienta"
               gradient_end: "Konec gradienta"
+              size: "Velikost"
             blocks:
               label: "Statistika"
               stat:
@@ -487,7 +547,8 @@ sl:
                 description: "Opis"
           testimonial_side_by_side:
             name: "Pričevanje drug ob drugem"
-            settings: { }
+            settings:
+              size: "Velikost"
             blocks:
               label: "Pričevanje"
               testimonial:
@@ -496,19 +557,29 @@ sl:
                 company_logo: "Logotip podjetja"
                 full_name: "Polno ime"
                 job_title: "Naziv delovnega mesta"
+            accessibility:
+              section_label: "Odsek pričevanj"
+              testimonials_list_label: "Pričevanja strank"
+              company_logo_alt: "Logotip podjetja"
+              avatar_alt: "Fotografija stranke"
           testimonial_with_large_avatar:
             name: "Pričevanje z velikim avatarjem"
             settings:
               with_large_padding: "Z veliko notranjo obrobo"
+              size: "Velikost"
               content: "Vsebina"
               avatar: "Avatar"
               full_name: "Polno ime"
               job_title: "Naziv delovnega mesta"
+            accessibility:
+              section_label: "Odsek pričevanja"
+              avatar_alt: "Fotografija stranke"
           text_and_image_text_right_image_left:
             name: "Besedilo in slika – besedilo desno, slika levo"
             settings:
               gradient_start: "Začetek gradienta"
               gradient_end: "Konec gradienta"
+              size: "Velikost"
               title_color: "Barva naslova"
               description_color: "Barva opisa"
               image: "Slika"
@@ -517,3 +588,7 @@ sl:
               video_loop: "Zanka videa"
               title: "Naslov"
               description: "Opis"
+            accessibility:
+              section_label: "Odsek vsebine"
+              image_alt: "Ilustracija vsebine"
+              video_title: "Video vsebine"

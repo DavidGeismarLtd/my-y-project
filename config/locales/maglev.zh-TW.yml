@@ -129,6 +129,7 @@ zh-TW:
               with_large_padding: "包含大型邊距"
               gradient_start: "Gradient start"
               gradient_end: "結束顏色"
+              size: "尺寸"
               title: "標題"
               background_image: "背景影像"
               gradient_opacity: "漸層不透明度"
@@ -174,6 +175,7 @@ zh-TW:
             settings:
               gradient_start: "漸層開始"
               gradient_end: "漸層結束"
+              size: "尺寸"
               show_primary_cta: "顯示主要 CTA"
               show_secondary_cta: "顯示次要 CTA"
               primary_cta_link: "主要 CTA 連結"
@@ -186,11 +188,16 @@ zh-TW:
               title_color: "標題顏色"
               subtitle_color: "字幕顏色"
               body_color: "內文顏色"
+            accessibility:
+              section_label: "英雄區塊"
+              buttons_group_label: "操作按鈕"
+              image_alt: "英雄圖片"
           author_simple:
             name: "作者 #1"
             settings:
               gradient_start: "漸層開始"
               gradient_end: "漸層結束"
+              size: "大小"
               title_color: "標題顏色"
               subtitle_color: "字幕顏色"
               title: "標題"
@@ -206,6 +213,7 @@ zh-TW:
             settings:
               gradient_start: "漸層開始"
               gradient_end: "漸層結束"
+              size: "大小"
               header_gradient_start: "頁首漸層開始"
               header_gradient_end: "頁首漸層結束"
               with_text: "包含文字"
@@ -219,6 +227,7 @@ zh-TW:
               with_large_padding: "包含大型邊距"
               gradient_start: "漸層開始"
               gradient_end: "漸層結束"
+              size: "大小"
               background_image: "背景影像"
               gradient_opacity: "漸層不透明度"
               title: "標題"
@@ -231,6 +240,7 @@ zh-TW:
               with_large_padding: "包含大型邊距"
               gradient_start: "漸層開始"
               gradient_end: "漸層結束"
+              size: "大小"
               gradient_opacity: "漸層不透明度"
               video_url: "影片 URL"
           text_and_image:
@@ -238,6 +248,7 @@ zh-TW:
             settings:
               gradient_start: "漸層起點"
               gradient_end: "漸層終點"
+              size: "大小"
               layout: "版面配置"
               title: "標題"
               subtitle: "字幕"
@@ -246,7 +257,6 @@ zh-TW:
               video_url: "影片網址"
               video_autoplay: "影片自動播放"
               video_loop: "影片循環播放"
-              size: "大小"
               show_primary_cta: "顯示主要 CTA"
               primary_cta_link: "主要 CTA 連結"
               title_color: "標題顏色"
@@ -256,22 +266,29 @@ zh-TW:
               layout:
                 image-right: "影像靠右"
                 image-left: "影像（靠左）"
+            accessibility:
+              section_label: "內容區段"
+              image_alt: "內容插圖"
+              video_title: "內容影片"
           title_and_paragraph:
             name: "標題和段落"
             settings:
               gradient_start: "漸層起點"
               gradient_end: "漸層終點"
+              size: "大小"
               title: "標題"
               center_text: "文字置中"
               text: "文字"
               title_color: "標題顏色"
               text_color: "文字顏色"
-              size: "大小"
+            accessibility:
+              section_label: "內容區段"
           full_width_image:
             name: "全寬影像"
             settings:
               gradient_start: "漸層起點"
               gradient_end: "漸層終點"
+              size: "大小"
               image: "影像"
               image_fit: "影像符合"
               image_alignment: "影像對齊"
@@ -283,6 +300,7 @@ zh-TW:
           contact_split_with_pattern:
             name: "聯絡方式分割與樣式"
             settings:
+              size: "大小"
               title: "標題"
               subtitle: "字幕"
               address: "地址"
@@ -295,11 +313,16 @@ zh-TW:
               email: "電子郵件"
               phone_number: "電話號碼"
               message: "訊息"
+            accessibility:
+              section_label: "聯絡方式區段"
+              contact_info_label: "聯絡資訊"
+              form_label: "聯絡表單"
           contact_with_image:
             name: "聯絡方式與影像"
             settings:
               gradient_start: "漸層起點"
               gradient_end: "漸層終點"
+              size: "大小"
               title: "標題"
               subtitle: "字幕"
               layout: "版面配置"
@@ -315,55 +338,77 @@ zh-TW:
               phone_number: "電話號碼"
               message: "訊息"
               send_message: "傳送訊息"
+            accessibility:
+              section_label: "聯絡方式區段"
+              form_label: "聯絡表單"
+              image_alt: "聯絡方式插圖"
           footer_02:
             name: "頁尾 #2"
             settings:
               caption: "標題"
               gradient_start: "漸層開始"
               gradient_end: "漸層結束"
+              size: "大小"
           cta_simple_centered:
             name: "CTA 簡單置中"
             settings:
               with_large_padding: "具有較大邊距"
               gradient_start: "漸層開始"
               gradient_end: "漸層結束"
+              size: "大小"
               show_primary_cta: "顯示主要 CTA"
               show_secondary_cta: "顯示次要 CTA"
               title: "標題"
               title_color: "標題顏色"
               subtitle_color: "字幕顏色"
               subtitle: "字幕"
+            accessibility:
+              section_label: "行動呼籲區段"
+              buttons_group_label: "操作按鈕"
           cta_simple_centered_on_light_brand:
             name: "淺色品牌上的 CTA 簡單置中"
             settings:
               with_large_padding: "具有較大邊距"
               gradient_start: "漸層開始"
               gradient_end: "漸層結束"
+              size: "大小"
               show_primary_cta: "顯示主要 CTA"
               show_secondary_cta: "顯示次要 CTA"
               title: "標題"
               title_color: "標題顏色"
               subtitle_color: "字幕顏色"
               subtitle: "字幕"
+            accessibility:
+              section_label: "行動呼籲區段"
+              buttons_group_label: "操作按鈕"
           cta_simple_justified_on_light_brand:
             name: "淺色品牌上的 CTA 簡單對齊"
             settings:
               with_large_padding: "具有較大邊距"
               gradient_start: "漸層開始"
               gradient_end: "漸層結束"
+              size: "大小"
               title: "標題"
               title_color: "標題顏色"
               secondary_cta: "次要 CTA"
+            accessibility:
+              section_label: "行動呼籲區段"
+              buttons_group_label: "操作按鈕"
           cta_split_with_image:
             name: "CTA 分割與影像"
             settings:
               with_large_padding: "具有較大邊距"
               gradient_start: "漸層開始"
               gradient_end: "漸層結束"
+              size: "大小"
               show_primary_cta: "顯示主要 CTA"
               show_secondary_cta: "顯示次要 CTA"
               title_color: "標題顏色"
               title: "標題"
+            accessibility:
+              section_label: "行動呼籲區段"
+              buttons_group_label: "操作按鈕"
+              image_alt: "行動呼籲插圖"
           underline_cta:
             name: "底線 CTA"
             blocks:
@@ -377,6 +422,7 @@ zh-TW:
             settings:
               gradient_start: "漸層開始"
               gradient_end: "漸層結束"
+              size: "大小"
               title: "標題"
               subtitle: "字幕"
               title_color: "標題顏色"
@@ -388,11 +434,15 @@ zh-TW:
                 title_color: "標題顏色"
                 description: "描述"
                 description_color: "描述顏色"
+            accessibility:
+              section_label: "功能區段"
+              features_list_label: "功能清單"
           header_simple:
             name: "簡易標頭"
             settings:
               gradient_start: "漸層開始"
               gradient_end: "漸層結束"
+              size: "大小"
               gradient_opacity: "漸層不透明度"
               title_color: "標題顏色"
               subtitle_color: "字幕顏色"
@@ -400,6 +450,8 @@ zh-TW:
               title: "標題"
               with_large_padding: "使用大型邊距"
               subtitle: "字幕"
+            accessibility:
+              section_label: "頁首"
           header_with_stats:
             name: "具有統計資訊的標頭"
             settings:
@@ -408,6 +460,7 @@ zh-TW:
               background_image: "背景影像"
               gradient_start: "漸層開始"
               gradient_end: "漸層結束"
+              size: "大小"
               gradient_opacity: "漸層不透明度"
               title_color: "標題顏色"
               subtitle_color: "字幕顏色"
@@ -421,6 +474,7 @@ zh-TW:
             settings:
               gradient_start: "漸層開始"
               gradient_end: "漸層結束"
+              size: "大小"
               title: "標題"
               title_color: "標題顏色"
             blocks:
@@ -435,6 +489,7 @@ zh-TW:
               with_large_padding: "使用大型邊距"
               gradient_start: "漸層開始"
               gradient_end: "漸層結束"
+              size: "大小"
               with_title: "顯示標題"
               title: "標題"
               title_color: "標題顏色"
@@ -443,6 +498,10 @@ zh-TW:
               logo:
                 image: "影像"
                 link: "連結"
+            accessibility:
+              section_label: "合作夥伴標誌區段"
+              logos_list_label: "合作夥伴標誌清單"
+              logo_alt: "合作夥伴標誌"
           new_latest:
             name: "最新消息"
             settings:
@@ -476,6 +535,7 @@ zh-TW:
             settings:
               gradient_start: "漸層開始"
               gradient_end: "漸層結束"
+              size: "大小"
             blocks:
               label: "統計"
               stat:
@@ -487,7 +547,8 @@ zh-TW:
                 description: "描述"
           testimonial_side_by_side:
             name: "並排的推薦"
-            settings: { }
+            settings:
+              size: "大小"
             blocks:
               label: "推薦文"
               testimonial:
@@ -496,19 +557,29 @@ zh-TW:
                 company_logo: "公司標誌"
                 full_name: "全名"
                 job_title: "職稱"
+            accessibility:
+              section_label: "推薦區段"
+              testimonials_list_label: "客戶推薦"
+              company_logo_alt: "公司標誌"
+              avatar_alt: "客戶照片"
           testimonial_with_large_avatar:
             name: "具有大型頭像的推薦"
             settings:
               with_large_padding: "使用大型邊距"
+              size: "大小"
               content: "內容"
               avatar: "頭像"
               full_name: "全名"
               job_title: "職稱"
+            accessibility:
+              section_label: "推薦區段"
+              avatar_alt: "客戶照片"
           text_and_image_text_right_image_left:
             name: "文字與影像 - 文字靠右，影像靠左"
             settings:
               gradient_start: "漸層開始"
               gradient_end: "漸層結束"
+              size: "大小"
               title_color: "標題顏色"
               description_color: "描述顏色"
               image: "影像"
@@ -517,3 +588,7 @@ zh-TW:
               video_loop: "影片循環播放"
               title: "標題"
               description: "描述"
+            accessibility:
+              section_label: "內容區段"
+              image_alt: "內容插圖"
+              video_title: "內容影片"

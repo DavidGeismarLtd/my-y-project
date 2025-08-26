@@ -188,6 +188,10 @@ en:
               title_color: "Title color"
               subtitle_color: "Subtitle color"
               body_color: "Body color"
+            accessibility:
+              section_label: "Hero section"
+              buttons_group_label: "Action buttons"
+              image_alt: "Hero illustration"
           author_simple:
             name: "Authors #1"
             settings:
@@ -262,6 +266,10 @@ en:
               layout:
                 image-right: "Image(s) Right"
                 image-left: "Image(s) Left"
+            accessibility:
+              section_label: "Content section"
+              image_alt: "Content illustration"
+              video_title: "Content video"
           title_and_paragraph:
             name: "Title and paragraph"
             settings:
@@ -273,6 +281,8 @@ en:
               text: "Text"
               title_color: "Title color"
               text_color: "Text color"
+            accessibility:
+              section_label: "Content section"
           full_width_image:
             name: "Full width image"
             settings:
@@ -303,6 +313,10 @@ en:
               email: "Email"
               phone_number: "Phone number"
               message: "Message"
+            accessibility:
+              section_label: "Contact section"
+              contact_info_label: "Contact information"
+              form_label: "Contact form"
           contact_with_image:
             name: "Contact with image"
             settings:
@@ -324,6 +338,10 @@ en:
               phone_number: "Phone number"
               message: "Message"
               send_message: "Send message"
+            accessibility:
+              section_label: "Contact section"
+              form_label: "Contact form"
+              image_alt: "Contact illustration"
           footer_02:
             name: "Footer #2"
             settings:
@@ -344,6 +362,9 @@ en:
               title_color: "Title color"
               subtitle_color: "Subtitle color"
               subtitle: "Subtitle"
+            accessibility:
+              section_label: "Call to action section"
+              buttons_group_label: "Action buttons"
           cta_simple_centered_on_light_brand:
             name: "CTA simple centered on light brand"
             settings:
@@ -357,6 +378,9 @@ en:
               title_color: "Title color"
               subtitle_color: "Subtitle color"
               subtitle: "Subtitle"
+            accessibility:
+              section_label: "Call to action section"
+              buttons_group_label: "Action buttons"
           cta_simple_justified_on_light_brand:
             name: "CTA simple justified on light brand"
             settings:
@@ -367,6 +391,9 @@ en:
               title: "Title"
               title_color: "Title color"
               secondary_cta: "Secondary CTA"
+            accessibility:
+              section_label: "Call to action section"
+              buttons_group_label: "Action buttons"
           cta_split_with_image:
             name: "CTA split with image"
             settings:
@@ -378,6 +405,10 @@ en:
               show_secondary_cta: "Show secondary CTA"
               title_color: "Title color"
               title: "Title"
+            accessibility:
+              section_label: "Call to action section"
+              buttons_group_label: "Action buttons"
+              image_alt: "Call to action illustration"
           underline_cta:
             name: "Underline CTA"
             blocks:
@@ -403,6 +434,9 @@ en:
                 title_color: "Title color"
                 description: "Description"
                 description_color: "Description color"
+            accessibility:
+              section_label: "Features section"
+              features_list_label: "List of features"
           header_simple:
             name: "Header simple"
             settings:
@@ -416,6 +450,8 @@ en:
               title: "Title"
               with_large_padding: "With large padding"
               subtitle: "Subtitle"
+            accessibility:
+              section_label: "Page header"
           header_with_stats:
             name: "Header with stats"
             settings:
@@ -462,6 +498,10 @@ en:
               logo:
                 image: "Image"
                 link: "Link"
+            accessibility:
+              section_label: "Partner logos section"
+              logos_list_label: "List of partner logos"
+              logo_alt: "Partner logo"
           new_latest:
             name: "Latest news"
             settings:
@@ -517,6 +557,11 @@ en:
                 company_logo: "Company logo"
                 full_name: "Full name"
                 job_title: "Job title"
+            accessibility:
+              section_label: "Testimonials section"
+              testimonials_list_label: "Customer testimonials"
+              company_logo_alt: "Company logo"
+              avatar_alt: "Customer photo"
           testimonial_with_large_avatar:
             name: "Testimonial with large avatar"
             settings:
@@ -526,6 +571,9 @@ en:
               avatar: "Avatar"
               full_name: "Full name"
               job_title: "Job title"
+            accessibility:
+              section_label: "Testimonial section"
+              avatar_alt: "Customer photo"
           text_and_image_text_right_image_left:
             name: "Text and image - text right, image left"
             settings:
@@ -540,3 +588,7 @@ en:
               video_loop: "Video Loop"
               title: "Title"
               description: "Description"
+            accessibility:
+              section_label: "Content section"
+              image_alt: "Content illustration"
+              video_title: "Content video"

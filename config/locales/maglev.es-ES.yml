@@ -129,6 +129,7 @@ es:
               with_large_padding: "Con espacio interno amplio"
               gradient_start: "Gradient start"
               gradient_end: "Fin del degradado"
+              size: "Tamaño"
               title: "Título"
               background_image: "Imagen de fondo"
               gradient_opacity: "Opacidad del degradado"
@@ -174,6 +175,7 @@ es:
             settings:
               gradient_start: "Inicio del degradado"
               gradient_end: "Fin del degradado"
+              size: "Tamaño"
               show_primary_cta: "Mostrar CTA principal"
               show_secondary_cta: "Mostrar CTA secundaria"
               primary_cta_link: "Enlace de CTA principal"
@@ -186,11 +188,16 @@ es:
               title_color: "Color del título"
               subtitle_color: "Color del subtítulo"
               body_color: "Color del cuerpo"
+            accessibility:
+              section_label: "Sección principal"
+              buttons_group_label: "Botones de acción"
+              image_alt: "Ilustración principal"
           author_simple:
             name: "Autores #1"
             settings:
               gradient_start: "Inicio del degradado"
               gradient_end: "Fin del degradado"
+              size: "Tamaño"
               title_color: "Color del título"
               subtitle_color: "Color del subtítulo"
               title: "Título"
@@ -206,6 +213,7 @@ es:
             settings:
               gradient_start: "Inicio del degradado"
               gradient_end: "Fin del degradado"
+              size: "Tamaño"
               header_gradient_start: "Inicio del degradado del encabezado"
               header_gradient_end: "Fin del degradado del encabezado"
               with_text: "Con texto"
@@ -219,6 +227,7 @@ es:
               with_large_padding: "Con espacio interno amplio"
               gradient_start: "Inicio del degradado"
               gradient_end: "Fin del degradado"
+              size: "Tamaño"
               background_image: "Imagen de fondo"
               gradient_opacity: "Opacidad del degradado"
               title: "Título"
@@ -231,6 +240,7 @@ es:
               with_large_padding: "Con espacio interno amplio"
               gradient_start: "Inicio del degradado"
               gradient_end: "Fin del degradado"
+              size: "Tamaño"
               gradient_opacity: "Opacidad del degradado"
               video_url: "URL del vídeo"
           text_and_image:
@@ -238,6 +248,7 @@ es:
             settings:
               gradient_start: "Inicio del degradado"
               gradient_end: "Fin del degradado"
+              size: "Tamaño"
               layout: "Diseño"
               title: "Título"
               subtitle: "Subtítulo"
@@ -246,7 +257,6 @@ es:
               video_url: "URL del vídeo"
               video_autoplay: "Reproducción automática de vídeo"
               video_loop: "Bucle de vídeo"
-              size: "Tamaño"
               show_primary_cta: "Mostrar CTA principal"
               primary_cta_link: "Enlace de CTA principal"
               title_color: "Color del título"
@@ -256,22 +266,29 @@ es:
               layout:
                 image-right: "Imagen(es) a la derecha"
                 image-left: "Imagen(es) a la izquierda"
+            accessibility:
+              section_label: "Sección de contenido"
+              image_alt: "Ilustración de contenido"
+              video_title: "Vídeo de contenido"
           title_and_paragraph:
             name: "Título y párrafo"
             settings:
               gradient_start: "Inicio del degradado"
               gradient_end: "Fin del degradado"
+              size: "Tamaño"
               title: "Título"
               center_text: "Centrar texto"
               text: "Texto"
               title_color: "Color del título"
               text_color: "Color del texto"
-              size: "Tamaño"
+            accessibility:
+              section_label: "Sección de contenido"
           full_width_image:
             name: "Imagen de ancho completo"
             settings:
               gradient_start: "Inicio del degradado"
               gradient_end: "Fin del degradado"
+              size: "Tamaño"
               image: "Imagen"
               image_fit: "Ajuste de imagen"
               image_alignment: "Alineación de imagen"
@@ -283,6 +300,7 @@ es:
           contact_split_with_pattern:
             name: "Contacto dividido con patrón"
             settings:
+              size: "Tamaño"
               title: "Título"
               subtitle: "Subtítulo"
               address: "Dirección"
@@ -295,11 +313,16 @@ es:
               email: "Correo electrónico"
               phone_number: "Número de teléfono"
               message: "Mensaje"
+            accessibility:
+              section_label: "Sección de contacto"
+              contact_info_label: "Información de contacto"
+              form_label: "Formulario de contacto"
           contact_with_image:
             name: "Contacto con imagen"
             settings:
               gradient_start: "Inicio del degradado"
               gradient_end: "Fin del degradado"
+              size: "Tamaño"
               title: "Título"
               subtitle: "Subtítulo"
               layout: "Diseño"
@@ -315,55 +338,77 @@ es:
               phone_number: "Número de teléfono"
               message: "Mensaje"
               send_message: "Enviar mensaje"
+            accessibility:
+              section_label: "Sección de contacto"
+              form_label: "Formulario de contacto"
+              image_alt: "Ilustración de contacto"
           footer_02:
             name: "Pie de página #2"
             settings:
               caption: "Leyenda"
               gradient_start: "Inicio del degradado"
               gradient_end: "Fin del degradado"
+              size: "Tamaño"
           cta_simple_centered:
             name: "CTA simple centrada"
             settings:
               with_large_padding: "Con espacio interno amplio"
               gradient_start: "Inicio del degradado"
               gradient_end: "Fin del degradado"
+              size: "Tamaño"
               show_primary_cta: "Mostrar CTA principal"
               show_secondary_cta: "Mostrar CTA secundaria"
               title: "Título"
               title_color: "Color del título"
               subtitle_color: "Color del subtítulo"
               subtitle: "Subtítulo"
+            accessibility:
+              section_label: "Sección de llamada a la acción"
+              buttons_group_label: "Botones de acción"
           cta_simple_centered_on_light_brand:
             name: "CTA simple centrada en marca clara"
             settings:
               with_large_padding: "Con espacio interno amplio"
               gradient_start: "Inicio del degradado"
               gradient_end: "Fin del degradado"
+              size: "Tamaño"
               show_primary_cta: "Mostrar CTA principal"
               show_secondary_cta: "Mostrar CTA secundaria"
               title: "Título"
               title_color: "Color del título"
               subtitle_color: "Color del subtítulo"
               subtitle: "Subtítulo"
+            accessibility:
+              section_label: "Sección de llamada a la acción"
+              buttons_group_label: "Botones de acción"
           cta_simple_justified_on_light_brand:
             name: "CTA simple justificada en marca clara"
             settings:
               with_large_padding: "Con espacio interno amplio"
               gradient_start: "Inicio del degradado"
               gradient_end: "Fin del degradado"
+              size: "Tamaño"
               title: "Título"
               title_color: "Color del título"
               secondary_cta: "CTA secundario"
+            accessibility:
+              section_label: "Sección de llamada a la acción"
+              buttons_group_label: "Botones de acción"
           cta_split_with_image:
             name: "CTA dividida con imagen"
             settings:
               with_large_padding: "Con espacio interno amplio"
               gradient_start: "Inicio del degradado"
               gradient_end: "Fin del degradado"
+              size: "Tamaño"
               show_primary_cta: "Mostrar CTA principal"
               show_secondary_cta: "Mostrar CTA secundaria"
               title_color: "Color del título"
               title: "Título"
+            accessibility:
+              section_label: "Sección de llamada a la acción"
+              buttons_group_label: "Botones de acción"
+              image_alt: "Ilustración de llamada a la acción"
           underline_cta:
             name: "Subrayar CTA"
             blocks:
@@ -377,6 +422,7 @@ es:
             settings:
               gradient_start: "Inicio del degradado"
               gradient_end: "Fin del degradado"
+              size: "Tamaño"
               title: "Título"
               subtitle: "Subtítulo"
               title_color: "Color del título"
@@ -388,11 +434,15 @@ es:
                 title_color: "Color del título"
                 description: "Descripción"
                 description_color: "Color de la descripción"
+            accessibility:
+              section_label: "Sección de características"
+              features_list_label: "Lista de características"
           header_simple:
             name: "Encabezado simple"
             settings:
               gradient_start: "Inicio del degradado"
               gradient_end: "Fin del degradado"
+              size: "Tamaño"
               gradient_opacity: "Opacidad del degradado"
               title_color: "Color del título"
               subtitle_color: "Color del subtítulo"
@@ -400,6 +450,8 @@ es:
               title: "Título"
               with_large_padding: "Con espacio interno amplio"
               subtitle: "Subtítulo"
+            accessibility:
+              section_label: "Encabezado de página"
           header_with_stats:
             name: "Encabezado con estadísticas"
             settings:
@@ -408,6 +460,7 @@ es:
               background_image: "Imagen de fondo"
               gradient_start: "Inicio del degradado"
               gradient_end: "Fin del degradado"
+              size: "Tamaño"
               gradient_opacity: "Opacidad del degradado"
               title_color: "Color del título"
               subtitle_color: "Color del subtítulo"
@@ -421,6 +474,7 @@ es:
             settings:
               gradient_start: "Inicio del degradado"
               gradient_end: "Fin del degradado"
+              size: "Tamaño"
               title: "Título"
               title_color: "Color del título"
             blocks:
@@ -435,6 +489,7 @@ es:
               with_large_padding: "Con espacio interno amplio"
               gradient_start: "Inicio del degradado"
               gradient_end: "Fin del degradado"
+              size: "Tamaño"
               with_title: "Mostrar título"
               title: "Título"
               title_color: "Color del título"
@@ -443,6 +498,10 @@ es:
               logo:
                 image: "Imagen"
                 link: "Enlace"
+            accessibility:
+              section_label: "Sección de logotipos de socios"
+              logos_list_label: "Lista de logotipos de socios"
+              logo_alt: "Logo del socio"
           new_latest:
             name: "Últimas noticias"
             settings:
@@ -476,6 +535,7 @@ es:
             settings:
               gradient_start: "Inicio del degradado"
               gradient_end: "Fin del degradado"
+              size: "Tamaño"
             blocks:
               label: "Estadística"
               stat:
@@ -487,7 +547,8 @@ es:
                 description: "Descripción"
           testimonial_side_by_side:
             name: "Testimonio uno al lado del otro"
-            settings: { }
+            settings:
+              size: "Tamaño"
             blocks:
               label: "Testimonio"
               testimonial:
@@ -496,19 +557,29 @@ es:
                 company_logo: "Logotipo de la empresa"
                 full_name: "Nombre completo"
                 job_title: "Cargo"
+            accessibility:
+              section_label: "Sección de testimonios"
+              testimonials_list_label: "Testimonios de clientes"
+              company_logo_alt: "Logotipo de la empresa"
+              avatar_alt: "Foto del cliente"
           testimonial_with_large_avatar:
             name: "Testimonio con avatar grande"
             settings:
               with_large_padding: "Con espacio interno amplio"
+              size: "Tamaño"
               content: "Contenido"
               avatar: "Avatar"
               full_name: "Nombre completo"
               job_title: "Cargo"
+            accessibility:
+              section_label: "Sección de testimonios"
+              avatar_alt: "Foto del cliente"
           text_and_image_text_right_image_left:
             name: "Texto e imagen: texto a la derecha, imagen a la izquierda"
             settings:
               gradient_start: "Inicio del degradado"
               gradient_end: "Fin del degradado"
+              size: "Tamaño"
               title_color: "Color del título"
               description_color: "Color de la descripción"
               image: "Imagen"
@@ -517,3 +588,7 @@ es:
               video_loop: "Bucle de vídeo"
               title: "Título"
               description: "Descripción"
+            accessibility:
+              section_label: "Sección de contenido"
+              image_alt: "Ilustración de contenido"
+              video_title: "Vídeo de contenido"

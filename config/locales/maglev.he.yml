@@ -129,6 +129,7 @@ he:
               with_large_padding: "עם ריפוד גדול"
               gradient_start: "Gradient start"
               gradient_end: "צבע סוף"
+              size: "גודל"
               title: "כותרת"
               background_image: "תמונת רקע"
               gradient_opacity: "אטימות דהייה"
@@ -174,6 +175,7 @@ he:
             settings:
               gradient_start: "תחילת דהייה"
               gradient_end: "סיום דהייה"
+              size: "גודל"
               show_primary_cta: "הצג קריאה לפעולה ראשית"
               show_secondary_cta: "הצג קריאה לפעולה משנית"
               primary_cta_link: "קישור קריאה לפעולה ראשית"
@@ -186,11 +188,16 @@ he:
               title_color: "צבע כותרת"
               subtitle_color: "צבע כותרת משנה"
               body_color: "צבע גוף"
+            accessibility:
+              section_label: "קטע הרואי"
+              buttons_group_label: "כפתורי פעולה"
+              image_alt: "איור הרואי"
           author_simple:
             name: "מחברים #1"
             settings:
               gradient_start: "תחילת דהייה"
               gradient_end: "סיום דהייה"
+              size: "גודל"
               title_color: "צבע כותרת"
               subtitle_color: "צבע כותרת משנה"
               title: "כותרת"
@@ -206,6 +213,7 @@ he:
             settings:
               gradient_start: "תחילת דהייה"
               gradient_end: "סיום דהייה"
+              size: "גודל"
               header_gradient_start: "תחילת דהייה בכותרת"
               header_gradient_end: "סיום דהייה בכותרת"
               with_text: "עם טקסט"
@@ -219,6 +227,7 @@ he:
               with_large_padding: "עם ריפוד גדול"
               gradient_start: "תחילת דהייה"
               gradient_end: "סיום דהייה"
+              size: "גודל"
               background_image: "תמונת רקע"
               gradient_opacity: "אטימות דהייה"
               title: "כותרת"
@@ -231,6 +240,7 @@ he:
               with_large_padding: "עם ריפוד גדול"
               gradient_start: "תחילת דהייה"
               gradient_end: "סיום דהייה"
+              size: "גודל"
               gradient_opacity: "אטימות דהייה"
               video_url: "קישור וידאו"
           text_and_image:
@@ -238,6 +248,7 @@ he:
             settings:
               gradient_start: "תחילת מדרון"
               gradient_end: "סיום מדרון"
+              size: "גודל"
               layout: "פריסה"
               title: "כותרת"
               subtitle: "כותרת משנה"
@@ -246,7 +257,6 @@ he:
               video_url: "קישור וידאו"
               video_autoplay: "השמעת וידאו אוטומטית"
               video_loop: "לולאת וידאו"
-              size: "גודל"
               show_primary_cta: "הצג קריאה לפעולה ראשית"
               primary_cta_link: "קישור קריאה לפעולה ראשית"
               title_color: "צבע כותרת"
@@ -256,22 +266,29 @@ he:
               layout:
                 image-right: "תמונה בצד ימין"
                 image-left: "תמונה(ות) משמאל"
+            accessibility:
+              section_label: "קטע תוכן"
+              image_alt: "איור תוכן"
+              video_title: "וידאו תוכן"
           title_and_paragraph:
             name: "כותרת ופסקה"
             settings:
               gradient_start: "התחלת מדרון"
               gradient_end: "סיום מדרון"
+              size: "גודל"
               title: "כותרת"
               center_text: "מרכז את הטקסט"
               text: "טקסט"
               title_color: "צבע כותרת"
               text_color: "צבע טקסט"
-              size: "גודל"
+            accessibility:
+              section_label: "קטע תוכן"
           full_width_image:
             name: "תמונה ברוחב מלא"
             settings:
               gradient_start: "התחלת מדרון"
               gradient_end: "סיום מדרון"
+              size: "גודל"
               image: "תמונה"
               image_fit: "התאמת תמונה"
               image_alignment: "יישור תמונה"
@@ -283,6 +300,7 @@ he:
           contact_split_with_pattern:
             name: "יצירת קשר עם חלוקה בתבנית"
             settings:
+              size: "גודל"
               title: "כותרת"
               subtitle: "כותרת משנה"
               address: "כתובת"
@@ -295,11 +313,16 @@ he:
               email: "דואר אלקטרוני"
               phone_number: "מספר טלפון"
               message: "הודעה"
+            accessibility:
+              section_label: "קטע יצירת קשר"
+              contact_info_label: "פרטי יצירת קשר"
+              form_label: "טופס יצירת קשר"
           contact_with_image:
             name: "יצירת קשר עם תמונה"
             settings:
               gradient_start: "התחלת מדרון"
               gradient_end: "סיום מדרון"
+              size: "גודל"
               title: "כותרת"
               subtitle: "כותרת משנה"
               layout: "פריסה"
@@ -315,55 +338,77 @@ he:
               phone_number: "מספר טלפון"
               message: "הודעה"
               send_message: "שלח הודעה"
+            accessibility:
+              section_label: "קטע יצירת קשר"
+              form_label: "טופס יצירת קשר"
+              image_alt: "איור יצירת קשר"
           footer_02:
             name: "כותרת תחתונה #2"
             settings:
               caption: "כיתוב"
               gradient_start: "תחילת דהייה"
               gradient_end: "סיום דהייה"
+              size: "גודל"
           cta_simple_centered:
             name: "קריאה לפעולה פשוטה במרכז"
             settings:
               with_large_padding: "עם ריפוד גדול"
               gradient_start: "תחילת דהייה"
               gradient_end: "סיום דהייה"
+              size: "גודל"
               show_primary_cta: "הצג קריאה לפעולה ראשית"
               show_secondary_cta: "הצג קריאה לפעולה משנית"
               title: "כותרת"
               title_color: "צבע כותרת"
               subtitle_color: "צבע כותרת משנה"
               subtitle: "כותרת משנה"
+            accessibility:
+              section_label: "קטע קריאה לפעולה"
+              buttons_group_label: "כפתורי פעולה"
           cta_simple_centered_on_light_brand:
             name: "קריאה לפעולה פשוטה במרכז על רקע בהיר"
             settings:
               with_large_padding: "עם ריפוד גדול"
               gradient_start: "תחילת דהייה"
               gradient_end: "סיום דהייה"
+              size: "גודל"
               show_primary_cta: "הצג קריאה לפעולה ראשית"
               show_secondary_cta: "הצג קריאה לפעולה משנית"
               title: "כותרת"
               title_color: "צבע כותרת"
               subtitle_color: "צבע כותרת משנה"
               subtitle: "כותרת משנה"
+            accessibility:
+              section_label: "קטע קריאה לפעולה"
+              buttons_group_label: "כפתורי פעולה"
           cta_simple_justified_on_light_brand:
             name: "קריאה לפעולה פשוטה מיושרת על רקע בהיר"
             settings:
               with_large_padding: "עם ריפוד גדול"
               gradient_start: "תחילת דהייה"
               gradient_end: "סיום דהייה"
+              size: "גודל"
               title: "כותרת"
               title_color: "צבע כותרת"
               secondary_cta: "קריאת פעולה משנית"
+            accessibility:
+              section_label: "קטע קריאה לפעולה"
+              buttons_group_label: "כפתורי פעולה"
           cta_split_with_image:
             name: "חלוקה של קריאה לפעולה עם תמונה"
             settings:
               with_large_padding: "עם ריפוד גדול"
               gradient_start: "תחילת דהייה"
               gradient_end: "סיום דהייה"
+              size: "גודל"
               show_primary_cta: "הצג קריאה לפעולה ראשית"
               show_secondary_cta: "הצג קריאה לפעולה משנית"
               title_color: "צבע כותרת"
               title: "כותרת"
+            accessibility:
+              section_label: "קטע קריאה לפעולה"
+              buttons_group_label: "כפתורי פעולה"
+              image_alt: "איור קריאה לפעולה"
           underline_cta:
             name: "קו תחתון לקריאה לפעולה"
             blocks:
@@ -377,6 +422,7 @@ he:
             settings:
               gradient_start: "תחילת דהייה"
               gradient_end: "סיום דהייה"
+              size: "גודל"
               title: "כותרת"
               subtitle: "כותרת משנה"
               title_color: "צבע כותרת"
@@ -388,11 +434,15 @@ he:
                 title_color: "צבע הכותרת"
                 description: "תיאור"
                 description_color: "צבע התיאור"
+            accessibility:
+              section_label: "קטע תכונות"
+              features_list_label: "רשימת תכונות"
           header_simple:
             name: "כותרת פשוטה"
             settings:
               gradient_start: "תחילת דהייה"
               gradient_end: "סיום דהייה"
+              size: "גודל"
               gradient_opacity: "אטימות דהייה"
               title_color: "צבע כותרת"
               subtitle_color: "צבע כותרת משנה"
@@ -400,6 +450,8 @@ he:
               title: "כותרת"
               with_large_padding: "עם ריפוד גדול"
               subtitle: "כותרת משנה"
+            accessibility:
+              section_label: "כותרת עמוד"
           header_with_stats:
             name: "כותרת עם סטטיסטיקות"
             settings:
@@ -408,6 +460,7 @@ he:
               background_image: "תמונת רקע"
               gradient_start: "תחילת דהייה"
               gradient_end: "סיום דהייה"
+              size: "גודל"
               gradient_opacity: "אטימות דהייה"
               title_color: "צבע כותרת"
               subtitle_color: "צבע כותרת משנה"
@@ -421,6 +474,7 @@ he:
             settings:
               gradient_start: "תחילת דהייה"
               gradient_end: "סיום דהייה"
+              size: "גודל"
               title: "כותרת"
               title_color: "צבע כותרת"
             blocks:
@@ -435,6 +489,7 @@ he:
               with_large_padding: "עם ריפוד גדול"
               gradient_start: "תחילת דהייה"
               gradient_end: "סיום דהייה"
+              size: "גודל"
               with_title: "הצג כותרת"
               title: "כותרת"
               title_color: "צבע כותרת"
@@ -443,6 +498,10 @@ he:
               logo:
                 image: "תמונה"
                 link: "קישור"
+            accessibility:
+              section_label: "קטע לוגואים של שותפים"
+              logos_list_label: "רשימת לוגואים של שותפים"
+              logo_alt: "לוגו שותף"
           new_latest:
             name: "חדשות אחרונות"
             settings:
@@ -476,6 +535,7 @@ he:
             settings:
               gradient_start: "תחילת דהייה"
               gradient_end: "סיום דהייה"
+              size: "גודל"
             blocks:
               label: "סטטיסטיקה"
               stat:
@@ -487,7 +547,8 @@ he:
                 description: "תיאור"
           testimonial_side_by_side:
             name: "המלצה צמודה"
-            settings: { }
+            settings:
+              size: "גודל"
             blocks:
               label: "עדות"
               testimonial:
@@ -496,19 +557,29 @@ he:
                 company_logo: "לוגו החברה"
                 full_name: "שם מלא"
                 job_title: "תפקיד"
+            accessibility:
+              section_label: "קטע המלצות"
+              testimonials_list_label: "המלצות לקוחות"
+              company_logo_alt: "לוגו חברה"
+              avatar_alt: "תצלום לקוח"
           testimonial_with_large_avatar:
             name: "המלצה עם אווטאר גדול"
             settings:
               with_large_padding: "עם ריפוד גדול"
+              size: "גודל"
               content: "תוכן"
               avatar: "אווטאר"
               full_name: "שם מלא"
               job_title: "תפקיד"
+            accessibility:
+              section_label: "קטע המלצות"
+              avatar_alt: "תצלום לקוח"
           text_and_image_text_right_image_left:
             name: "טקסט ותמונה - טקסט מימין, תמונה משמאל"
             settings:
               gradient_start: "תחילת דהייה"
               gradient_end: "סיום דהייה"
+              size: "גודל"
               title_color: "צבע כותרת"
               description_color: "צבע תיאור"
               image: "תמונה"
@@ -517,3 +588,7 @@ he:
               video_loop: "לופ של ווידאו"
               title: "כותרת"
               description: "תיאור"
+            accessibility:
+              section_label: "קטע תוכן"
+              image_alt: "איור תוכן"
+              video_title: "וידאו תוכן"

@@ -129,6 +129,7 @@ pt:
               with_large_padding: "Com espaçamento grande"
               gradient_start: "Gradient start"
               gradient_end: "Cor final"
+              size: "Tamanho"
               title: "Título"
               background_image: "Imagem de fundo"
               gradient_opacity: "Opacidade do gradiente"
@@ -174,6 +175,7 @@ pt:
             settings:
               gradient_start: "Início do gradiente"
               gradient_end: "Fim do gradiente"
+              size: "Tamanho"
               show_primary_cta: "Mostrar CTA primário"
               show_secondary_cta: "Mostrar CTA secundário"
               primary_cta_link: "Hiperligação CTA primário"
@@ -186,11 +188,16 @@ pt:
               title_color: "Cor do título"
               subtitle_color: "Cor da legenda"
               body_color: "Cor do corpo"
+            accessibility:
+              section_label: "Secção de destaque"
+              buttons_group_label: "Botões de ação"
+              image_alt: "Ilustração de destaque"
           author_simple:
             name: "Autores #1"
             settings:
               gradient_start: "Início do gradiente"
               gradient_end: "Fim do gradiente"
+              size: "Tamanho"
               title_color: "Cor do título"
               subtitle_color: "Cor da legenda"
               title: "Título"
@@ -206,6 +213,7 @@ pt:
             settings:
               gradient_start: "Início do gradiente"
               gradient_end: "Fim do gradiente"
+              size: "Tamanho"
               header_gradient_start: "Início do gradiente do cabeçalho"
               header_gradient_end: "Fim do gradiente do cabeçalho"
               with_text: "Com texto"
@@ -219,6 +227,7 @@ pt:
               with_large_padding: "Com espaçamento grande"
               gradient_start: "Início do gradiente"
               gradient_end: "Fim do gradiente"
+              size: "Tamanho"
               background_image: "Imagem de fundo"
               gradient_opacity: "Opacidade do gradiente"
               title: "Título"
@@ -231,6 +240,7 @@ pt:
               with_large_padding: "Com espaçamento grande"
               gradient_start: "Início do gradiente"
               gradient_end: "Fim do gradiente"
+              size: "Tamanho"
               gradient_opacity: "Opacidade do gradiente"
               video_url: "URL do vídeo"
           text_and_image:
@@ -238,6 +248,7 @@ pt:
             settings:
               gradient_start: "Início do gradiente"
               gradient_end: "Fim do gradiente"
+              size: "Tamanho"
               layout: "Disposição"
               title: "Título"
               subtitle: "Legenda"
@@ -246,7 +257,6 @@ pt:
               video_url: "URL do vídeo"
               video_autoplay: "Reproduzir vídeo automaticamente"
               video_loop: "Loop de vídeo"
-              size: "Tamanho"
               show_primary_cta: "Mostrar CTA primário"
               primary_cta_link: "Hiperligação CTA primário"
               title_color: "Cor do título"
@@ -256,22 +266,29 @@ pt:
               layout:
                 image-right: "Imagem(ns) à direita"
                 image-left: "Imagem(ns) à Esquerda"
+            accessibility:
+              section_label: "Secção de conteúdo"
+              image_alt: "Ilustração de conteúdo"
+              video_title: "Vídeo de conteúdo"
           title_and_paragraph:
             name: "Título e parágrafo"
             settings:
               gradient_start: "Início do gradiente"
               gradient_end: "Fim do gradiente"
+              size: "Tamanho"
               title: "Título"
               center_text: "Centralizar texto"
               text: "Texto"
               title_color: "Cor do título"
               text_color: "Cor do texto"
-              size: "Tamanho"
+            accessibility:
+              section_label: "Secção de conteúdo"
           full_width_image:
             name: "Imagem de largura total"
             settings:
               gradient_start: "Início do gradiente"
               gradient_end: "Fim do gradiente"
+              size: "Tamanho"
               image: "Imagem"
               image_fit: "Ajuste da imagem"
               image_alignment: "Alinhamento da imagem"
@@ -283,6 +300,7 @@ pt:
           contact_split_with_pattern:
             name: "Contacto dividido com padrão"
             settings:
+              size: "Tamanho"
               title: "Título"
               subtitle: "Legenda"
               address: "Morada"
@@ -295,11 +313,16 @@ pt:
               email: "E-mail"
               phone_number: "Número de telefone"
               message: "Mensagem"
+            accessibility:
+              section_label: "Secção de contacto"
+              contact_info_label: "Informações de contacto"
+              form_label: "Formulário de contacto"
           contact_with_image:
             name: "Contacto com imagem"
             settings:
               gradient_start: "Início do gradiente"
               gradient_end: "Fim do gradiente"
+              size: "Tamanho"
               title: "Título"
               subtitle: "Legenda"
               layout: "Disposição"
@@ -315,55 +338,77 @@ pt:
               phone_number: "Número de telefone"
               message: "Mensagem"
               send_message: "Enviar mensagem"
+            accessibility:
+              section_label: "Secção de contacto"
+              form_label: "Formulário de contacto"
+              image_alt: "Ilustração de contacto"
           footer_02:
             name: "Rodapé #2"
             settings:
               caption: "Legenda"
               gradient_start: "Início do gradiente"
               gradient_end: "Fim do gradiente"
+              size: "Tamanho"
           cta_simple_centered:
             name: "CTA simples centralizado"
             settings:
               with_large_padding: "Com preenchimento grande"
               gradient_start: "Início do gradiente"
               gradient_end: "Fim do gradiente"
+              size: "Tamanho"
               show_primary_cta: "Mostrar CTA principal"
               show_secondary_cta: "Mostrar CTA secundário"
               title: "Título"
               title_color: "Cor do título"
               subtitle_color: "Cor da legenda"
               subtitle: "Legenda"
+            accessibility:
+              section_label: "Secção de chamada para ação"
+              buttons_group_label: "Botões de ação"
           cta_simple_centered_on_light_brand:
             name: "CTA simples centralizado na marca clara"
             settings:
               with_large_padding: "Com preenchimento grande"
               gradient_start: "Início do gradiente"
               gradient_end: "Fim do gradiente"
+              size: "Tamanho"
               show_primary_cta: "Mostrar CTA principal"
               show_secondary_cta: "Mostrar CTA secundário"
               title: "Título"
               title_color: "Cor do título"
               subtitle_color: "Cor da legenda"
               subtitle: "Legenda"
+            accessibility:
+              section_label: "Secção de chamada para ação"
+              buttons_group_label: "Botões de ação"
           cta_simple_justified_on_light_brand:
             name: "CTA simples justificado na marca clara"
             settings:
               with_large_padding: "Com preenchimento grande"
               gradient_start: "Início do gradiente"
               gradient_end: "Fim do gradiente"
+              size: "Tamanho"
               title: "Título"
               title_color: "Cor do título"
               secondary_cta: "CTA secundário"
+            accessibility:
+              section_label: "Secção de chamada para ação"
+              buttons_group_label: "Botões de ação"
           cta_split_with_image:
             name: "CTA dividido com imagem"
             settings:
               with_large_padding: "Com preenchimento grande"
               gradient_start: "Início do gradiente"
               gradient_end: "Fim do gradiente"
+              size: "Tamanho"
               show_primary_cta: "Mostrar CTA principal"
               show_secondary_cta: "Mostrar CTA secundário"
               title_color: "Cor do título"
               title: "Título"
+            accessibility:
+              section_label: "Secção de chamada para ação"
+              buttons_group_label: "Botões de ação"
+              image_alt: "Ilustração de chamada para ação"
           underline_cta:
             name: "Sublinhar CTA"
             blocks:
@@ -377,6 +422,7 @@ pt:
             settings:
               gradient_start: "Início do gradiente"
               gradient_end: "Fim do gradiente"
+              size: "Tamanho"
               title: "Título"
               subtitle: "Legenda"
               title_color: "Cor do título"
@@ -388,11 +434,15 @@ pt:
                 title_color: "Cor do título"
                 description: "Descrição"
                 description_color: "Cor da descrição"
+            accessibility:
+              section_label: "Secção de funcionalidades"
+              features_list_label: "Lista de funcionalidades"
           header_simple:
             name: "Cabeçalho simples"
             settings:
               gradient_start: "Início do gradiente"
               gradient_end: "Fim do gradiente"
+              size: "Tamanho"
               gradient_opacity: "Opacidade do gradiente"
               title_color: "Cor do título"
               subtitle_color: "Cor da legenda"
@@ -400,6 +450,8 @@ pt:
               title: "Título"
               with_large_padding: "Com preenchimento grande"
               subtitle: "Legenda"
+            accessibility:
+              section_label: "Cabeçalho da página"
           header_with_stats:
             name: "Cabeçalho com estatísticas"
             settings:
@@ -408,6 +460,7 @@ pt:
               background_image: "Imagem de fundo"
               gradient_start: "Início do gradiente"
               gradient_end: "Fim do gradiente"
+              size: "Tamanho"
               gradient_opacity: "Opacidade do gradiente"
               title_color: "Cor do título"
               subtitle_color: "Cor da legenda"
@@ -421,6 +474,7 @@ pt:
             settings:
               gradient_start: "Início do gradiente"
               gradient_end: "Fim do gradiente"
+              size: "Tamanho"
               title: "Título"
               title_color: "Cor do título"
             blocks:
@@ -435,6 +489,7 @@ pt:
               with_large_padding: "Com preenchimento grande"
               gradient_start: "Início do gradiente"
               gradient_end: "Fim do gradiente"
+              size: "Tamanho"
               with_title: "Mostrar título"
               title: "Título"
               title_color: "Cor do título"
@@ -443,6 +498,10 @@ pt:
               logo:
                 image: "Imagem"
                 link: "Ligação"
+            accessibility:
+              section_label: "Secção de logótipos de parceiros"
+              logos_list_label: "Lista de logótipos de parceiros"
+              logo_alt: "Logótipo do parceiro"
           new_latest:
             name: "Últimas notícias"
             settings:
@@ -476,6 +535,7 @@ pt:
             settings:
               gradient_start: "Início do gradiente"
               gradient_end: "Fim do gradiente"
+              size: "Tamanho"
             blocks:
               label: "Estatística"
               stat:
@@ -487,7 +547,8 @@ pt:
                 description: "Descrição"
           testimonial_side_by_side:
             name: "Testemunho lado a lado"
-            settings: { }
+            settings:
+              size: "Tamanho"
             blocks:
               label: "Depoimento"
               testimonial:
@@ -496,19 +557,29 @@ pt:
                 company_logo: "Logótipo da empresa"
                 full_name: "Nome completo"
                 job_title: "Cargo"
+            accessibility:
+              section_label: "Secção de testemunhos"
+              testimonials_list_label: "Testemunhos de clientes"
+              company_logo_alt: "Logótipo da empresa"
+              avatar_alt: "Foto do cliente"
           testimonial_with_large_avatar:
             name: "Testemunho com avatar grande"
             settings:
               with_large_padding: "Com espaçamento grande"
+              size: "Tamanho"
               content: "Conteúdo"
               avatar: "Avatar"
               full_name: "Nome completo"
               job_title: "Cargo"
+            accessibility:
+              section_label: "Secção de testemunhos"
+              avatar_alt: "Foto do cliente"
           text_and_image_text_right_image_left:
             name: "Texto e imagem - texto à direita, imagem à esquerda"
             settings:
               gradient_start: "Início do gradiente"
               gradient_end: "Fim do gradiente"
+              size: "Tamanho"
               title_color: "Cor do título"
               description_color: "Cor da descrição"
               image: "Imagem"
@@ -517,3 +588,7 @@ pt:
               video_loop: "Loop de vídeo"
               title: "Título"
               description: "Descrição"
+            accessibility:
+              section_label: "Secção de conteúdo"
+              image_alt: "Ilustração de conteúdo"
+              video_title: "Vídeo de conteúdo"

@@ -3,7 +3,7 @@
 <% subtitle_klasses = maglev_section.settings.with_large_padding.true? ? "#{maglev_text_classes(maglev_section.settings.size)}" : "#{maglev_text_classes(maglev_section.settings.size)}"  %>
 
 
-<%= maglev_section.wrapper_tag.section class: "relative #{wrapper_klasses}", style: "background-image: url('#{section.settings.background_image.url}'); background-size: cover; background-position: center;" do %>
+<%= maglev_section.wrapper_tag.section class: "relative #{wrapper_klasses}", style: "background-image: url('#{section.settings.background_image.url}'); background-size: cover; background-position: center;", role: "banner", "aria-label": t('maglev.themes.classic.sections.header_simple.accessibility.section_label') do %>
   <div class="absolute inset-0" style="background-image: linear-gradient(to right, <%= section.settings.gradient_start %>, <%= section.settings.gradient_end %>); opacity: <%= section.settings.gradient_opacity %>;"></div>
   <div class="relative mx-auto max-w-7xl px-6 lg:px-8">
     <div class="mx-auto max-w-2xl lg:mx-0">

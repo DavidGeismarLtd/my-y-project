@@ -129,6 +129,7 @@ pl:
               with_large_padding: "Z dużym odstępem"
               gradient_start: "Gradient start"
               gradient_end: "Kolor końcowy"
+              size: "Rozmiar"
               title: "Nazwa"
               background_image: "Obraz tła"
               gradient_opacity: "Przezroczystość gradientu"
@@ -174,6 +175,7 @@ pl:
             settings:
               gradient_start: "Początek gradientu"
               gradient_end: "Koniec gradientu"
+              size: "Rozmiar"
               show_primary_cta: "Pokaż główne CTA"
               show_secondary_cta: "Pokaż drugorzędne CTA"
               primary_cta_link: "Link głównego CTA"
@@ -186,11 +188,16 @@ pl:
               title_color: "Kolor tytułu"
               subtitle_color: "Kolor podtytułu"
               body_color: "Kolor tekstu"
+            accessibility:
+              section_label: "Sekcja główna"
+              buttons_group_label: "Przyciski akcji"
+              image_alt: "Ilustracja główna"
           author_simple:
             name: "Autorzy #1"
             settings:
               gradient_start: "Początek gradientu"
               gradient_end: "Koniec gradientu"
+              size: "Rozmiar"
               title_color: "Kolor tytułu"
               subtitle_color: "Kolor podtytułu"
               title: "Nazwa"
@@ -206,6 +213,7 @@ pl:
             settings:
               gradient_start: "Początek gradientu"
               gradient_end: "Koniec gradientu"
+              size: "Rozmiar"
               header_gradient_start: "Początek gradientu nagłówka"
               header_gradient_end: "Koniec gradientu nagłówka"
               with_text: "Z tekstem"
@@ -219,6 +227,7 @@ pl:
               with_large_padding: "Z dużym odstępem"
               gradient_start: "Początek gradientu"
               gradient_end: "Koniec gradientu"
+              size: "Rozmiar"
               background_image: "Obraz tła"
               gradient_opacity: "Przezroczystość gradientu"
               title: "Nazwa"
@@ -231,6 +240,7 @@ pl:
               with_large_padding: "Z dużym odstępem"
               gradient_start: "Początek gradientu"
               gradient_end: "Koniec gradientu"
+              size: "Rozmiar"
               gradient_opacity: "Przezroczystość gradientu"
               video_url: "URL wideo"
           text_and_image:
@@ -238,6 +248,7 @@ pl:
             settings:
               gradient_start: "Początek gradientu"
               gradient_end: "Koniec gradientu"
+              size: "Rozmiar"
               layout: "Układ"
               title: "Nazwa"
               subtitle: "Podtytuł"
@@ -246,7 +257,6 @@ pl:
               video_url: "URL wideo"
               video_autoplay: "Autoodtwarzanie wideo"
               video_loop: "Pętla wideo"
-              size: "Rozmiar"
               show_primary_cta: "Pokaż główne CTA"
               primary_cta_link: "Link głównego CTA"
               title_color: "Kolor tytułu"
@@ -256,22 +266,29 @@ pl:
               layout:
                 image-right: "Obraz(y) po prawej"
                 image-left: "Obraz(y) po lewej"
+            accessibility:
+              section_label: "Sekcja treści"
+              image_alt: "Ilustracja treści"
+              video_title: "Wideo treści"
           title_and_paragraph:
             name: "Tytuł i akapit"
             settings:
               gradient_start: "Początek gradientu"
               gradient_end: "Koniec gradientu"
+              size: "Rozmiar"
               title: "Nazwa"
               center_text: "Wyśrodkuj tekst"
               text: "Tekst"
               title_color: "Kolor tytułu"
               text_color: "Kolor tekstu"
-              size: "Rozmiar"
+            accessibility:
+              section_label: "Sekcja treści"
           full_width_image:
             name: "Obraz na pełną szerokość"
             settings:
               gradient_start: "Początek gradientu"
               gradient_end: "Koniec gradientu"
+              size: "Rozmiar"
               image: "Obraz"
               image_fit: "Dopasowanie obrazu"
               image_alignment: "Wyrównanie obrazu"
@@ -283,6 +300,7 @@ pl:
           contact_split_with_pattern:
             name: "Kontakt podzielony z wzorem"
             settings:
+              size: "Rozmiar"
               title: "Nazwa"
               subtitle: "Podtytuł"
               address: "Adres"
@@ -295,11 +313,16 @@ pl:
               email: "Adres e-mail"
               phone_number: "Numer telefonu"
               message: "Wiadomość"
+            accessibility:
+              section_label: "Sekcja kontaktowa"
+              contact_info_label: "Informacje kontaktowe"
+              form_label: "Formularz kontaktowy"
           contact_with_image:
             name: "Kontakt z obrazem"
             settings:
               gradient_start: "Początek gradientu"
               gradient_end: "Koniec gradientu"
+              size: "Rozmiar"
               title: "Nazwa"
               subtitle: "Podtytuł"
               layout: "Układ"
@@ -315,55 +338,77 @@ pl:
               phone_number: "Numer telefonu"
               message: "Wiadomość"
               send_message: "Wyślij wiadomość"
+            accessibility:
+              section_label: "Sekcja kontaktowa"
+              form_label: "Formularz kontaktowy"
+              image_alt: "Ilustracja kontaktu"
           footer_02:
             name: "Stopka #2"
             settings:
               caption: "Podpis"
               gradient_start: "Początek gradientu"
               gradient_end: "Koniec gradientu"
+              size: "Rozmiar"
           cta_simple_centered:
             name: "CTA proste wyśrodkowane"
             settings:
               with_large_padding: "Z dużym odstępem"
               gradient_start: "Początek gradientu"
               gradient_end: "Koniec gradientu"
+              size: "Rozmiar"
               show_primary_cta: "Pokaż główne CTA"
               show_secondary_cta: "Pokaż drugorzędne CTA"
               title: "Nazwa"
               title_color: "Kolor tytułu"
               subtitle_color: "Kolor podtytułu"
               subtitle: "Podtytuł"
+            accessibility:
+              section_label: "Sekcja wezwania do działania"
+              buttons_group_label: "Przyciski akcji"
           cta_simple_centered_on_light_brand:
             name: "CTA proste wyśrodkowane na jasnej marce"
             settings:
               with_large_padding: "Z dużym odstępem"
               gradient_start: "Początek gradientu"
               gradient_end: "Koniec gradientu"
+              size: "Rozmiar"
               show_primary_cta: "Pokaż główne CTA"
               show_secondary_cta: "Pokaż drugorzędne CTA"
               title: "Nazwa"
               title_color: "Kolor tytułu"
               subtitle_color: "Kolor podtytułu"
               subtitle: "Podtytuł"
+            accessibility:
+              section_label: "Sekcja wezwania do działania"
+              buttons_group_label: "Przyciski akcji"
           cta_simple_justified_on_light_brand:
             name: "CTA proste wyjustowane na jasnej marce"
             settings:
               with_large_padding: "Z dużym odstępem"
               gradient_start: "Początek gradientu"
               gradient_end: "Koniec gradientu"
+              size: "Rozmiar"
               title: "Nazwa"
               title_color: "Kolor tytułu"
               secondary_cta: "Drugie wezwanie do działania"
+            accessibility:
+              section_label: "Sekcja wezwania do działania"
+              buttons_group_label: "Przyciski akcji"
           cta_split_with_image:
             name: "CTA podzielone z obrazem"
             settings:
               with_large_padding: "Z dużym odstępem"
               gradient_start: "Początek gradientu"
               gradient_end: "Koniec gradientu"
+              size: "Rozmiar"
               show_primary_cta: "Pokaż główne CTA"
               show_secondary_cta: "Pokaż drugorzędne CTA"
               title_color: "Kolor tytułu"
               title: "Nazwa"
+            accessibility:
+              section_label: "Sekcja wezwania do działania"
+              buttons_group_label: "Przyciski akcji"
+              image_alt: "Ilustracja wezwania do działania"
           underline_cta:
             name: "Podkreśl CTA"
             blocks:
@@ -377,6 +422,7 @@ pl:
             settings:
               gradient_start: "Początek gradientu"
               gradient_end: "Koniec gradientu"
+              size: "Rozmiar"
               title: "Nazwa"
               subtitle: "Podtytuł"
               title_color: "Kolor tytułu"
@@ -388,11 +434,15 @@ pl:
                 title_color: "Kolor tytułu"
                 description: "Opis"
                 description_color: "Kolor opisu"
+            accessibility:
+              section_label: "Sekcja funkcji"
+              features_list_label: "Lista funkcji"
           header_simple:
             name: "Nagłówek prosty"
             settings:
               gradient_start: "Początek gradientu"
               gradient_end: "Koniec gradientu"
+              size: "Rozmiar"
               gradient_opacity: "Przezroczystość gradientu"
               title_color: "Kolor tytułu"
               subtitle_color: "Kolor podtytułu"
@@ -400,6 +450,8 @@ pl:
               title: "Nazwa"
               with_large_padding: "Z dużym odstępem"
               subtitle: "Podtytuł"
+            accessibility:
+              section_label: "Nagłówek strony"
           header_with_stats:
             name: "Nagłówek z danymi statystycznymi"
             settings:
@@ -408,6 +460,7 @@ pl:
               background_image: "Obraz tła"
               gradient_start: "Początek gradientu"
               gradient_end: "Koniec gradientu"
+              size: "Rozmiar"
               gradient_opacity: "Przezroczystość gradientu"
               title_color: "Kolor tytułu"
               subtitle_color: "Kolor podtytułu"
@@ -421,6 +474,7 @@ pl:
             settings:
               gradient_start: "Początek gradientu"
               gradient_end: "Koniec gradientu"
+              size: "Rozmiar"
               title: "Nazwa"
               title_color: "Kolor tytułu"
             blocks:
@@ -435,6 +489,7 @@ pl:
               with_large_padding: "Z dużym odstępem"
               gradient_start: "Początek gradientu"
               gradient_end: "Koniec gradientu"
+              size: "Rozmiar"
               with_title: "Pokaż tytuł"
               title: "Nazwa"
               title_color: "Kolor tytułu"
@@ -443,6 +498,10 @@ pl:
               logo:
                 image: "Obraz"
                 link: "Link"
+            accessibility:
+              section_label: "Sekcja logotypów partnerów"
+              logos_list_label: "Lista logotypów partnerów"
+              logo_alt: "Logo partnera"
           new_latest:
             name: "Najnowsze wiadomości"
             settings:
@@ -476,6 +535,7 @@ pl:
             settings:
               gradient_start: "Początek gradientu"
               gradient_end: "Koniec gradientu"
+              size: "Rozmiar"
             blocks:
               label: "Statystyka"
               stat:
@@ -487,7 +547,8 @@ pl:
                 description: "Opis"
           testimonial_side_by_side:
             name: "Referencje obok siebie"
-            settings: { }
+            settings:
+              size: "Rozmiar"
             blocks:
               label: "Referencja"
               testimonial:
@@ -496,19 +557,29 @@ pl:
                 company_logo: "Logo firmy"
                 full_name: "Nazwisko i imię"
                 job_title: "Stanowisko"
+            accessibility:
+              section_label: "Sekcja opinii"
+              testimonials_list_label: "Opinie klientów"
+              company_logo_alt: "Logo firmy"
+              avatar_alt: "Zdjęcie klienta"
           testimonial_with_large_avatar:
             name: "Referencje z dużym awatarem"
             settings:
               with_large_padding: "Z dużym odstępem"
+              size: "Rozmiar"
               content: "Treści"
               avatar: "Awatara"
               full_name: "Nazwisko i imię"
               job_title: "Stanowisko pracy"
+            accessibility:
+              section_label: "Sekcja opinii"
+              avatar_alt: "Zdjęcie klienta"
           text_and_image_text_right_image_left:
             name: "Tekst i obraz – tekst po prawej, obraz po lewej"
             settings:
               gradient_start: "Początek gradientu"
               gradient_end: "Koniec gradientu"
+              size: "Rozmiar"
               title_color: "Kolor tytułu"
               description_color: "Kolor opisu"
               image: "Obraz"
@@ -517,3 +588,7 @@ pl:
               video_loop: "Pętla wideo"
               title: "Nazwa"
               description: "Opis"
+            accessibility:
+              section_label: "Sekcja treści"
+              image_alt: "Ilustracja treści"
+              video_title: "Wideo treści"

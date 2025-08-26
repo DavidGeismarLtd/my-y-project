@@ -129,6 +129,7 @@ el:
               with_large_padding: "Με μεγάλη επένδυση"
               gradient_start: "Gradient start"
               gradient_end: "Χρώμα λήξης"
+              size: "Μέγεθος"
               title: "Τίτλος"
               background_image: "Φόντο εικόνας"
               gradient_opacity: "Διαφάνεια διαβάθμισης"
@@ -174,6 +175,7 @@ el:
             settings:
               gradient_start: "Έναρξη διαβάθμισης"
               gradient_end: "Λήξη διαβάθμισης"
+              size: "Μέγεθος"
               show_primary_cta: "Εμφάνιση βασικής κύριας ενέργειας (CTA)"
               show_secondary_cta: "Εμφάνιση δευτερογενούς ενέργειας (CTA)"
               primary_cta_link: "Σύνδεσμος βασικής κύριας ενέργειας (CTA)"
@@ -186,11 +188,16 @@ el:
               title_color: "Χρώμα τίτλου"
               subtitle_color: "Χρώμα υπότιτλου"
               body_color: "Χρώμα σώματος"
+            accessibility:
+              section_label: "Ενότητα ήρωα"
+              buttons_group_label: "Κουμπιά ενέργειας"
+              image_alt: "Εικονογράφηση ήρωα"
           author_simple:
             name: "Συγγραφείς #1"
             settings:
               gradient_start: "Έναρξη διαβάθμισης"
               gradient_end: "Λήξη διαβάθμισης"
+              size: "Μέγεθος"
               title_color: "Χρώμα τίτλου"
               subtitle_color: "Χρώμα υπότιτλου"
               title: "Τίτλος"
@@ -206,6 +213,7 @@ el:
             settings:
               gradient_start: "Έναρξη διαβάθμισης"
               gradient_end: "Λήξη διαβάθμισης"
+              size: "Μέγεθος"
               header_gradient_start: "Έναρξη διαβάθμισης κεφαλίδας"
               header_gradient_end: "Λήξη διαβάθμισης κεφαλίδας"
               with_text: "Με κείμενο"
@@ -219,6 +227,7 @@ el:
               with_large_padding: "Με μεγάλη επένδυση"
               gradient_start: "Έναρξη διαβάθμισης"
               gradient_end: "Λήξη διαβάθμισης"
+              size: "Μέγεθος"
               background_image: "Φόντο εικόνας"
               gradient_opacity: "Διαφάνεια διαβάθμισης"
               title: "Τίτλος"
@@ -231,6 +240,7 @@ el:
               with_large_padding: "Με μεγάλη επένδυση"
               gradient_start: "Έναρξη διαβάθμισης"
               gradient_end: "Λήξη διαβάθμισης"
+              size: "Μέγεθος"
               gradient_opacity: "Διαφάνεια διαβάθμισης"
               video_url: "Διεύθυνση URL βίντεο"
           text_and_image:
@@ -238,6 +248,7 @@ el:
             settings:
               gradient_start: "Έναρξη διαβάθμισης"
               gradient_end: "Τέλος διαβάθμισης"
+              size: "Μέγεθος"
               layout: "Διάταξη"
               title: "Τίτλος"
               subtitle: "Υπότιτλος"
@@ -246,7 +257,6 @@ el:
               video_url: "Διεύθυνση URL βίντεο"
               video_autoplay: "Αυτόματη αναπαραγωγή βίντεο"
               video_loop: "Επανάληψη βίντεο"
-              size: "Μέγεθος"
               show_primary_cta: "Εμφάνιση βασικής κύριας ενέργειας (CTA)"
               primary_cta_link: "Σύνδεσμος βασικής κύριας ενέργειας (CTA)"
               title_color: "Χρώμα τίτλου"
@@ -256,22 +266,29 @@ el:
               layout:
                 image-right: "Εικόνα(ες) δεξιά"
                 image-left: "Εικόνα(ες) αριστερά"
+            accessibility:
+              section_label: "Ενότητα περιεχομένου"
+              image_alt: "Εικονογράφηση περιεχομένου"
+              video_title: "Βίντεο περιεχομένου"
           title_and_paragraph:
             name: "Τίτλος και παράγραφος"
             settings:
               gradient_start: "Έναρξη διαβάθμισης"
               gradient_end: "Τέλος διαβάθμισης"
+              size: "Μέγεθος"
               title: "Τίτλος"
               center_text: "Κεντράρισμα κειμένου"
               text: "Κείμενο"
               title_color: "Χρώμα τίτλου"
               text_color: "Χρώμα κειμένου"
-              size: "Μέγεθος"
+            accessibility:
+              section_label: "Ενότητα περιεχομένου"
           full_width_image:
             name: "Εικόνα πλήρους πλάτους"
             settings:
               gradient_start: "Έναρξη διαβάθμισης"
               gradient_end: "Τέλος διαβάθμισης"
+              size: "Μέγεθος"
               image: "Εικόνα"
               image_fit: "Προσαρμογή εικόνας"
               image_alignment: "Στοίχιση εικόνας"
@@ -283,6 +300,7 @@ el:
           contact_split_with_pattern:
             name: "Επαφή χωρισμένη με μοτίβο"
             settings:
+              size: "Μέγεθος"
               title: "Τίτλος"
               subtitle: "Υπότιτλος"
               address: "Διεύθυνση"
@@ -295,11 +313,16 @@ el:
               email: "Email"
               phone_number: "Αριθμός τηλεφώνου"
               message: "Μήνυμα"
+            accessibility:
+              section_label: "Ενότητα επικοινωνίας"
+              contact_info_label: "Στοιχεία επικοινωνίας"
+              form_label: "Φόρμα επικοινωνίας"
           contact_with_image:
             name: "Επαφή με εικόνα"
             settings:
               gradient_start: "Έναρξη διαβάθμισης"
               gradient_end: "Τέλος διαβάθμισης"
+              size: "Μέγεθος"
               title: "Τίτλος"
               subtitle: "Υπότιτλος"
               layout: "Διάταξη"
@@ -315,55 +338,77 @@ el:
               phone_number: "Αριθμός τηλεφώνου"
               message: "Μήνυμα"
               send_message: "Αποστολή μηνύματος"
+            accessibility:
+              section_label: "Ενότητα επικοινωνίας"
+              form_label: "Φόρμα επικοινωνίας"
+              image_alt: "Εικονογράφηση επικοινωνίας"
           footer_02:
             name: "Υποσέλιδο #2"
             settings:
               caption: "Λεζάντα"
               gradient_start: "Έναρξη διαβάθμισης"
               gradient_end: "Λήξη διαβάθμισης"
+              size: "Μέγεθος"
           cta_simple_centered:
             name: "Απλό κεντραρισμένο CTA"
             settings:
               with_large_padding: "Με μεγάλη επένδυση"
               gradient_start: "Έναρξη διαβάθμισης"
               gradient_end: "Λήξη διαβάθμισης"
+              size: "Μέγεθος"
               show_primary_cta: "Εμφάνιση βασικής κύριας ενέργειας (CTA)"
               show_secondary_cta: "Εμφάνιση δευτερογενούς ενέργειας (CTA)"
               title: "Τίτλος"
               title_color: "Χρώμα τίτλου"
               subtitle_color: "Χρώμα υπότιτλου"
               subtitle: "Υπότιτλος"
+            accessibility:
+              section_label: "Ενότητα πρόσκλησης σε δράση"
+              buttons_group_label: "Κουμπιά ενέργειας"
           cta_simple_centered_on_light_brand:
             name: "Απλό κεντραρισμένο CTA σε φωτεινό φόντο"
             settings:
               with_large_padding: "Με μεγάλη επένδυση"
               gradient_start: "Έναρξη διαβάθμισης"
               gradient_end: "Λήξη διαβάθμισης"
+              size: "Μέγεθος"
               show_primary_cta: "Εμφάνιση βασικής κύριας ενέργειας (CTA)"
               show_secondary_cta: "Εμφάνιση δευτερογενούς ενέργειας (CTA)"
               title: "Τίτλος"
               title_color: "Χρώμα τίτλου"
               subtitle_color: "Χρώμα υπότιτλου"
               subtitle: "Υπότιτλος"
+            accessibility:
+              section_label: "Ενότητα πρόσκλησης σε δράση"
+              buttons_group_label: "Κουμπιά ενέργειας"
           cta_simple_justified_on_light_brand:
             name: "Απλό δικαιολογημένο CTA σε φωτεινό φόντο"
             settings:
               with_large_padding: "Με μεγάλη επένδυση"
               gradient_start: "Έναρξη διαβάθμισης"
               gradient_end: "Λήξη διαβάθμισης"
+              size: "Μέγεθος"
               title: "Τίτλος"
               title_color: "Χρώμα τίτλου"
               secondary_cta: "Δευτερεύουσα CTA"
+            accessibility:
+              section_label: "Ενότητα πρόσκλησης σε δράση"
+              buttons_group_label: "Κουμπιά ενέργειας"
           cta_split_with_image:
             name: "Διαίρεση CTA με εικόνα"
             settings:
               with_large_padding: "Με μεγάλη επένδυση"
               gradient_start: "Έναρξη διαβάθμισης"
               gradient_end: "Λήξη διαβάθμισης"
+              size: "Μέγεθος"
               show_primary_cta: "Εμφάνιση βασικής κύριας ενέργειας (CTA)"
               show_secondary_cta: "Εμφάνιση δευτερογενούς ενέργειας (CTA)"
               title_color: "Χρώμα τίτλου"
               title: "Τίτλος"
+            accessibility:
+              section_label: "Ενότητα πρόσκλησης σε δράση"
+              buttons_group_label: "Κουμπιά ενέργειας"
+              image_alt: "Εικονογράφηση πρόσκλησης σε δράση"
           underline_cta:
             name: "Υπογράμμιση CTA"
             blocks:
@@ -377,6 +422,7 @@ el:
             settings:
               gradient_start: "Έναρξη διαβάθμισης"
               gradient_end: "Λήξη διαβάθμισης"
+              size: "Μέγεθος"
               title: "Τίτλος"
               subtitle: "Υπότιτλος"
               title_color: "Χρώμα τίτλου"
@@ -388,11 +434,15 @@ el:
                 title_color: "Χρώμα τίτλου"
                 description: "Περιγραφή"
                 description_color: "Χρώμα περιγραφής"
+            accessibility:
+              section_label: "Ενότητα χαρακτηριστικών"
+              features_list_label: "Λίστα χαρακτηριστικών"
           header_simple:
             name: "Απλή κεφαλίδα"
             settings:
               gradient_start: "Έναρξη διαβάθμισης"
               gradient_end: "Λήξη διαβάθμισης"
+              size: "Μέγεθος"
               gradient_opacity: "Διαφάνεια διαβάθμισης"
               title_color: "Χρώμα τίτλου"
               subtitle_color: "Χρώμα υπότιτλου"
@@ -400,6 +450,8 @@ el:
               title: "Τίτλος"
               with_large_padding: "Με μεγάλη επένδυση"
               subtitle: "Υπότιτλος"
+            accessibility:
+              section_label: "Επικεφαλίδα σελίδας"
           header_with_stats:
             name: "Κεφαλίδα με στατιστικά"
             settings:
@@ -408,6 +460,7 @@ el:
               background_image: "Φόντο εικόνας"
               gradient_start: "Έναρξη διαβάθμισης"
               gradient_end: "Λήξη διαβάθμισης"
+              size: "Μέγεθος"
               gradient_opacity: "Διαφάνεια διαβάθμισης"
               title_color: "Χρώμα τίτλου"
               subtitle_color: "Χρώμα υπότιτλου"
@@ -421,6 +474,7 @@ el:
             settings:
               gradient_start: "Έναρξη διαβάθμισης"
               gradient_end: "Λήξη διαβάθμισης"
+              size: "Μέγεθος"
               title: "Τίτλος"
               title_color: "Χρώμα τίτλου"
             blocks:
@@ -435,6 +489,7 @@ el:
               with_large_padding: "Με μεγάλη επένδυση"
               gradient_start: "Έναρξη διαβάθμισης"
               gradient_end: "Λήξη διαβάθμισης"
+              size: "Μέγεθος"
               with_title: "Εμφάνιση τίτλου"
               title: "Τίτλος"
               title_color: "Χρώμα τίτλου"
@@ -443,6 +498,10 @@ el:
               logo:
                 image: "Εικόνα"
                 link: "Σύνδεσμος"
+            accessibility:
+              section_label: "Ενότητα λογοτύπων συνεργατών"
+              logos_list_label: "Λίστα λογοτύπων συνεργατών"
+              logo_alt: "Λογότυπο συνεργάτη"
           new_latest:
             name: "Τελευταία νέα"
             settings:
@@ -476,6 +535,7 @@ el:
             settings:
               gradient_start: "Έναρξη διαβάθμισης"
               gradient_end: "Λήξη διαβάθμισης"
+              size: "Μέγεθος"
             blocks:
               label: "Στατιστικό"
               stat:
@@ -487,7 +547,8 @@ el:
                 description: "Περιγραφή"
           testimonial_side_by_side:
             name: "Μαρτυρία δίπλα-δίπλα"
-            settings: { }
+            settings:
+              size: "Μέγεθος"
             blocks:
               label: "Μαρτυρία"
               testimonial:
@@ -496,19 +557,29 @@ el:
                 company_logo: "Λογότυπο εταιρείας"
                 full_name: "Πλήρες όνομα"
                 job_title: "Τίτλος θέσης εργασίας"
+            accessibility:
+              section_label: "Ενότητα μαρτυριών"
+              testimonials_list_label: "Μαρτυρίες πελατών"
+              company_logo_alt: "Λογότυπο εταιρείας"
+              avatar_alt: "Φωτογραφία πελάτη"
           testimonial_with_large_avatar:
             name: "Μαρτυρία με μεγάλο άβαταρ"
             settings:
               with_large_padding: "Με μεγάλη επένδυση"
+              size: "Μέγεθος"
               content: "Περιεχόμενο"
               avatar: "Άβαταρ"
               full_name: "Πλήρες όνομα"
               job_title: "Τίτλος εργασίας"
+            accessibility:
+              section_label: "Ενότητα μαρτυρίας"
+              avatar_alt: "Φωτογραφία πελάτη"
           text_and_image_text_right_image_left:
             name: "Κείμενο και εικόνα - κείμενο δεξιά, εικόνα αριστερά"
             settings:
               gradient_start: "Έναρξη διαβάθμισης"
               gradient_end: "Λήξη διαβάθμισης"
+              size: "Μέγεθος"
               title_color: "Χρώμα τίτλου"
               description_color: "Χρώμα περιγραφής"
               image: "Εικόνα"
@@ -517,3 +588,7 @@ el:
               video_loop: "Επανάληψη βίντεο"
               title: "Τίτλος"
               description: "Περιγραφή"
+            accessibility:
+              section_label: "Ενότητα περιεχομένου"
+              image_alt: "Εικονογράφηση περιεχομένου"
+              video_title: "Βίντεο περιεχομένου"
