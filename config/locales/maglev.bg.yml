@@ -1,5 +1,8 @@
 bg:
   maglev:
+    prompts:
+      translate_page:
+        translate_text: "Преведете следния текст на %{language_code}: #{text}"
     themes:
       classic:
         categories:

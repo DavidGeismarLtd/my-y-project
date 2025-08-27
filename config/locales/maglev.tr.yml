@@ -1,5 +1,8 @@
 tr:
   maglev:
+    prompts:
+      translate_page:
+        translate_text: "Aşağıdaki metni %{language_code} diline çevir: #{text}"
     themes:
       classic:
         categories:

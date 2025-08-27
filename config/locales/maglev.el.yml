@@ -1,5 +1,8 @@
 el:
   maglev:
+    prompts:
+      translate_page:
+        translate_text: "Μεταφράστε το ακόλουθο κείμενο στα %{language_code}: #{text}"
     themes:
       classic:
         categories:

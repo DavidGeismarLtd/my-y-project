@@ -1,5 +1,8 @@
 "no":
   maglev:
+    prompts:
+      translate_page:
+        translate_text: "Oversett følgende tekst til %{language_code}: #{text}"
     themes:
       classic:
         categories:

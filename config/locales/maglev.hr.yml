@@ -1,5 +1,8 @@
 hr:
   maglev:
+    prompts:
+      translate_page:
+        translate_text: "Prevedite sljedeći tekst na %{language_code}: #{text}"
     themes:
       classic:
         categories:

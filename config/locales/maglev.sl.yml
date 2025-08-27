@@ -1,5 +1,8 @@
 sl:
   maglev:
+    prompts:
+      translate_page:
+        translate_text: "Prevedite naslednje besedilo v %{language_code}: #{text}"
     themes:
       classic:
         categories:

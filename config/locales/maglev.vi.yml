@@ -1,5 +1,8 @@
 vi:
   maglev:
+    prompts:
+      translate_page:
+        translate_text: "Dịch văn bản sau sang %{language_code}: #{text}"
     themes:
       classic:
         categories:

@@ -1,5 +1,8 @@
 zh:
   maglev:
+    prompts:
+      translate_page:
+        translate_text: "將以下文字翻譯成 %{language_code}：#{text}"
     themes:
       classic:
         categories:

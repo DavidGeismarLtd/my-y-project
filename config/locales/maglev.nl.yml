@@ -1,5 +1,8 @@
 nl:
   maglev:
+    prompts:
+      translate_page:
+        translate_text: "Vertaal de volgende tekst naar %{language_code}: #{text}"
     themes:
       classic:
         categories:

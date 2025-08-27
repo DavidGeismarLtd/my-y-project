@@ -1,5 +1,8 @@
 hu:
   maglev:
+    prompts:
+      translate_page:
+        translate_text: "Fordítsa le a következő szöveget a következő nyelvre: %{language_code}: #{text}"
     themes:
       classic:
         categories:

@@ -1,5 +1,8 @@
 uk:
   maglev:
+    prompts:
+      translate_page:
+        translate_text: "Перекладіть наступний текст на %{language_code}: #{text}"
     themes:
       classic:
         categories:
