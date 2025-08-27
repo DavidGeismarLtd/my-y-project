@@ -20,7 +20,7 @@ module Maglev
             },
             {
               role: 'user',
-              content: I18n.t(
+              content: ::I18n.t(
                 'maglev.prompts.translate_page.translate_text',
                 text: text,
                 language_code: locale,
