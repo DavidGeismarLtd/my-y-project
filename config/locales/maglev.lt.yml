@@ -129,6 +129,7 @@ lt:
               with_large_padding: "Su dideliu atstumu"
               gradient_start: "Gradient start"
               gradient_end: "Pabaigos spalva"
+              size: "Dydis"
               title: "Pavadinimas"
               background_image: "Fono vaizdas"
               gradient_opacity: "Gradiento nepermatomumas"
@@ -174,6 +175,7 @@ lt:
             settings:
               gradient_start: "Gradiento pradžia"
               gradient_end: "Gradiento pabaiga"
+              size: "Dydis"
               show_primary_cta: "Rodyti pagrindinį CTA"
               show_secondary_cta: "Rodyti antrinį CTA"
               primary_cta_link: "Pagrindinė CTA nuoroda"
@@ -186,11 +188,16 @@ lt:
               title_color: "Pavadinimo spalva"
               subtitle_color: "Antraštės spalva"
               body_color: "Teksto spalva"
+            accessibility:
+              section_label: "Pagrindinis skyrius"
+              buttons_group_label: "Veiksmų mygtukai"
+              image_alt: "Pagrindinė iliustracija"
           author_simple:
             name: "Autoriai #1"
             settings:
               gradient_start: "Gradiento pradžia"
               gradient_end: "Gradiento pabaiga"
+              size: "Dydis"
               title_color: "Pavadinimo spalva"
               subtitle_color: "Antraštės spalva"
               title: "Pavadinimas"
@@ -206,6 +213,7 @@ lt:
             settings:
               gradient_start: "Gradiento pradžia"
               gradient_end: "Gradiento pabaiga"
+              size: "Dydis"
               header_gradient_start: "Antraštės gradiento pradžia"
               header_gradient_end: "Antraštės gradiento pabaiga"
               with_text: "Su tekstu"
@@ -219,6 +227,7 @@ lt:
               with_large_padding: "Su dideliu atstumu"
               gradient_start: "Gradiento pradžia"
               gradient_end: "Gradiento pabaiga"
+              size: "Dydis"
               background_image: "Fono vaizdas"
               gradient_opacity: "Gradiento nepermatomumas"
               title: "Pavadinimas"
@@ -231,6 +240,7 @@ lt:
               with_large_padding: "Su dideliu atstumu"
               gradient_start: "Gradiento pradžia"
               gradient_end: "Gradiento pabaiga"
+              size: "Dydis"
               gradient_opacity: "Gradiento nepermatomumas"
               video_url: "Vaizdo įrašo URL"
           text_and_image:
@@ -238,6 +248,7 @@ lt:
             settings:
               gradient_start: "Pereinamasis pradžios taškas"
               gradient_end: "Pereinamasis pabaigos taškas"
+              size: "Dydis"
               layout: "Išdėstymas"
               title: "Pavadinimas"
               subtitle: "Antraštė"
@@ -246,7 +257,6 @@ lt:
               video_url: "Vaizdo įrašo URL"
               video_autoplay: "Vaizdo įrašo automatinis paleidimas"
               video_loop: "Vaizdo įrašo ciklas"
-              size: "Dydis"
               show_primary_cta: "Rodyti pagrindinį CTA"
               primary_cta_link: "Pirminė CTA nuoroda"
               title_color: "Pavadinimo spalva"
@@ -256,22 +266,29 @@ lt:
               layout:
                 image-right: "Vaizdas (-ai) dešinėje"
                 image-left: "Vaizdas (-ai) kairėje"
+            accessibility:
+              section_label: "Turinio skiltis"
+              image_alt: "Turinio iliustracija"
+              video_title: "Turinio vaizdo įrašas"
           title_and_paragraph:
             name: "Antraštė ir pastraipa"
             settings:
               gradient_start: "Pereinamasis pradžios taškas"
               gradient_end: "Pereinamasis pabaigos taškas"
+              size: "Dydis"
               title: "Antraštė"
               center_text: "Centruoti tekstą"
               text: "Tekstas"
               title_color: "Pavadinimo spalva"
               text_color: "Teksto spalva"
-              size: "Dydis"
+            accessibility:
+              section_label: "Turinio skiltis"
           full_width_image:
             name: "Viso pločio vaizdas"
             settings:
               gradient_start: "Pereinamasis pradžios taškas"
               gradient_end: "Pereinamasis pabaigos taškas"
+              size: "Dydis"
               image: "Vaizdas"
               image_fit: "Vaizdo pritaikymas"
               image_alignment: "Vaizdo lygiavimas"
@@ -283,6 +300,7 @@ lt:
           contact_split_with_pattern:
             name: "Kontaktas padalintas su modeliu"
             settings:
+              size: "Dydis"
               title: "Antraštė"
               subtitle: "Antraštė"
               address: "Adresas"
@@ -295,11 +313,16 @@ lt:
               email: "El. paštas"
               phone_number: "Telefono numeris"
               message: "Žinutė"
+            accessibility:
+              section_label: "Kontaktinė skiltis"
+              contact_info_label: "Kontaktinė informacija"
+              form_label: "Kontaktų forma"
           contact_with_image:
             name: "Kontaktas su vaizdu"
             settings:
               gradient_start: "Pereinamasis pradžios taškas"
               gradient_end: "Pereinamasis pabaigos taškas"
+              size: "Dydis"
               title: "Antraštė"
               subtitle: "Antraštė"
               layout: "Išdėstymas"
@@ -315,55 +338,77 @@ lt:
               phone_number: "Telefono numeris"
               message: "Žinutė"
               send_message: "Siųsti žinutę"
+            accessibility:
+              section_label: "Kontaktinė skiltis"
+              form_label: "Kontaktų forma"
+              image_alt: "Kontaktinė iliustracija"
           footer_02:
             name: "Poraštė #2"
             settings:
               caption: "Antraštė"
               gradient_start: "Pereinamasis paleidimas"
               gradient_end: "Pereinamasis pabaigimas"
+              size: "Dydis"
           cta_simple_centered:
             name: "CTA paprastas centruotas"
             settings:
               with_large_padding: "Su dideliu užpildu"
               gradient_start: "Pereinamasis paleidimas"
               gradient_end: "Pereinamasis pabaigimas"
+              size: "Dydis"
               show_primary_cta: "Rodyti pirminį CTA"
               show_secondary_cta: "Rodyti antrinį CTA"
               title: "Antraštė"
               title_color: "Antraštės spalva"
               subtitle_color: "Antraštės spalva"
               subtitle: "Antraštė"
+            accessibility:
+              section_label: "Raginkite veikti skiltis"
+              buttons_group_label: "Veiksmų mygtukai"
           cta_simple_centered_on_light_brand:
             name: "CTA paprastas centruotas šviesos ženkle"
             settings:
               with_large_padding: "Su dideliu užpildu"
               gradient_start: "Pereinamasis paleidimas"
               gradient_end: "Pereinamasis pabaigimas"
+              size: "Dydis"
               show_primary_cta: "Rodyti pirminį CTA"
               show_secondary_cta: "Rodyti antrinį CTA"
               title: "Antraštė"
               title_color: "Antraštės spalva"
               subtitle_color: "Antraštės spalva"
               subtitle: "Antraštė"
+            accessibility:
+              section_label: "Raginkite veikti skiltis"
+              buttons_group_label: "Veiksmų mygtukai"
           cta_simple_justified_on_light_brand:
             name: "CTA paprastas pagrįstas šviesos ženkle"
             settings:
               with_large_padding: "Su dideliu užpildu"
               gradient_start: "Pereinamasis paleidimas"
               gradient_end: "Pereinamasis pabaigimas"
+              size: "Dydis"
               title: "Antraštė"
               title_color: "Antraštės spalva"
               secondary_cta: "Antrinis CTA"
+            accessibility:
+              section_label: "Raginkite veikti skiltis"
+              buttons_group_label: "Veiksmų mygtukai"
           cta_split_with_image:
             name: "CTA padalintas su vaizdu"
             settings:
               with_large_padding: "Su dideliu užpildu"
               gradient_start: "Pereinamasis paleidimas"
               gradient_end: "Pereinamasis pabaigimas"
+              size: "Dydis"
               show_primary_cta: "Rodyti pirminį CTA"
               show_secondary_cta: "Rodyti antrinį CTA"
               title_color: "Antraštės spalva"
               title: "Antraštė"
+            accessibility:
+              section_label: "Raginkite veikti skiltis"
+              buttons_group_label: "Veiksmų mygtukai"
+              image_alt: "Raginkite veikti iliustracija"
           underline_cta:
             name: "Pabraukti CTA"
             blocks:
@@ -377,6 +422,7 @@ lt:
             settings:
               gradient_start: "Pereinamasis paleidimas"
               gradient_end: "Gradianto pabaiga"
+              size: "Dydis"
               title: "Pavadinimas"
               subtitle: "Antraštė"
               title_color: "Pavadinimo spalva"
@@ -388,11 +434,15 @@ lt:
                 title_color: "Pavadinimo spalva"
                 description: "Aprašymas"
                 description_color: "Aprašymo spalva"
+            accessibility:
+              section_label: "Funkcijos skiltis"
+              features_list_label: "Funkcijų sąrašas"
           header_simple:
             name: "Paprasta antraštė"
             settings:
               gradient_start: "Gradianto pradžia"
               gradient_end: "Gradianto pabaiga"
+              size: "Dydis"
               gradient_opacity: "Gradianto nepermatomumas"
               title_color: "Pavadinimo spalva"
               subtitle_color: "Antraštės spalva"
@@ -400,6 +450,8 @@ lt:
               title: "Pavadinimas"
               with_large_padding: "Su dideliu užpildu"
               subtitle: "Antraštė"
+            accessibility:
+              section_label: "Puslapio antraštė"
           header_with_stats:
             name: "Antraštė su statistika"
             settings:
@@ -408,6 +460,7 @@ lt:
               background_image: "Fono vaizdas"
               gradient_start: "Gradianto pradžia"
               gradient_end: "Gradianto pabaiga"
+              size: "Dydis"
               gradient_opacity: "Gradianto nepermatomumas"
               title_color: "Pavadinimo spalva"
               subtitle_color: "Antraštės spalva"
@@ -421,6 +474,7 @@ lt:
             settings:
               gradient_start: "Gradianto pradžia"
               gradient_end: "Gradianto pabaiga"
+              size: "Dydis"
               title: "Pavadinimas"
               title_color: "Pavadinimo spalva"
             blocks:
@@ -435,6 +489,7 @@ lt:
               with_large_padding: "Su dideliu užpildu"
               gradient_start: "Gradianto pradžia"
               gradient_end: "Gradianto pabaiga"
+              size: "Dydis"
               with_title: "Rodyti pavadinimą"
               title: "Pavadinimas"
               title_color: "Pavadinimo spalva"
@@ -443,6 +498,10 @@ lt:
               logo:
                 image: "Vaizdas"
                 link: "Nuoroda"
+            accessibility:
+              section_label: "Partnerių logotipų skiltis"
+              logos_list_label: "Partnerių logotipų sąrašas"
+              logo_alt: "Partnerio logotipas"
           new_latest:
             name: "Naujausios naujienos"
             settings:
@@ -476,6 +535,7 @@ lt:
             settings:
               gradient_start: "Gradianto pradžia"
               gradient_end: "Gradianto pabaiga"
+              size: "Dydis"
             blocks:
               label: "Statistika"
               stat:
@@ -487,7 +547,8 @@ lt:
                 description: "Aprašymas"
           testimonial_side_by_side:
             name: "Atsiliepimas vienas šalia kito"
-            settings: { }
+            settings:
+              size: "Dydis"
             blocks:
               label: "Atsiliepimas"
               testimonial:
@@ -496,19 +557,29 @@ lt:
                 company_logo: "Įmonės logotipas"
                 full_name: "Pilnas vardas"
                 job_title: "Pareigos"
+            accessibility:
+              section_label: "Atsiliepimų skiltis"
+              testimonials_list_label: "Klientų atsiliepimai"
+              company_logo_alt: "Įmonės logotipas"
+              avatar_alt: "Kliento nuotrauka"
           testimonial_with_large_avatar:
             name: "Atsiliepimas su dideliu avataru"
             settings:
               with_large_padding: "Su dideliu užpildu"
+              size: "Dydis"
               content: "Turinys"
               avatar: "Avataras"
               full_name: "Pilnas vardas"
               job_title: "Pareigos"
+            accessibility:
+              section_label: "Atsiliepimų skiltis"
+              avatar_alt: "Kliento nuotrauka"
           text_and_image_text_right_image_left:
             name: "Tekstas ir vaizdas – tekstas dešinėje, vaizdas kairėje"
             settings:
               gradient_start: "Gradianto pradžia"
               gradient_end: "Gradianto pabaiga"
+              size: "Dydis"
               title_color: "Pavadinimo spalva"
               description_color: "Aprašymo spalva"
               image: "Vaizdas"
@@ -517,3 +588,7 @@ lt:
               video_loop: "Vaizdo įrašo ciklas"
               title: "Pavadinimas"
               description: "Aprašymas"
+            accessibility:
+              section_label: "Turinio skiltis"
+              image_alt: "Turinio iliustracija"
+              video_title: "Turinio vaizdo įrašas"

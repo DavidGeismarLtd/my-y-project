@@ -33,6 +33,20 @@ settings:
     default: "#FFFFFF"
     advanced: true
 
+  - label: "Size"
+    id: size
+    type: select
+    select_options:
+      - label: "Small"
+        value: "small"
+      - label: "Medium"
+        value: "medium"
+      - label: "Large"
+        value: "large"
+      - label: "Extra Large"
+        value: "extra_large"
+    default: "medium"
+
   - label: "Layout"
     id: layout
     type: select
@@ -53,6 +67,7 @@ settings:
     id: subtitle
     type: text
     html: true
+    line_break: true
     nb_rows: 3
     default: "We'd love to hear from you. Send us a message and we'll respond as soon as possible."
 
@@ -87,9 +102,14 @@ blocks: []
 # (it's also be useful when taking a screenshot of the section).
 sample:
   settings:
+    gradient_start: "#ffffff"
+    gradient_end: "#FFFFFF"
+    size: "medium"
     title: "Get in touch"
     subtitle: "We'd love to hear from you. Send us a message and we'll respond as soon as possible."
     layout: "image-right"
     image: "https://images.unsplash.com/photo-1556761175-b413da4baf72?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.1.0"
     button_text: "Send message"
+    title_color: "#333333"
+    text_color: "#333333"
   blocks: []

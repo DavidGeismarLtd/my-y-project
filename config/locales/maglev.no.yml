@@ -129,6 +129,7 @@
               with_large_padding: "Med stor utfylling"
               gradient_start: "Gradient start"
               gradient_end: "Slutt farge"
+              size: "Størrelse"
               title: "Tittel"
               background_image: "Bakgrunnsbilde"
               gradient_opacity: "Gradientopasitet"
@@ -174,6 +175,7 @@
             settings:
               gradient_start: "Gradientstart"
               gradient_end: "Gradient slutt"
+              size: "Størrelse"
               show_primary_cta: "Vis primær CTA"
               show_secondary_cta: "Vis sekundær CTA"
               primary_cta_link: "Primær CTA-lenke"
@@ -186,11 +188,16 @@
               title_color: "Tittelfarge"
               subtitle_color: "Undertittelfarge"
               body_color: "Tekstfarge"
+            accessibility:
+              section_label: "Helteseksjon"
+              buttons_group_label: "Handlingsknapper"
+              image_alt: "Helteillustrasjon"
           author_simple:
             name: "Forfattere #1"
             settings:
               gradient_start: "Gradientstart"
               gradient_end: "Gradient slutt"
+              size: "Størrelse"
               title_color: "Tittelfarge"
               subtitle_color: "Undertittelfarge"
               title: "Tittel"
@@ -206,6 +213,7 @@
             settings:
               gradient_start: "Gradientstart"
               gradient_end: "Gradient slutt"
+              size: "Størrelse"
               header_gradient_start: "Start på toppgradient"
               header_gradient_end: "Slutt på toppgradient"
               with_text: "Med tekst"
@@ -219,6 +227,7 @@
               with_large_padding: "Med stor utfylling"
               gradient_start: "Gradientstart"
               gradient_end: "Gradient slutt"
+              size: "Størrelse"
               background_image: "Bakgrunnsbilde"
               gradient_opacity: "Gradientopasitet"
               title: "Tittel"
@@ -231,6 +240,7 @@
               with_large_padding: "Med stor utfylling"
               gradient_start: "Gradientstart"
               gradient_end: "Gradient slutt"
+              size: "Størrelse"
               gradient_opacity: "Gradientopasitet"
               video_url: "Video-URL"
           text_and_image:
@@ -238,6 +248,7 @@
             settings:
               gradient_start: "Gradient start"
               gradient_end: "Gradient end"
+              size: "Størrelse"
               layout: "Oppsett"
               title: "Tittel"
               subtitle: "Undertittel"
@@ -246,7 +257,6 @@
               video_url: "Video URL"
               video_autoplay: "Video spiller av automatisk"
               video_loop: "Video Loop"
-              size: "Størrelse"
               show_primary_cta: "Vis primær CTA"
               primary_cta_link: "Primær CTA-lenke"
               title_color: "Tittelfarge"
@@ -256,22 +266,29 @@
               layout:
                 image-right: "Bilde(r) Høyre"
                 image-left: "<pluralForm> one {bilde til venstre} other {bilder til venstre}</pluralForm>"
+            accessibility:
+              section_label: "Innholdsseksjon"
+              image_alt: "Innholdsillustrasjon"
+              video_title: "Innholdsvideo"
           title_and_paragraph:
             name: "Tittel og avsnitt"
             settings:
               gradient_start: "Gradient start"
               gradient_end: "Gradient end"
+              size: "Størrelse"
               title: "Tittel"
               center_text: "Sentertekst"
               text: "Tekst"
               title_color: "Tittelfarge"
               text_color: "Tekstfarge"
-              size: "Størrelse"
+            accessibility:
+              section_label: "Innholdsseksjon"
           full_width_image:
             name: "Bilde i full bredde"
             settings:
               gradient_start: "Gradient start"
               gradient_end: "Gradient end"
+              size: "Størrelse"
               image: "Bilde"
               image_fit: "Bildetilpasning"
               image_alignment: "Bildejustering"
@@ -283,6 +300,7 @@
           contact_split_with_pattern:
             name: "Kontakt delt med mønster"
             settings:
+              size: "Størrelse"
               title: "Tittel"
               subtitle: "Undertittel"
               address: "Adresse"
@@ -295,11 +313,16 @@
               email: "E-post"
               phone_number: "Telefonnummer"
               message: "Melding"
+            accessibility:
+              section_label: "Kontaktseksjon"
+              contact_info_label: "Kontaktinformasjon"
+              form_label: "Kontaktskjema"
           contact_with_image:
             name: "Kontakt med bilde"
             settings:
               gradient_start: "Gradient start"
               gradient_end: "Gradient end"
+              size: "Størrelse"
               title: "Tittel"
               subtitle: "Undertittel"
               layout: "Oppsett"
@@ -315,55 +338,77 @@
               phone_number: "Telefonnummer"
               message: "Melding"
               send_message: "Send melding"
+            accessibility:
+              section_label: "Kontaktseksjon"
+              form_label: "Kontaktskjema"
+              image_alt: "Kontaktillustrasjon"
           footer_02:
             name: "Bunntekst #2"
             settings:
               caption: "Bildetekst"
               gradient_start: "Gradientstart"
               gradient_end: "Gradient slutt"
+              size: "Størrelse"
           cta_simple_centered:
             name: "CTA enkel sentrert"
             settings:
               with_large_padding: "Med stor polstring"
               gradient_start: "Gradient start"
               gradient_end: "Gradient slutt"
+              size: "Størrelse"
               show_primary_cta: "Vis primær CTA"
               show_secondary_cta: "Vis sekundær CTA"
               title: "Tittel"
               title_color: "Tittelfarge"
               subtitle_color: "Undertittelfarge"
               subtitle: "Undertittel"
+            accessibility:
+              section_label: "Oppfordring til handling-seksjon"
+              buttons_group_label: "Handlingsknapper"
           cta_simple_centered_on_light_brand:
             name: "CTA enkel sentrert på lys merkevare"
             settings:
               with_large_padding: "Med stor polstring"
               gradient_start: "Gradient start"
               gradient_end: "Gradient slutt"
+              size: "Størrelse"
               show_primary_cta: "Vis primær CTA"
               show_secondary_cta: "Vis sekundær CTA"
               title: "Tittel"
               title_color: "Tittelfarge"
               subtitle_color: "Undertittelfarge"
               subtitle: "Undertittel"
+            accessibility:
+              section_label: "Oppfordring til handling-seksjon"
+              buttons_group_label: "Handlingsknapper"
           cta_simple_justified_on_light_brand:
             name: "CTA enkel justert på lys merkevare"
             settings:
               with_large_padding: "Med stor polstring"
               gradient_start: "Gradient start"
               gradient_end: "Gradient slutt"
+              size: "Størrelse"
               title: "Tittel"
               title_color: "Tittelfarge"
               secondary_cta: "Sekundær CTA"
+            accessibility:
+              section_label: "Oppfordring til handling-seksjon"
+              buttons_group_label: "Handlingsknapper"
           cta_split_with_image:
             name: "CTA delt med bilde"
             settings:
               with_large_padding: "Med stor polstring"
               gradient_start: "Gradient start"
               gradient_end: "Gradient slutt"
+              size: "Størrelse"
               show_primary_cta: "Vis primær CTA"
               show_secondary_cta: "Vis sekundær CTA"
               title_color: "Tittelfarge"
               title: "Tittel"
+            accessibility:
+              section_label: "Oppfordring til handling-seksjon"
+              buttons_group_label: "Handlingsknapper"
+              image_alt: "Illustrasjon for oppfordring til handling"
           underline_cta:
             name: "Understrek CTA"
             blocks:
@@ -377,6 +422,7 @@
             settings:
               gradient_start: "Gradient start"
               gradient_end: "Gradient slutt"
+              size: "Størrelse"
               title: "Tittel"
               subtitle: "Undertittel"
               title_color: "Tittelfarge"
@@ -388,11 +434,15 @@
                 title_color: "Tittelfarge"
                 description: "Beskrivelse"
                 description_color: "Beskrivelsesfarge"
+            accessibility:
+              section_label: "Funksjoner-seksjon"
+              features_list_label: "Liste over funksjoner"
           header_simple:
             name: "Topptekst enkel"
             settings:
               gradient_start: "Gradient start"
               gradient_end: "Gradient slutt"
+              size: "Størrelse"
               gradient_opacity: "Gradient opasitet"
               title_color: "Tittelfarge"
               subtitle_color: "Undertittelfarge"
@@ -400,6 +450,8 @@
               title: "Tittel"
               with_large_padding: "Med stor polstring"
               subtitle: "Undertittel"
+            accessibility:
+              section_label: "Sidehode"
           header_with_stats:
             name: "Topptekst med statistikk"
             settings:
@@ -408,6 +460,7 @@
               background_image: "Bakgrunnsbilde"
               gradient_start: "Gradient start"
               gradient_end: "Gradient slutt"
+              size: "Størrelse"
               gradient_opacity: "Gradient opasitet"
               title_color: "Tittelfarge"
               subtitle_color: "Undertittelfarge"
@@ -421,6 +474,7 @@
             settings:
               gradient_start: "Gradient start"
               gradient_end: "Gradient slutt"
+              size: "Størrelse"
               title: "Tittel"
               title_color: "Tittelfarge"
             blocks:
@@ -435,6 +489,7 @@
               with_large_padding: "Med stor polstring"
               gradient_start: "Gradient start"
               gradient_end: "Gradient slutt"
+              size: "Størrelse"
               with_title: "Vis tittel"
               title: "Tittel"
               title_color: "Tittelfarge"
@@ -443,6 +498,10 @@
               logo:
                 image: "Bilde"
                 link: "Lenke"
+            accessibility:
+              section_label: "Partnerlogoer-seksjon"
+              logos_list_label: "Liste over partnerlogoer"
+              logo_alt: "Partnerlogo"
           new_latest:
             name: "Siste nytt"
             settings:
@@ -476,6 +535,7 @@
             settings:
               gradient_start: "Gradientstart"
               gradient_end: "Gradient slutt"
+              size: "Størrelse"
             blocks:
               label: "Statistikk"
               stat:
@@ -487,7 +547,8 @@
                 description: "Beskrivelse"
           testimonial_side_by_side:
             name: "Uttalelse side ved side"
-            settings: { }
+            settings:
+              size: "Størrelse"
             blocks:
               label: "Uttalelse"
               testimonial:
@@ -496,19 +557,29 @@
                 company_logo: "Bedriftslogo"
                 full_name: "Fullt navn"
                 job_title: "Stillingstittel"
+            accessibility:
+              section_label: "Uttalelser-seksjon"
+              testimonials_list_label: "Kundeuttalelser"
+              company_logo_alt: "Bedriftslogo"
+              avatar_alt: "Kundebilde"
           testimonial_with_large_avatar:
             name: "Uttalelse med stor profilbilde"
             settings:
               with_large_padding: "Med stor polstring"
+              size: "Størrelse"
               content: "Innhold"
               avatar: "Profilbilde"
               full_name: "Fullt navn"
               job_title: "Stillingstittel"
+            accessibility:
+              section_label: "Uttalelse-seksjon"
+              avatar_alt: "Kundebilde"
           text_and_image_text_right_image_left:
             name: "Tekst og bilde – tekst til høyre, bilde til venstre"
             settings:
               gradient_start: "Gradientstart"
               gradient_end: "Gradient slutt"
+              size: "Størrelse"
               title_color: "Tittelfarge"
               description_color: "Beskrivelsesfarge"
               image: "Bilde"
@@ -517,3 +588,7 @@
               video_loop: "Video Loop"
               title: "Tittel"
               description: "Beskrivelse"
+            accessibility:
+              section_label: "Innholdsseksjon"
+              image_alt: "Innholdsillustrasjon"
+              video_title: "Innholdsvideo"

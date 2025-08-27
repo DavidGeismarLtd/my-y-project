@@ -1,4 +1,4 @@
-<%= maglev_section.wrapper_tag.section class: 'py-20', style: "background-image: linear-gradient(to right, #{section.settings.gradient_start}, #{section.settings.gradient_end});" do %>
+<%= maglev_section.wrapper_tag.section class: "#{maglev_section_spacing(maglev_section.settings.size)}", style: "background-image: linear-gradient(to right, #{section.settings.gradient_start}, #{section.settings.gradient_end});", role: "region", "aria-label": t('maglev.themes.classic.sections.text_and_image_text_right_image_left.accessibility.section_label') do %>
   <div class="container mx-auto max-w-7xl px-6 lg:px-8 flex flex-col lg:flex-row items-start space-y-8 lg:space-y-0 lg:space-x-8">
 
     <!-- Image/Video on the left -->
@@ -17,10 +17,11 @@
             class="w-full h-full object-cover rounded-lg"
             frameborder="0"
             allowfullscreen
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture">
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            title="<%= t('maglev.themes.classic.sections.text_and_image_text_right_image_left.accessibility.video_title') %>">
           </iframe>
         <% else %>
-          <%= maglev_section.setting_tag :image, class: "w-full h-auto object-cover rounded-lg" %>
+          <%= maglev_section.setting_tag :image, class: "w-full h-auto object-cover rounded-lg", alt: t('maglev.themes.classic.sections.text_and_image_text_right_image_left.accessibility.image_alt') %>
         <% end %>
       </div>
     </div>
@@ -28,11 +29,10 @@
     <!-- Text on the right -->
     <div class="w-full lg:w-1/2">
       <!-- Title -->
-      <%= maglev_section.setting_tag :title, html_tag: "h2", class: "text-2xl font-bold leading-[normal] mb-[8px]", style: "color: #{section.settings.title_color}" %>
-
+      <%= maglev_section.setting_tag :title, html_tag: "h2", class: "#{maglev_title_classes(maglev_section.settings.size)}", style: "color: #{section.settings.title_color}" %>
 
       <!-- Paragraphs (Description) -->
-      <%= maglev_section.setting_tag :description, html_tag: "div", class: "text-gray-700 text-base font-normal leading-[normal]", style: "color: #{section.settings.description_color}" %>
+      <%= maglev_section.setting_tag :description, html_tag: "div", class: "#{maglev_text_classes(maglev_section.settings.size)}", style: "color: #{section.settings.description_color}" %>
     </div>
 
   </div>

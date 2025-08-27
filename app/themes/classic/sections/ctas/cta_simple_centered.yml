@@ -24,6 +24,20 @@ category: ctas
 # A setting type can be one of the following values: text, image, link, collection_item, checkbox, color and icon.
 # Please visit: https://docs.maglev.dev/concepts/setting for more explanation.
 settings:
+- label: "Size"
+  id: size
+  type: select
+  select_options:
+    - label: "Small"
+      value: "small"
+    - label: "Medium"
+      value: "medium"
+    - label: "Large"
+      value: "large"
+    - label: "Extra Large"
+      value: "extra_large"
+  default: "medium"
+
 - label: "with large padding"
   id: with_large_padding
   type: checkbox

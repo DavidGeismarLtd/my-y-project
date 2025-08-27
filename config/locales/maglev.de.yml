@@ -129,6 +129,7 @@ de:
               with_large_padding: "Mit großem Füllsel"
               gradient_start: "Gradient start"
               gradient_end: "Verlaufsende"
+              size: "Größe"
               title: "Titel"
               background_image: "Hintergrundbild"
               gradient_opacity: "Farbverlauf-Deckkraft"
@@ -174,6 +175,7 @@ de:
             settings:
               gradient_start: "Farbverlaufsstart"
               gradient_end: "Farbverlaufsende"
+              size: "Größe"
               show_primary_cta: "Primären CTA anzeigen"
               show_secondary_cta: "Sekundären CTA anzeigen"
               primary_cta_link: "Primärer CTA-Link"
@@ -186,11 +188,16 @@ de:
               title_color: "Titelfarbe"
               subtitle_color: "Untertitelfarbe"
               body_color: "Hauptteilfarbe"
+            accessibility:
+              section_label: "Hero-Bereich"
+              buttons_group_label: "Aktionsschaltflächen"
+              image_alt: "Hero-Illustration"
           author_simple:
             name: "Autoren Nr. 1"
             settings:
               gradient_start: "Farbverlaufsstart"
               gradient_end: "Farbverlaufsende"
+              size: "Größe"
               title_color: "Titelfarbe"
               subtitle_color: "Untertitelfarbe"
               title: "Titel"
@@ -206,6 +213,7 @@ de:
             settings:
               gradient_start: "Farbverlaufsstart"
               gradient_end: "Farbverlaufsende"
+              size: "Größe"
               header_gradient_start: "Kopfzeile-Farbverlauf-Start"
               header_gradient_end: "Kopfzeile-Farbverlauf-Ende"
               with_text: "Mit Text"
@@ -219,6 +227,7 @@ de:
               with_large_padding: "Mit großem Abstand"
               gradient_start: "Farbverlaufsstart"
               gradient_end: "Farbverlaufsende"
+              size: "Größe"
               background_image: "Hintergrundbild"
               gradient_opacity: "Farbverlauf-Deckkraft"
               title: "Titel"
@@ -231,6 +240,7 @@ de:
               with_large_padding: "Mit großem Abstand"
               gradient_start: "Farbverlaufsstart"
               gradient_end: "Farbverlaufsende"
+              size: "Größe"
               gradient_opacity: "Farbverlauf-Deckkraft"
               video_url: "Video-URL"
           text_and_image:
@@ -238,6 +248,7 @@ de:
             settings:
               gradient_start: "Farbverlaufsstart"
               gradient_end: "Farbverlaufsende"
+              size: "Größe"
               layout: "Layout"
               title: "Titel"
               subtitle: "Untertitel"
@@ -246,7 +257,6 @@ de:
               video_url: "Video-URL"
               video_autoplay: "Video-Autoplay"
               video_loop: "Videoschleife"
-              size: "Größe"
               show_primary_cta: "Primären CTA anzeigen"
               primary_cta_link: "Primärer CTA-Link"
               title_color: "Titelfarbe"
@@ -256,22 +266,29 @@ de:
               layout:
                 image-right: "Bild(er) rechts"
                 image-left: "Bild(er) links"
+            accessibility:
+              section_label: "Inhaltsbereich"
+              image_alt: "Inhaltsillustration"
+              video_title: "Inhaltsvideo"
           title_and_paragraph:
             name: "Titel und Absatz"
             settings:
               gradient_start: "Farbverlaufsstart"
               gradient_end: "Farbverlaufsende"
+              size: "Größe"
               title: "Titel"
               center_text: "Text zentrieren"
               text: "Text"
               title_color: "Titelfarbe"
               text_color: "Textfarbe"
-              size: "Größe"
+            accessibility:
+              section_label: "Inhaltsbereich"
           full_width_image:
             name: "Bild in voller Breite"
             settings:
               gradient_start: "Farbverlaufsstart"
               gradient_end: "Farbverlaufsende"
+              size: "Größe"
               image: "Bild"
               image_fit: "Bildanpassung"
               image_alignment: "Bildausrichtung"
@@ -283,6 +300,7 @@ de:
           contact_split_with_pattern:
             name: "Kontakt aufgeteilt mit Muster"
             settings:
+              size: "Größe"
               title: "Titel"
               subtitle: "Untertitel"
               address: "Adresse"
@@ -295,11 +313,16 @@ de:
               email: "E-Mail"
               phone_number: "Telefonnummer"
               message: "Nachricht"
+            accessibility:
+              section_label: "Kontaktbereich"
+              contact_info_label: "Kontaktinformationen"
+              form_label: "Kontaktformular"
           contact_with_image:
             name: "Kontakt mit Bild"
             settings:
               gradient_start: "Farbverlaufsstart"
               gradient_end: "Farbverlaufsende"
+              size: "Größe"
               title: "Titel"
               subtitle: "Untertitel"
               layout: "Layout"
@@ -315,55 +338,77 @@ de:
               phone_number: "Telefonnummer"
               message: "Nachricht"
               send_message: "Nachricht senden"
+            accessibility:
+              section_label: "Kontaktbereich"
+              form_label: "Kontaktformular"
+              image_alt: "Kontaktillustration"
           footer_02:
             name: "Fußzeile #2"
             settings:
               caption: "Beschriftung"
               gradient_start: "Farbverlaufsstart"
               gradient_end: "Farbverlaufsende"
+              size: "Größe"
           cta_simple_centered:
             name: "Einfacher CTA zentriert"
             settings:
               with_large_padding: "Mit großem Abstand"
               gradient_start: "Farbverlaufsstart"
               gradient_end: "Farbverlaufsende"
+              size: "Größe"
               show_primary_cta: "Primären CTA anzeigen"
               show_secondary_cta: "Sekundären CTA anzeigen"
               title: "Titel"
               title_color: "Titelfarbe"
               subtitle_color: "Untertitelfarbe"
               subtitle: "Untertitel"
+            accessibility:
+              section_label: "Call-to-Action-Bereich"
+              buttons_group_label: "Aktionsschaltflächen"
           cta_simple_centered_on_light_brand:
             name: "Einfacher CTA, zentriert auf helle Marke"
             settings:
               with_large_padding: "Mit großem Abstand"
               gradient_start: "Farbverlaufsstart"
               gradient_end: "Farbverlaufsende"
+              size: "Größe"
               show_primary_cta: "Primären CTA anzeigen"
               show_secondary_cta: "Sekundären CTA anzeigen"
               title: "Titel"
               title_color: "Titelfarbe"
               subtitle_color: "Untertitelfarbe"
               subtitle: "Untertitel"
+            accessibility:
+              section_label: "Call-to-Action-Bereich"
+              buttons_group_label: "Aktionsschaltflächen"
           cta_simple_justified_on_light_brand:
             name: "Einfacher CTA, auf helle Marke ausgerichtet"
             settings:
               with_large_padding: "Mit großem Abstand"
               gradient_start: "Farbverlaufsstart"
               gradient_end: "Farbverlaufsende"
+              size: "Größe"
               title: "Titel"
               title_color: "Titelfarbe"
               secondary_cta: "Sekundärer CTA"
+            accessibility:
+              section_label: "Call-to-Action-Bereich"
+              buttons_group_label: "Aktionsschaltflächen"
           cta_split_with_image:
             name: "CTA, geteilt mit Bild"
             settings:
               with_large_padding: "Mit großem Abstand"
               gradient_start: "Farbverlaufsstart"
               gradient_end: "Farbverlaufsende"
+              size: "Größe"
               show_primary_cta: "Primären CTA anzeigen"
               show_secondary_cta: "Sekundären CTA anzeigen"
               title_color: "Titelfarbe"
               title: "Titel"
+            accessibility:
+              section_label: "Call-to-Action-Bereich"
+              buttons_group_label: "Aktionsschaltflächen"
+              image_alt: "Call-to-Action-Illustration"
           underline_cta:
             name: "CTA unterstreichen"
             blocks:
@@ -377,6 +422,7 @@ de:
             settings:
               gradient_start: "Farbverlaufsstart"
               gradient_end: "Farbverlaufsende"
+              size: "Größe"
               title: "Titel"
               subtitle: "Untertitel"
               title_color: "Titelfarbe"
@@ -388,11 +434,15 @@ de:
                 title_color: "Titelfarbe"
                 description: "Beschreibung"
                 description_color: "Beschreibungsfarbe"
+            accessibility:
+              section_label: "Funktionenbereich"
+              features_list_label: "Liste der Funktionen"
           header_simple:
             name: "Einfache Kopfzeile"
             settings:
               gradient_start: "Farbverlaufsstart"
               gradient_end: "Farbverlaufsende"
+              size: "Größe"
               gradient_opacity: "Farbverlauf-Deckkraft"
               title_color: "Titelfarbe"
               subtitle_color: "Untertitelfarbe"
@@ -400,6 +450,8 @@ de:
               title: "Titel"
               with_large_padding: "Mit großem Abstand"
               subtitle: "Untertitel"
+            accessibility:
+              section_label: "Seitenkopfzeile"
           header_with_stats:
             name: "Kopfzeile mit Statistiken"
             settings:
@@ -408,6 +460,7 @@ de:
               background_image: "Hintergrundbild"
               gradient_start: "Farbverlaufsstart"
               gradient_end: "Farbverlaufsende"
+              size: "Größe"
               gradient_opacity: "Farbverlauf-Deckkraft"
               title_color: "Titelfarbe"
               subtitle_color: "Untertitelfarbe"
@@ -421,6 +474,7 @@ de:
             settings:
               gradient_start: "Farbverlaufsstart"
               gradient_end: "Farbverlaufsende"
+              size: "Größe"
               title: "Titel"
               title_color: "Titelfarbe"
             blocks:
@@ -435,6 +489,7 @@ de:
               with_large_padding: "Mit großem Abstand"
               gradient_start: "Farbverlaufsstart"
               gradient_end: "Farbverlaufsende"
+              size: "Größe"
               with_title: "Titel anzeigen"
               title: "Titel"
               title_color: "Titelfarbe"
@@ -443,6 +498,10 @@ de:
               logo:
                 image: "Bild"
                 link: "Link"
+            accessibility:
+              section_label: "Partnerlogo-Bereich"
+              logos_list_label: "Liste der Partnerlogos"
+              logo_alt: "Partnerlogo"
           new_latest:
             name: "Aktuelle Nachrichten"
             settings:
@@ -476,6 +535,7 @@ de:
             settings:
               gradient_start: "Farbverlaufsstart"
               gradient_end: "Farbverlaufsende"
+              size: "Größe"
             blocks:
               label: "Statistik"
               stat:
@@ -487,7 +547,8 @@ de:
                 description: "Beschreibung"
           testimonial_side_by_side:
             name: "Erfahrungsbericht nebeneinander"
-            settings: { }
+            settings:
+              size: "Größe"
             blocks:
               label: "Erfahrungsbericht"
               testimonial:
@@ -496,19 +557,29 @@ de:
                 company_logo: "Unternehmenslogo"
                 full_name: "Vollständiger Name"
                 job_title: "Berufsbezeichnung"
+            accessibility:
+              section_label: "Erfahrungsberichte-Bereich"
+              testimonials_list_label: "Kunden-Erfahrungsberichte"
+              company_logo_alt: "Unternehmenslogo"
+              avatar_alt: "Kundenfoto"
           testimonial_with_large_avatar:
             name: "Erfahrungsbericht mit großem Avatar"
             settings:
               with_large_padding: "Mit großem Abstand"
+              size: "Größe"
               content: "Inhalt"
               avatar: "Avatar"
               full_name: "Vollständiger Name"
               job_title: "Berufsbezeichnung"
+            accessibility:
+              section_label: "Erfahrungsberichte-Bereich"
+              avatar_alt: "Kundenfoto"
           text_and_image_text_right_image_left:
             name: "Text und Bild - Text rechts, Bild links"
             settings:
               gradient_start: "Farbverlaufsstart"
               gradient_end: "Farbverlaufsende"
+              size: "Größe"
               title_color: "Titelfarbe"
               description_color: "Beschreibungsfarbe"
               image: "Bild"
@@ -517,3 +588,7 @@ de:
               video_loop: "Videoschleife"
               title: "Titel"
               description: "Beschreibung"
+            accessibility:
+              section_label: "Inhaltsbereich"
+              image_alt: "Inhaltsillustration"
+              video_title: "Inhaltsvideo"

@@ -129,6 +129,7 @@ zh-CN:
               with_large_padding: "大间距"
               gradient_start: "Gradient start"
               gradient_end: "结束颜色"
+              size: "大小"
               title: "标题"
               background_image: "背景图像"
               gradient_opacity: "渐变不透明度"
@@ -174,6 +175,7 @@ zh-CN:
             settings:
               gradient_start: "渐变起始色"
               gradient_end: "渐变结束色"
+              size: "大小"
               show_primary_cta: "显示主要行动号召"
               show_secondary_cta: "显示次要行动号召"
               primary_cta_link: "主要行动号召链接"
@@ -186,11 +188,16 @@ zh-CN:
               title_color: "标题颜色"
               subtitle_color: "字幕颜色"
               body_color: "正文颜色"
+            accessibility:
+              section_label: "主图部分"
+              buttons_group_label: "操作按钮"
+              image_alt: "主图插图"
           author_simple:
             name: "作者 #1"
             settings:
               gradient_start: "渐变起始色"
               gradient_end: "渐变结束色"
+              size: "大小"
               title_color: "标题颜色"
               subtitle_color: "字幕颜色"
               title: "标题"
@@ -206,6 +213,7 @@ zh-CN:
             settings:
               gradient_start: "渐变起始色"
               gradient_end: "渐变结束色"
+              size: "大小"
               header_gradient_start: "标题渐变起始色"
               header_gradient_end: "标题渐变结束色"
               with_text: "带文本"
@@ -219,6 +227,7 @@ zh-CN:
               with_large_padding: "大间距"
               gradient_start: "渐变起始色"
               gradient_end: "渐变结束色"
+              size: "大小"
               background_image: "背景图像"
               gradient_opacity: "渐变不透明度"
               title: "标题"
@@ -231,6 +240,7 @@ zh-CN:
               with_large_padding: "大间距"
               gradient_start: "渐变起始色"
               gradient_end: "渐变结束色"
+              size: "大小"
               gradient_opacity: "渐变不透明度"
               video_url: "视频URL"
           text_and_image:
@@ -238,6 +248,7 @@ zh-CN:
             settings:
               gradient_start: "渐变起点"
               gradient_end: "渐变结束"
+              size: "大小"
               layout: "布局"
               title: "标题"
               subtitle: "字幕"
@@ -246,7 +257,6 @@ zh-CN:
               video_url: "视频网址"
               video_autoplay: "视频自动播放"
               video_loop: "视频循环"
-              size: "大小"
               show_primary_cta: "显示主要行动号召"
               primary_cta_link: "主要行动号召链接"
               title_color: "标题颜色"
@@ -256,22 +266,29 @@ zh-CN:
               layout:
                 image-right: "图像右侧"
                 image-left: "图像（左侧）"
+            accessibility:
+              section_label: "内容区块"
+              image_alt: "内容插图"
+              video_title: "内容视频"
           title_and_paragraph:
             name: "标题与段落"
             settings:
               gradient_start: "渐变起始"
               gradient_end: "渐变结束"
+              size: "大小"
               title: "标题"
               center_text: "居中文本"
               text: "文本"
               title_color: "标题颜色"
               text_color: "文本颜色"
-              size: "大小"
+            accessibility:
+              section_label: "内容区块"
           full_width_image:
             name: "全宽图像"
             settings:
               gradient_start: "渐变起始"
               gradient_end: "渐变结束"
+              size: "大小"
               image: "图像"
               image_fit: "图像填充方式"
               image_alignment: "图像对齐"
@@ -283,6 +300,7 @@ zh-CN:
           contact_split_with_pattern:
             name: "带图案的联系分割"
             settings:
+              size: "大小"
               title: "标题"
               subtitle: "字幕"
               address: "地址"
@@ -295,11 +313,16 @@ zh-CN:
               email: "电子邮件地址"
               phone_number: "电话号码"
               message: "消息"
+            accessibility:
+              section_label: "联系区块"
+              contact_info_label: "联系信息"
+              form_label: "联系表单"
           contact_with_image:
             name: "带图像的联系"
             settings:
               gradient_start: "渐变起始"
               gradient_end: "渐变结束"
+              size: "大小"
               title: "标题"
               subtitle: "字幕"
               layout: "布局"
@@ -315,55 +338,77 @@ zh-CN:
               phone_number: "电话号码"
               message: "消息"
               send_message: "发送消息"
+            accessibility:
+              section_label: "联系区块"
+              form_label: "联系表单"
+              image_alt: "联系插图"
           footer_02:
             name: "页脚 #2"
             settings:
               caption: "标题"
               gradient_start: "渐变起始色"
               gradient_end: "渐变结束色"
+              size: "大小"
           cta_simple_centered:
             name: "居中简单行动号召"
             settings:
               with_large_padding: "大间距"
               gradient_start: "渐变起始色"
               gradient_end: "渐变结束色"
+              size: "大小"
               show_primary_cta: "显示主要行动号召"
               show_secondary_cta: "显示次要行动号召"
               title: "标题"
               title_color: "标题颜色"
               subtitle_color: "字幕颜色"
               subtitle: "字幕"
+            accessibility:
+              section_label: "号召性用语区块"
+              buttons_group_label: "操作按钮"
           cta_simple_centered_on_light_brand:
             name: "浅色品牌下的居中简单行动号召"
             settings:
               with_large_padding: "大间距"
               gradient_start: "渐变起始色"
               gradient_end: "渐变结束色"
+              size: "大小"
               show_primary_cta: "显示主要行动号召"
               show_secondary_cta: "显示次要行动号召"
               title: "标题"
               title_color: "标题颜色"
               subtitle_color: "字幕颜色"
               subtitle: "字幕"
+            accessibility:
+              section_label: "号召性用语区块"
+              buttons_group_label: "操作按钮"
           cta_simple_justified_on_light_brand:
             name: "浅色品牌下的两端对齐简单行动号召"
             settings:
               with_large_padding: "大间距"
               gradient_start: "渐变起始色"
               gradient_end: "渐变结束色"
+              size: "大小"
               title: "标题"
               title_color: "标题颜色"
               secondary_cta: "次要号召性用语"
+            accessibility:
+              section_label: "号召性用语区块"
+              buttons_group_label: "操作按钮"
           cta_split_with_image:
             name: "带图像分割的行动号召"
             settings:
               with_large_padding: "大间距"
               gradient_start: "渐变起始色"
               gradient_end: "渐变结束色"
+              size: "大小"
               show_primary_cta: "显示主要行动号召"
               show_secondary_cta: "显示次要行动号召"
               title_color: "标题颜色"
               title: "标题"
+            accessibility:
+              section_label: "号召性用语区块"
+              buttons_group_label: "操作按钮"
+              image_alt: "号召性用语插图"
           underline_cta:
             name: "下划线行动号召"
             blocks:
@@ -377,6 +422,7 @@ zh-CN:
             settings:
               gradient_start: "渐变起始色"
               gradient_end: "渐变结束色"
+              size: "大小"
               title: "标题"
               subtitle: "字幕"
               title_color: "标题颜色"
@@ -388,11 +434,15 @@ zh-CN:
                 title_color: "标题颜色"
                 description: "描述"
                 description_color: "描述颜色"
+            accessibility:
+              section_label: "功能区块"
+              features_list_label: "功能列表"
           header_simple:
             name: "简单首部"
             settings:
               gradient_start: "渐变起始色"
               gradient_end: "渐变结束色"
+              size: "大小"
               gradient_opacity: "渐变不透明度"
               title_color: "标题颜色"
               subtitle_color: "字幕颜色"
@@ -400,6 +450,8 @@ zh-CN:
               title: "标题"
               with_large_padding: "大间距"
               subtitle: "字幕"
+            accessibility:
+              section_label: "页面页眉"
           header_with_stats:
             name: "带统计的首部"
             settings:
@@ -408,6 +460,7 @@ zh-CN:
               background_image: "背景图像"
               gradient_start: "渐变起始色"
               gradient_end: "渐变结束色"
+              size: "大小"
               gradient_opacity: "渐变不透明度"
               title_color: "标题颜色"
               subtitle_color: "字幕颜色"
@@ -421,6 +474,7 @@ zh-CN:
             settings:
               gradient_start: "渐变起始色"
               gradient_end: "渐变结束色"
+              size: "大小"
               title: "标题"
               title_color: "标题颜色"
             blocks:
@@ -435,6 +489,7 @@ zh-CN:
               with_large_padding: "大间距"
               gradient_start: "渐变起始色"
               gradient_end: "渐变结束色"
+              size: "大小"
               with_title: "显示标题"
               title: "标题"
               title_color: "标题颜色"
@@ -443,6 +498,10 @@ zh-CN:
               logo:
                 image: "图像"
                 link: "链接"
+            accessibility:
+              section_label: "合作伙伴标识区块"
+              logos_list_label: "合作伙伴标识列表"
+              logo_alt: "合作伙伴徽标"
           new_latest:
             name: "最新新闻"
             settings:
@@ -476,6 +535,7 @@ zh-CN:
             settings:
               gradient_start: "渐变起始色"
               gradient_end: "渐变结束色"
+              size: "大小"
             blocks:
               label: "统计"
               stat:
@@ -487,7 +547,8 @@ zh-CN:
                 description: "描述"
           testimonial_side_by_side:
             name: "并列推荐"
-            settings: { }
+            settings:
+              size: "大小"
             blocks:
               label: "推荐语"
               testimonial:
@@ -496,19 +557,29 @@ zh-CN:
                 company_logo: "公司徽标"
                 full_name: "全名"
                 job_title: "职位"
+            accessibility:
+              section_label: "推荐语区块"
+              testimonials_list_label: "客户推荐语"
+              company_logo_alt: "公司徽标"
+              avatar_alt: "客户照片"
           testimonial_with_large_avatar:
             name: "大头像推荐"
             settings:
               with_large_padding: "大间距"
+              size: "大小"
               content: "内容"
               avatar: "头像"
               full_name: "全名"
               job_title: "职位标题"
+            accessibility:
+              section_label: "推荐语区块"
+              avatar_alt: "客户照片"
           text_and_image_text_right_image_left:
             name: "文本与图像 - 文本在右，图像在左"
             settings:
               gradient_start: "渐变起始色"
               gradient_end: "渐变结束色"
+              size: "大小"
               title_color: "标题颜色"
               description_color: "描述颜色"
               image: "图像"
@@ -517,3 +588,7 @@ zh-CN:
               video_loop: "视频循环"
               title: "标题"
               description: "描述"
+            accessibility:
+              section_label: "内容区块"
+              image_alt: "内容插图"
+              video_title: "内容视频"

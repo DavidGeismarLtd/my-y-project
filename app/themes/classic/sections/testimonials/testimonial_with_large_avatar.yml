@@ -25,6 +25,20 @@ settings:
     default: false
     advanced: true
 
+  - label: "Size"
+    id: size
+    type: select
+    select_options:
+      - label: "Small"
+        value: "small"
+      - label: "Medium"
+        value: "medium"
+      - label: "Large"
+        value: "large"
+      - label: "Extra Large"
+        value: "extra_large"
+    default: "medium"
+
   - label: "Content"
     id: content
     type: text
@@ -52,3 +66,4 @@ sample:
     full_name: "Sarah Johnson"
     job_title: "Product Manager at TechCorp"
     with_large_padding: false
+    size: "medium"

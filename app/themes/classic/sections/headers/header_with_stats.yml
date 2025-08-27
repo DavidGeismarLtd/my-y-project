@@ -8,6 +8,7 @@ settings:
     id: subtitle
     type: text
     html: true
+    line_break: true
     nb_rows: 3
     default: "Anim aute id magna aliqua ad ad non deserunt sunt."
   - label: "Background Image"

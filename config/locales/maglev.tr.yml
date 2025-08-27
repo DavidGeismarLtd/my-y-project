@@ -129,6 +129,7 @@ tr:
               with_large_padding: "Geniş dolgulu"
               gradient_start: "Gradient start"
               gradient_end: "Bitiş rengi"
+              size: "Boyut"
               title: "Başlık"
               background_image: "Arka plan resmi"
               gradient_opacity: "Gradyan opaklığı"
@@ -174,6 +175,7 @@ tr:
             settings:
               gradient_start: "Gradyan başlangıcı"
               gradient_end: "Gradyan sonu"
+              size: "Boyut"
               show_primary_cta: "Birincil CTA'yı göster"
               show_secondary_cta: "İkincil CTA'yı göster"
               primary_cta_link: "Birincil CTA bağlantısı"
@@ -186,11 +188,16 @@ tr:
               title_color: "Başlık rengi"
               subtitle_color: "Alt yazı rengi"
               body_color: "Gövde rengi"
+            accessibility:
+              section_label: "Hero bölümü"
+              buttons_group_label: "Eylem düğmeleri"
+              image_alt: "Hero çizimi"
           author_simple:
             name: "Yazarlar #1"
             settings:
               gradient_start: "Gradyan başlangıcı"
               gradient_end: "Gradyan sonu"
+              size: "Boyut"
               title_color: "Başlık rengi"
               subtitle_color: "Alt yazı rengi"
               title: "Başlık"
@@ -206,6 +213,7 @@ tr:
             settings:
               gradient_start: "Gradyan başlangıcı"
               gradient_end: "Gradyan sonu"
+              size: "Boyut"
               header_gradient_start: "Üst bilgi gradyan başlangıcı"
               header_gradient_end: "Üst bilgi gradyan sonu"
               with_text: "Metinli"
@@ -219,6 +227,7 @@ tr:
               with_large_padding: "Geniş dolgulu"
               gradient_start: "Gradyan başlangıcı"
               gradient_end: "Gradyan sonu"
+              size: "Boyut"
               background_image: "Arka plan resmi"
               gradient_opacity: "Gradyan opaklığı"
               title: "Başlık"
@@ -231,6 +240,7 @@ tr:
               with_large_padding: "Geniş dolgulu"
               gradient_start: "Gradyan başlangıcı"
               gradient_end: "Gradyan sonu"
+              size: "Boyut"
               gradient_opacity: "Gradyan opaklığı"
               video_url: "Video URL'si"
           text_and_image:
@@ -238,6 +248,7 @@ tr:
             settings:
               gradient_start: "Gradyan başlangıcı"
               gradient_end: "Gradyan sonu"
+              size: "Boyut"
               layout: "Düzen"
               title: "Başlık"
               subtitle: "Alt yazı"
@@ -246,7 +257,6 @@ tr:
               video_url: "Video URL"
               video_autoplay: "Video Otomatik Oynatma"
               video_loop: "Video Döngüsü"
-              size: "Boyut"
               show_primary_cta: "Birincil CTA'yı göster"
               primary_cta_link: "Birincil CTA bağlantısı"
               title_color: "Başlık rengi"
@@ -256,22 +266,29 @@ tr:
               layout:
                 image-right: "Resim(ler) Sağ"
                 image-left: "Resim(ler) Solda"
+            accessibility:
+              section_label: "İçerik bölümü"
+              image_alt: "İçerik çizimi"
+              video_title: "İçerik videosu"
           title_and_paragraph:
             name: "Başlık ve paragraf"
             settings:
               gradient_start: "Gradyan başlangıcı"
               gradient_end: "Gradyan sonu"
+              size: "Boyut"
               title: "Başlık"
               center_text: "Metni ortala"
               text: "Metin"
               title_color: "Başlık rengi"
               text_color: "Metin rengi"
-              size: "Boyut"
+            accessibility:
+              section_label: "İçerik bölümü"
           full_width_image:
             name: "Tam genişlikte resim"
             settings:
               gradient_start: "Gradyan başlangıcı"
               gradient_end: "Gradyan sonu"
+              size: "Boyut"
               image: "Resim"
               image_fit: "Resim sığdırma"
               image_alignment: "Resim hizalaması"
@@ -283,6 +300,7 @@ tr:
           contact_split_with_pattern:
             name: "Desenli bölünmüş iletişim"
             settings:
+              size: "Boyut"
               title: "Başlık"
               subtitle: "Alt yazı"
               address: "Adres"
@@ -295,11 +313,16 @@ tr:
               email: "E-posta"
               phone_number: "Telefon numarası"
               message: "Mesaj"
+            accessibility:
+              section_label: "İletişim bölümü"
+              contact_info_label: "İletişim bilgileri"
+              form_label: "İletişim formu"
           contact_with_image:
             name: "Resimli iletişim"
             settings:
               gradient_start: "Gradyan başlangıcı"
               gradient_end: "Gradyan sonu"
+              size: "Boyut"
               title: "Başlık"
               subtitle: "Alt yazı"
               layout: "Düzen"
@@ -315,55 +338,77 @@ tr:
               phone_number: "Telefon numarası"
               message: "Mesaj"
               send_message: "Mesaj gönderin"
+            accessibility:
+              section_label: "İletişim bölümü"
+              form_label: "İletişim formu"
+              image_alt: "İletişim çizimi"
           footer_02:
             name: "Alt Bilgi #2"
             settings:
               caption: "Açıklama"
               gradient_start: "Gradyan başlangıcı"
               gradient_end: "Gradyan sonu"
+              size: "Boyut"
           cta_simple_centered:
             name: "Basit CTA ortalanmış"
             settings:
               with_large_padding: "Geniş dolgu ile"
               gradient_start: "Gradyan başlangıcı"
               gradient_end: "Gradyan sonu"
+              size: "Boyut"
               show_primary_cta: "Birincil CTA'yı göster"
               show_secondary_cta: "İkincil CTA'yı göster"
               title: "Başlık"
               title_color: "Başlık rengi"
               subtitle_color: "Alt yazı rengi"
               subtitle: "Alt yazı"
+            accessibility:
+              section_label: "Harekete geçirici mesaj bölümü"
+              buttons_group_label: "Harekete geçirici düğmeler"
           cta_simple_centered_on_light_brand:
             name: "Açık markada basit CTA ortalanmış"
             settings:
               with_large_padding: "Geniş dolgu ile"
               gradient_start: "Gradyan başlangıcı"
               gradient_end: "Gradyan sonu"
+              size: "Boyut"
               show_primary_cta: "Birincil CTA'yı göster"
               show_secondary_cta: "İkincil CTA'yı göster"
               title: "Başlık"
               title_color: "Başlık rengi"
               subtitle_color: "Alt yazı rengi"
               subtitle: "Alt yazı"
+            accessibility:
+              section_label: "Harekete geçirici mesaj bölümü"
+              buttons_group_label: "Harekete geçirici düğmeler"
           cta_simple_justified_on_light_brand:
             name: "Açık markada basit CTA yaslanmış"
             settings:
               with_large_padding: "Geniş dolgu ile"
               gradient_start: "Gradyan başlangıcı"
               gradient_end: "Gradyan sonu"
+              size: "Boyut"
               title: "Başlık"
               title_color: "Başlık rengi"
               secondary_cta: "İkincil CTA"
+            accessibility:
+              section_label: "Harekete geçirici mesaj bölümü"
+              buttons_group_label: "Harekete geçirici düğmeler"
           cta_split_with_image:
             name: "Resimli bölünmüş CTA"
             settings:
               with_large_padding: "Geniş dolgu ile"
               gradient_start: "Gradyan başlangıcı"
               gradient_end: "Gradyan sonu"
+              size: "Boyut"
               show_primary_cta: "Birincil CTA'yı göster"
               show_secondary_cta: "İkincil CTA'yı göster"
               title_color: "Başlık rengi"
               title: "Başlık"
+            accessibility:
+              section_label: "Harekete geçirici mesaj bölümü"
+              buttons_group_label: "Harekete geçirici düğmeler"
+              image_alt: "Harekete geçirici mesaj çizimi"
           underline_cta:
             name: "Altı çizili CTA"
             blocks:
@@ -377,6 +422,7 @@ tr:
             settings:
               gradient_start: "Gradyan başlangıcı"
               gradient_end: "Gradyan sonu"
+              size: "Boyut"
               title: "Başlık"
               subtitle: "Alt yazı"
               title_color: "Başlık rengi"
@@ -388,11 +434,15 @@ tr:
                 title_color: "Başlık rengi"
                 description: "Açıklama"
                 description_color: "Açıklama rengi"
+            accessibility:
+              section_label: "Özellikler bölümü"
+              features_list_label: "Özellikler listesi"
           header_simple:
             name: "Basit başlık"
             settings:
               gradient_start: "Gradyan başlangıcı"
               gradient_end: "Gradyan sonu"
+              size: "Boyut"
               gradient_opacity: "Gradyan opaklığı"
               title_color: "Başlık rengi"
               subtitle_color: "Alt yazı rengi"
@@ -400,6 +450,8 @@ tr:
               title: "Başlık"
               with_large_padding: "Geniş dolgu ile"
               subtitle: "Alt yazı"
+            accessibility:
+              section_label: "Sayfa başlığı"
           header_with_stats:
             name: "İstatistikli başlık"
             settings:
@@ -408,6 +460,7 @@ tr:
               background_image: "Arka plan resmi"
               gradient_start: "Gradyan başlangıcı"
               gradient_end: "Gradyan sonu"
+              size: "Boyut"
               gradient_opacity: "Gradyan opaklığı"
               title_color: "Başlık rengi"
               subtitle_color: "Alt yazı rengi"
@@ -421,6 +474,7 @@ tr:
             settings:
               gradient_start: "Gradyan başlangıcı"
               gradient_end: "Gradyan sonu"
+              size: "Boyut"
               title: "Başlık"
               title_color: "Başlık rengi"
             blocks:
@@ -435,6 +489,7 @@ tr:
               with_large_padding: "Geniş dolgu ile"
               gradient_start: "Gradyan başlangıcı"
               gradient_end: "Gradyan sonu"
+              size: "Boyut"
               with_title: "Başlığı göster"
               title: "Başlık"
               title_color: "Başlık rengi"
@@ -443,6 +498,10 @@ tr:
               logo:
                 image: "Resim"
                 link: "Link"
+            accessibility:
+              section_label: "İş ortağı logoları bölümü"
+              logos_list_label: "İş ortağı logoları listesi"
+              logo_alt: "Ortak logosu"
           new_latest:
             name: "Son haberler"
             settings:
@@ -476,6 +535,7 @@ tr:
             settings:
               gradient_start: "Gradyan başlangıcı"
               gradient_end: "Gradyan sonu"
+              size: "Boyut"
             blocks:
               label: "İstatistik"
               stat:
@@ -487,7 +547,8 @@ tr:
                 description: "Açıklama"
           testimonial_side_by_side:
             name: "Yan yana referans"
-            settings: { }
+            settings:
+              size: "Boyut"
             blocks:
               label: "Referans"
               testimonial:
@@ -496,19 +557,29 @@ tr:
                 company_logo: "Şirket logosu"
                 full_name: "Ad Soyad"
                 job_title: "İş unvanı"
+            accessibility:
+              section_label: "Referanslar bölümü"
+              testimonials_list_label: "Müşteri referansları"
+              company_logo_alt: "Şirket logosu"
+              avatar_alt: "Müşteri fotoğrafı"
           testimonial_with_large_avatar:
             name: "Büyük profil resimli referans"
             settings:
               with_large_padding: "Geniş dolgulu"
+              size: "Boyut"
               content: "İçerik"
               avatar: "Profil resmi"
               full_name: "Ad Soyad"
               job_title: "İş unvanı"
+            accessibility:
+              section_label: "Referans bölümü"
+              avatar_alt: "Müşteri fotoğrafı"
           text_and_image_text_right_image_left:
             name: "Metin ve resim - metin sağda, resim solda"
             settings:
               gradient_start: "Gradyan başlangıcı"
               gradient_end: "Gradyan sonu"
+              size: "Boyut"
               title_color: "Başlık rengi"
               description_color: "Açıklama rengi"
               image: "Resim"
@@ -517,3 +588,7 @@ tr:
               video_loop: "Video Döngüsü"
               title: "Başlık"
               description: "Açıklama"
+            accessibility:
+              section_label: "İçerik bölümü"
+              image_alt: "İçerik çizimi"
+              video_title: "İçerik videosu"

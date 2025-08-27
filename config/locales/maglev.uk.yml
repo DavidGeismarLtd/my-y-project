@@ -129,6 +129,7 @@ uk:
               with_large_padding: "З великим відступом"
               gradient_start: "Gradient start"
               gradient_end: "Кінцевий колір"
+              size: "Розмір"
               title: "Заголовок"
               background_image: "Фонове зображення"
               gradient_opacity: "Прозорість градієнта"
@@ -174,6 +175,7 @@ uk:
             settings:
               gradient_start: "Початок градієнта"
               gradient_end: "Кінець градієнта"
+              size: "Розмір"
               show_primary_cta: "Показати основний CTA"
               show_secondary_cta: "Показати додатковий CTA"
               primary_cta_link: "Основне посилання CTA"
@@ -186,11 +188,16 @@ uk:
               title_color: "Колір заголовка"
               subtitle_color: "Колір субтитрів"
               body_color: "Колір тексту"
+            accessibility:
+              section_label: "Розділ Hero"
+              buttons_group_label: "Кнопки дій"
+              image_alt: "Ілюстрація Hero"
           author_simple:
             name: "Автори #1"
             settings:
               gradient_start: "Початок градієнта"
               gradient_end: "Кінець градієнта"
+              size: "Розмір"
               title_color: "Колір заголовка"
               subtitle_color: "Колір субтитрів"
               title: "Заголовок"
@@ -206,6 +213,7 @@ uk:
             settings:
               gradient_start: "Початок градієнта"
               gradient_end: "Кінець градієнта"
+              size: "Розмір"
               header_gradient_start: "Початок градієнта заголовка"
               header_gradient_end: "Кінець градієнта заголовка"
               with_text: "З текстом"
@@ -219,6 +227,7 @@ uk:
               with_large_padding: "З великим відступом"
               gradient_start: "Початок градієнта"
               gradient_end: "Кінець градієнта"
+              size: "Розмір"
               background_image: "Фонове зображення"
               gradient_opacity: "Прозорість градієнта"
               title: "Заголовок"
@@ -231,6 +240,7 @@ uk:
               with_large_padding: "З великим відступом"
               gradient_start: "Початок градієнта"
               gradient_end: "Кінець градієнта"
+              size: "Розмір"
               gradient_opacity: "Прозорість градієнта"
               video_url: "URL-адреса відео"
           text_and_image:
@@ -238,6 +248,7 @@ uk:
             settings:
               gradient_start: "Початок градієнта"
               gradient_end: "Кінець градієнта"
+              size: "Розмір"
               layout: "Макет"
               title: "Заголовок"
               subtitle: "Субтитри"
@@ -246,7 +257,6 @@ uk:
               video_url: "URL-адреса відео"
               video_autoplay: "Автовідтворення відео"
               video_loop: "Зациклювання відео"
-              size: "Розмір"
               show_primary_cta: "Показати основний CTA"
               primary_cta_link: "Основне посилання CTA"
               title_color: "Колір заголовка"
@@ -256,22 +266,29 @@ uk:
               layout:
                 image-right: "Зображення праворуч"
                 image-left: "Зображення ліворуч"
+            accessibility:
+              section_label: "Розділ контенту"
+              image_alt: "Ілюстрація контенту"
+              video_title: "Відео контенту"
           title_and_paragraph:
             name: "Заголовок і абзац"
             settings:
               gradient_start: "Початок градієнта"
               gradient_end: "Кінець градієнта"
+              size: "Розмір"
               title: "Заголовок"
               center_text: "Вирівняти текст по центру"
               text: "Текст"
               title_color: "Колір заголовка"
               text_color: "Колір тексту"
-              size: "Розмір"
+            accessibility:
+              section_label: "Розділ контенту"
           full_width_image:
             name: "Зображення на всю ширину"
             settings:
               gradient_start: "Початок градієнта"
               gradient_end: "Кінець градієнта"
+              size: "Розмір"
               image: "Зображення"
               image_fit: "Підгонка зображення"
               image_alignment: "Вирівнювання зображення"
@@ -283,6 +300,7 @@ uk:
           contact_split_with_pattern:
             name: "Контакти, розділені візерунком"
             settings:
+              size: "Розмір"
               title: "Заголовок"
               subtitle: "Субтитри"
               address: "Адреса"
@@ -295,11 +313,16 @@ uk:
               email: "Ел. адреса"
               phone_number: "Номер телефону"
               message: "Повідомлення"
+            accessibility:
+              section_label: "Розділ контактів"
+              contact_info_label: "Контактна інформація"
+              form_label: "Контактна форма"
           contact_with_image:
             name: "Контакти із зображенням"
             settings:
               gradient_start: "Початок градієнта"
               gradient_end: "Кінець градієнта"
+              size: "Розмір"
               title: "Заголовок"
               subtitle: "Субтитри"
               layout: "Макет"
@@ -315,55 +338,77 @@ uk:
               phone_number: "Номер телефону"
               message: "Повідомлення"
               send_message: "Надіслати повідомлення"
+            accessibility:
+              section_label: "Розділ контактів"
+              form_label: "Контактна форма"
+              image_alt: "Ілюстрація контакту"
           footer_02:
             name: "Нижній колонтитул #2"
             settings:
               caption: "Заголовок"
               gradient_start: "Початок градієнта"
               gradient_end: "Кінець градієнта"
+              size: "Розмір"
           cta_simple_centered:
             name: "Просте CTA по центру"
             settings:
               with_large_padding: "З великим відступом"
               gradient_start: "Початок градієнта"
               gradient_end: "Кінець градієнта"
+              size: "Розмір"
               show_primary_cta: "Показати основний CTA"
               show_secondary_cta: "Показати вторинний CTA"
               title: "Заголовок"
               title_color: "Колір заголовка"
               subtitle_color: "Колір субтитрів"
               subtitle: "Субтитри"
+            accessibility:
+              section_label: "Розділ заклику до дії"
+              buttons_group_label: "Кнопки дій"
           cta_simple_centered_on_light_brand:
             name: "Просте CTA по центру на світлому бренді"
             settings:
               with_large_padding: "З великим відступом"
               gradient_start: "Початок градієнта"
               gradient_end: "Кінець градієнта"
+              size: "Розмір"
               show_primary_cta: "Показати основний CTA"
               show_secondary_cta: "Показати вторинний CTA"
               title: "Заголовок"
               title_color: "Колір заголовка"
               subtitle_color: "Колір субтитрів"
               subtitle: "Субтитри"
+            accessibility:
+              section_label: "Розділ заклику до дії"
+              buttons_group_label: "Кнопки дій"
           cta_simple_justified_on_light_brand:
             name: "Просте CTA, вирівняне по краю, на світлому бренді"
             settings:
               with_large_padding: "З великим відступом"
               gradient_start: "Початок градієнта"
               gradient_end: "Кінець градієнта"
+              size: "Розмір"
               title: "Заголовок"
               title_color: "Колір заголовка"
               secondary_cta: "Додатковий CTA"
+            accessibility:
+              section_label: "Розділ заклику до дії"
+              buttons_group_label: "Кнопки дій"
           cta_split_with_image:
             name: "CTA, розділене із зображенням"
             settings:
               with_large_padding: "З великим відступом"
               gradient_start: "Початок градієнта"
               gradient_end: "Кінець градієнта"
+              size: "Розмір"
               show_primary_cta: "Показати основний CTA"
               show_secondary_cta: "Показати вторинний CTA"
               title_color: "Колір заголовка"
               title: "Заголовок"
+            accessibility:
+              section_label: "Розділ заклику до дії"
+              buttons_group_label: "Кнопки дій"
+              image_alt: "Ілюстрація заклику до дії"
           underline_cta:
             name: "Підкреслений CTA"
             blocks:
@@ -377,6 +422,7 @@ uk:
             settings:
               gradient_start: "Початок градієнта"
               gradient_end: "Кінець градієнта"
+              size: "Розмір"
               title: "Заголовок"
               subtitle: "Субтитри"
               title_color: "Колір заголовка"
@@ -388,11 +434,15 @@ uk:
                 title_color: "Колір заголовка"
                 description: "Опис"
                 description_color: "Колір опису"
+            accessibility:
+              section_label: "Розділ функцій"
+              features_list_label: "Список функцій"
           header_simple:
             name: "Простий заголовок"
             settings:
               gradient_start: "Початок градієнта"
               gradient_end: "Кінець градієнта"
+              size: "Розмір"
               gradient_opacity: "Непрозорість градієнта"
               title_color: "Колір заголовка"
               subtitle_color: "Колір субтитрів"
@@ -400,6 +450,8 @@ uk:
               title: "Заголовок"
               with_large_padding: "З великим відступом"
               subtitle: "Субтитри"
+            accessibility:
+              section_label: "Заголовок сторінки"
           header_with_stats:
             name: "Заголовок зі статистикою"
             settings:
@@ -408,6 +460,7 @@ uk:
               background_image: "Фонове зображення"
               gradient_start: "Початок градієнта"
               gradient_end: "Кінець градієнта"
+              size: "Розмір"
               gradient_opacity: "Непрозорість градієнта"
               title_color: "Колір заголовка"
               subtitle_color: "Колір субтитрів"
@@ -421,6 +474,7 @@ uk:
             settings:
               gradient_start: "Початок градієнта"
               gradient_end: "Кінець градієнта"
+              size: "Розмір"
               title: "Заголовок"
               title_color: "Колір заголовка"
             blocks:
@@ -435,6 +489,7 @@ uk:
               with_large_padding: "З великим відступом"
               gradient_start: "Початок градієнта"
               gradient_end: "Кінець градієнта"
+              size: "Розмір"
               with_title: "Показати заголовок"
               title: "Заголовок"
               title_color: "Колір заголовка"
@@ -443,6 +498,10 @@ uk:
               logo:
                 image: "Зображення"
                 link: "Посилання"
+            accessibility:
+              section_label: "Розділ логотипів партнерів"
+              logos_list_label: "Список логотипів партнерів"
+              logo_alt: "Логотип партнера"
           new_latest:
             name: "Останні новини"
             settings:
@@ -476,6 +535,7 @@ uk:
             settings:
               gradient_start: "Початок градієнта"
               gradient_end: "Кінець градієнта"
+              size: "Розмір"
             blocks:
               label: "Статистика"
               stat:
@@ -487,7 +547,8 @@ uk:
                 description: "Опис"
           testimonial_side_by_side:
             name: "Відгук поруч"
-            settings: { }
+            settings:
+              size: "Розмір"
             blocks:
               label: "Відгук"
               testimonial:
@@ -496,19 +557,29 @@ uk:
                 company_logo: "Логотип компанії"
                 full_name: "Ім'я та прізвище"
                 job_title: "Посада"
+            accessibility:
+              section_label: "Розділ відгуків"
+              testimonials_list_label: "Відгуки клієнтів"
+              company_logo_alt: "Логотип компанії"
+              avatar_alt: "Фотографія клієнта"
           testimonial_with_large_avatar:
             name: "Відгук із великим аватаром"
             settings:
               with_large_padding: "З великим відступом"
+              size: "Розмір"
               content: "Зміст"
               avatar: "Аватар"
               full_name: "Ім'я та прізвище"
               job_title: "Назва посади"
+            accessibility:
+              section_label: "Розділ відгуків"
+              avatar_alt: "Фотографія клієнта"
           text_and_image_text_right_image_left:
             name: "Текст і зображення - текст справа, зображення зліва"
             settings:
               gradient_start: "Початок градієнта"
               gradient_end: "Кінець градієнта"
+              size: "Розмір"
               title_color: "Колір заголовка"
               description_color: "Колір опису"
               image: "Зображення"
@@ -517,3 +588,7 @@ uk:
               video_loop: "Цикл відео"
               title: "Заголовок"
               description: "Опис"
+            accessibility:
+              section_label: "Розділ контенту"
+              image_alt: "Ілюстрація контенту"
+              video_title: "Відео контенту"

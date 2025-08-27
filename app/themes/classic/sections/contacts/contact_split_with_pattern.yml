@@ -21,6 +21,20 @@ category: contacts
 # A setting type can be one of the following values: text, image, link, collection_item, checkbox, color and icon.
 # Please visit: https://docs.maglev.dev/concepts/setting for more explanation.
 settings:
+  - label: "Size"
+    id: size
+    type: select
+    select_options:
+      - label: "Small"
+        value: "small"
+      - label: "Medium"
+        value: "medium"
+      - label: "Large"
+        value: "large"
+      - label: "Extra Large"
+        value: "extra_large"
+    default: "medium"
+
   - label: "Title"
     id: title
     type: text
@@ -30,6 +44,7 @@ settings:
     id: subtitle
     type: text
     html: true
+    line_break: true
     nb_rows: 3
     default: "Anim aute id magna aliqua ad ad non deserunt sunt. Qui irure qui lorem cupidatat commodo. Elit sunt amet fugiat veniam occaecat fugiat aliqua."
 
@@ -37,6 +52,7 @@ settings:
     id: address
     type: text
     html: true
+    line_break: true
     default: "545 Mavis Island Chicago, IL 99191 Telephone"
 
   - label: "Email"
@@ -67,3 +83,17 @@ settings:
 # In order to get a section with "meaning" content for the editors,
 # you can set the default content of a new instance of this section.
 # (it's also be useful when taking a screenshot of the section).
+sample:
+  settings:
+    size: "medium"
+    title: "Get in touch"
+    subtitle: "Anim aute id magna aliqua ad ad non deserunt sunt. Qui irure qui lorem cupidatat commodo. Elit sunt amet fugiat veniam occaecat fugiat aliqua."
+    address: "545 Mavis Island Chicago, IL 99191 Telephone"
+    email:
+      text: "random@gmail.com"
+      href: "#"
+    phone:
+      text: "+1-202-555-0170"
+      href: "#"
+    button_text: "Send message"
+  blocks: []

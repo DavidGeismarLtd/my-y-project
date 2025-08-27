@@ -129,6 +129,7 @@ ro:
               with_large_padding: "Cu spațiere mare"
               gradient_start: "Gradient start"
               gradient_end: "Culoare sfârșit"
+              size: "Dimensiune"
               title: "Titlu"
               background_image: "Imagine de fundal"
               gradient_opacity: "Opacitate gradient"
@@ -174,6 +175,7 @@ ro:
             settings:
               gradient_start: "Început gradient"
               gradient_end: "Sfârșit gradient"
+              size: "Dimensiune"
               show_primary_cta: "Arată CTA principal"
               show_secondary_cta: "Arată CTA secundar"
               primary_cta_link: "Link CTA principal"
@@ -186,11 +188,16 @@ ro:
               title_color: "Culoare titlu"
               subtitle_color: "Culoare subtitlu"
               body_color: "Culoarea corpului"
+            accessibility:
+              section_label: "Secțiune erou"
+              buttons_group_label: "Butoane de acțiune"
+              image_alt: "Ilustrație erou"
           author_simple:
             name: "Autori #1"
             settings:
               gradient_start: "Început gradient"
               gradient_end: "Sfârșit gradient"
+              size: "Dimensiune"
               title_color: "Culoare titlu"
               subtitle_color: "Culoare subtitlu"
               title: "Titlu"
@@ -206,6 +213,7 @@ ro:
             settings:
               gradient_start: "Început gradient"
               gradient_end: "Sfârșit gradient"
+              size: "Dimensiune"
               header_gradient_start: "Început gradient antet"
               header_gradient_end: "Sfârșit gradient antet"
               with_text: "Cu text"
@@ -219,6 +227,7 @@ ro:
               with_large_padding: "Cu spațiere mare"
               gradient_start: "Început gradient"
               gradient_end: "Sfârșit gradient"
+              size: "Dimensiune"
               background_image: "Imagine de fundal"
               gradient_opacity: "Opacitate gradient"
               title: "Titlu"
@@ -231,6 +240,7 @@ ro:
               with_large_padding: "Cu spațiere mare"
               gradient_start: "Început gradient"
               gradient_end: "Sfârșit gradient"
+              size: "Dimensiune"
               gradient_opacity: "Opacitate gradient"
               video_url: "URL video"
           text_and_image:
@@ -238,6 +248,7 @@ ro:
             settings:
               gradient_start: "Început gradient"
               gradient_end: "Sfârșit gradient"
+              size: "Dimensiune"
               layout: "Aspect"
               title: "Titlu"
               subtitle: "Subtitlu"
@@ -246,7 +257,6 @@ ro:
               video_url: "URL video"
               video_autoplay: "Redare automată video"
               video_loop: "Buclă video"
-              size: "Dimensiune"
               show_primary_cta: "Arată CTA principal"
               primary_cta_link: "Link CTA principal"
               title_color: "Culoare titlu"
@@ -256,22 +266,29 @@ ro:
               layout:
                 image-right: "Imagine(i) în dreapta"
                 image-left: "Imagine(i) în stânga"
+            accessibility:
+              section_label: "Secțiune de conținut"
+              image_alt: "Ilustrație de conținut"
+              video_title: "Video cu conținut"
           title_and_paragraph:
             name: "Titlu și paragraf"
             settings:
               gradient_start: "Început gradient"
               gradient_end: "Sfârșit gradient"
+              size: "Dimensiune"
               title: "Titlu"
               center_text: "Centrează textul"
               text: "Text"
               title_color: "Culoare titlu"
               text_color: "Culoare text"
-              size: "Dimensiune"
+            accessibility:
+              section_label: "Secțiune de conținut"
           full_width_image:
             name: "Imagine pe toată lățimea"
             settings:
               gradient_start: "Început gradient"
               gradient_end: "Sfârșit gradient"
+              size: "Dimensiune"
               image: "Imagine"
               image_fit: "Potrivire imagine"
               image_alignment: "Aliniere imagine"
@@ -283,6 +300,7 @@ ro:
           contact_split_with_pattern:
             name: "Contact împărțit cu model"
             settings:
+              size: "Dimensiune"
               title: "Titlu"
               subtitle: "Subtitrare"
               address: "Adresă"
@@ -295,11 +313,16 @@ ro:
               email: "E-mail"
               phone_number: "Număr de telefon"
               message: "Mesaj"
+            accessibility:
+              section_label: "Secțiune de contact"
+              contact_info_label: "Informații de contact"
+              form_label: "Formular de contact"
           contact_with_image:
             name: "Contact cu imagine"
             settings:
               gradient_start: "Început gradient"
               gradient_end: "Sfârșit gradient"
+              size: "Dimensiune"
               title: "Titlu"
               subtitle: "Subtitrare"
               layout: "Aspect"
@@ -315,55 +338,77 @@ ro:
               phone_number: "Număr de telefon"
               message: "Mesaj"
               send_message: "Trimite mesaj"
+            accessibility:
+              section_label: "Secțiune de contact"
+              form_label: "Formular de contact"
+              image_alt: "Ilustrație de contact"
           footer_02:
             name: "Subsol #2"
             settings:
               caption: "Legendă"
               gradient_start: "Început gradient"
               gradient_end: "Sfârșit gradient"
+              size: "Dimensiune"
           cta_simple_centered:
             name: "CTA simplu centrat"
             settings:
               with_large_padding: "Cu spațiere mare"
               gradient_start: "Început gradient"
               gradient_end: "Sfârșit gradient"
+              size: "Dimensiune"
               show_primary_cta: "Afișează CTA principal"
               show_secondary_cta: "Afișează CTA secundar"
               title: "Titlu"
               title_color: "Culoare titlu"
               subtitle_color: "Culoare subtitrare"
               subtitle: "Subtitrare"
+            accessibility:
+              section_label: "Secțiunea îndemn la acțiune"
+              buttons_group_label: "Butoane de acțiune"
           cta_simple_centered_on_light_brand:
             name: "CTA simplu centrat pe brand luminos"
             settings:
               with_large_padding: "Cu spațiere mare"
               gradient_start: "Început gradient"
               gradient_end: "Sfârșit gradient"
+              size: "Dimensiune"
               show_primary_cta: "Afișează CTA principal"
               show_secondary_cta: "Afișează CTA secundar"
               title: "Titlu"
               title_color: "Culoare titlu"
               subtitle_color: "Culoare subtitrare"
               subtitle: "Subtitrare"
+            accessibility:
+              section_label: "Secțiunea îndemn la acțiune"
+              buttons_group_label: "Butoane de acțiune"
           cta_simple_justified_on_light_brand:
             name: "CTA simplu justificat pe brand luminos"
             settings:
               with_large_padding: "Cu spațiere mare"
               gradient_start: "Început gradient"
               gradient_end: "Sfârșit gradient"
+              size: "Dimensiune"
               title: "Titlu"
               title_color: "Culoare titlu"
               secondary_cta: "CTA secundar"
+            accessibility:
+              section_label: "Secțiunea îndemn la acțiune"
+              buttons_group_label: "Butoane de acțiune"
           cta_split_with_image:
             name: "CTA împărțit cu imagine"
             settings:
               with_large_padding: "Cu spațiere mare"
               gradient_start: "Început gradient"
               gradient_end: "Sfârșit gradient"
+              size: "Dimensiune"
               show_primary_cta: "Afișează CTA principal"
               show_secondary_cta: "Afișează CTA secundar"
               title_color: "Culoare titlu"
               title: "Titlu"
+            accessibility:
+              section_label: "Secțiunea îndemn la acțiune"
+              buttons_group_label: "Butoane de acțiune"
+              image_alt: "Ilustrație de îndemn la acțiune"
           underline_cta:
             name: "Subliniază CTA"
             blocks:
@@ -377,6 +422,7 @@ ro:
             settings:
               gradient_start: "Început gradient"
               gradient_end: "Sfârșit gradient"
+              size: "Dimensiune"
               title: "Titlu"
               subtitle: "Subtitrare"
               title_color: "Culoare titlu"
@@ -388,11 +434,15 @@ ro:
                 title_color: "Culoare titlu"
                 description: "Descriere"
                 description_color: "Culoare descriere"
+            accessibility:
+              section_label: "Secțiunea de caracteristici"
+              features_list_label: "Listă de caracteristici"
           header_simple:
             name: "Antet simplu"
             settings:
               gradient_start: "Început gradient"
               gradient_end: "Sfârșit gradient"
+              size: "Dimensiune"
               gradient_opacity: "Opacitate gradient"
               title_color: "Culoare titlu"
               subtitle_color: "Culoare subtitlu"
@@ -400,6 +450,8 @@ ro:
               title: "Titlu"
               with_large_padding: "Cu spațiere mare"
               subtitle: "Subtitrare"
+            accessibility:
+              section_label: "Antet de pagină"
           header_with_stats:
             name: "Antet cu statistici"
             settings:
@@ -408,6 +460,7 @@ ro:
               background_image: "Imagine de fundal"
               gradient_start: "Început gradient"
               gradient_end: "Sfârșit gradient"
+              size: "Dimensiune"
               gradient_opacity: "Opacitate gradient"
               title_color: "Culoare titlu"
               subtitle_color: "Culoare subtitlu"
@@ -421,6 +474,7 @@ ro:
             settings:
               gradient_start: "Început gradient"
               gradient_end: "Sfârșit gradient"
+              size: "Dimensiune"
               title: "Titlu"
               title_color: "Culoare titlu"
             blocks:
@@ -435,6 +489,7 @@ ro:
               with_large_padding: "Cu spațiere mare"
               gradient_start: "Început gradient"
               gradient_end: "Sfârșit gradient"
+              size: "Dimensiune"
               with_title: "Afișează titlul"
               title: "Titlu"
               title_color: "Culoare titlu"
@@ -443,6 +498,10 @@ ro:
               logo:
                 image: "Imagine"
                 link: "Link"
+            accessibility:
+              section_label: "Secțiunea siglelor partenerilor"
+              logos_list_label: "Listă de sigle ale partenerilor"
+              logo_alt: "Sigla partenerului"
           new_latest:
             name: "Ultimele știri"
             settings:
@@ -476,6 +535,7 @@ ro:
             settings:
               gradient_start: "Început gradient"
               gradient_end: "Sfârșit gradient"
+              size: "Dimensiune"
             blocks:
               label: "Statistici"
               stat:
@@ -487,7 +547,8 @@ ro:
                 description: "Descriere"
           testimonial_side_by_side:
             name: "Mărturie alăturată"
-            settings: { }
+            settings:
+              size: "Dimensiune"
             blocks:
               label: "Mărturie"
               testimonial:
@@ -496,19 +557,29 @@ ro:
                 company_logo: "Sigla companiei"
                 full_name: "Numele complet"
                 job_title: "Titlul postului"
+            accessibility:
+              section_label: "Secțiunea de mărturii"
+              testimonials_list_label: "Mărturii ale clienților"
+              company_logo_alt: "Sigla companiei"
+              avatar_alt: "Fotografia clientului"
           testimonial_with_large_avatar:
             name: "Mărturie cu avatar mare"
             settings:
               with_large_padding: "Cu spațiere mare"
+              size: "Dimensiune"
               content: "Conținut"
               avatar: "Avatar"
               full_name: "Numele complet"
               job_title: "Titlul postului"
+            accessibility:
+              section_label: "Secțiunea de mărturii"
+              avatar_alt: "Fotografia clientului"
           text_and_image_text_right_image_left:
             name: "Text și imagine - text în dreapta, imagine în stânga"
             settings:
               gradient_start: "Început gradient"
               gradient_end: "Sfârșit gradient"
+              size: "Dimensiune"
               title_color: "Culoare titlu"
               description_color: "Culoare descriere"
               image: "Imagine"
@@ -517,3 +588,7 @@ ro:
               video_loop: "Buclă video"
               title: "Titlu"
               description: "Descriere"
+            accessibility:
+              section_label: "Secțiune de conținut"
+              image_alt: "Ilustrație de conținut"
+              video_title: "Video cu conținut"

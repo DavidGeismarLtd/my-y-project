@@ -119,7 +119,16 @@ export default class extends Controller {
   // Toggle mobile submenu
   toggleMobileSubmenu(event) {
     const button = event.currentTarget
-    const arrow = button.querySelector('svg')
+    let arrow = button.querySelector('svg')
+
+    // If no SVG found in current button, look for it in sibling button (arrow button)
+    if (!arrow) {
+      const parentDiv = button.parentElement
+      const arrowButton = parentDiv.querySelector('button[type="button"]:not(:first-child)')
+      if (arrowButton) {
+        arrow = arrowButton.querySelector('svg')
+      }
+    }
 
     // The submenu is the next sibling of the parent div (button's parent)
     const parentDiv = button.parentElement
@@ -128,11 +137,11 @@ export default class extends Controller {
     if (submenu && submenu.classList.contains('hidden')) {
       // Show submenu
       submenu.classList.remove('hidden')
-      arrow.style.transform = 'rotate(180deg)'
+      if (arrow) arrow.style.transform = 'rotate(180deg)'
     } else if (submenu) {
       // Hide submenu
       submenu.classList.add('hidden')
-      arrow.style.transform = 'rotate(0deg)'
+      if (arrow) arrow.style.transform = 'rotate(0deg)'
     }
   }
 

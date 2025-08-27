@@ -129,6 +129,7 @@ hu:
               with_large_padding: "Nagy margóval"
               gradient_start: "Gradient start"
               gradient_end: "Végső szín"
+              size: "Méret"
               title: "Cím"
               background_image: "Háttérkép"
               gradient_opacity: "Színátmenet átlátszósága"
@@ -174,6 +175,7 @@ hu:
             settings:
               gradient_start: "Színátmenet kezdete"
               gradient_end: "Színátmenet vége"
+              size: "Méret"
               show_primary_cta: "Elsődleges CTA megjelenítése"
               show_secondary_cta: "Másodlagos CTA megjelenítése"
               primary_cta_link: "Elsődleges CTA link"
@@ -186,11 +188,16 @@ hu:
               title_color: "Címsor színe"
               subtitle_color: "Felirat színe"
               body_color: "Szövegtörzs színe"
+            accessibility:
+              section_label: "Kiemelt szekció"
+              buttons_group_label: "Művelet gombok"
+              image_alt: "Kiemelt illusztráció"
           author_simple:
             name: "Szerzők #1"
             settings:
               gradient_start: "Színátmenet kezdete"
               gradient_end: "Színátmenet vége"
+              size: "Méret"
               title_color: "Címsor színe"
               subtitle_color: "Felirat színe"
               title: "Cím"
@@ -206,6 +213,7 @@ hu:
             settings:
               gradient_start: "Színátmenet kezdete"
               gradient_end: "Színátmenet vége"
+              size: "Méret"
               header_gradient_start: "Fejléc színátmenet kezdete"
               header_gradient_end: "Fejléc színátmenet vége"
               with_text: "Szöveggel"
@@ -219,6 +227,7 @@ hu:
               with_large_padding: "Nagy margóval"
               gradient_start: "Színátmenet kezdete"
               gradient_end: "Színátmenet vége"
+              size: "Méret"
               background_image: "Háttérkép"
               gradient_opacity: "Színátmenet átlátszósága"
               title: "Cím"
@@ -231,6 +240,7 @@ hu:
               with_large_padding: "Nagy margóval"
               gradient_start: "Színátmenet kezdete"
               gradient_end: "Színátmenet vége"
+              size: "Méret"
               gradient_opacity: "Színátmenet átlátszósága"
               video_url: "Videó URL"
           text_and_image:
@@ -238,6 +248,7 @@ hu:
             settings:
               gradient_start: "Gradiens kezdete"
               gradient_end: "Gradiens vége"
+              size: "Méret"
               layout: "Elrendezés"
               title: "Cím"
               subtitle: "Felirat"
@@ -246,7 +257,6 @@ hu:
               video_url: "Videó URL"
               video_autoplay: "Videó automatikus lejátszása"
               video_loop: "Videó ismétlése"
-              size: "Méret"
               show_primary_cta: "Elsődleges CTA megjelenítése"
               primary_cta_link: "Elsődleges CTA-hivatkozás"
               title_color: "Cím színe"
@@ -256,22 +266,29 @@ hu:
               layout:
                 image-right: "Kép(ek) Jobbra"
                 image-left: "Kép(ek) balra"
+            accessibility:
+              section_label: "Tartalom szakasz"
+              image_alt: "Tartalom illusztráció"
+              video_title: "Tartalom videó"
           title_and_paragraph:
             name: "Cím és bekezdés"
             settings:
               gradient_start: "Gradiens kezdete"
               gradient_end: "Gradiens vége"
+              size: "Méret"
               title: "Cím"
               center_text: "Szöveg igazítása középre"
               text: "Szöveg"
               title_color: "Cím színe"
               text_color: "Szöveg színe"
-              size: "Méret"
+            accessibility:
+              section_label: "Tartalom szakasz"
           full_width_image:
             name: "Teljes szélességű kép"
             settings:
               gradient_start: "Gradiens kezdete"
               gradient_end: "Gradiens vége"
+              size: "Méret"
               image: "Kép"
               image_fit: "Képillesztés"
               image_alignment: "Kép igazítása"
@@ -283,6 +300,7 @@ hu:
           contact_split_with_pattern:
             name: "Kapcsolatfelvétel mintával elosztva"
             settings:
+              size: "Méret"
               title: "Cím"
               subtitle: "Felirat"
               address: "Cím"
@@ -295,11 +313,16 @@ hu:
               email: "E-mail"
               phone_number: "Telefonszám"
               message: "Üzenet"
+            accessibility:
+              section_label: "Kapcsolat szakasz"
+              contact_info_label: "Elérhetőségi adatok"
+              form_label: "Kapcsolatfelvételi űrlap"
           contact_with_image:
             name: "Kapcsolatfelvétel képpel"
             settings:
               gradient_start: "Gradiens kezdete"
               gradient_end: "Gradiens vége"
+              size: "Méret"
               title: "Cím"
               subtitle: "Felirat"
               layout: "Elrendezés"
@@ -315,55 +338,77 @@ hu:
               phone_number: "Telefonszám"
               message: "Üzenet"
               send_message: "Üzenet küldése"
+            accessibility:
+              section_label: "Kapcsolat szakasz"
+              form_label: "Kapcsolatfelvételi űrlap"
+              image_alt: "Kapcsolati illusztráció"
           footer_02:
             name: "Lábléc #2"
             settings:
               caption: "Felirat"
               gradient_start: "Átmenet kezdete"
               gradient_end: "Átmenet vége"
+              size: "Méret"
           cta_simple_centered:
             name: "Egyszerű CTA középre igazítva"
             settings:
               with_large_padding: "Nagy térközzel"
               gradient_start: "Átmenet kezdete"
               gradient_end: "Átmenet vége"
+              size: "Méret"
               show_primary_cta: "Elsődleges CTA megjelenítése"
               show_secondary_cta: "Másodlagos CTA megjelenítése"
               title: "Cím"
               title_color: "Cím színe"
               subtitle_color: "Felirat színe"
               subtitle: "Felirat"
+            accessibility:
+              section_label: "Cselekvésre ösztönző szakasz"
+              buttons_group_label: "Műveletgombok"
           cta_simple_centered_on_light_brand:
             name: "Egyszerű CTA középre igazítva világos márkán"
             settings:
               with_large_padding: "Nagy térközzel"
               gradient_start: "Átmenet kezdete"
               gradient_end: "Átmenet vége"
+              size: "Méret"
               show_primary_cta: "Elsődleges CTA megjelenítése"
               show_secondary_cta: "Másodlagos CTA megjelenítése"
               title: "Cím"
               title_color: "Cím színe"
               subtitle_color: "Felirat színe"
               subtitle: "Felirat"
+            accessibility:
+              section_label: "Cselekvésre ösztönző szakasz"
+              buttons_group_label: "Műveletgombok"
           cta_simple_justified_on_light_brand:
             name: "Egyszerű CTA sorkizárva világos márkán"
             settings:
               with_large_padding: "Nagy térközzel"
               gradient_start: "Átmenet kezdete"
               gradient_end: "Átmenet vége"
+              size: "Méret"
               title: "Cím"
               title_color: "Cím színe"
               secondary_cta: "Másodlagos CTA"
+            accessibility:
+              section_label: "Cselekvésre ösztönző szakasz"
+              buttons_group_label: "Műveletgombok"
           cta_split_with_image:
             name: "CTA elosztva képpel"
             settings:
               with_large_padding: "Nagy térközzel"
               gradient_start: "Átmenet kezdete"
               gradient_end: "Átmenet vége"
+              size: "Méret"
               show_primary_cta: "Elsődleges CTA megjelenítése"
               show_secondary_cta: "Másodlagos CTA megjelenítése"
               title_color: "Cím színe"
               title: "Cím"
+            accessibility:
+              section_label: "Cselekvésre ösztönző szakasz"
+              buttons_group_label: "Műveletgombok"
+              image_alt: "Cselekvésre ösztönző illusztráció"
           underline_cta:
             name: "Aláhúzott CTA"
             blocks:
@@ -377,6 +422,7 @@ hu:
             settings:
               gradient_start: "Átmenet kezdete"
               gradient_end: "Átmenet vége"
+              size: "Méret"
               title: "Cím"
               subtitle: "Felirat"
               title_color: "Cím színe"
@@ -388,11 +434,15 @@ hu:
                 title_color: "Cím színe"
                 description: "Leírás"
                 description_color: "Leírás színe"
+            accessibility:
+              section_label: "Funkciók szakasz"
+              features_list_label: "Funkciók listája"
           header_simple:
             name: "Egyszerű fejléc"
             settings:
               gradient_start: "Átmenet kezdete"
               gradient_end: "Átmenet vége"
+              size: "Méret"
               gradient_opacity: "Átmenet átlátszatlansága"
               title_color: "Cím színe"
               subtitle_color: "Felirat színe"
@@ -400,6 +450,8 @@ hu:
               title: "Cím"
               with_large_padding: "Nagy margóval"
               subtitle: "Felirat"
+            accessibility:
+              section_label: "Oldalfejléc"
           header_with_stats:
             name: "Fejléc statisztikákkal"
             settings:
@@ -408,6 +460,7 @@ hu:
               background_image: "Háttérkép"
               gradient_start: "Átmenet kezdete"
               gradient_end: "Átmenet vége"
+              size: "Méret"
               gradient_opacity: "Átmenet átlátszatlansága"
               title_color: "Cím színe"
               subtitle_color: "Felirat színe"
@@ -421,6 +474,7 @@ hu:
             settings:
               gradient_start: "Átmenet kezdete"
               gradient_end: "Átmenet vége"
+              size: "Méret"
               title: "Cím"
               title_color: "Cím színe"
             blocks:
@@ -435,6 +489,7 @@ hu:
               with_large_padding: "Nagy margóval"
               gradient_start: "Átmenet kezdete"
               gradient_end: "Átmenet vége"
+              size: "Méret"
               with_title: "Cím megjelenítése"
               title: "Cím"
               title_color: "Cím színe"
@@ -443,6 +498,10 @@ hu:
               logo:
                 image: "Kép"
                 link: "Link"
+            accessibility:
+              section_label: "Partner logók szekció"
+              logos_list_label: "Partner logók listája"
+              logo_alt: "Partner logó"
           new_latest:
             name: "Legfrissebb hírek"
             settings:
@@ -476,6 +535,7 @@ hu:
             settings:
               gradient_start: "Átmenet kezdete"
               gradient_end: "Átmenet vége"
+              size: "Méret"
             blocks:
               label: "Statisztika"
               stat:
@@ -487,7 +547,8 @@ hu:
                 description: "Leírás"
           testimonial_side_by_side:
             name: "Egymás melletti ajánlás"
-            settings: { }
+            settings:
+              size: "Méret"
             blocks:
               label: "Vélemény"
               testimonial:
@@ -496,19 +557,29 @@ hu:
                 company_logo: "Vállalati logó"
                 full_name: "Teljes név"
                 job_title: "Beosztás"
+            accessibility:
+              section_label: "Vélemények szakasz"
+              testimonials_list_label: "Vevői vélemények"
+              company_logo_alt: "Vállalati logó"
+              avatar_alt: "Vevő fotója"
           testimonial_with_large_avatar:
             name: "Ajánlás nagy avatarral"
             settings:
               with_large_padding: "Nagy margóval"
+              size: "Méret"
               content: "Tartalom"
               avatar: "Avatar"
               full_name: "Teljes név"
               job_title: "Beosztás"
+            accessibility:
+              section_label: "Vélemények szakasz"
+              avatar_alt: "Vevő fotója"
           text_and_image_text_right_image_left:
             name: "Szöveg és kép – szöveg jobb oldalon, kép bal oldalon"
             settings:
               gradient_start: "Átmenet kezdete"
               gradient_end: "Átmenet vége"
+              size: "Méret"
               title_color: "Cím színe"
               description_color: "Leírás színe"
               image: "Kép"
@@ -517,3 +588,7 @@ hu:
               video_loop: "Videó hurok"
               title: "Cím"
               description: "Leírás"
+            accessibility:
+              section_label: "Tartalom szakasz"
+              image_alt: "Tartalom illusztráció"
+              video_title: "Tartalom videó"

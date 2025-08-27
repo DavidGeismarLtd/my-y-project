@@ -32,6 +32,21 @@ settings:
     type: color
     default: "#FFFFFF"
     advanced: true
+
+  - label: "Size"
+    id: size
+    type: select
+    select_options:
+      - label: "Small"
+        value: "small"
+      - label: "Medium"
+        value: "medium"
+      - label: "Large"
+        value: "large"
+      - label: "Extra Large"
+        value: "extra_large"
+    default: "medium"
+
   # title and subtitle
   - label: "Title"
     id: title
@@ -42,6 +57,7 @@ settings:
     id: subtitle
     type: text
     html: true
+    line_break: true
     nb_rows: 3
     default: "Anim aute id magna aliqua ad ad non deserunt sunt. Qui irure qui lorem cupidatat commodo. Elit sunt amet fugiat veniam occaecat fugiat aliqua."
 
@@ -93,6 +109,7 @@ sample:
   settings:
     title: "Data to enrich your online business"
     subtitle: "Anim aute id magna aliqua ad ad non deserunt sunt. Qui irure qui lorem cupidatat commodo. Elit sunt amet fugiat veniam occaecat fugiat aliqua."
+    size: "medium"
   blocks:
     - type: feature
       settings:

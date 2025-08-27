@@ -129,6 +129,7 @@ ja:
               with_large_padding: "大きいパディングあり"
               gradient_start: "Gradient start"
               gradient_end: "終了色"
+              size: "サイズ"
               title: "タイトル"
               background_image: "背景画像"
               gradient_opacity: "グラデーションの不透明度"
@@ -174,6 +175,7 @@ ja:
             settings:
               gradient_start: "グラデーション開始"
               gradient_end: "グラデーション終了"
+              size: "サイズ"
               show_primary_cta: "プライマリCTAを表示"
               show_secondary_cta: "セカンダリCTAを表示"
               primary_cta_link: "プライマリCTAリンク"
@@ -186,11 +188,16 @@ ja:
               title_color: "タイトルの色"
               subtitle_color: "字幕の色"
               body_color: "本文の色"
+            accessibility:
+              section_label: "ヒーローセクション"
+              buttons_group_label: "アクションボタン"
+              image_alt: "ヒーローイラスト"
           author_simple:
             name: "作成者 #1"
             settings:
               gradient_start: "グラデーション開始"
               gradient_end: "グラデーション終了"
+              size: "サイズ"
               title_color: "タイトルの色"
               subtitle_color: "字幕の色"
               title: "タイトル"
@@ -206,6 +213,7 @@ ja:
             settings:
               gradient_start: "グラデーション開始"
               gradient_end: "グラデーション終了"
+              size: "サイズ"
               header_gradient_start: "ヘッダーグラデーション開始"
               header_gradient_end: "ヘッダーグラデーション終了"
               with_text: "テキストあり"
@@ -219,6 +227,7 @@ ja:
               with_large_padding: "大きいパディングあり"
               gradient_start: "グラデーション開始"
               gradient_end: "グラデーション終了"
+              size: "サイズ"
               background_image: "背景画像"
               gradient_opacity: "グラデーションの不透明度"
               title: "タイトル"
@@ -231,6 +240,7 @@ ja:
               with_large_padding: "大きいパディングあり"
               gradient_start: "グラデーション開始"
               gradient_end: "グラデーション終了"
+              size: "サイズ"
               gradient_opacity: "グラデーションの不透明度"
               video_url: "ビデオURL"
           text_and_image:
@@ -238,6 +248,7 @@ ja:
             settings:
               gradient_start: "グラデーションの開始"
               gradient_end: "グラデーションの終了"
+              size: "サイズ"
               layout: "レイアウト"
               title: "タイトル"
               subtitle: "字幕"
@@ -246,7 +257,6 @@ ja:
               video_url: "ビデオ URL"
               video_autoplay: "ビデオの自動再生"
               video_loop: "ビデオループ"
-              size: "サイズ"
               show_primary_cta: "プライマリCTAを表示"
               primary_cta_link: "プライマリCTAリンク"
               title_color: "タイトルの色"
@@ -256,22 +266,29 @@ ja:
               layout:
                 image-right: "画像（複数可）右"
                 image-left: "画像（左）"
+            accessibility:
+              section_label: "コンテンツセクション"
+              image_alt: "コンテンツのイラスト"
+              video_title: "コンテンツのビデオ"
           title_and_paragraph:
             name: "タイトルと段落"
             settings:
               gradient_start: "グラデーションの開始"
               gradient_end: "グラデーションの終了"
+              size: "サイズ"
               title: "タイトル"
               center_text: "中央揃え"
               text: "テキスト"
               title_color: "タイトルの色"
               text_color: "テキストの色"
-              size: "サイズ"
+            accessibility:
+              section_label: "コンテンツセクション"
           full_width_image:
             name: "全幅画像"
             settings:
               gradient_start: "グラデーションの開始"
               gradient_end: "グラデーションの終了"
+              size: "サイズ"
               image: "画像"
               image_fit: "画像のフィット"
               image_alignment: "画像の配置"
@@ -283,6 +300,7 @@ ja:
           contact_split_with_pattern:
             name: "パターンで分割された連絡先"
             settings:
+              size: "サイズ"
               title: "タイトル"
               subtitle: "字幕"
               address: "住所"
@@ -295,11 +313,16 @@ ja:
               email: "メール"
               phone_number: "電話番号"
               message: "メッセージ"
+            accessibility:
+              section_label: "お問い合わせセクション"
+              contact_info_label: "お問い合わせ情報"
+              form_label: "お問い合わせフォーム"
           contact_with_image:
             name: "画像付きの連絡先"
             settings:
               gradient_start: "グラデーションの開始"
               gradient_end: "グラデーションの終了"
+              size: "サイズ"
               title: "タイトル"
               subtitle: "字幕"
               layout: "レイアウト"
@@ -315,55 +338,77 @@ ja:
               phone_number: "電話番号"
               message: "メッセージ"
               send_message: "メッセージを送信"
+            accessibility:
+              section_label: "お問い合わせセクション"
+              form_label: "お問い合わせフォーム"
+              image_alt: "お問い合わせのイラスト"
           footer_02:
             name: "フッター #2"
             settings:
               caption: "キャプション"
               gradient_start: "グラデーション開始"
               gradient_end: "グラデーション終了"
+              size: "サイズ"
           cta_simple_centered:
             name: "CTAシンプル中央揃え"
             settings:
               with_large_padding: "大きなパディングあり"
               gradient_start: "グラデーション開始"
               gradient_end: "グラデーション終了"
+              size: "サイズ"
               show_primary_cta: "プライマリCTAを表示"
               show_secondary_cta: "セカンダリCTAを表示"
               title: "タイトル"
               title_color: "タイトルの色"
               subtitle_color: "サブタイトルの色"
               subtitle: "字幕"
+            accessibility:
+              section_label: "行動喚起セクション"
+              buttons_group_label: "アクションボタン"
           cta_simple_centered_on_light_brand:
             name: "ライトブランドでCTAシンプル中央揃え"
             settings:
               with_large_padding: "大きなパディングあり"
               gradient_start: "グラデーション開始"
               gradient_end: "グラデーション終了"
+              size: "サイズ"
               show_primary_cta: "プライマリCTAを表示"
               show_secondary_cta: "セカンダリCTAを表示"
               title: "タイトル"
               title_color: "タイトルの色"
               subtitle_color: "サブタイトルの色"
               subtitle: "字幕"
+            accessibility:
+              section_label: "行動喚起セクション"
+              buttons_group_label: "アクションボタン"
           cta_simple_justified_on_light_brand:
             name: "ライトブランドでCTAシンプル均等割付"
             settings:
               with_large_padding: "大きなパディングあり"
               gradient_start: "グラデーション開始"
               gradient_end: "グラデーション終了"
+              size: "サイズ"
               title: "タイトル"
               title_color: "タイトルの色"
               secondary_cta: "セカンダリCTA"
+            accessibility:
+              section_label: "行動喚起セクション"
+              buttons_group_label: "アクションボタン"
           cta_split_with_image:
             name: "画像とCTA分割"
             settings:
               with_large_padding: "大きなパディングあり"
               gradient_start: "グラデーション開始"
               gradient_end: "グラデーション終了"
+              size: "サイズ"
               show_primary_cta: "プライマリCTAを表示"
               show_secondary_cta: "セカンダリCTAを表示"
               title_color: "タイトルの色"
               title: "タイトル"
+            accessibility:
+              section_label: "行動喚起セクション"
+              buttons_group_label: "アクションボタン"
+              image_alt: "行動喚起のイラスト"
           underline_cta:
             name: "CTAに下線"
             blocks:
@@ -377,6 +422,7 @@ ja:
             settings:
               gradient_start: "グラデーション開始"
               gradient_end: "グラデーション終了"
+              size: "サイズ"
               title: "タイトル"
               subtitle: "字幕"
               title_color: "タイトルの色"
@@ -388,11 +434,15 @@ ja:
                 title_color: "タイトルの色"
                 description: "説明"
                 description_color: "説明の色"
+            accessibility:
+              section_label: "機能セクション"
+              features_list_label: "機能の一覧"
           header_simple:
             name: "ヘッダーシンプル"
             settings:
               gradient_start: "グラデーション開始"
               gradient_end: "グラデーション終了"
+              size: "サイズ"
               gradient_opacity: "グラデーションの不透明度"
               title_color: "タイトルの色"
               subtitle_color: "サブタイトルの色"
@@ -400,6 +450,8 @@ ja:
               title: "タイトル"
               with_large_padding: "大きなパディングあり"
               subtitle: "字幕"
+            accessibility:
+              section_label: "ページヘッダー"
           header_with_stats:
             name: "統計付きヘッダー"
             settings:
@@ -408,6 +460,7 @@ ja:
               background_image: "背景画像"
               gradient_start: "グラデーション開始"
               gradient_end: "グラデーション終了"
+              size: "サイズ"
               gradient_opacity: "グラデーションの不透明度"
               title_color: "タイトルの色"
               subtitle_color: "サブタイトルの色"
@@ -421,6 +474,7 @@ ja:
             settings:
               gradient_start: "グラデーション開始"
               gradient_end: "グラデーション終了"
+              size: "サイズ"
               title: "タイトル"
               title_color: "タイトルの色"
             blocks:
@@ -435,6 +489,7 @@ ja:
               with_large_padding: "大きなパディングあり"
               gradient_start: "グラデーション開始"
               gradient_end: "グラデーション終了"
+              size: "サイズ"
               with_title: "タイトルを表示"
               title: "タイトル"
               title_color: "タイトルの色"
@@ -443,6 +498,10 @@ ja:
               logo:
                 image: "画像"
                 link: "リンク"
+            accessibility:
+              section_label: "パートナーロゴセクション"
+              logos_list_label: "パートナーロゴの一覧"
+              logo_alt: "パートナーのロゴ"
           new_latest:
             name: "最新ニュース"
             settings:
@@ -476,6 +535,7 @@ ja:
             settings:
               gradient_start: "グラデーションの開始"
               gradient_end: "グラデーションの終了"
+              size: "サイズ"
             blocks:
               label: "統計"
               stat:
@@ -487,7 +547,8 @@ ja:
                 description: "説明"
           testimonial_side_by_side:
             name: "並んだお客様の声"
-            settings: { }
+            settings:
+              size: "サイズ"
             blocks:
               label: "お客様の声"
               testimonial:
@@ -496,19 +557,29 @@ ja:
                 company_logo: "会社のロゴ"
                 full_name: "フルネーム"
                 job_title: "役職"
+            accessibility:
+              section_label: "お客様の声セクション"
+              testimonials_list_label: "お客様の声"
+              company_logo_alt: "会社のロゴ"
+              avatar_alt: "お客様の写真"
           testimonial_with_large_avatar:
             name: "大きなアイコン付きのお客様の声"
             settings:
               with_large_padding: "大きなパディング付き"
+              size: "サイズ"
               content: "コンテンツ"
               avatar: "アイコン"
               full_name: "フルネーム"
               job_title: "役職"
+            accessibility:
+              section_label: "お客様の声セクション"
+              avatar_alt: "お客様の写真"
           text_and_image_text_right_image_left:
             name: "テキストと画像 - テキスト右、画像左"
             settings:
               gradient_start: "グラデーションの開始"
               gradient_end: "グラデーションの終了"
+              size: "サイズ"
               title_color: "タイトルの色"
               description_color: "説明の色"
               image: "画像"
@@ -517,3 +588,7 @@ ja:
               video_loop: "ビデオのループ"
               title: "タイトル"
               description: "説明"
+            accessibility:
+              section_label: "コンテンツセクション"
+              image_alt: "コンテンツのイラスト"
+              video_title: "コンテンツのビデオ"

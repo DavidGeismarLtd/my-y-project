@@ -129,6 +129,7 @@ it:
               with_large_padding: "Con spaziatura ampia"
               gradient_start: "Gradient start"
               gradient_end: "Fine sfumatura"
+              size: "Dimensione"
               title: "Titolo"
               background_image: "Immagine di sfondo"
               gradient_opacity: "Opacità sfumatura"
@@ -174,6 +175,7 @@ it:
             settings:
               gradient_start: "Inizio sfumatura"
               gradient_end: "Fine sfumatura"
+              size: "Dimensione"
               show_primary_cta: "Mostra CTA principale"
               show_secondary_cta: "Mostra CTA secondaria"
               primary_cta_link: "Link CTA principale"
@@ -186,11 +188,16 @@ it:
               title_color: "Colore titolo"
               subtitle_color: "Colore sottotitolo"
               body_color: "Colore testo"
+            accessibility:
+              section_label: "Sezione principale"
+              buttons_group_label: "Pulsanti di azione"
+              image_alt: "Illustrazione principale"
           author_simple:
             name: "Autori #1"
             settings:
               gradient_start: "Inizio sfumatura"
               gradient_end: "Fine sfumatura"
+              size: "Dimensione"
               title_color: "Colore titolo"
               subtitle_color: "Colore sottotitolo"
               title: "Titolo"
@@ -206,6 +213,7 @@ it:
             settings:
               gradient_start: "Inizio sfumatura"
               gradient_end: "Fine sfumatura"
+              size: "Dimensione"
               header_gradient_start: "Inizio sfumatura intestazione"
               header_gradient_end: "Fine sfumatura intestazione"
               with_text: "Con testo"
@@ -219,6 +227,7 @@ it:
               with_large_padding: "Con spaziatura ampia"
               gradient_start: "Inizio sfumatura"
               gradient_end: "Fine sfumatura"
+              size: "Dimensione"
               background_image: "Immagine di sfondo"
               gradient_opacity: "Opacità sfumatura"
               title: "Titolo"
@@ -231,6 +240,7 @@ it:
               with_large_padding: "Con spaziatura ampia"
               gradient_start: "Inizio sfumatura"
               gradient_end: "Fine sfumatura"
+              size: "Dimensione"
               gradient_opacity: "Opacità sfumatura"
               video_url: "URL video"
           text_and_image:
@@ -238,6 +248,7 @@ it:
             settings:
               gradient_start: "Inizio sfumatura"
               gradient_end: "Fine sfumatura"
+              size: "Dimensione"
               layout: "Layout"
               title: "Titolo"
               subtitle: "Sottotitolo"
@@ -246,7 +257,6 @@ it:
               video_url: "URL video"
               video_autoplay: "Riproduzione automatica del video"
               video_loop: "Loop video"
-              size: "Dimensione"
               show_primary_cta: "Mostra CTA principale"
               primary_cta_link: "Link CTA principale"
               title_color: "Colore titolo"
@@ -256,22 +266,29 @@ it:
               layout:
                 image-right: "Immagine/i a destra"
                 image-left: "Immagine/i a sinistra"
+            accessibility:
+              section_label: "Sezione contenuti"
+              image_alt: "Illustrazione contenuti"
+              video_title: "Video contenuti"
           title_and_paragraph:
             name: "Titolo e paragrafo"
             settings:
               gradient_start: "Inizio sfumatura"
               gradient_end: "Fine sfumatura"
+              size: "Dimensione"
               title: "Titolo"
               center_text: "Centra il testo"
               text: "Testo"
               title_color: "Colore titolo"
               text_color: "Colore testo"
-              size: "Dimensione"
+            accessibility:
+              section_label: "Sezione contenuti"
           full_width_image:
             name: "Immagine a larghezza piena"
             settings:
               gradient_start: "Inizio sfumatura"
               gradient_end: "Fine sfumatura"
+              size: "Dimensione"
               image: "Immagine"
               image_fit: "Adattamento immagine"
               image_alignment: "Allineamento immagine"
@@ -283,6 +300,7 @@ it:
           contact_split_with_pattern:
             name: "Contatti, separati con motivo"
             settings:
+              size: "Dimensione"
               title: "Titolo"
               subtitle: "Sottotitolo"
               address: "Indirizzo"
@@ -295,11 +313,16 @@ it:
               email: "Email"
               phone_number: "Numero di telefono"
               message: "Messaggio"
+            accessibility:
+              section_label: "Sezione contatti"
+              contact_info_label: "Informazioni di contatto"
+              form_label: "Modulo di contatto"
           contact_with_image:
             name: "Contatto con immagine"
             settings:
               gradient_start: "Inizio sfumatura"
               gradient_end: "Fine sfumatura"
+              size: "Dimensione"
               title: "Titolo"
               subtitle: "Sottotitolo"
               layout: "Layout"
@@ -315,55 +338,77 @@ it:
               phone_number: "Numero di telefono"
               message: "Messaggio"
               send_message: "Invia messaggio"
+            accessibility:
+              section_label: "Sezione contatti"
+              form_label: "Modulo di contatto"
+              image_alt: "Illustrazione del contatto"
           footer_02:
             name: "Piè di pagina #2"
             settings:
               caption: "Didascalia"
               gradient_start: "Inizio sfumatura"
               gradient_end: "Fine sfumatura"
+              size: "Dimensione"
           cta_simple_centered:
             name: "CTA semplice centrata"
             settings:
               with_large_padding: "Con spaziatura ampia"
               gradient_start: "Inizio sfumatura"
               gradient_end: "Fine sfumatura"
+              size: "Dimensione"
               show_primary_cta: "Mostra CTA principale"
               show_secondary_cta: "Mostra CTA secondaria"
               title: "Titolo"
               title_color: "Colore titolo"
               subtitle_color: "Colore sottotitolo"
               subtitle: "Sottotitolo"
+            accessibility:
+              section_label: "Sezione invito all'azione"
+              buttons_group_label: "Pulsanti di azione"
           cta_simple_centered_on_light_brand:
             name: "CTA semplice centrata su marchio chiaro"
             settings:
               with_large_padding: "Con spaziatura ampia"
               gradient_start: "Inizio sfumatura"
               gradient_end: "Fine sfumatura"
+              size: "Dimensione"
               show_primary_cta: "Mostra CTA principale"
               show_secondary_cta: "Mostra CTA secondaria"
               title: "Titolo"
               title_color: "Colore titolo"
               subtitle_color: "Colore sottotitolo"
               subtitle: "Sottotitolo"
+            accessibility:
+              section_label: "Sezione di invito all'azione"
+              buttons_group_label: "Pulsanti di azione"
           cta_simple_justified_on_light_brand:
             name: "CTA semplice giustificata su marchio chiaro"
             settings:
               with_large_padding: "Con spaziatura ampia"
               gradient_start: "Inizio sfumatura"
               gradient_end: "Fine sfumatura"
+              size: "Dimensione"
               title: "Titolo"
               title_color: "Colore titolo"
               secondary_cta: "CTA secondaria"
+            accessibility:
+              section_label: "Sezione di invito all'azione"
+              buttons_group_label: "Pulsanti di azione"
           cta_split_with_image:
             name: "CTA, separata con immagine"
             settings:
               with_large_padding: "Con spaziatura ampia"
               gradient_start: "Inizio sfumatura"
               gradient_end: "Fine sfumatura"
+              size: "Dimensione"
               show_primary_cta: "Mostra CTA principale"
               show_secondary_cta: "Mostra CTA secondaria"
               title_color: "Colore titolo"
               title: "Titolo"
+            accessibility:
+              section_label: "Sezione invito all'azione"
+              buttons_group_label: "Pulsanti di azione"
+              image_alt: "Illustrazione dell'invito all'azione"
           underline_cta:
             name: "CTA sottolineata"
             blocks:
@@ -377,6 +422,7 @@ it:
             settings:
               gradient_start: "Inizio sfumatura"
               gradient_end: "Fine sfumatura"
+              size: "Dimensione"
               title: "Titolo"
               subtitle: "Sottotitolo"
               title_color: "Colore titolo"
@@ -388,11 +434,15 @@ it:
                 title_color: "Colore titolo"
                 description: "Descrizione"
                 description_color: "Colore descrizione"
+            accessibility:
+              section_label: "Sezione delle funzioni"
+              features_list_label: "Elenco delle funzioni"
           header_simple:
             name: "Intestazione semplice"
             settings:
               gradient_start: "Inizio sfumatura"
               gradient_end: "Fine sfumatura"
+              size: "Dimensione"
               gradient_opacity: "Opacità sfumatura"
               title_color: "Colore titolo"
               subtitle_color: "Colore sottotitolo"
@@ -400,6 +450,8 @@ it:
               title: "Titolo"
               with_large_padding: "Con spaziatura ampia"
               subtitle: "Sottotitolo"
+            accessibility:
+              section_label: "Intestazione della pagina"
           header_with_stats:
             name: "Intestazione con statistiche"
             settings:
@@ -408,6 +460,7 @@ it:
               background_image: "Immagine di sfondo"
               gradient_start: "Inizio sfumatura"
               gradient_end: "Fine sfumatura"
+              size: "Dimensione"
               gradient_opacity: "Opacità sfumatura"
               title_color: "Colore titolo"
               subtitle_color: "Colore sottotitolo"
@@ -421,6 +474,7 @@ it:
             settings:
               gradient_start: "Inizio sfumatura"
               gradient_end: "Fine sfumatura"
+              size: "Dimensione"
               title: "Titolo"
               title_color: "Colore titolo"
             blocks:
@@ -435,6 +489,7 @@ it:
               with_large_padding: "Con spaziatura ampia"
               gradient_start: "Inizio sfumatura"
               gradient_end: "Fine sfumatura"
+              size: "Dimensione"
               with_title: "Mostra titolo"
               title: "Titolo"
               title_color: "Colore titolo"
@@ -443,6 +498,10 @@ it:
               logo:
                 image: "Immagine"
                 link: "Link"
+            accessibility:
+              section_label: "Sezione dei loghi dei partner"
+              logos_list_label: "Elenco dei loghi dei partner"
+              logo_alt: "Logo del partner"
           new_latest:
             name: "Ultime notizie"
             settings:
@@ -476,6 +535,7 @@ it:
             settings:
               gradient_start: "Inizio sfumatura"
               gradient_end: "Fine sfumatura"
+              size: "Dimensione"
             blocks:
               label: "Statistica"
               stat:
@@ -487,7 +547,8 @@ it:
                 description: "Descrizione"
           testimonial_side_by_side:
             name: "Testimonianze affiancate"
-            settings: { }
+            settings:
+              size: "Dimensione"
             blocks:
               label: "Testimonianza"
               testimonial:
@@ -496,19 +557,29 @@ it:
                 company_logo: "Logo aziendale"
                 full_name: "Nome completo"
                 job_title: "Titolo professionale"
+            accessibility:
+              section_label: "Sezione delle testimonianze"
+              testimonials_list_label: "Testimonianze dei clienti"
+              company_logo_alt: "Logo aziendale"
+              avatar_alt: "Foto del cliente"
           testimonial_with_large_avatar:
             name: "Testimonianza con avatar grande"
             settings:
               with_large_padding: "Con spaziatura ampia"
+              size: "Dimensione"
               content: "Contenuto"
               avatar: "Avatar"
               full_name: "Nome completo"
               job_title: "Titolo professionale"
+            accessibility:
+              section_label: "Sezione delle testimonianze"
+              avatar_alt: "Foto del cliente"
           text_and_image_text_right_image_left:
             name: "Testo e immagine - testo a destra, immagine a sinistra"
             settings:
               gradient_start: "Inizio sfumatura"
               gradient_end: "Fine sfumatura"
+              size: "Dimensione"
               title_color: "Colore titolo"
               description_color: "Colore descrizione"
               image: "Immagine"
@@ -517,3 +588,7 @@ it:
               video_loop: "Loop video"
               title: "Titolo"
               description: "Descrizione"
+            accessibility:
+              section_label: "Sezione del contenuto"
+              image_alt: "Illustrazione del contenuto"
+              video_title: "Video contenuti"
