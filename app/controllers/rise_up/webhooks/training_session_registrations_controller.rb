@@ -136,94 +136,11 @@
         end
         
         def lms_training_session_registration_object
-          @lms_training_session_registration_object ||= RiseUp::ApiResource::SessionSubscription.new(training_session_registration_params)
+          @lms_training_session_registration_object ||= current_tenant.lms_client.retrieve_training_session_registration(training_session_registration_params[:id])
         end
 
         def training_session_registration_params
-          params.require(:content).permit(
-            :id,
-            :created_date,
-            :updated_date,
-            :deleted_date,
-            :state,
-            :reference,
-            :attended,
-            user: [
-              :id,
-              :created_date,
-              :updated_date,
-              :deleted_date,
-              :firstname,
-              :lastname,
-              :email,
-              :username,
-              :role,
-              :id_partner,
-              :language,
-              :rhid
-            ],
-            training_session: [
-              :id,
-              :created_date,
-              :updated_date,
-              :deleted_date,
-              :title,
-              :reference,
-              :seats,
-              classroom_sessions: [
-                :id,
-                :created_date,
-                :updated_date,
-                :deleted_date,
-                :title,
-                :start_date,
-                :end_date,
-                :timezone,
-                :state,
-                :meeting_url,
-                :location,
-                :language,
-                :room,
-                :edu_duration,
-                :seats,
-                :reference,
-                module: [
-                  :id,
-                  :created_date,
-                  :updated_date,
-                  :deleted_date,
-                  :reference,
-                  course: [
-                    :id,
-                    :created_date,
-                    :updated_date,
-                    :deleted_date,
-                    :title,
-                    :language,
-                    :edu_duration,
-                    :reference,
-                    skills: [],
-                    categories: [],
-                    keywords: [],
-                    
-                  ]
-                ]
-              ],
-              course: [
-                :id,
-                :created_date,
-                :updated_date,
-                :deleted_date,
-                :title,
-                :language,
-                :edu_duration,
-                :reference,
-                skills: [],
-                categories: [],
-                keywords: [],
-              ]
-            ]
-          )
+          params.require(:content).permit(:id)
         end
       end
     end

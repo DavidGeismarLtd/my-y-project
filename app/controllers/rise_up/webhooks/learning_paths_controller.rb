@@ -39,14 +39,11 @@ module RiseUp
       private
       
       def lms_learning_path_object
-        @lms_learning_path_object ||= RiseUp::ApiResource::TrainingPath.new(
-          learning_path_params
-        )
+        @lms_learning_path_object ||= current_tenant.lms_client.retrieve_learning_path(learning_path_params[:id])
       end
 
       def learning_path_params
-        params.require(:content).permit(:id, :title, :language, :reference, :edu_duration, :created_date, :updated_date, :deleted_date, skills: [], keywords: [], categories: [])
-      end
+        params.require(:content).permit(:id)      end
     end
   end
 end

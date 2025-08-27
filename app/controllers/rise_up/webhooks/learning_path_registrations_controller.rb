@@ -136,43 +136,14 @@
         end
         
         def lms_learning_path_registration_object
-          @lms_learning_path_registration_object ||= RiseUp::ApiResource::LearningPathRegistration.new(learning_path_registration_params)
+          @lms_learning_path_registration_object ||= current_tenant.retrieve_learning_path_registration(learning_path_registration_params[:id])
         end
 
         def learning_path_registration_params
           # use the above example to define the expected parameters
 
           params.require(:content).permit(
-            :created_date, 
-            :updated_date, 
-            :deleted_date, 
-            :id, 
-            :state, 
-            :progress, 
-            :score, 
-            :total_time, 
-            learning_path: [
-              :created_date,
-              :updated_date,
-              :deleted_date,
-              :id,
-              :title,
-              :id_partner
-            ],
-            user: [
-              :created_date,
-              :updated_date,
-              :deleted_date,
-              :id,
-              :firstname,
-              :lastname,
-              :email,
-              :username,
-              :role,
-              :id_partner,
-              :language,
-              :rhid
-            ]
+            :id
           )
         end
       end

@@ -42,54 +42,12 @@ module RiseUp
         raw_params = session_params.to_h
         raw_params[:scopes] ||= []  # Set default only if not present
         Rails.logger.info("Incoming session_params: #{session_params.inspect}")
-        @lms_session_object ||= RiseUp::ApiResource::Session.new(raw_params)
+        @lms_session_object ||= current_tenant.lms_client.retrieve_training_session(session_params[:id])
       end
       def session_params
       #  use the above example to define the expected parameters
         params.require(:content).permit(
-          :id,
-          :title,
-          :reference,
-          :seats,
-          classroom_sessions: [
-            :id,
-            :title,
-            :start_date,
-            :end_date,
-            :timezone,
-            :state,
-            :meeting_url,
-            :location,
-            :language,
-            :room,
-            :edu_duration,
-            :seats,
-            :reference,
-            module: [ 
-              :id,
-              :reference,
-              course: [
-                :id,
-                :title,
-                :language,
-                skills: [],
-                reference: nil,
-                categories: [],
-                keywords: [],
-                edu_duration: nil
-              ]
-            ]
-          ],
-          course: [
-            :id,
-            :title,
-            :language,
-            skills: [],
-            reference: nil,
-            categories: [],
-            keywords: [],
-            edu_duration: nil
-          ]
+          :id
         )
       end
     end
