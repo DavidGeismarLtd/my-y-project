@@ -3,11 +3,19 @@ class TicketsController < ApplicationController
   skip_before_action :authenticate_user!, only: %i[create create_cpf_request]
 
   def create
-    if ticket.save
-      notify_tenant!(ticket)
+  # Build the record first so errors can attach cleanly if recaptcha fails
+    t = ticket
+
+    unless verify_recaptcha(model: t)
+      flash[:error] = t.errors.full_messages.presence || ["reCAPTCHA verification failed. Please try again."].join('</br>')
+      return redirect_back(fallback_location: root_path)
+    end
+
+    if t.save
+      notify_tenant!(t)
       flash[:success] = I18n.t('callback_form_submission.success')
     else
-      flash[:error] = ticket.errors.full_messages.join('</br>')
+      flash[:error] = t.errors.full_messages.join('</br>')
     end
     redirect_back(fallback_location: root_path)
   end
