@@ -1,9 +1,6 @@
 module RiseUp
   module Webhooks
     class LearningPathsController < BaseController
-      skip_before_action :authenticate_user!
-      skip_before_action :verify_authenticity_token
-
       def handle
         case params[:event_type]
         when 'learning_path_created', 'learning_path_updated'
