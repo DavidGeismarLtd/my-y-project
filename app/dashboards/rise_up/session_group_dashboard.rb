@@ -66,7 +66,7 @@ module RiseUp
     # across all pages of the admin dashboard.
 
     def display_resource(session_group)
-      "#{I18n.t('activerecord.models.rise_up/session_group.one')} : #{session_group.training.title} : #{session_group.start_date&.strftime('%d/%m/%Y')} - #{session_group.end_date&.strftime('%d/%m/%Y')}"
+      "#{I18n.t('activerecord.models.rise_up/session_group.one')} : #{session_group.training.title} - #{session_group.lms_name}: #{session_group.start_date&.strftime('%d/%m/%Y')} - #{session_group.end_date&.strftime('%d/%m/%Y')}"
     end
   end
 end

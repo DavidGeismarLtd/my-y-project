@@ -17,14 +17,14 @@ module RiseUp
 
 
       def upsert
-        RiseUp::group.upsert_from_rise_up(lms_group_object, current_tenant)
+        RiseUp::Group.upsert_from_rise_up(lms_group_object, current_tenant)
 
         render json: { message: 'group upserted successfully' }, status: :ok
       end
 
 
       def archive
-        group = RiseUp::group.find_by(lms_id: params[:content][:id])
+        group = RiseUp::Group.find_by(lms_id: params[:content][:id])
 
         if group
           group.update(lifecycle: 'archived')
