@@ -6,8 +6,13 @@ class TicketsController < ApplicationController
   # Build the record first so errors can attach cleanly if recaptcha fails
     t = ticket
 
-    unless verify_recaptcha(model: t)
-      flash[:error] = t.errors.full_messages.presence || ["reCAPTCHA verification failed. Please try again."].join('</br>')
+    unless verify_recaptcha(model: t, response: params['g-recaptcha-response'], remote_ip: request.remote_ip)
+      # capture details
+      details = (respond_to?(:recaptcha_reply) && recaptcha_reply) || {}
+      Rails.logger.warn("[reCAPTCHA] failed: #{details.inspect}")
+
+      flash[:error] = t.errors.full_messages.presence ||
+                      "reCAPTCHA verification failed (#{details['error-codes'] || 'unknown'}). Please try again."
       return redirect_back(fallback_location: root_path)
     end
 
