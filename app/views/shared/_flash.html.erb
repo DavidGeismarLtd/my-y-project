@@ -2,11 +2,11 @@
   <% if flash[flash_key] %>
     <%= content_tag(
       :div,
-      flash[flash_key],
+      nil,
       data: {
         controller: 'flash'
       },
-      class: "#{flash_bg_color(flash_key)} flash-app flash-#{flash_key} text-gray-200 p-8 w-full flex items-center"
+      class: "#{flash_bg_color(flash_key)} flash-app flash-#{flash_key} text-gray-200 p-8 w-full flex items-center flex-none grow-0 h-auto min-h-0"
     ) do %>
       <i class="<%= flash_icon(flash_key) %> mr-2"></i>
       <div class="flash-message"><%= flash[flash_key] %></div>
