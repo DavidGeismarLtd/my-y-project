@@ -1,5 +1,5 @@
 <div class="relative bg-white rounded-lg">
-  <%= form_with local: true, model: ticket  do |f| %>
+  <%= form_with local: true, model: ticket, data: { turbo: false }  do |f| %>
     <!-- Modal body -->
     <div>
       <div class="space-y-4">

@@ -3,26 +3,21 @@ class TicketsController < ApplicationController
   skip_before_action :authenticate_user!, only: %i[create create_cpf_request]
 
   def create
-  # Build the record first so errors can attach cleanly if recaptcha fails
-    t = ticket
+    @ticket = ticket # build ticket with params
 
-    unless verify_recaptcha(model: t, response: params['g-recaptcha-response'], remote_ip: request.remote_ip)
-      # capture details
-      details = (respond_to?(:recaptcha_reply) && recaptcha_reply) || {}
-      Rails.logger.warn("[reCAPTCHA] failed: #{details.inspect}")
-
-      flash[:error] = t.errors.full_messages.presence ||
-                      "reCAPTCHA verification failed (#{details['error-codes'] || 'unknown'}). Please try again."
-      return redirect_back(fallback_location: root_path)
+    unless verify_recaptcha(model: @ticket)
+      flash.now[:error] = @ticket.errors.full_messages.presence || ["reCAPTCHA verification failed. Please try again."]
+      return render_contact_form
     end
 
-    if t.save
-      notify_tenant!(t)
+    if @ticket.save
+      notify_tenant!(@ticket)
       flash[:success] = I18n.t('callback_form_submission.success')
+      redirect_back(fallback_location: root_path)
     else
-      flash[:error] = t.errors.full_messages.join('</br>')
+      flash.now[:error] = @ticket.errors.full_messages.join('</br>')
+      render_contact_form
     end
-    redirect_back(fallback_location: root_path)
   end
 
   def create_cpf_request
@@ -34,6 +29,17 @@ class TicketsController < ApplicationController
 
   private
 
+
+  # This helper decides which view to re-render based on context
+  def render_contact_form
+    if params[:ticket][:product_id].present?
+      params[:id] = params[:ticket][:product_id] # <-- important
+      render 'products/show'
+    else
+      render 'pages/contact'
+    end
+  end
+  
   def notify_tenant!(request)
     AccountNotificationsMailer.with(ticket: request).new_ticket.deliver_later
   end
