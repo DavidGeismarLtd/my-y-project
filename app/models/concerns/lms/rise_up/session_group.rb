@@ -7,7 +7,7 @@ module Lms
       def retrieve_from_lms
         account
           .lms_client
-          .get_session_group(lms_id)
+          .retrieve_session_group(lms_id)
       end
 
       def learners_from_lms

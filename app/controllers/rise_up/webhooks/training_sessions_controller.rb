@@ -56,7 +56,7 @@ module RiseUp
 
       def retrieve_session_method
         if current_tenant.rise_up_session_mode_session_group?
-          'retrieve_training_session_group'
+          'retrieve_session_group'
         else
           'retrieve_training_session'
         end
