@@ -7,6 +7,6 @@
     <%= format_price(product, product.price_in_currency(current_currency.code)) %>
   </div>
   <div class='grow'>
-    <%= render 'product_ctas', cart_has_product: cart_has_product, mobile: true %>
+    <%= render 'products/product_ctas', cart_has_product: cart_has_product, mobile: true, product: product %>
   </div>
 </div>

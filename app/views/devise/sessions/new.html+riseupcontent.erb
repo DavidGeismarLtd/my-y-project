@@ -37,7 +37,7 @@
             <i class="fa-solid fa-envelope"></i>
           <% end %>
         <% end %>
-        <div><%= render 'shared/contact_form', ticket: Ticket.new, insideModal: true %></div>
+        <div><%= render 'shared/contact_form', ticket: @ticket || Ticket.new, insideModal: true %></div>
       <% end %>
     </div>
     

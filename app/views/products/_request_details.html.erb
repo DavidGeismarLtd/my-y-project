@@ -3,5 +3,5 @@
     <%= link_to t('views.products.show.callback_cta'), '#', class: 'btn btn-secondary ghost', data: { action: 'click->modal#open' } %>
   <% end %>
 
-  <%= render "components/callback_modal", ticket: Ticket.new, product_id: product.id%>
+  <%= render "components/callback_modal", ticket: @ticket || Ticket.new, product_id: product.id%>
 <% end %>

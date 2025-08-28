@@ -1,4 +1,4 @@
-<%= render 'metas', page: page %>
+<%= render 'static_pages/metas', page: page %>
 <section class="px-4 py-20 pb-44 overflow-hidden relative bg-riseup-light-hero-background">
   <div class="container mx-auto px-4 sm:px-2 z-30 relative">
     <div class="mx-auto max-w-[1000px] text-center">
@@ -28,7 +28,7 @@
       <div class="flex flex-col">
         <!-- Contact form -->
         <div class="p-[24px]">
-          <div><%= render 'shared/contact_form', ticket: Ticket.new %></div>
+          <div><%= render 'shared/contact_form', ticket: @ticket || Ticket.new %></div>
         </div>
       </div>
     </div>

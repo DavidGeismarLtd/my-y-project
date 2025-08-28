@@ -29,7 +29,7 @@
       <div class="relative bg-white rounded-lg border border-riseup-inputs-border-default">
         <div class="flex flex-col">
           <div class="p-[24px]">
-            <div><%= render 'shared/contact_form', ticket: Ticket.new %></div>
+            <div><%= render 'shared/contact_form', ticket: @ticket || Ticket.new %></div>
           </div>
         </div>
       </div>

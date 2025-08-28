@@ -33,13 +33,17 @@ class TicketsController < ApplicationController
   # This helper decides which view to re-render based on context
   def render_contact_form
     if params[:ticket][:product_id].present?
-      params[:id] = params[:ticket][:product_id] # <-- important
-      render 'products/show'
+      @product = Product.find(params[:ticket][:product_id])
+      render 'products/show', locals: { product: @product, ticket: @ticket }
     else
-      render 'pages/contact'
+      # Re-render contact page (supply the locals the view expects)
+      @page = Page.find_by(name: 'contact')
+      @editables = EditableFieldsCollection.new(value: @page.editable_fields)
+
+      render 'static_pages/contact', locals: { page: @page, editables: @editables, ticket: @ticket }
     end
   end
-  
+
   def notify_tenant!(request)
     AccountNotificationsMailer.with(ticket: request).new_ticket.deliver_later
   end
