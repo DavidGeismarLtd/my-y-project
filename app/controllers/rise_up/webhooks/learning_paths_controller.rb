@@ -1,6 +1,6 @@
 module RiseUp
   module Webhooks
-    class LearningPathsController < ApplicationController
+    class LearningPathsController < BaseController
       skip_before_action :authenticate_user!
       skip_before_action :verify_authenticity_token
 
@@ -43,7 +43,8 @@ module RiseUp
       end
 
       def learning_path_params
-        params.require(:content).permit(:id)      end
+        params.require(:content).permit(:id)
+      end
     end
   end
 end
