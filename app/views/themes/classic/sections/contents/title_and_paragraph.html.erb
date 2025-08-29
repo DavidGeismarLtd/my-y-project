@@ -1,3 +1,12 @@
+<style>
+  .title-and-paragraph-section p:empty {
+    display: block;
+    margin: 0;
+    height: 1em; /* or your desired line-height */
+    content: "";
+  }
+</style>
+
 <%= maglev_section.wrapper_tag.section class: "title-and-paragraph-section #{maglev_section_spacing(maglev_section.settings.size)}", style: "background-image: linear-gradient(to right, #{section.settings.gradient_start}, #{section.settings.gradient_end});", role: "region", "aria-label": t('maglev.themes.classic.sections.title_and_paragraph.accessibility.section_label') do %>
   <div class="mx-auto max-w-7xl px-6 lg:px-8 <%= maglev_section.settings.center_text.true? ? 'text-center' : '' %>">
     <%= maglev_section.setting_tag :title, html_tag: "h2", class: "section-title #{maglev_title_classes(maglev_section.settings.size)}", style: "color: #{section.settings.title_color}" %>
