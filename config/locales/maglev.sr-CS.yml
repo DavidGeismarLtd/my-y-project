@@ -579,6 +579,7 @@ sr-Latn:
             settings:
               gradient_start: "Početak gradijenta"
               gradient_end: "Kraj gradijenta"
+              layout: "Izgled"
               size: "Veličina"
               title_color: "Boja naslova"
               description_color: "Boja opisa"

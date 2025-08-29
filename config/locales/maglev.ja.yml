@@ -579,6 +579,7 @@ ja:
             settings:
               gradient_start: "グラデーションの開始"
               gradient_end: "グラデーションの終了"
+              layout: "レイアウト"
               size: "サイズ"
               title_color: "タイトルの色"
               description_color: "説明の色"

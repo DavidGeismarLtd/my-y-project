@@ -579,6 +579,7 @@ zh-CN:
             settings:
               gradient_start: "渐变起始色"
               gradient_end: "渐变结束色"
+              layout: "布局"
               size: "大小"
               title_color: "标题颜色"
               description_color: "描述颜色"

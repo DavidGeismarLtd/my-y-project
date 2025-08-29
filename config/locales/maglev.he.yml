@@ -579,6 +579,7 @@ he:
             settings:
               gradient_start: "תחילת דהייה"
               gradient_end: "סיום דהייה"
+              layout: "פריסה"
               size: "גודל"
               title_color: "צבע כותרת"
               description_color: "צבע תיאור"

@@ -579,6 +579,7 @@ ko:
             settings:
               gradient_start: "그라데이션 시작"
               gradient_end: "그라데이션 끝"
+              layout: "레이아웃"
               size: "크기"
               title_color: "제목 색상"
               description_color: "설명 색상"

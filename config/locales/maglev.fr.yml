@@ -579,6 +579,7 @@ fr:
             settings:
               gradient_start: "Début du dégradé"
               gradient_end: "Fin du dégradé"
+              layout: "Mise en page"
               size: "Taille"
               title_color: "Couleur du titre"
               description_color: "Couleur de la description"

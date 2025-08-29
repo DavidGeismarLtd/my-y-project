@@ -579,6 +579,7 @@ pl:
             settings:
               gradient_start: "Początek gradientu"
               gradient_end: "Koniec gradientu"
+              layout: "Układ"
               size: "Rozmiar"
               title_color: "Kolor tytułu"
               description_color: "Kolor opisu"

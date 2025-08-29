@@ -579,6 +579,7 @@ ru:
             settings:
               gradient_start: "Начало градиента"
               gradient_end: "Конец градиента"
+              layout: "Разметка"
               size: "Размер"
               title_color: "Цвет заголовка"
               description_color: "Цвет описания"

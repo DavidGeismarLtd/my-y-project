@@ -579,6 +579,7 @@ vi:
             settings:
               gradient_start: "Bắt đầu gradient"
               gradient_end: "Kết thúc gradient"
+              layout: "Bố cục"
               size: "Kích thước"
               title_color: "Màu tiêu đề"
               description_color: "Màu mô tả"

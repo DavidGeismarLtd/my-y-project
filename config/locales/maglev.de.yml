@@ -579,6 +579,7 @@ de:
             settings:
               gradient_start: "Farbverlaufsstart"
               gradient_end: "Farbverlaufsende"
+              layout: "Layout"
               size: "Größe"
               title_color: "Titelfarbe"
               description_color: "Beschreibungsfarbe"
