@@ -277,3 +277,11 @@
 .icon-light-gray-color path {
   @apply fill-riseup-text-light-gray;
 }
+
+.maglev-rich-text h2 {
+  @apply text-2xl font-bold leading-[normal] mb-[8px]
+}
+
+.maglev-rich-text h3 {
+ @apply text-lg font-semibold leading-[normal] mb-[8px]
+}
