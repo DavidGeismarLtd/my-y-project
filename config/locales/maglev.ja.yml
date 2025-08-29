@@ -2,7 +2,7 @@ ja:
   maglev:
     prompts:
       translate_page:
-        translate_text: "%{language_code}に次のテキストを翻訳します：#{text}"
+        translate_text: "%{language_code}に次のテキストを翻訳してください：#{text}"
     themes:
       classic:
         categories:

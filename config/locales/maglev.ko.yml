@@ -2,7 +2,7 @@ ko:
   maglev:
     prompts:
       translate_page:
-        translate_text: "%{language_code}로 다음 텍스트를 번역하세요: #{text}"
+        translate_text: "%{language_code}(으)로 다음 텍스트를 번역하세요: #{text}"
     themes:
       classic:
         categories:

@@ -2,7 +2,7 @@ es:
   maglev:
     prompts:
       translate_page:
-        translate_text: "Traduzca el siguiente texto a %{language_code}: #{text}"
+        translate_text: "Traduce el siguiente texto a %{language_code}: #{text}"
     themes:
       classic:
         categories:
