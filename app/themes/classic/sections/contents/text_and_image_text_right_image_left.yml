@@ -1,5 +1,6 @@
 # Name of the section displayed in the editor UI
-name: "Text Right image left"
+name: "Text and image Simple"
+
 # Category of the section in the editor UI
 category: contents
 
@@ -16,6 +17,16 @@ settings:
     type: color
     default: "#FFFFFF"
     advanced: true
+
+  - label: "Layout"
+    id: layout
+    type: select
+    select_options:
+      - label: "Text Right, Image Left"
+        value: "text-right"
+      - label: "Text Left, Image Right"
+        value: "text-left"
+    default: "text-right"
 
   - label: "Size"
     id: size
@@ -89,6 +100,7 @@ settings:
 # Default content for the section
 default:
   settings:
+    layout: "text-right"
     image: "https://example.com/path/to/your/image.jpg"
     video_url: ""
     video_autoplay: false

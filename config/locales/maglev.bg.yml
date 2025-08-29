@@ -582,6 +582,7 @@ bg:
             settings:
               gradient_start: "Начало на градиента"
               gradient_end: "Край на градиента"
+              layout: "Оформление"
               size: "Размер"
               title_color: "Цвят на заглавието"
               description_color: "Цвят на описанието"

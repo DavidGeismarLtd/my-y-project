@@ -582,6 +582,7 @@ uk:
             settings:
               gradient_start: "Початок градієнта"
               gradient_end: "Кінець градієнта"
+              layout: "Макет"
               size: "Розмір"
               title_color: "Колір заголовка"
               description_color: "Колір опису"

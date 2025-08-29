@@ -582,6 +582,7 @@ nl:
             settings:
               gradient_start: "Start verloop"
               gradient_end: "Einde verloop"
+              layout: "Indeling"
               size: "Grootte"
               title_color: "Titelkleur"
               description_color: "Beschrijvingskleur"

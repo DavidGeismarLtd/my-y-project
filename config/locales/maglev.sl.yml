@@ -582,6 +582,7 @@ sl:
             settings:
               gradient_start: "Začetek gradienta"
               gradient_end: "Konec gradienta"
+              layout: "Postavitev"
               size: "Velikost"
               title_color: "Barva naslova"
               description_color: "Barva opisa"

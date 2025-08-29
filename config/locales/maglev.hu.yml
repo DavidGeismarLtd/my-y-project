@@ -2,7 +2,7 @@ hu:
   maglev:
     prompts:
       translate_page:
-        translate_text: "Fordítsa le a következő szöveget a következő nyelvre: %{language_code}: #{text}"
+        translate_text: "Fordítsa le a következő szöveget erre a nyelvre: %{language_code}: #{text}"
     themes:
       classic:
         categories:
@@ -582,6 +582,7 @@ hu:
             settings:
               gradient_start: "Átmenet kezdete"
               gradient_end: "Átmenet vége"
+              layout: "Elrendezés"
               size: "Méret"
               title_color: "Cím színe"
               description_color: "Leírás színe"

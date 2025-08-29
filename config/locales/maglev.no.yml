@@ -582,6 +582,7 @@
             settings:
               gradient_start: "Gradientstart"
               gradient_end: "Gradient slutt"
+              layout: "Oppsett"
               size: "Størrelse"
               title_color: "Tittelfarge"
               description_color: "Beskrivelsesfarge"

@@ -2,7 +2,7 @@ ro:
   maglev:
     prompts:
       translate_page:
-        translate_text: "Tradu textul următor în %{language_code}: #{text}"
+        translate_text: "Tradu următorul text în %{language_code}: #{text}"
     themes:
       classic:
         categories:
@@ -582,6 +582,7 @@ ro:
             settings:
               gradient_start: "Început gradient"
               gradient_end: "Sfârșit gradient"
+              layout: "Aspect"
               size: "Dimensiune"
               title_color: "Culoare titlu"
               description_color: "Culoare descriere"

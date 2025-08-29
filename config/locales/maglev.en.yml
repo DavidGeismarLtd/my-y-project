@@ -578,10 +578,11 @@ en:
               section_label: "Testimonial section"
               avatar_alt: "Customer photo"
           text_and_image_text_right_image_left:
-            name: "Text and image - text right, image left"
+            name: "Text and image Simple"
             settings:
               gradient_start: "Gradient start"
               gradient_end: "Gradient end"
+              layout: "Layout"
               size: "Size"
               title_color: "Title color"
               description_color: "Description color"

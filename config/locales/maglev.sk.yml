@@ -582,6 +582,7 @@ sk:
             settings:
               gradient_start: "Začiatok prechodu"
               gradient_end: "Koniec prechodu"
+              layout: "Rozloženie"
               size: "Veľkosť"
               title_color: "Farba názvu"
               description_color: "Farba popisu"

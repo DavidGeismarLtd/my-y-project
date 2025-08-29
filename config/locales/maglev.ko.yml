@@ -2,7 +2,7 @@ ko:
   maglev:
     prompts:
       translate_page:
-        translate_text: "%{language_code}로 다음 텍스트를 번역하세요: #{text}"
+        translate_text: "%{language_code}(으)로 다음 텍스트를 번역하세요: #{text}"
     themes:
       classic:
         categories:
@@ -582,6 +582,7 @@ ko:
             settings:
               gradient_start: "그라데이션 시작"
               gradient_end: "그라데이션 끝"
+              layout: "레이아웃"
               size: "크기"
               title_color: "제목 색상"
               description_color: "설명 색상"

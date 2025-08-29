@@ -582,6 +582,7 @@ cs:
             settings:
               gradient_start: "Začátek přechodu"
               gradient_end: "Konec přechodu"
+              layout: "Rozložení"
               size: "Velikost"
               title_color: "Barva nadpisu"
               description_color: "Barva popisu"

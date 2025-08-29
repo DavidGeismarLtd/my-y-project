@@ -582,6 +582,7 @@ it:
             settings:
               gradient_start: "Inizio sfumatura"
               gradient_end: "Fine sfumatura"
+              layout: "Layout"
               size: "Dimensione"
               title_color: "Colore titolo"
               description_color: "Colore descrizione"

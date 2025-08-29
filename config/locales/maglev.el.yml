@@ -582,6 +582,7 @@ el:
             settings:
               gradient_start: "Έναρξη διαβάθμισης"
               gradient_end: "Λήξη διαβάθμισης"
+              layout: "Διάταξη"
               size: "Μέγεθος"
               title_color: "Χρώμα τίτλου"
               description_color: "Χρώμα περιγραφής"

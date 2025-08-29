@@ -2,7 +2,7 @@ es:
   maglev:
     prompts:
       translate_page:
-        translate_text: "Traduzca el siguiente texto a %{language_code}: #{text}"
+        translate_text: "Traduce el siguiente texto a %{language_code}: #{text}"
     themes:
       classic:
         categories:
@@ -582,6 +582,7 @@ es:
             settings:
               gradient_start: "Inicio del degradado"
               gradient_end: "Fin del degradado"
+              layout: "Diseño"
               size: "Tamaño"
               title_color: "Color del título"
               description_color: "Color de la descripción"

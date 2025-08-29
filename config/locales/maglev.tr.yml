@@ -582,6 +582,7 @@ tr:
             settings:
               gradient_start: "Gradyan başlangıcı"
               gradient_end: "Gradyan sonu"
+              layout: "Düzen"
               size: "Boyut"
               title_color: "Başlık rengi"
               description_color: "Açıklama rengi"
