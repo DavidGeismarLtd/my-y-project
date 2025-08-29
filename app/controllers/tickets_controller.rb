@@ -3,8 +3,15 @@ class TicketsController < ApplicationController
   skip_before_action :authenticate_user!, only: %i[create create_cpf_request]
 
   def create
-    @ticket = ticket # build ticket with params
 
+    # Honeypot check — block bots silently
+    if params.dig(:ticket, :nickname).present?
+      Rails.logger.warn "[SPAM] Honeypot triggered from IP: #{request.remote_ip} | Params: #{params.inspect}"
+      head :forbidden and return
+    end
+    
+    @ticket = ticket # build ticket with params
+    
     unless verify_recaptcha(model: @ticket)
       flash.now[:error] = @ticket.errors.full_messages.presence || ["reCAPTCHA verification failed. Please try again."]
       return render_contact_form
