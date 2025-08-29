@@ -24,7 +24,7 @@ GIT
 
 GIT
   remote: https://github.com/DavidGeismarLtd/riseup.git
-  revision: 0e9acde6508aa251e7ed390761229a6aafa612d7
+  revision: 443d2ccdf7c654aff38c2d1d634e33b6d9d2955f
   branch: master
   specs:
     rise_up (1.0.0)
@@ -61,8 +61,8 @@ GIT
 
 GIT
   remote: https://github.com/maglevhq/maglev-core.git
-  revision: e9e6cd07864f4acf75dcdf928186ffd5f981ba4c
-  branch: master
+  revision: c81287789a3499b9244cca1bba79d2bf8db3a647
+  branch: feat-translate-page-service
   specs:
     maglevcms (2.0.0)
       jbuilder (>= 2, < 3)
@@ -73,7 +73,7 @@ GIT
       vite_ruby (>= 3.5)
 
 GIT
-  remote: https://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:x-oauth-basic@github.com/maglevhq/maglev-cli.git
+  remote: https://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:x-oauth-basic@github.com/maglevhq/maglev-cli.git
   revision: c8450acea0646d970affdb737070bc037da831e0
   branch: master
   specs:
@@ -82,11 +82,11 @@ GIT
       tty-prompt (~> 0.23.1)
 
 GIT
-  remote: https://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:x-oauth-basic@github.com/maglevhq/maglev-pro.git
-  revision: 2f70e8bd7b0d1d062fc6fe2710c35bd8c6baff74
-  branch: master
+  remote: https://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:x-oauth-basic@github.com/maglevhq/maglev-pro.git
+  revision: f8a86c60c0d6b2ae79e036429d053bf146f33f58
+  branch: feat-translate-page-service
   specs:
-    maglevcms-pro (0.5.0)
+    maglevcms-pro (1.0.2)
       concurrent-ruby
       faraday
       haikunator (= 1.1.0)
@@ -411,7 +411,7 @@ GEM
     mime-types (3.7.0)
       logger
       mime-types-data (~> 3.2025, >= 3.2025.0507)
-    mime-types-data (3.2025.0722)
+    mime-types-data (3.2025.0826)
     mini_magick (4.13.2)
     mini_mime (1.1.5)
     minitest (5.25.5)

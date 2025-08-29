@@ -1,5 +1,10 @@
 <div class="relative bg-white rounded-lg">
-  <%= form_with local: true, model: ticket  do |f| %>
+  <%= form_with local: true, model: ticket, data: { turbo: false }  do |f| %>
+    <!-- Honeypot field: hidden from users -->
+    <div style="display:none;">
+      <%= f.label :nickname, "Leave this field empty" %>
+      <%= f.text_field :nickname, value: "", autocomplete: "off" %>
+    </div>
     <!-- Modal body -->
     <div>
       <div class="space-y-4">
@@ -43,8 +48,11 @@
             <%= f.text_area :message, placeholder: I18n.t('views.callback_modal.form.message'), required: true, row: 5, class: "p-4 appearance-none block w-full border border-gray-300 rounded-md placeholder-gray-400 focus:outline-none focus:ring-indigo-500", style: 'color: black;' %>
           </div>
         </div>
+        <!-- Your form ... -->
+        <%= recaptcha_tags %>
+        <!-- end of form -->
         <p class="text-xs"><%= raw I18n.t('views.callback_modal.form.info', privacy_policy_url: privacy_policy_url, account_name: current_tenant.human_name) %></p>
-
+      
         <%= f.hidden_field :product_id, value: product_id %>
         <%= f.hidden_field :kind, value: 'generic_request' %>
       </div>

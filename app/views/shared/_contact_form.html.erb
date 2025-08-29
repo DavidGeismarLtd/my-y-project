@@ -1,5 +1,10 @@
 <% insideModal = insideModal || false %> 
-<%= form_with local: true, model: ticket, url: main_app.tickets_path, class: "grid grid-cols-1 gap-y-4 lg:grid-cols-2 lg:gap-x-4" do |f| %>
+<%= form_with local: true, model: ticket, url: main_app.tickets_path, data: { turbo: false }, class: "grid grid-cols-1 gap-y-4 lg:grid-cols-2 lg:gap-x-4" do |f| %>
+        <!-- Honeypot field: hidden from users -->
+    <div style="display:none;">
+      <%= f.label :nickname, "Leave this field empty" %>
+      <%= f.text_field :nickname, value: "", autocomplete: "off" %>
+    </div>
     <div class="field-unit">
       <div class="field-unit__label">
         <%= f.label :last_name, class: "block text-sm font-medium" %>
@@ -55,6 +60,9 @@
       </div>
       <div id="message-max" class="mt-2 w-full text-xs text-riseup-text-light-gray text-right"><%= I18n.t("views.contact.max_chars", max: 500) %></div>
       <div class='w-full text-riseup-text-light-gray mt-4 text-sm'><%= raw I18n.t('views.callback_modal.form.info', privacy_policy_url: main_app.privacy_policy_url, account_name: current_tenant.human_name) %></div>
+      <!-- Your form ... -->
+      <%= recaptcha_tags %>
+      <!-- end of form -->
     </div>
 
     <div class="lg:col-span-2 lg:flex lg:justify-end pt-[24px] mt-[24px] relative">

@@ -1,5 +1,8 @@
 he:
   maglev:
+    prompts:
+      translate_page:
+        translate_text: "תרגם את הטקסט הבא ל־%{language_code}: #{text}"
     themes:
       classic:
         categories:

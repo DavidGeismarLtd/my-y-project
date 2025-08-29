@@ -17,14 +17,14 @@ module RiseUp
 
 
       def upsert
-        RiseUp::group.upsert_from_rise_up(lms_group_object, current_tenant)
+        RiseUp::Group.upsert_from_rise_up(lms_group_object, current_tenant)
 
         render json: { message: 'group upserted successfully' }, status: :ok
       end
 
 
       def archive
-        group = RiseUp::group.find_by(lms_id: params[:content][:id])
+        group = RiseUp::Group.find_by(lms_id: params[:content][:id])
 
         if group
           group.update(lifecycle: 'archived')
@@ -42,22 +42,12 @@ module RiseUp
         raw_params = group_params.to_h
         raw_params[:scopes] ||= []  # Set default only if not present
         Rails.logger.info("Incoming group_params: #{group_params.inspect}")
-        @lms_group_object ||= RiseUp::ApiResource::Group.new(raw_params)
+        @lms_group_object ||= current_tenant.lms_client.retrieve_group(raw_params[:id])
       end
       
       def group_params
       #  use the above example to define the expected parameters
-        params.require(:content).permit(
-          :id,
-          :name,
-          :reference,
-          :created_date,
-          :updated_date,
-          :deleted_date,
-          :name,
-          :id_partner,
-          :reference
-        )
+        params.require(:content).permit(:id)
       end
     end
   end

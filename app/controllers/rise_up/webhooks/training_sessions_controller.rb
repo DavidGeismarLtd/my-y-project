@@ -17,14 +17,14 @@ module RiseUp
 
 
       def upsert
-        RiseUp::Session.upsert_from_rise_up(lms_session_object, current_tenant)
+        session_klass.upsert_from_rise_up(lms_session_object, current_tenant)
 
         render json: { message: 'Session upserted successfully' }, status: :ok
       end
 
 
       def archive
-        session = RiseUp::Session.find_by(lms_id: params[:content][:id])
+        session = session_klass.find_by(lms_id: params[:content][:id])
 
         if session
           session.update(lifecycle: 'archived')
@@ -38,58 +38,34 @@ module RiseUp
 
       private
 
+      def session_klass
+        if current_tenant.rise_up_session_mode_session_group?
+          RiseUp::SessionGroup
+        else
+          RiseUp::Session
+        end
+      end
+
       def lms_session_object
         raw_params = session_params.to_h
         raw_params[:scopes] ||= []  # Set default only if not present
         Rails.logger.info("Incoming session_params: #{session_params.inspect}")
-        @lms_session_object ||= RiseUp::ApiResource::Session.new(raw_params)
+        @lms_session_object ||= current_tenant.lms_client.public_send(retrieve_session_method, raw_params[:id])
       end
+
+
+      def retrieve_session_method
+        if current_tenant.rise_up_session_mode_session_group?
+          'retrieve_session_group'
+        else
+          'retrieve_training_session'
+        end
+      end
+
       def session_params
       #  use the above example to define the expected parameters
         params.require(:content).permit(
-          :id,
-          :title,
-          :reference,
-          :seats,
-          classroom_sessions: [
-            :id,
-            :title,
-            :start_date,
-            :end_date,
-            :timezone,
-            :state,
-            :meeting_url,
-            :location,
-            :language,
-            :room,
-            :edu_duration,
-            :seats,
-            :reference,
-            module: [ 
-              :id,
-              :reference,
-              course: [
-                :id,
-                :title,
-                :language,
-                skills: [],
-                reference: nil,
-                categories: [],
-                keywords: [],
-                edu_duration: nil
-              ]
-            ]
-          ],
-          course: [
-            :id,
-            :title,
-            :language,
-            skills: [],
-            reference: nil,
-            categories: [],
-            keywords: [],
-            edu_duration: nil
-          ]
+          :id
         )
       end
     end

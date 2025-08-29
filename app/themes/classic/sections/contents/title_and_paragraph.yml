@@ -63,7 +63,7 @@ settings:
     id: text
     type: text
     html: true
-    line_break: true
+    line_break: false
     nb_rows: 10
     default: "This is the paragraph text content."
 

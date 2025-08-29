@@ -1,5 +1,8 @@
 sk:
   maglev:
+    prompts:
+      translate_page:
+        translate_text: "Preložte nasledujúci text do jazyka %{language_code}: #{text}"
     themes:
       classic:
         categories:

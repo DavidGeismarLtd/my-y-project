@@ -1,5 +1,8 @@
 sr-Latn:
   maglev:
+    prompts:
+      translate_page:
+        translate_text: "Prevedite sledeći tekst na %{language_code}: #{text}"
     themes:
       classic:
         categories:

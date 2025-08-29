@@ -3,13 +3,28 @@ class TicketsController < ApplicationController
   skip_before_action :authenticate_user!, only: %i[create create_cpf_request]
 
   def create
-    if ticket.save
-      notify_tenant!(ticket)
-      flash[:success] = I18n.t('callback_form_submission.success')
-    else
-      flash[:error] = ticket.errors.full_messages.join('</br>')
+
+    # Honeypot check — block bots silently
+    if params.dig(:ticket, :nickname).present?
+      Rails.logger.warn "[SPAM] Honeypot triggered from IP: #{request.remote_ip} | Params: #{params.inspect}"
+      head :forbidden and return
     end
-    redirect_back(fallback_location: root_path)
+    
+    @ticket = ticket # build ticket with params
+    
+    unless verify_recaptcha(model: @ticket)
+      flash.now[:error] = @ticket.errors.full_messages.presence || ["reCAPTCHA verification failed. Please try again."]
+      return render_contact_form
+    end
+
+    if @ticket.save
+      notify_tenant!(@ticket)
+      flash[:success] = I18n.t('callback_form_submission.success')
+      redirect_back(fallback_location: root_path)
+    else
+      flash.now[:error] = @ticket.errors.full_messages.join('</br>')
+      render_contact_form
+    end
   end
 
   def create_cpf_request
@@ -20,6 +35,21 @@ class TicketsController < ApplicationController
   end
 
   private
+
+
+  # This helper decides which view to re-render based on context
+  def render_contact_form
+    if params[:ticket][:product_id].present?
+      @product = Product.find(params[:ticket][:product_id])
+      render 'products/show', locals: { product: @product, ticket: @ticket }
+    else
+      # Re-render contact page (supply the locals the view expects)
+      @page = Page.find_by(name: 'contact')
+      @editables = EditableFieldsCollection.new(value: @page.editable_fields)
+
+      render 'static_pages/contact', locals: { page: @page, editables: @editables, ticket: @ticket }
+    end
+  end
 
   def notify_tenant!(request)
     AccountNotificationsMailer.with(ticket: request).new_ticket.deliver_later

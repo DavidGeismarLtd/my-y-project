@@ -136,26 +136,11 @@
         end
         
         def lms_course_registration_object
-          @lms_course_registration_object ||= RiseUp::ApiResource::CourseRegistration.new(course_registration_params)
+          @lms_course_registration_object ||= current_tenant.lms_client.retrieve_course_registration(course_registration_params[:id])
         end
 
         def course_registration_params
-          params.require(:content).permit(
-            :created_date, 
-            :updated_date, 
-            :deleted_date, 
-            :id, 
-            :state, 
-            :progress, 
-            :reference, 
-            :score, 
-            :total_time, 
-            :first_connexion, 
-            :last_connexion, 
-            :user_validator,
-            course: [:created_date, :updated_date, :deleted_date, :id, :title, :language, skills: [], reference: nil, categories: [], keywords: [], edu_duration: nil],
-            user: [:created_date, :updated_date, :deleted_date, :id, :firstname, :lastname, :email, :username, :role, id_partner: nil, language: nil]
-          )
+          params.require(:content).permit(:id)
         end
       end
     end

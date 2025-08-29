@@ -1,9 +1,6 @@
 module RiseUp
   module Webhooks
-    class LearningPathsController < ApplicationController
-      skip_before_action :authenticate_user!
-      skip_before_action :verify_authenticity_token
-
+    class LearningPathsController < BaseController
       def handle
         case params[:event_type]
         when 'learning_path_created', 'learning_path_updated'
@@ -39,13 +36,11 @@ module RiseUp
       private
       
       def lms_learning_path_object
-        @lms_learning_path_object ||= RiseUp::ApiResource::TrainingPath.new(
-          learning_path_params
-        )
+        @lms_learning_path_object ||= current_tenant.lms_client.retrieve_learning_path(learning_path_params[:id])
       end
 
       def learning_path_params
-        params.require(:content).permit(:id, :title, :language, :reference, :edu_duration, :created_date, :updated_date, :deleted_date, skills: [], keywords: [], categories: [])
+        params.require(:content).permit(:id)
       end
     end
   end

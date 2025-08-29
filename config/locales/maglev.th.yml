@@ -1,5 +1,8 @@
 th:
   maglev:
+    prompts:
+      translate_page:
+        translate_text: "แปลข้อความต่อไปนี้เป็น %{language_code}: #{text}"
     themes:
       classic:
         categories:

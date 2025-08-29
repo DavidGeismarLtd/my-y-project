@@ -1,5 +1,8 @@
 it:
   maglev:
+    prompts:
+      translate_page:
+        translate_text: "Traduci il seguente testo in %{language_code}: #{text}"
     themes:
       classic:
         categories:

@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 require 'maglev/get_page_fullpath_with_default_locale'
+require 'maglev/translate_page_service'
 
 Maglev.configure do |config|
   # Title of the Editor window
@@ -111,6 +112,7 @@ Maglev.configure do |config|
   # config.reserved_paths = %w(products sign-in search)
 
   config.services = {
-    get_page_fullpath: ::Maglev::GetPageFullpathWithDefaultLocale
+    get_page_fullpath: ::Maglev::GetPageFullpathWithDefaultLocale,
+    translate_page: ::Maglev::TranslatePageService
   }
 end

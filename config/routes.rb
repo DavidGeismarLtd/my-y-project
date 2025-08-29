@@ -24,7 +24,7 @@ Rails.application.routes.draw do
         post 'groups/handle', to: 'groups#handle'
         post 'learning_paths/handle', to: 'learning_paths#handle'
         post 'course_registrations/handle', to: 'course_registrations#handle'
-        post 'training_sessions/handle', to: 'training_sessions#handle'
+        post 'training_sessions/handle', to: 'training_sessions#handle' 
         post 'training_session_registrations/handle', to: 'training_session_registrations#handle'
         post 'learning_path_registrations/handle', to: 'learning_path_registrations#handle'
       end
