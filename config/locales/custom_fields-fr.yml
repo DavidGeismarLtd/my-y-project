@@ -1,0 +1,6 @@
+fr:
+  fffa:
+    custom_fields:
+      club_number:
+        label: Numéro de club
+        placeholder: Entrez le numéro de club
