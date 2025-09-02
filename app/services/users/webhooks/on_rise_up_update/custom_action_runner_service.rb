@@ -12,8 +12,8 @@ module Users
         EXPECTED_ACCOUNTS = %w[fffa].freeze
         attr_reader :lms_user, :account
 
-        def initialize(lms_user, account)
-          @lms_user = lms_user
+        def initialize(lms_user_id, account)
+          @lms_user_id = lms_user_id
           @account = account
         end
 
@@ -25,7 +25,7 @@ module Users
           class_name = "UserCustomActions::OnRiseUpUpdate::#{@account.name.parameterize.underscore.camelize}"
           klass = class_name.safe_constantize
           if klass
-            klass.call(@lms_user, @account)
+            klass.call(@lms_user_id, @account)
           elsif EXPECTED_ACCOUNTS.include?(@account.name.parameterize.underscore)
             Rails.logger.info("No custom after_commit action defined for expected account: #{@account.name}")
           end
