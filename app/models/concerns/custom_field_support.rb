@@ -47,7 +47,46 @@ module CustomFieldSupport
     def cf_entity_type_key
       name.demodulize.underscore
     end
+     # -------------------------------------------------------------------------
+    # Query helpers
+    # -------------------------------------------------------------------------
+
+    # Usage:
+    #   @account.organizations.where_custom_field(name: 'club_number', value: '111')
+    #
+    # Notes:
+    # - Works through joins; DISTINCT avoids duplicates when multiple matches exist.
+    # - Enforces definition.account_id = model.account_id to stay tenant-safe.
+    def where_custom_field(name:, value:)
+      normalized = normalize_cf_key(name)
+
+      cfd_table = Yunoo::CustomFieldDefinition.table_name
+      cfv_table = Yunoo::CustomFieldValue.table_name
+      model_tbl = table_name
+
+      serialized = serialize_cf_query_value(value)
+
+      rel = joins(:custom_field_values, :custom_field_definitions)
+            .where("#{cfd_table}.name = ? AND #{cfd_table}.entity_type = ?", normalized, cf_entity_type_key)
+            .where("#{cfd_table}.account_id = #{model_tbl}.account_id")
+
+      # Support NULL lookups as well
+      rel = if serialized.nil?
+              rel.where("#{cfv_table}.value IS NULL")
+            else
+              rel.where("#{cfv_table}.value = ?", serialized)
+            end
+
+      rel.distinct
+    end
+
+    # Usage:
+    #   @account.organizations.find_by_custom_field(name: 'club_number', value: '111')
+    def find_by_custom_field(name:, value:)
+      where_custom_field(name: name, value: value).first
+    end
   end
+  
 
   def set_custom_field(name, value)
     definition = Yunoo::CustomFieldDefinition.find_by!(
