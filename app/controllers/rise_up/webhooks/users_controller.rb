@@ -77,7 +77,7 @@
             .permit(
               :created_date, :updated_date, :deleted_date, :id,
               :firstname, :lastname, :email, :username, :role,
-              :id_partner, :language, :rhid
+              :id_partner, :language, :rhid, :customfields
             )
             .to_h
             .with_indifferent_access
