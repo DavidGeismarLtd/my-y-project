@@ -14,6 +14,8 @@ module UserCustomActions
       end
 
       def call
+        # log lms_user
+        Rails.logger.info("LMS User (update): #{lms_user.inspect}")
         Rails.logger.info("Rise Up custom fields (update): #{lms_user.customfields.inspect}")
 
         # Extract the external club number (string)

@@ -15,6 +15,8 @@ module UserCustomActions
       end
 
       def call
+        # log lms_user
+        Rails.logger.info("LMS User: #{lms_user.inspect}")
         Rails.logger.info("Rise Up custom fields: #{lms_user.customfields.inspect}")
 
         club_number_value = lms_user.customfields
