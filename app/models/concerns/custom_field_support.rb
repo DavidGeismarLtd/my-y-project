@@ -85,6 +85,35 @@ module CustomFieldSupport
     def find_by_custom_field(name:, value:)
       where_custom_field(name: name, value: value).first
     end
+
+        private
+
+    # Minimal serialization for query values to match how you store them in `value:text`
+    # (mirrors the idea of serialize_cf_value but without needing the definition).
+    # - Booleans => "1"/"0"
+    # - Date/Time/ActiveSupport::TimeWithZone => iso8601
+    # - Numeric => to_s
+    # - nil => nil (so we can query IS NULL)
+    def serialize_cf_query_value(value)
+      case value
+      when nil
+        nil
+      when TrueClass, FalseClass
+        value ? "1" : "0"
+      when Date
+        value.iso8601
+      when Time
+        value.iso8601
+      when ActiveSupport::TimeWithZone
+        value.iso8601
+      when Numeric
+        value.to_s
+      else
+        # If a caller already passes "true"/"false" etc., keep as-is.
+        # You can choose to normalize "true"/"false" here if desired.
+        value.to_s
+      end
+    end
   end
   
 
