@@ -13,7 +13,7 @@ module Users
         attr_reader :lms_user, :account
 
         def initialize(lms_user_id, account)
-          @lms_user = lms_user_id
+          @lms_user_id = lms_user_id
           @account = account
         end
 
