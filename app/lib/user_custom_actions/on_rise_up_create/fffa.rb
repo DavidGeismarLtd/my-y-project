@@ -4,20 +4,25 @@ module UserCustomActions
       YUNOO_CUSTOM_FIELD_NAME  = 'club_number'.freeze
       RISE_UP_CUSTOM_FIELD_NAME = "Club d'affiliation".freeze
 
-      def initialize(lms_user, account)
-        @lms_user = lms_user
+      def initialize(lms_user_id, account)
+        @lms_user_id = lms_user_id
         @account  = account
       end
 
-      def call
-        Rails.logger.info("Rise Up custom fields: #{@lms_user.customfields.inspect}")
 
-        club_number_value = @lms_user.customfields
+      def lms_user
+        @lms_user ||= @account.lms_client.get_user(lms_user_id)
+      end
+
+      def call
+        Rails.logger.info("Rise Up custom fields: #{lms_user.customfields.inspect}")
+
+        club_number_value = lms_user.customfields
           &.find { |f| f['name'] == RISE_UP_CUSTOM_FIELD_NAME }
           &.dig('value')
 
         if club_number_value.blank?
-          Rails.logger.warn("No '#{RISE_UP_CUSTOM_FIELD_NAME}' value on LMS user #{@lms_user.id}")
+          Rails.logger.warn("No '#{RISE_UP_CUSTOM_FIELD_NAME}' value on LMS user #{lms_user.id}")
           return
         end
 
@@ -34,16 +39,16 @@ module UserCustomActions
         ActiveRecord::Base.transaction do
           # Upsert-ish create to avoid duplicates if we’re called twice for the same LMS user
           collaborator = Collaborator.find_or_initialize_by(
-            lms_id:   @lms_user.id,
+            lms_id:   lms_user.id,
             account:  @account
           )
 
           collaborator.assign_attributes(
-            email:      @lms_user.email,
-            lms_email:  @lms_user.email,
-            first_name: @lms_user.first_name,
-            last_name:  @lms_user.last_name,
-            lms_data:   @lms_user # assuming this serializes; otherwise use @lms_user.as_json
+            email:      lms_user.email,
+            lms_email:  lms_user.email,
+            first_name: lms_user.first_name,
+            last_name:  lms_user.last_name,
+            lms_data:   lms_user # assuming this serializes; otherwise use lms_user.as_json
           )
 
           collaborator.save!
@@ -53,10 +58,10 @@ module UserCustomActions
             organization.collaborators << collaborator
           end
 
-          Rails.logger.info("Added collaborator #{collaborator.id} to organization #{organization.id} for user #{@lms_user.email}")
+          Rails.logger.info("Added collaborator #{collaborator.id} to organization #{organization.id} for user #{lms_user.email}")
         end
       rescue ActiveRecord::RecordInvalid => e
-        Rails.logger.error("Failed to create/attach collaborator for LMS user #{@lms_user.id}: #{e.class} #{e.message}")
+        Rails.logger.error("Failed to create/attach collaborator for LMS user #{lms_user.id}: #{e.class} #{e.message}")
         raise
       end
     end

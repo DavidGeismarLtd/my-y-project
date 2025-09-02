@@ -5,11 +5,11 @@ module Users
         queue_as :default
         sidekiq_options retry: false
 
-        def perform(lms_user, account_id)
+        def perform(lms_user_id, account_id)
           account = Account.find(account_id)
-          ::Users::Webhooks::OnRiseUpUpdate::CustomActionRunnerService.call(lms_user, account)
+          ::Users::Webhooks::OnRiseUpUpdate::CustomActionRunnerService.call(lms_user_id, account)
         rescue => e
-          Rails.logger.error("Custom user action failed for LMS User ID #{lms_user["id"]}: #{e.message}")
+          Rails.logger.error("Custom user action failed for LMS User ID #{lms_user_id}: #{e.message}")
           Sentry.capture_exception(e)
         end
       end

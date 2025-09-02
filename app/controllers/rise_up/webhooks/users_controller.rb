@@ -18,7 +18,7 @@
         def create
           Rails.logger.info "Processing user creation for LMS ID: #{params[:content][:id]}"
           if ACCOUNTS_WITH_CUSTOM_ACTIONS.include?(current_tenant.name.parameterize.underscore)
-            ::Users::Webhooks::OnRiseUpCreate::CustomActionJob.perform_later(lms_user, current_tenant.id)
+            ::Users::Webhooks::OnRiseUpCreate::CustomActionJob.perform_later(user_params[:id], current_tenant.id)
           end
           # just render 200 # no message
           render json: {}, status: :ok
@@ -34,7 +34,7 @@
 
           Rails.logger.info "Processing user update for LMS ID: #{params[:content][:id]}"
           if ACCOUNTS_WITH_CUSTOM_ACTIONS.include?(current_tenant.name.parameterize.underscore)
-            ::Users::Webhooks::OnRiseUpUpdate::CustomActionJob.perform_later(lms_user, current_tenant.id)
+            ::Users::Webhooks::OnRiseUpUpdate::CustomActionJob.perform_later(user_params[:id], current_tenant.id)
           end
 
           user = User.find_by(lms_id: params[:content][:id]) || User.find_by(email: params[:content][:email])
@@ -68,19 +68,9 @@
           render json: {}, status: :ok
         end
 
-
-        private
-
-        def lms_user
-          @lms_user ||= params
-            .require(:content)
-            .permit(
-              :created_date, :updated_date, :deleted_date, :id,
-              :firstname, :lastname, :email, :username, :role,
-              :id_partner, :language, :rhid, :customfields
-            )
-            .to_h
-            .with_indifferent_access
+        def user_params
+        #  use the above example to define the expected parameters
+          params.require(:content).permit(:id)
         end
       end
     end

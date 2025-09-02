@@ -4,35 +4,39 @@ module UserCustomActions
       YUNOO_CUSTOM_FIELD_NAME   = 'club_number'.freeze
       RISE_UP_CUSTOM_FIELD_NAME = "Club d'affiliation".freeze
 
-      def initialize(lms_user, account)
-        @lms_user = lms_user
+      def initialize(lms_user_id, account)
+        @lms_user_id = lms_user_id
         @account  = account
       end
 
+      def lms_user
+        @lms_user ||= @account.lms_client.get_user(lms_user_id)
+      end
+
       def call
-        Rails.logger.info("Rise Up custom fields (update): #{@lms_user['customfields'].inspect}")
+        Rails.logger.info("Rise Up custom fields (update): #{lms_user.customfields.inspect}")
 
         # Extract the external club number (string)
-        club_number_value = Array(@lms_user['customfields'])
+        club_number_value = Array(lms_user.customfields)
           .find { |f| f['name'] == RISE_UP_CUSTOM_FIELD_NAME }
           &.dig('value')
 
         collaborator = find_collaborator
         unless collaborator
-          Rails.logger.info("No collaborator found for LMS ID #{@lms_user['id']} or email #{@lms_user['email']} in account #{@account.id}; cannot update.")
+          Rails.logger.info("No collaborator found for LMS ID #{lms_user.id} or email #{lms_user.email} in account #{@account.id}; cannot update.")
           return
         end
 
         ActiveRecord::Base.transaction do
           # Keep collaborator profile up to date
           collaborator.assign_attributes(
-            email:      @lms_user['email'],
-            lms_email:  @lms_user['email'],
-            first_name: @lms_user['firstname'],
-            last_name:  @lms_user['lastname'],
-            username:   @lms_user['username'],
-            lms_data:   @lms_user,
-            lms_id:     @lms_user['id'],
+            email:      lms_user.email,
+            lms_email:  lms_user.email,
+            first_name: lms_user.firstname,
+            last_name:  lms_user.lastname,
+            username:   lms_user.username,
+            lms_data:   lms_user,
+            lms_id:     lms_user.id,
             account:    @account
           )
           collaborator.save!
@@ -64,11 +68,11 @@ module UserCustomActions
               Rails.logger.warn("No organization found with #{YUNOO_CUSTOM_FIELD_NAME}=#{club_number_value.inspect} in account #{@account.id}. Leaving org memberships unchanged.")
             end
           else
-            Rails.logger.warn("No '#{RISE_UP_CUSTOM_FIELD_NAME}' value on LMS user #{@lms_user['id']}. Leaving org memberships unchanged.")
+            Rails.logger.warn("No '#{RISE_UP_CUSTOM_FIELD_NAME}' value on LMS user #{lms_user.id}. Leaving org memberships unchanged.")
           end
         end
       rescue ActiveRecord::RecordInvalid => e
-        Rails.logger.error("Failed to update/move collaborator for LMS user #{@lms_user['id']}: #{e.class} #{e.message}")
+        Rails.logger.error("Failed to update/move collaborator for LMS user #{lms_user.id}: #{e.class} #{e.message}")
         raise
       end
 
@@ -76,8 +80,8 @@ module UserCustomActions
 
       # Prefer matching by (lms_id, account) then fall back to (email, account)
       def find_collaborator
-        Collaborator.find_by(lms_id: @lms_user['id'], account_id: @account.id) ||
-          Collaborator.find_by(email: @lms_user['email'], account_id: @account.id)
+        Collaborator.find_by(lms_id: lms_user.id, account_id: @account.id) ||
+          Collaborator.find_by(email: lms_user.email, account_id: @account.id)
       end
     end
   end

@@ -41,6 +41,7 @@ class CustomerDashboard < Administrate::BaseDashboard
     email
     first_name
     last_name
+    created_at
   ].freeze
 
   # SHOW_PAGE_ATTRIBUTES
