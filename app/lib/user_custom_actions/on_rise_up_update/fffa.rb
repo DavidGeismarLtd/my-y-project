@@ -61,8 +61,7 @@ module UserCustomActions
               end
 
               unless target_org.collaborators.exists?(id: collaborator.id)
-                target_org.collaborators << collaborator
-                Rails.logger.info("Added collaborator #{collaborator.id} to organization #{target_org.id} for club_number=#{club_number_value.inspect}")
+                add_user_to_organization(target_org)
               else
                 Rails.logger.info("Collaborator #{collaborator.id} already in organization #{target_org.id}; no change")
               end
@@ -73,12 +72,34 @@ module UserCustomActions
             Rails.logger.warn("No '#{RISE_UP_CUSTOM_FIELD_NAME}' value on LMS user #{lms_user.id}. Leaving org memberships unchanged.")
           end
         end
-      rescue ActiveRecord::RecordInvalid => e
-        Rails.logger.error("Failed to update/move collaborator for LMS user #{lms_user.id}: #{e.class} #{e.message}")
-        raise
       end
 
       private
+
+      def remove_user_from_organizations(collaborator)
+        
+      end
+
+      def add_user_to_organization(organization)
+        payload = {
+          'email'      => lms_user.email.downcase,
+          'first_name' => lms_user.firstname,
+          'last_name'  => lms_user.lastname,
+          'username'   => lms_user.username,
+          'lms_id'     => lms_user.id,
+          'lms_data'  => lms_user
+        }.compact
+
+        # log payload
+        Rails.logger.info("Payload: #{payload.inspect}")
+
+        begin
+          Organizations::CreateCollaboratorService.call(organization, payload)
+        rescue Organizations::ExistingCollabatorError
+          Rails.logger.info("User #{user.email} already exists in organization #{@organization.name}")
+          # Already linked to this organization — safe to skip.
+        end
+      end
 
       # Prefer matching by (lms_id, account) then fall back to (email, account)
       def find_collaborator

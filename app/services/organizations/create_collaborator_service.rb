@@ -126,7 +126,10 @@ module Organizations
         lms_email: raw_data['email'],
         first_name: raw_data['first_name'],
         last_name: raw_data['last_name'],
-        account_id: organization.account.id
+        username: raw_data['username'],
+        lms_id: raw_data['lms_id'],
+        account_id: organization.account.id,
+        lms_data: raw_data
       }
     end
 

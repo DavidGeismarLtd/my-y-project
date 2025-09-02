@@ -38,33 +38,31 @@ module UserCustomActions
 
         Rails.logger.info("Found organization #{organization.id} with #{YUNOO_CUSTOM_FIELD_NAME}=#{club_number_value.inspect}")
 
-        ActiveRecord::Base.transaction do
-          # Upsert-ish create to avoid duplicates if we’re called twice for the same LMS user
-          collaborator = Collaborator.find_or_initialize_by(
-            lms_id:   lms_user.id,
-            account:  @account
-          )
+        add_user_to_organization(organization)
+      end
 
-          collaborator.assign_attributes(
-            email:      lms_user.email,
-            lms_email:  lms_user.email,
-            first_name: lms_user.first_name,
-            last_name:  lms_user.last_name,
-            lms_data:   lms_user # assuming this serializes; otherwise use lms_user.as_json
-          )
 
-          collaborator.save!
+      private
 
-          # Associate precisely the collaborator we just saved (no race)
-          unless organization.collaborators.exists?(id: collaborator.id)
-            organization.collaborators << collaborator
-          end
+      def add_user_to_organization(organization)
+        payload = {
+          'email'      => lms_user.email.downcase,
+          'first_name' => lms_user.firstname,
+          'last_name'  => lms_user.lastname,
+          'username'   => lms_user.username,
+          'lms_id'     => lms_user.id,
+          'lms_data'  => lms_user
+        }.compact
 
-          Rails.logger.info("Added collaborator #{collaborator.id} to organization #{organization.id} for user #{lms_user.email}")
+        # log payload
+        Rails.logger.info("Payload: #{payload.inspect}")
+
+        begin
+          Organizations::CreateCollaboratorService.call(organization, payload)
+        rescue Organizations::ExistingCollabatorError
+          Rails.logger.info("User #{user.email} already exists in organization #{@organization.name}")
+          # Already linked to this organization — safe to skip.
         end
-      rescue ActiveRecord::RecordInvalid => e
-        Rails.logger.error("Failed to create/attach collaborator for LMS user #{lms_user.id}: #{e.class} #{e.message}")
-        raise
       end
     end
   end
