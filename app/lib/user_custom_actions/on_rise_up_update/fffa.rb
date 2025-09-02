@@ -10,7 +10,7 @@ module UserCustomActions
       end
 
       def lms_user
-        @lms_user ||= @account.lms_client.get_user(lms_user_id)
+        @lms_user ||= @account.lms_client.get_user(@lms_user_id)
       end
 
       def call

@@ -4,7 +4,7 @@ module UserCustomActions
     class Fffa < ApplicationService
       CUSTOM_FIELD_NAME = 'Club d\'affiliation'.freeze
       def initialize(lms_user_id, account)
-        @lms_user_id = lms_user_id
+        @lms_user_id = @lms_user_id
         @account = account
       end
 
