@@ -203,8 +203,10 @@ Rails.application.routes.draw do
     get 'partials/sessions-modal', to: 'partials#sessions_modal', as: :sessions_modal
   end
 
+  post "/maglev/api/pages/:page_id/translations", to: 'maglev_overrides/page_translations#create', as: :maglev_page_translations
   # [MAGLEV] For more information, go to https://doc.maglev.dev
   # [MAGLEV] Editor UI + preview endpoint
+  
   mount Maglev::Pro::Engine => '/maglev', as: :maglev
 
   # # [Maglev] Sitemap.xml

@@ -1,4 +1,5 @@
 require 'maglev/translate_page'
+require 'maglev/fetch_site'
 
 module Maglev
   class TranslatePageService < ::Maglev::TranslatePage
@@ -9,7 +10,15 @@ module Maglev
       translate_with_openai(text)
     end
 
-    private
+    protected
+
+    def site
+      @site ||= ::Maglev::FetchSite.new.call
+    end
+
+    def theme
+      @theme ||= ::Maglev::FetchTheme.new.call
+    end
     
     def translate_with_openai(text)
         response = openai_client.chat(
