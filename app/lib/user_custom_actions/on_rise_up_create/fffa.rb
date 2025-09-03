@@ -2,7 +2,7 @@ module UserCustomActions
   module OnRiseUpCreate
     class Fffa < ApplicationService
       YUNOO_CUSTOM_FIELD_NAME  = 'club_number'.freeze
-      RISE_UP_CUSTOM_FIELD_NAME = "Club d'affiliation".freeze
+      RISE_UP_CUSTOM_FIELD_NAME = "club_d_affiliation".freeze
 
       def initialize(lms_user_id, account)
         @lms_user_id = lms_user_id
@@ -18,11 +18,8 @@ module UserCustomActions
       def call
         # log lms_user
         Rails.logger.info("LMS User: #{lms_user.inspect}")
-        Rails.logger.info("Rise Up custom fields: #{lms_user.customfields.inspect}")
 
-        club_number_value = lms_user.customfields
-          &.find { |f| f['name'] == RISE_UP_CUSTOM_FIELD_NAME }
-          &.dig('value')
+        club_number_value = lms_user.club_d_affiliation
 
         if club_number_value.blank?
           Rails.logger.warn("No '#{RISE_UP_CUSTOM_FIELD_NAME}' value on LMS user #{lms_user.id}")

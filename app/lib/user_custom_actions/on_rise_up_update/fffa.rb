@@ -2,7 +2,7 @@ module UserCustomActions
   module OnRiseUpUpdate
     class Fffa < ApplicationService
       YUNOO_CUSTOM_FIELD_NAME   = 'club_number'.freeze
-      RISE_UP_CUSTOM_FIELD_NAME = "Club d'affiliation".freeze
+      RISE_UP_CUSTOM_FIELD_NAME = "club_d_affiliation".freeze
 
       def initialize(lms_user_id, account)
         @lms_user_id = lms_user_id
@@ -16,11 +16,8 @@ module UserCustomActions
 
       def call
         Rails.logger.info("LMS User (update): #{lms_user.inspect}")
-        Rails.logger.info("Rise Up custom fields (update): #{lms_user.customfields.inspect}")
-
-        club_number_value = Array(lms_user.customfields)
-                            .find { |f| f['name'] == RISE_UP_CUSTOM_FIELD_NAME }
-                            &.dig('value')
+        
+        club_number_value = lms_user.club_d_affiliation
 
         collaborator = find_collaborator
         unless collaborator
