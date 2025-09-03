@@ -10,24 +10,23 @@ module Maglev
     end
 
     private
-
+    
     def translate_with_openai(text)
-      response = openai_client.chat(
-        parameters: {
-          model: 'gpt-4o-mini', # Use the latest available OpenAI model
-          messages: [
-            {
-              role: 'system',
-              content: 'You are a helpful translator.'
-            },
-            {
-              role: 'user',
-              content: translation_prompt(locale, text)
-            }
-          ]
-        }
-      )
-
+        response = openai_client.chat(
+          parameters: {
+            model: 'gpt-4o-mini', # Use the latest available OpenAI model
+            messages: [
+              {
+                role: 'system',
+                content: 'You are a helpful translator.'
+              },
+              {
+                role: 'user',
+                content: translation_prompt(locale, text)
+              }
+            ]
+          }
+        )
       extract_translation(response)
     rescue StandardError => e
       Rails.logger.error("[Maglev::TranslatePageService] Translation failed: #{e.message}")

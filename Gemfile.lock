@@ -61,7 +61,7 @@ GIT
 
 GIT
   remote: https://github.com/maglevhq/maglev-core.git
-  revision: ce8480599f8bd215e29a8ef868c4eb6d0881d6fb
+  revision: 602bb78c602ba63d1913a88e096b8ec0a7362e9d
   branch: feat-translate-page-service
   specs:
     maglevcms (2.0.0)
@@ -261,7 +261,7 @@ GEM
     coderay (1.1.3)
     color (1.8)
     concurrent-ruby (1.3.5)
-    connection_pool (2.5.3)
+    connection_pool (2.5.4)
     countries (5.2.1)
       unaccent (~> 0.3)
     country_select (9.0.0)
