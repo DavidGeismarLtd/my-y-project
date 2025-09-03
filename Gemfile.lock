@@ -24,7 +24,7 @@ GIT
 
 GIT
   remote: https://github.com/DavidGeismarLtd/riseup.git
-  revision: 91097799ebd554541197eb1fa839a6ba19dd8c91
+  revision: ee23f1513f0e05cf6b3e25d8f9071ac89574208f
   branch: master
   specs:
     rise_up (1.0.0)
