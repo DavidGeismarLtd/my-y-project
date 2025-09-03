@@ -40,12 +40,12 @@
           user = User.find_by(lms_id: params[:content][:id]) || User.find_by(email: params[:content][:email])
           if user
             user.update(
-              first_name: lms_user["firstname"],
-              last_name: lms_user["lastname"],
-              lms_email: lms_user["email"],
-              username: lms_user["username"],
+              first_name: lms_user.firstname,
+              last_name: lms_user.lastname,
+              lms_email: lms_user.email,
+              username: lms_user.username,
               lms_data: lms_user,
-              lms_id: lms_user["id"]
+              lms_id: lms_user.id
             )
             render json: { message: 'User updated successfully' }, status: :ok
           else
@@ -66,6 +66,10 @@
           end
 
           render json: {}, status: :ok
+        end
+
+        def lms_user
+          @lms_user ||= current_tenant.lms_client.get_user(params[:content][:id])
         end
       end
     end
