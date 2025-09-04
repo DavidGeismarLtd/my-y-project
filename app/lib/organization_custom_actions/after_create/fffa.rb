@@ -11,7 +11,7 @@ module OrganizationCustomActions
       def call
         return unless @organization.club_number.present?
 
-        @lms_client.retrieve_users({ CUSTOM_FIELD_NAME => @organization.club_number }).each do |user|
+        @lms_client.retrieve_all_pages_users({ CUSTOM_FIELD_NAME => @organization.club_number }).each do |user|
           next if user.email.blank? || user.email.downcase == @organization.organization_owner.email.downcase
 
           payload = {
