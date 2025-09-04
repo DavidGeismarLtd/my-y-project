@@ -56,6 +56,7 @@ module UserCustomActions
         Rails.logger.info("Payload: #{payload.inspect}")
 
         begin
+          Rails.logger.info("Creating collaborator in organization #{organization.id}")
           Organizations::CreateCollaboratorService.call(organization, payload)
         rescue Organizations::ExistingCollabatorError
           Rails.logger.info("User #{user.email} already exists in organization #{@organization.name}")

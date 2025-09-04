@@ -37,6 +37,7 @@ module Organizations
 
     def call
       ActsAsTenant.with_tenant(organization.account) do
+        Rails.logger.info("Creating collaborator in organization #{organization.id}")
         create_collaborator!
         return unless account.lms_type_three_sixty_learning?
 
@@ -48,6 +49,7 @@ module Organizations
 
     def create_collaborator!
       if collaborator_in_organization?
+        Rails.logger.info("Collaborator already in organization #{organization.id}")
         raise ExistingCollabatorError,
               "#{raw_data[:email]} already present in #{organization.name}"
       end
@@ -65,6 +67,7 @@ module Organizations
     def add_collaborator_to_organization!
       # creating collaborator on lms
       # and in organization (extract to service)
+      Rails.logger.info("collaborator : #{collaborator.inspect}")
       ActiveRecord::Base.transaction do
         OrganizationsUser.create!(
           organization:,

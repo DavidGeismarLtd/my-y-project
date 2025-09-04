@@ -9,17 +9,16 @@ module Organizations
   module AfterCommit
     class CustomActionRunnerService < ApplicationService
       EXPECTED_ACCOUNTS = %w[fffa].freeze
-      attr_reader :organization_id
+      attr_reader :organization
 
-      def initialize(organization_id)
-        @organization_id = organization_id
+      def initialize(organization)
+        @organization = organization
       end
 
 
       # parameterize.underscore.camelize handles unexpected characters and formatting
       # safe_constantize avoids raising if the class doesn't exist
       def call
-        organization = Organization.find_by(id: @organization_id)
         # why do we check for organization&.account?
         # Cause the job to fail
         # Trigger Sentry
