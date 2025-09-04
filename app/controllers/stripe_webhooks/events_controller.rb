@@ -368,10 +368,10 @@ module StripeWebhooks
     end
 
     def current_event
-      account = Account.find_by(
-        domain: request.domain,
-        subdomain: request.subdomain
-      )
+      # account = Account.find_by(
+      #   domain: request.domain,
+      #   subdomain: request.subdomain
+      # )
       # Ensures that this is the Stripe Webhook that emited this event
       # badly named param shoudl be stripe_event_mode
       # log Stripe account mode

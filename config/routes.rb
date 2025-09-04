@@ -10,9 +10,6 @@ Rails.application.routes.draw do
   end
   # redirects to marketing website if root_subdomai
   get '/terms-and-conditions', to: 'static_pages#platform_terms'
-  namespace :magic_forms do
-    resources :form_results, only: [:create]
-  end
 
   constraints(Constraint::IsYunooPlatform.new) do
 
