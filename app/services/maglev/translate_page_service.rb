@@ -73,6 +73,21 @@ module Maglev
     end
 
 
+
+    def replace_translations_in_all_sections
+      [page, site].each do |source|
+        begin
+          source.sections_translations = JSON.parse(replace_translated_text(source.sections_translations.to_json))
+        rescue JSON::ParserError => e
+          Rails.logger.info("-----------------------------------------------------------------------")
+          Rails.logger.info("Faulty text : #{replace_translated_text(source.sections_translations.to_json)}")
+          Rails.logger.info("-----------------------------------------------------------------------")
+          Rails.logger.error("[Maglev::TranslatePageService] Failed to parse JSON: #{e.message}")
+        end
+      end
+    end
+
+
     def prepare_translate_section(section)
       Rails.logger.info("Preparing to translate section #{section['type']}: #{section.inspect}")
       definition = theme.sections.find(section['type'])
