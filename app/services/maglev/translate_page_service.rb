@@ -11,14 +11,6 @@ module Maglev
     end
 
     protected
-
-    def site
-      @site ||= ::Maglev::FetchSite.new.call
-    end
-
-    def theme
-      @theme ||= ::Maglev::FetchTheme.new.call
-    end
     
     def translate_with_openai(text)
         response = openai_client.chat(
@@ -78,6 +70,17 @@ module Maglev
       @openai_client ||= OpenAI::Client.new(
         access_token: ENV.fetch('OPENAI_API_KEY', nil)
       )
+    end
+
+
+    def prepare_translate_section(section)
+      Rails.logger.info("Preparing to translate section #{section['type']}: #{section.inspect}")
+      definition = theme.sections.find(section['type'])
+
+      Rails.logger.info("Section definition: #{definition.inspect}")
+
+      prepare_translate_settings(section, definition)
+      prepare_translate_section_blocks(section, definition)
     end
   end
 end
