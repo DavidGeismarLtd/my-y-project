@@ -359,10 +359,10 @@ module StripeWebhooks
     end
 
     def account_id
-      case current_event.type
-      when SUBSCRIPTION_UPDATED_EVENT_TYPE, SUBSCRIPTION_CREATED_EVENT_TYPE, SESSION_COMPLETED_EVENT_TYPE, SUBSCRIPTION_DELETED_EVENT_TYPE, INVOICE_PAID_EVENT_TYPE
-        payload_object[:metadata][:account_id]
-      when CUSTOMER_UPDATED_EVENT_TYPE
+      id = payload_object[:metadata][:account_id]
+      if id.present?
+        id
+      else
         billable.account.id
       end
     end
