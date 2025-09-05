@@ -37,8 +37,6 @@ module Maglev
     def extract_translation(response)
       # Navigate safely through the response structure
       translation = response.dig('choices', 0, 'message', 'content').to_s.strip
-
-      ERB::Util.html_escape_once(translation)
     end
 
     def translation_prompt(target_locale, text)

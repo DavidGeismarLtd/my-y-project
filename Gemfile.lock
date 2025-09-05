@@ -61,7 +61,7 @@ GIT
 
 GIT
   remote: https://github.com/maglevhq/maglev-core.git
-  revision: ec64cc893f8c462cbf9101aee2bd1458bf05707c
+  revision: 4ac670b9f3bcb28c5290f57d95ea02b947beded2
   branch: feat-translate-page-service
   specs:
     maglevcms (2.0.0)
