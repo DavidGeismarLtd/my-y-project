@@ -55,7 +55,7 @@
 #  index_users_on_username_and_account_id            (username,account_id) UNIQUE
 #
 class Collaborator < User
-  attr_accessor :skip_password_validation  # virtual attribute to skip password validation while saving
+  attr_accessor :skip_password_validation
 
   has_many :organizations, through: :organizations_users, foreign_key: 'user_id'
   has_many :registrations, dependent: :destroy, foreign_key: :user_id
@@ -104,6 +104,11 @@ class Collaborator < User
   end
 
   protected
+
+  # This override makes email optional for users that have a provider set (i.e. JWT users)
+  def email_required?
+    !username.present?
+  end
 
   def password_required?
     return false if skip_password_validation
