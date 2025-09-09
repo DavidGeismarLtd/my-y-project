@@ -24,6 +24,7 @@ module Organizations
       additional_information
       custom
       label
+      lms_id
     ].freeze
 
     attr_accessor :organization, :raw_data, :account
