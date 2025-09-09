@@ -121,6 +121,8 @@ module Organizations
       return @collaborator if @collaborator
 
       candidate_user = User.find_by(email: raw_data['email'])
+      # log collaborator_params
+      Rails.logger.info("Collaborator params: #{collaborator_params.inspect}")
       @collaborator ||= candidate_user || Collaborator.new(collaborator_params)
     end
 
