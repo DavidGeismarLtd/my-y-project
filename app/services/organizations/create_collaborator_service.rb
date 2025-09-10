@@ -52,7 +52,7 @@ module Organizations
       if collaborator_in_organization?
         Rails.logger.info("Collaborator already in organization #{organization.id}")
         raise ExistingCollabatorError,
-              "#{raw_data[:email]} already present in #{organization.name}"
+              "#{raw_data[:email]}, or lms_id: #{raw_data[:lms_id]} already present in #{organization.name}"
       end
       collaborator.skip_password_validation = true
       add_collaborator_to_organization!
@@ -119,6 +119,7 @@ module Organizations
 
     def collaborator
       return @collaborator if @collaborator
+      Rails.logger.info("Finding or creating collaborator for #{raw_data.inspect}")
       candidate_user = if raw_data['lms_id'].present?
           User.find_by(lms_id: raw_data['lms_id'])
         else
@@ -180,11 +181,14 @@ module Organizations
     end
 
     def collaborator_in_organization?
-      OrganizationsUser
-        .joins(:user)
-        .where(
-          'user.email': raw_data['email'], organization_id: organization.id
-        ).first
+      scope = OrganizationsUser.joins(:user)
+                              .where(organization_id: organization.id)
+
+      if raw_data['lms_id'].present?
+        scope.exists?(users: { lms_id: raw_data['lms_id'] })
+      else
+        scope.exists?(users: { email: raw_data['email'] })
+      end
     end
   end
 end
