@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.2].define(version: 2025_08_18_123255) do
+ActiveRecord::Schema[7.2].define(version: 2025_09_10_092436) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_stat_statements"
   enable_extension "plpgsql"
@@ -405,6 +405,13 @@ ActiveRecord::Schema[7.2].define(version: 2025_08_18_123255) do
     t.index ["account_id"], name: "index_editable_fields_on_account_id"
     t.index ["label", "page_id"], name: "index_editable_fields_on_label_and_page_id", unique: true
     t.index ["page_id"], name: "index_editable_fields_on_page_id"
+  end
+
+  create_table "email_signatures", force: :cascade do |t|
+    t.string "singleton_key"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["singleton_key"], name: "index_email_signatures_on_singleton_key", unique: true
   end
 
   create_table "entities", force: :cascade do |t|
@@ -1818,8 +1825,8 @@ ActiveRecord::Schema[7.2].define(version: 2025_08_18_123255) do
     t.string "paystack_test_customer_id"
     t.datetime "lms_suspension_date"
     t.string "username", null: false
+    t.index "lower((email)::text), account_id", name: "uniq_non_collab_email_per_account", unique: true, where: "(((type)::text <> 'Collaborator'::text) AND (email IS NOT NULL) AND ((email)::text <> ''::text))"
     t.index ["account_id"], name: "index_users_on_account_id"
-    t.index ["email", "account_id"], name: "index_users_on_email_and_account_id", unique: true
     t.index ["invitation_token"], name: "index_users_on_invitation_token", unique: true
     t.index ["invited_by_id"], name: "index_users_on_invited_by_id"
     t.index ["invited_by_type", "invited_by_id"], name: "index_users_on_invited_by_type_and_invited_by_id"
