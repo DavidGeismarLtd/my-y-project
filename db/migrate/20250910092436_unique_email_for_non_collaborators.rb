@@ -2,10 +2,14 @@ class UniqueEmailForNonCollaborators < ActiveRecord::Migration[7.2]
   disable_ddl_transaction! # safer on big tables
 
   def up
-    # If it exists, drop the old index. If it’s already gone, this won’t error.
-    remove_index :users, name: "index_users_on_email_and_account_id", if_exists: true
+    # 1) Drop old index only if it exists (avoids error on reruns)
+    if index_name_exists?(:users, "index_users_on_email_and_account_id")
+      remove_index :users, name: "index_users_on_email_and_account_id"
+    else
+      say "Old index index_users_on_email_and_account_id already absent, skipping"
+    end
 
-    # Add the new partial, case-insensitive unique index (only if not already present).
+    # 2) Add the new partial unique index only if not already present
     add_index :users,
               "lower(email), account_id",
               unique: true,
