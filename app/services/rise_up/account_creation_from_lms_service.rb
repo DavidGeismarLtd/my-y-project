@@ -19,7 +19,8 @@ module RiseUp
                   :text_color_on_gradient,
                   :riseup_cloud,
                   :rise_up_company_id,
-                  :rise_up_hmac_webhook_signature_secret
+                  :rise_up_hmac_webhook_signature_secret,
+                  :live_stripe_account_api_key
 
     def initialize(
       subdomain:,
@@ -52,6 +53,7 @@ module RiseUp
       text_color_on_gradient: nil,
       rise_up_company_id: nil,
       rise_up_hmac_webhook_signature_secret: nil,
+      live_stripe_account_api_key: nil,
       riseup_cloud: 'aws'
     )
       super(
@@ -71,7 +73,7 @@ module RiseUp
         theme: theme,
         riseup_cloud: riseup_cloud,
         rise_up_company_id: rise_up_company_id,
-        rise_up_hmac_webhook_signature_secret: rise_up_hmac_webhook_signature_secret
+        rise_up_hmac_webhook_signature_secret: rise_up_hmac_webhook_signature_secret,
       )
       
       self.with_lms_sync = with_lms_sync
@@ -84,6 +86,7 @@ module RiseUp
       self.rise_up_hmac_webhook_signature_secret = rise_up_hmac_webhook_signature_secret
       self.riseup_cloud = riseup_cloud
       self.rise_up_company_id = rise_up_company_id
+      self.live_stripe_account_api_key = live_stripe_account_api_key
     
       defaults = AccountDefaults.app_styles
     
@@ -105,7 +108,8 @@ module RiseUp
         rise_up_private_api_key:,
         rise_up_public_api_key:,
         rise_up_sso_secret:,
-        rise_up_partner_id:
+        rise_up_partner_id:,
+        live_stripe_account_api_key:
       )
       sync_with_lms if with_lms_sync
       app_style = @account.app_style

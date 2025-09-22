@@ -128,7 +128,8 @@ module RiseUp
         text_color_on_gradient: @decrypted_params[:text_color_on_gradient],
         riseup_cloud: @decrypted_params[:riseup_cloud] || 'aws',
         rise_up_company_id: @decrypted_params[:rise_up_company_id],
-        rise_up_hmac_webhook_signature_secret: @decrypted_params[:rise_up_hmac_webhook_signature_secret]
+        rise_up_hmac_webhook_signature_secret: @decrypted_params[:rise_up_hmac_webhook_signature_secret],
+        live_stripe_account_api_key: @decrypted_params[:live_stripe_account_api_key]
       }
     end
 
