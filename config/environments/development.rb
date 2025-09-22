@@ -76,6 +76,7 @@ Rails.application.configure do
   # INSERT_NEW_HOST
   config.hosts << "riseup-fr-en-eur-gbp-maglev-with-stripe-enterprise.lvh.me"
   config.hosts << "riseup-fr-en-eur-gbp-maglev-with-stripe-enterprise.lvh.me"
+  config.hosts << "riseup-fr-en-eur-gbp-maglev-with-stripe-enterprise.lvh.me"
   config.hosts << "fffasssss.lvh.me"
   config.hosts << "fffa.lvh.me"
   config.hosts << "riseup-fr-en-eur-gbp-maglev-with-stripe-enterprise.lvh.me"
