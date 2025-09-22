@@ -40,6 +40,7 @@
     <% Rails.logger.info("@catalog: #{@catalog.inspect}") %>
     <% Rails.logger.info("@catalog.title: #{@catalog.title}") %>
     <% Rails.logger.info("@catalog.subtitle: #{@catalog.subtitle}") %>
+    <% Rails.logger.info("@account.default_language_code: #{I18n.locale}") %>
     <h1 id='hero-title' class="text-4xl font-bold my-12 text-color-gradient-bg mt-0 mb-4">
       <%= raw @catalog.title %>
     </h1>
