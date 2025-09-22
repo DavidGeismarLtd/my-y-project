@@ -1,7 +1,7 @@
 # app/services/customer_custom_actions/after_create/fffa.rb
 module CustomerCustomActions
   module AfterCreate
-    class Fffa < ApplicationService
+    class RiseUpContent < ApplicationService
       HUBSPOT_EVENTS_ENDPOINT = "https://api.hubapi.com/events/v3/send"
 
       def initialize(customer)
