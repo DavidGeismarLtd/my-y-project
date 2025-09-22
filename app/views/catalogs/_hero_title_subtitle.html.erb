@@ -34,6 +34,12 @@
   </h1>
 <% else %>
   <div id="editables-texts-catalog-page">
+    <%# log catalog %>
+    <%# log account %>
+    <% Rails.logger.info("@account: #{@account.inspect}") %>
+    <% Rails.logger.info("@catalog: #{@catalog.inspect}") %>
+    <% Rails.logger.info("@catalog.title: #{@catalog.title}") %>
+    <% Rails.logger.info("@catalog.subtitle: #{@catalog.subtitle}") %>
     <h1 id='hero-title' class="text-4xl font-bold my-12 text-color-gradient-bg mt-0 mb-4">
       <%= raw @catalog.title %>
     </h1>
