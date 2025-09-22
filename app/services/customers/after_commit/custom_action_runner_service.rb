@@ -29,7 +29,7 @@ module Customers
         account = customer.account
         class_name = "CustomerCustomActions::AfterCreate::#{account.name.parameterize.underscore.camelize}"
         klass = class_name.safe_constantize
-
+        Rails.logger.info("CustomActionRunnerService for customer #{customer.id} in account #{account.id} #{account.name}")
         if klass
           klass.new(customer).call
         elsif EXPECTED_ACCOUNTS.include?(account.name.parameterize.underscore)

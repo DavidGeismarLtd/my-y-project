@@ -7,6 +7,7 @@ module Customers
       def perform(customer_id)
         customer = Customer.find(customer_id)
         account = customer.account
+        Rails.logger.info("CustomActionJob for customer #{customer_id} in account #{account.id} #{account.name}")
         ActsAsTenant.with_tenant(account) do
           ::Customers::AfterCommit::CustomActionRunnerService.call(customer)
         end
