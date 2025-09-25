@@ -1,7 +1,7 @@
 module Customers
   module CustomActionsCallbacks
     extend ActiveSupport::Concern
-    EXPECTED_ACCOUNTS = %w[rise_up_content].freeze
+    EXPECTED_ACCOUNTS = %w[riseupcontent].freeze
 
     included do
       after_commit :perform_custom_actions
