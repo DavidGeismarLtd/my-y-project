@@ -1,64 +1,61 @@
-# app/services/customer_custom_actions/after_create/fffa.rb
+# app/services/customer_custom_actions/after_create/riseupcontent.rb
 module CustomerCustomActions
   module AfterCreate
     class Riseupcontent < ApplicationService
-      HUBSPOT_EVENTS_ENDPOINT = "https://api.hubapi.com/events/v3/send"
-
       def initialize(customer)
-        @customer = customer
-        @account  = customer.account
+        @customer   = customer
+        @account    = customer.account
         @lms_client = @account.lms_client
 
         Rails.logger.info("Initializing RiseUpContent for customer #{@customer.id} in account #{@account.id} #{@account.name}")
-        # Configure hubspot client (if you also need hubspot-api-client later)
-        Hubspot.configure do |config|
-          config.access_token = ENV["RISE_UP_CONTENT_HUBSPOT_PRIVATE_APP_TOKEN"] 
-        end
 
-        @token = ENV["RISE_UP_CONTENT_HUBSPOT_PRIVATE_APP_TOKEN"]
+        @hubspot_client = Hubspot::Client.new(
+          access_token: ENV.fetch("RISE_UP_CONTENT_HUBSPOT_PRIVATE_APP_TOKEN")
+        )
       end
 
       def call
         return if @customer.email.blank?
+
         Rails.logger.info("Sending custom event for customer #{@customer.id} in account #{@account.id} #{@account.name}")
+
         send_custom_event(
-          event_name: "new_visitor_content_marketplace",
-          email: @customer.email
+          event_name:  "new_visitor_content_marketplace", # ⚠️ use INTERNAL name (e.g., 'pe<portalId>_event_name')
+          email:       @customer.email,
+          properties:  {},
+          occurred_at: Time.current
         )
       end
 
       private
 
+      # Uses official hubspot-api-client wrappers:
+      # - Hubspot::Events::Send::BasicApi#call_send
+      # - Hubspot::Events::Send::BehavioralEventHttpCompletionRequest
       def send_custom_event(event_name:, email:, properties: {}, occurred_at: Time.current)
-        uri = URI.parse(HUBSPOT_EVENTS_ENDPOINT)
         Rails.logger.info("Sending custom event #{event_name} for #{email} in account #{@account.id} #{@account.name}")
-        uri.query = URI.encode_www_form(
-          en: event_name,
-          email: email
+
+        # HubSpot model expects Hash<String, String> for properties — coerce defensively.
+        props = properties.present? ? properties.transform_values { |v| v.nil? ? "" : v.to_s } : nil
+
+        request = Hubspot::Events::Send::BehavioralEventHttpCompletionRequest.new(
+          event_name:  event_name,
+          email:       email,
+          occurred_at: occurred_at,  # Time object; SDK serializes to occurredAt
+          properties:  props
+          # You can also pass uuid:, utk:, object_id: if you want de-dupe or identify differently
         )
 
-        req = Net::HTTP::Post.new(uri)
-        req["Authorization"] = "Bearer #{@token}"
-        req["Content-Type"]  = "application/json"
-
-        body = {}
-        body["properties"] = properties if properties.present?
-        body["occurredAt"] = (occurred_at.to_f * 1000).to_i # ms since epoch
-
-        req.body = body.to_json
-
-        http = Net::HTTP.new(uri.host, uri.port)
-        http.use_ssl = true
-        response = http.request(req)
-        Rails.logger.info("Response for custom event #{event_name} for #{email} in account #{@account.id} #{@account.name}: #{response.body}")
-        unless response.is_a?(Net::HTTPSuccess)
-          Rails.logger.error(
-            "[HubSpot] Failed to send event #{event_name} for #{email}: " \
-            "#{response.code} #{response.body}"
-          )
-        end
-
-        response
+        # call_send returns nil; _with_http_info gives status code & headers for logging
+        _data, status, headers = @hubspot_client.events.send.basic_api.call_send_with_http_info(request)
+        Rails.logger.info("HubSpot send-event completed status=#{status} request-id=#{headers['x-request-id']}")
+        true
+      rescue Hubspot::Events::Send::ApiError => e
+        Rails.logger.error("[HubSpot] Failed to send event #{event_name} for #{email}: #{e.code} #{e.response_body}")
+        false
+      rescue StandardError => e
+        Rails.logger.error("[HubSpot] Unexpected error sending event #{event_name} for #{email}: #{e.class} - #{e.message}")
+        false
       end
     end
   end
