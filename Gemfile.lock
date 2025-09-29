@@ -61,20 +61,19 @@ GIT
 
 GIT
   remote: https://github.com/maglevhq/maglev-core.git
-  revision: 0a9176cadb7400f048184eb77bd3d1f677b17b41
-  branch: feat-editor-the-rails-way
+  revision: 4ac670b9f3bcb28c5290f57d95ea02b947beded2
+  branch: feat-translate-page-service
   specs:
-    maglevcms (3.0.0.alpha)
-      class_variants (~> 1.1)
-      importmap-rails (>= 2, < 3)
+    maglevcms (2.0.0)
+      jbuilder (>= 2, < 3)
+      kaminari (~> 1.2.1)
       maglev-injectable (~> 2.1.1)
-      pagy (>= 6)
-      rails (>= 7.2, < 9)
-      turbo-rails (>= 2, < 3)
-      view_component (~> 4.0.0)
+      rails (>= 7, < 9)
+      vite_rails (>= 3, < 4)
+      vite_ruby (>= 3.5)
 
 GIT
-  remote: https://:x-oauth-basic@github.com/maglevhq/maglev-cli.git
+  remote: https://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:x-oauth-basic@github.com/maglevhq/maglev-cli.git
   revision: c8450acea0646d970affdb737070bc037da831e0
   branch: master
   specs:
@@ -84,15 +83,16 @@ GIT
 
 GIT
   remote: https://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:x-oauth-basic@github.com/maglevhq/maglev-pro.git
-  revision: 53cfdf10ebb7ca3e84003bd11651fc677927e3c8
-  branch: feat-new-hotwire-editor
+  revision: 88a423aa8393fb1a46896bc0cb242fc19e1ddd95
+  branch: feat-translate-page-service
   specs:
-    maglevcms-pro (2.0.0.alpha)
+    maglevcms-pro (1.0.2)
       concurrent-ruby
       faraday
       haikunator (= 1.1.0)
+      jbuilder (>= 2, < 3)
+      kaminari
       liquid (~> 5.4)
-      pagy
       rails (>= 7.2)
 
 GEM
@@ -250,7 +250,6 @@ GEM
       xpath (~> 3.2)
     choice (0.2.0)
     chunky_png (1.3.15)
-    class_variants (1.1.0)
     clearbit (0.3.3)
       nestful (~> 1.1.0)
     climate_control (0.2.0)
@@ -293,6 +292,7 @@ GEM
       dotenv (= 2.8.1)
       railties (>= 3.2)
     drb (2.2.3)
+    dry-cli (1.3.0)
     enumerize (2.5.0)
       activesupport (>= 3.2)
     erb (5.0.2)
@@ -358,10 +358,6 @@ GEM
     image_processing (1.12.2)
       mini_magick (>= 4.9.5, < 5)
       ruby-vips (>= 2.0.17, < 3)
-    importmap-rails (2.2.2)
-      actionpack (>= 6.0.0)
-      activesupport (>= 6.0.0)
-      railties (>= 6.0.0)
     io-console (0.8.1)
     irb (1.15.2)
       pp (>= 0.6.0)
@@ -445,6 +441,7 @@ GEM
     multi_xml (0.7.2)
       bigdecimal (~> 3.1)
     multipart-post (2.4.1)
+    mutex_m (0.3.0)
     nestful (1.1.4)
     net-http (0.6.0)
       uri
@@ -494,7 +491,6 @@ GEM
       actionpack (>= 4.2)
       omniauth (~> 2.0)
     orm_adapter (0.5.0)
-    pagy (9.4.0)
     panolint (0.1.6)
       brakeman (>= 4.8, < 6.0)
       rubocop (>= 0.83, < 2.0)
@@ -778,6 +774,15 @@ GEM
     view_component (4.0.2)
       activesupport (>= 7.1.0, < 8.1)
       concurrent-ruby (~> 1)
+    vite_rails (3.0.19)
+      railties (>= 5.1, < 9)
+      vite_ruby (~> 3.0, >= 3.2.2)
+    vite_ruby (3.9.2)
+      dry-cli (>= 0.7, < 2)
+      logger (~> 1.6)
+      mutex_m
+      rack-proxy (~> 0.6, >= 0.6.1)
+      zeitwerk (~> 2.2)
     warden (1.2.9)
       rack (>= 2.0.9)
     webpacker (5.4.4)
