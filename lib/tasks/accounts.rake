@@ -11,6 +11,16 @@ namespace :accounts do
     puts RiseUp::CreateAccountTestPayloadService.call(style_type:, email:)
   end
 
+
+  desc 'migrate riseup trainings'
+  task migrate_riseup_trainings: :environment do
+    Account.where(lms_type: 'rise_up').find_each do |account|
+      account.lms_client.retrieve_all_pages_trainings.each do |training|
+        RiseUp::Training.upsert_from_rise_up(training, account)
+      end
+    end
+  end
+
   desc 'Destroys previous account owner and creates a new one'
   task :switch_account_owner, %i[account_name account_owner_email] => [:environment] do |_task, args|
     account = Account.find_by_name(args[:account_name])

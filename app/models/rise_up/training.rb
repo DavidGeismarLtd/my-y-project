@@ -32,7 +32,7 @@ module RiseUp
     include Lms::RiseUp::Training
     include SessionableSupport
     # could be worth handling translations in views/modules for description and title
-    store_accessor :lms_data, :title, :banner, :img, :eduduration, :description
+    store_accessor :lms_data, :title, :banner, :img, :eduduration
     has_many :rise_up_session_groups, class_name: 'RiseUp::SessionGroup', dependent: :destroy,
                                       foreign_key: 'rise_up_training_id'
     has_many :modules, class_name: 'RiseUp::Module', dependent: :destroy, foreign_key: 'rise_up_training_id'
@@ -46,9 +46,8 @@ module RiseUp
 
     alias visible_elements modules
 
-    def yunoo_title
-      lms_name
-    end
+    translates :yunoo_title, type: :string
+    translates :description, type: :text
 
     def short_yunoo_title
       <<~SHORT_YUNOO_TITLE

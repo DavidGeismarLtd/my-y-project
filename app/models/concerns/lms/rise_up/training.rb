@@ -9,17 +9,27 @@ module Lms
       class_methods do
         # TODO: check if this is actually doing what we want
         # if yest all LMSs should implement that ahah
-        def upsert_from_rise_up(lms_training, account)
-          training = ::RiseUp::Training.find_or_initialize_by(lms_id: lms_training.id, account_id: account.id)
-          training.assign_attributes(
+         def upsert_from_rise_up(lms_training, account)
+          attrs = {
+            lms_id:   lms_training.id.to_s,           # normalize as String
             lms_name: lms_training.title,
-            lms_data: lms_training
-          )
-          training.save! # Ensures callbacks and validations are triggered
+            lms_data: lms_training,
+            account_id: account.id
+          }.merge(rise_up_translatable_attributes(lms_training, account))
+
+          training = find_or_initialize_by(lms_id: lms_training.id.to_s, account_id: account.id)
+          training.assign_attributes(attrs)
+          training.save! # raises if invalid
 
           associate_partners(training, lms_training, account)
           training.reload
-          training
+        end
+
+        def rise_up_translatable_attributes(lms_training, account)
+          account.available_languages_codes.each_with_object({}) do |language_code, hash|
+            hash["yunoo_title_#{language_code}"] = lms_training.name
+            hash["description_#{language_code}"] = lms_training.description
+          end
         end
 
         def associate_partners(training, lms_training, account)
