@@ -29,30 +29,34 @@ module CustomerCustomActions
 
       private
 
-      # Uses official hubspot-api-client wrappers:
-      # - Hubspot::Events::Send::BasicApi#call_send
-      # - Hubspot::Events::Send::BehavioralEventHttpCompletionRequest
+      # Uses the HubSpot Events API v3 /events/v3/send endpoint
+      # Documentation: https://developers.hubspot.com/docs/api-reference/events-send-event-completions-v3/guide
       def send_custom_event(event_name:, email:, properties: {}, occurred_at: Time.current)
         Rails.logger.info("Sending custom event #{event_name} for #{email} in account #{@account.id} #{@account.name}")
 
-        # HubSpot model expects Hash<String, String> for properties — coerce defensively.
-        props = properties.present? ? properties.transform_values { |v| v.nil? ? "" : v.to_s } : nil
+        # Build the request body according to HubSpot Events API v3 specification
+        request_body = {
+          eventName: event_name,
+          email: email,
+          occurredAt: occurred_at.iso8601,
+          properties: properties.present? ? properties.transform_values { |v| v.nil? ? "" : v.to_s } : {}
+        }
 
-        request = Hubspot::Events::Send::BehavioralEventHttpCompletionRequest.new(
-          event_name:  event_name,
-          email:       email,
-          occurred_at: occurred_at,  # Time object; SDK serializes to occurredAt
-          properties:  props
-          # You can also pass uuid:, utk:, object_id: if you want de-dupe or identify differently
+        # Use the api_request method to call the /events/v3/send endpoint
+        response = @hubspot_client.api_request(
+          method: "POST",
+          path: "/events/v3/send",
+          body: request_body,
+          default_json: true
         )
 
-        # call_send returns nil; _with_http_info gives status code & headers for logging
-        _data, status, headers = @hubspot_client.events.send.basic_api.call_send_with_http_info(request)
-        Rails.logger.info("HubSpot send-event completed status=#{status} request-id=#{headers['x-request-id']}")
-        true
-      rescue Hubspot::Events::Send::ApiError => e
-        Rails.logger.error("[HubSpot] Failed to send event #{event_name} for #{email}: #{e.code} #{e.response_body}")
-        false
+        if response.code.to_i.between?(200, 299)
+          Rails.logger.info("HubSpot send-event completed successfully status=#{response.code}")
+          true
+        else
+          Rails.logger.error("[HubSpot] Failed to send event #{event_name} for #{email}: #{response.code} #{response.body}")
+          false
+        end
       rescue StandardError => e
         Rails.logger.error("[HubSpot] Unexpected error sending event #{event_name} for #{email}: #{e.class} - #{e.message}")
         false
