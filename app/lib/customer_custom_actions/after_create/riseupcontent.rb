@@ -20,7 +20,7 @@ module CustomerCustomActions
         Rails.logger.info("Sending custom event for customer #{@customer.id} in account #{@account.id} #{@account.name}")
 
         send_custom_event(
-          event_name:  "new_visitor_content_marketplace", # ⚠️ use INTERNAL name (e.g., 'pe<portalId>_event_name')
+          event_name:  "pe4913408_new_visitor_content_marketplace", # ⚠️ use INTERNAL name (e.g., 'pe<portalId>_event_name')
           email:       @customer.email,
           properties:  {},
           occurred_at: Time.current
