@@ -3,6 +3,7 @@ module UserCustomActions
     class Fffa < ApplicationService
       YUNOO_CUSTOM_FIELD_NAME  = 'club_number'.freeze
       RISE_UP_CUSTOM_FIELD_NAME = "club_d_affiliation".freeze
+      CLUB_NUMBER_SEPARATOR     = '|'.freeze
 
       def initialize(lms_user_id, account)
         @lms_user_id = lms_user_id
@@ -19,28 +20,47 @@ module UserCustomActions
         # log lms_user
         Rails.logger.info("LMS User: #{lms_user.inspect}")
 
-        club_number_value = lms_user.club_d_affiliation
+        raw_value = lms_user.club_d_affiliation
 
-        if club_number_value.blank?
+        if raw_value.blank?
           Rails.logger.warn("No '#{RISE_UP_CUSTOM_FIELD_NAME}' value on LMS user #{lms_user.id}")
           return
         end
 
-        organization = @account.organizations
-          .find_by_custom_field(name: YUNOO_CUSTOM_FIELD_NAME, value: club_number_value)
+        club_numbers = parse_club_numbers(raw_value)
+        Rails.logger.info("Parsed #{RISE_UP_CUSTOM_FIELD_NAME}: #{club_numbers.inspect}")
 
-        unless organization
-          Rails.logger.error("No organization found with #{YUNOO_CUSTOM_FIELD_NAME}=#{club_number_value.inspect}")
+         if club_numbers.empty?
+          Rails.logger.warn("After parsing, no valid club numbers found on LMS user #{lms_user.id}")
           return
         end
 
-        Rails.logger.info("Found organization #{organization.id} with #{YUNOO_CUSTOM_FIELD_NAME}=#{club_number_value.inspect}")
+        club_numbers.each do |club_number|
+          organization = @account.organizations
+            .find_by_custom_field(name: YUNOO_CUSTOM_FIELD_NAME, value: club_number)
 
-        add_user_to_organization(organization)
+          unless organization
+            Rails.logger.error("No organization found with #{YUNOO_CUSTOM_FIELD_NAME}=#{club_number.inspect}")
+            return
+          end
+
+          Rails.logger.info("Found organization #{organization.id} with #{YUNOO_CUSTOM_FIELD_NAME}=#{club_number.inspect}")
+
+          add_user_to_organization(organization)
+        end
       end
 
 
       private
+
+
+      def parse_club_numbers(value)
+        value.to_s
+             .split(CLUB_NUMBER_SEPARATOR)
+             .map { |s| s.strip.presence }
+             .compact
+             .uniq
+      end
 
       def add_user_to_organization(organization)
         payload = {
