@@ -105,6 +105,68 @@ RSpec.describe 'Product - ProductRepository', type: :model do
             expect(subject).to eq([product])
           end
         end
+
+        context 'with multiple products having different credit counts' do
+          let(:product_with_no_credits) do
+            create(
+              :product,
+              :with_program_with_future_start_date_sessions,
+              sessions_selection_mode: 'automatic_next_earliest_future_start_date',
+              account:
+            )
+          end
+
+          let(:product_with_one_credit) do
+            create(
+              :product,
+              :with_program_with_future_start_date_sessions,
+              sessions_selection_mode: 'automatic_next_earliest_future_start_date',
+              account:
+            )
+          end
+
+          let(:product_with_two_credits) do
+            create(
+              :product,
+              :with_program_with_future_start_date_sessions,
+              sessions_selection_mode: 'automatic_next_earliest_future_start_date',
+              account:
+            )
+          end
+
+          before do
+            # Publish all products in French
+            [product_with_no_credits, product_with_one_credit, product_with_two_credits].each do |p|
+              p.publication_status = { fr: true, en: false }
+              p.save!
+            end
+
+            # Create credits for products
+            create(:organization_credit, organization:, account:, product: product_with_one_credit, status: 'valid')
+            create(:organization_credit, organization:, account:, product: product_with_two_credits, status: 'valid')
+            create(:organization_credit, organization:, account:, product: product_with_two_credits, status: 'valid')
+          end
+
+          it 'orders products by credit count descending (products with more credits first)' do
+            result = subject
+            expect(result.map(&:id)).to eq([
+              product_with_two_credits.id,
+              product_with_one_credit.id,
+              product_with_no_credits.id
+            ])
+          end
+
+          it 'returns correct valid_credits_count for each product' do
+            result = subject
+            product_two_credits = result.find { |p| p.id == product_with_two_credits.id }
+            product_one_credit = result.find { |p| p.id == product_with_one_credit.id }
+            product_no_credits = result.find { |p| p.id == product_with_no_credits.id }
+
+            expect(product_two_credits.valid_credits_count).to eq(2)
+            expect(product_one_credit.valid_credits_count).to eq(1)
+            expect(product_no_credits.valid_credits_count).to eq(0)
+          end
+        end
       end
     end
 

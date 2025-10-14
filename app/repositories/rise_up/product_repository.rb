@@ -15,6 +15,7 @@ module RiseUp
                                                          .joins("LEFT OUTER JOIN organization_credits ON organization_credits.product_id = products.id AND organization_credits.organization_id = #{organization.id} AND organization_credits.status = 'valid'")
                                                          .published_in_current_locale
                                                          .group(:'products.id')
+                                                         .order(Arel.sql('COUNT(DISTINCT organization_credits.id) DESC'))
                                                          .map do |p|
                                                p.valid_credits_count = p.count
                                                p
