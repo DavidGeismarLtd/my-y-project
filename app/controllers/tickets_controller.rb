@@ -9,9 +9,9 @@ class TicketsController < ApplicationController
       Rails.logger.warn "[SPAM] Honeypot triggered from IP: #{request.remote_ip} | Params: #{params.inspect}"
       head :forbidden and return
     end
-    
+
     @ticket = ticket # build ticket with params
-    
+
     unless verify_recaptcha(model: @ticket)
       flash.now[:error] = @ticket.errors.full_messages.presence || ["reCAPTCHA verification failed. Please try again."]
       return render_contact_form
@@ -22,6 +22,7 @@ class TicketsController < ApplicationController
       flash[:success] = I18n.t('callback_form_submission.success')
       redirect_back(fallback_location: root_path)
     else
+      Rails.logger.error "Ticket failed to save: #{@ticket.errors.full_messages}"
       flash.now[:error] = @ticket.errors.full_messages.join('</br>')
       render_contact_form
     end
