@@ -21,16 +21,17 @@ Rails.application.routes.draw do
         post 'groups/handle', to: 'groups#handle'
         post 'learning_paths/handle', to: 'learning_paths#handle'
         post 'course_registrations/handle', to: 'course_registrations#handle'
-        post 'training_sessions/handle', to: 'training_sessions#handle' 
+        post 'training_sessions/handle', to: 'training_sessions#handle'
         post 'training_session_registrations/handle', to: 'training_session_registrations#handle'
         post 'learning_path_registrations/handle', to: 'learning_path_registrations#handle'
       end
     end
-    
+
     namespace :stripe do
       get 'connected-accounts/registration-completed', to: 'connected_accounts#registration_completed', as: :connected_account_registration_completed
     end
     scope "(:locale)", locale: /#{Language::SUPPORTED.join('|')}/, defaults: { maglev_layout: true } do
+      resources :tickets, only: :create
       # post 'create-demo-account', to: 'accounts#create_demo_account'
       # get '/', to: 'accounts#new', as: :yunoo_root
       # get 'accounts/building/confirm', to: 'accounts/build#confirm_account_creation', as: :confirm_account_creation
@@ -95,7 +96,6 @@ Rails.application.routes.draw do
   get '/yunoo-sso', to: 'single_sign_on#sign_in_yunoo', as: :yunoo_sso
 
   get '/stripe_account_links/generate', to: 'stripe_account_links#generate_link', as: :generate_stripe_account_link
-  resources :tickets, only: :create
   resources :opportunities, only: :create
   post '/sessionable-sessions-details', to: 'organizations#sessionable_sessions_details', as: :sessionable_sessions_details
 
@@ -114,7 +114,7 @@ Rails.application.routes.draw do
   scope "(:locale)", locale: /#{Language::SUPPORTED.join('|')}/, defaults: { maglev_layout: true } do
     namespace :rise_up do
       match 'waiting_list_registrations', to: 'waiting_list_registrations#create', via: [:get, :post]
-      
+
       resources :trainings, only: [] do
         member do
           get :preview
@@ -203,7 +203,7 @@ Rails.application.routes.draw do
   post "/maglev/api/pages/:page_id/translations", to: 'maglev_overrides/page_translations#create', as: :maglev_page_translations
   # [MAGLEV] For more information, go to https://doc.maglev.dev
   # [MAGLEV] Editor UI + preview endpoint
-  
+
   mount Maglev::Pro::Engine => '/maglev', as: :maglev
 
   # # [Maglev] Sitemap.xml
