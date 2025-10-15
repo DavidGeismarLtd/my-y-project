@@ -20,7 +20,13 @@ class TicketsController < ApplicationController
     if @ticket.save
       notify_tenant!(@ticket)
       flash[:success] = I18n.t('callback_form_submission.success')
-      redirect_back(fallback_location: root_path)
+      if @ticket.product_id.present?
+        product = Product.find_by(id: @ticket.product_id)
+        if product
+          return redirect_to product_path(I18n.locale, product)
+        end
+      end
+      redirect_to contact_path(I18n.locale)
     else
       Rails.logger.error "Ticket failed to save: #{@ticket.errors.full_messages}"
       flash.now[:error] = @ticket.errors.full_messages.join('</br>')
