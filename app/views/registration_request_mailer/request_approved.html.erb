@@ -7,7 +7,7 @@
   <p><%= t('mailers.registration_request_mailer.request_approved.greeting', customer_name: @registration_request.to_deliverable_full_name) %></p>
   <p><%= t('mailers.registration_request_mailer.request_approved.message', learning_items_titles: @registration_request.learning_items_titles.join(", ")) %></p>
   <% if @registration_request.billable.is_a?(Organization) %>
-    <p><%= t('mailers.registration_request_mailer.request_approved.organization_message', organization_dashboard_url:  organization_url(@registration_request.billable, host: @account.domain, subdomain: @account.subdomain, port: Rails.env.development? ? 3000 : nil)) %></p>
+    <p><%= t('mailers.registration_request_mailer.request_approved.organization_message', organization_dashboard_url:  organization_url(@account.default_locale, @registration_request.billable, host: @account.domain, subdomain: @account.subdomain, port: Rails.env.development? ? 3000 : nil)) %></p>
   <% end %>
   <%= render 'shared/mailers/account_signature', account: @account %>
 
