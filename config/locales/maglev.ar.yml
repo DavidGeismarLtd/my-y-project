@@ -267,8 +267,8 @@ ar:
               text_color: "لون النص"
             select_options:
               layout:
-                image-right: "صورة على اليمين"
-                image-left: "صورة (صور) يسار"
+                image-right: "صورة (صور) على اليمين"
+                image-left: "صورة (صور) على اليسار"
             accessibility:
               section_label: "قسم المحتوى"
               image_alt: "توضيح المحتوى"

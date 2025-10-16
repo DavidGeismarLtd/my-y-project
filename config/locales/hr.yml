@@ -239,6 +239,8 @@ hr:
     syncs:
       last_lms_sync_date: Posljednja sinkronizacija LMS-a
     field_hints:
+      organization:
+        multilingual: "Ako je omogućeno, upravitelj organizacije moći će postaviti jezik suradnika prilikom njihovog stvaranja. Inače će se koristiti zadani jezik platforme."
       product:
         product_access_period_in_days: Broj dana tijekom kojih će korisnik imati pristup proizvodu.
         activation_date: "Datum na koji će korisnik biti aktiviran na Riseupu. Korisnik koji nije aktiviran ne troši licencu. Radi samo za korisnike koji još nisu aktivirani."
@@ -601,6 +603,7 @@ hr:
       invoices: Fakture
       stripe_live_customer_id: ID korisnika Stripe live
       stripe_test_customer_id: ID korisnika Stripe test
+      multilingual: Višejezično
       management_modes:
         budget: Proračun
         buy: Prodaja
@@ -1430,6 +1433,7 @@ hr:
         invoices: Fakture
         stripe_live_customer_id: ID korisnika Stripe live
         stripe_test_customer_id: ID korisnika Stripe test
+        multilingual: Višejezično
         management_modes:
           budget: Proračun
           buy: Prodaja
@@ -2265,6 +2269,7 @@ hr:
         invoices: Fakture
         stripe_live_customer_id: ID korisnika Stripe live
         stripe_test_customer_id: ID korisnika Stripe test
+        multilingual: Višejezično
         management_modes:
           budget: Proračun
           buy: Prodaja
@@ -3374,6 +3379,7 @@ hr:
         invoices: Fakture
         stripe_live_customer_id: ID korisnika Stripe live
         stripe_test_customer_id: ID korisnika Stripe test
+        multilingual: Višejezično
         management_modes:
           budget: Proračun
           buy: Prodaja
@@ -4595,6 +4601,11 @@ hr:
         add_collaborator_modal:
           title: Dodajte suradnika
           subtitle: Molimo ispunite podatke o suradniku
+          select_language: "Odaberite jezik"
+          language: "Jezik"
+          first_name: "Ime"
+          last_name: "Prezime"
+          email: "E-pošta"
         tab:
           collaborators:
             title: Vaši suradnici
@@ -5187,3 +5198,33 @@ hr:
     personnalization: Kolačići personalizacije
     advertising: Kolačići oglasa
     save: Spremi
+  language:
+    bg: Bugarski
+    ch: Kineski
+    hr: Hrvatski
+    cz: Češki
+    nl: Nizozemski
+    en: Engleski
+    fr: Francuski
+    de: Njemački
+    gr: Grčki
+    il: Hebrejski
+    hu: Mađarski
+    it: Talijanski
+    jp: Japanski
+    kr: Korejski
+    lt: Litavski
+    "no": Norveški
+    pl: Poljski
+    pt: Portugalski
+    ro: Rumunjski
+    ru: Ruski
+    rs: Srpski
+    sk: Slovački
+    si: Slovenski
+    es: Španjolski
+    th: Tajlandski
+    tr: Turski
+    ua: Ukrajinski
+    vn: Vijetnamski
+    sa: Arapski

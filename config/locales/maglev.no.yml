@@ -267,8 +267,8 @@
               text_color: "Tekstfarge"
             select_options:
               layout:
-                image-right: "Bilde(r) Høyre"
-                image-left: "<pluralForm> one {bilde til venstre} other {bilder til venstre}</pluralForm>"
+                image-right: "Bilde(r) til høyre"
+                image-left: "Bilde(r) til venstre"
             accessibility:
               section_label: "Innholdsseksjon"
               image_alt: "Innholdsillustrasjon"

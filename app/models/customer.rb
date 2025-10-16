@@ -21,6 +21,7 @@
 #  lms_suspension_date          :datetime
 #  onboarding_tour_completed    :boolean          default(FALSE), not null
 #  onboarding_tour_current_step :integer          default(0)
+#  preferred_language           :string
 #  provider                     :string
 #  remember_created_at          :datetime
 #  reset_password_sent_at       :datetime

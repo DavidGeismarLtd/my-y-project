@@ -5,32 +5,51 @@
       <div class="field-unit">
         <div class="field-unit__label">
                 <label for="first_name" class="block text-sm font-medium">
-                <%= I18n.t('views.devise.registrations.new.first_name') %>
+                <%= I18n.t('views.organizations.show.add_collaborator_modal.first_name') %>
               </label>
         </div>
         <div class="mt-1 field-unit__field">
-          <%= form.text_field :first_name, placeholder: I18n.t('views.devise.registrations.new.first_name'), class: "mt-1 w-full", required: true %>
+          <%= form.text_field :first_name, placeholder: I18n.t('views.organizations.show.add_collaborator_modal.first_name'), class: "mt-1 w-full", required: true %>
         </div>
     </div>
     <div class="mt-4 field-unit">
       <div class="field-unit__label">
         <label for="last_name" class="block text-sm font-medium">
-          <%= I18n.t('views.devise.registrations.new.last_name') %>
+          <%= I18n.t('views.organizations.show.add_collaborator_modal.last_name') %>
         </label>
       </div>
       <div class="mt-1 field-unit__field">
-        <%= form.text_field :last_name, placeholder: I18n.t('views.devise.registrations.new.last_name'), class: "mt-1 w-full", required: true %>
+        <%= form.text_field :last_name, placeholder: I18n.t('views.organizations.show.add_collaborator_modal.last_name'), class: "mt-1 w-full", required: true %>
       </div>
     </div>
     <div class="mt-4 field-unit">
       <div class="field-unit__label">
         <label for="email" class="block text-sm font-medium">
-          <%= I18n.t('views.devise.registrations.new.email') %>
+          <%= I18n.t('views.organizations.show.add_collaborator_modal.email') %>
         </label>
       </div>
       <div class="mt-1 field-unit__field">
-        <%= form.email_field :email, placeholder: I18n.t('views.devise.registrations.new.email'), class: "mt-1 w-full", required: true %>
+        <%= form.email_field :email, placeholder: I18n.t('views.organizations.show.add_collaborator_modal.email'), class: "mt-1 w-full", required: true %>
       </div>
+
+      <% if organization.multilingual && organization.account.lms_type_rise_up? %>
+        <div class="mt-4 field-unit">
+           <div class="field-unit__label">
+            <label for="email" class="block text-sm font-medium">
+              <%= I18n.t('views.organizations.show.add_collaborator_modal.language') %>
+            </label>
+          </div>
+          <div class="mt-1 field-unit__field">
+            <%= form.select :preferred_language,
+                ::RiseUp::Languages::SUPPORTED_LANGUAGES.collect { |lang|
+                  [I18n.t("language.#{lang[:shortname].downcase}"), lang[:shortname]]
+                },
+                { prompt: I18n.t('views.organizations.show.add_collaborator_modal.select_language') },
+                { class: "mt-1 w-full" } %>
+           </div>
+        </div>
+      <% end %>
+
     </div>
   </div>
   <!-- Modal footer -->

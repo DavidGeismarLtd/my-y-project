@@ -239,6 +239,8 @@ cs:
     syncs:
       last_lms_sync_date: Poslední synchronizace LMS
     field_hints:
+      organization:
+        multilingual: "Pokud je tato možnost povolena, správce organizace bude moci nastavit jazyk spolupracovníka při jeho vytváření. V opačném případě bude použit výchozí jazyk platformy."
       product:
         product_access_period_in_days: Počet dnů, během kterých bude mít uživatel přístup k produktu.
         activation_date: "Datum, kdy bude uživatel aktivován v Riseup. Uživatel, který není aktivován, nespotřebovává licenci. Funguje pouze pro uživatele, kteří ještě nejsou aktivováni."
@@ -601,6 +603,7 @@ cs:
       invoices: Faktury
       stripe_live_customer_id: ID zákazníka Stripe live
       stripe_test_customer_id: ID zákazníka Stripe test
+      multilingual: Vícejazyčná
       management_modes:
         budget: Rozpočet
         buy: Prodej
@@ -1430,6 +1433,7 @@ cs:
         invoices: Faktury
         stripe_live_customer_id: ID zákazníka Stripe live
         stripe_test_customer_id: ID zákazníka Stripe test
+        multilingual: Vícejazyčná
         management_modes:
           budget: Rozpočet
           buy: Prodej
@@ -2265,6 +2269,7 @@ cs:
         invoices: Faktury
         stripe_live_customer_id: ID zákazníka Stripe live
         stripe_test_customer_id: ID zákazníka Stripe test
+        multilingual: Vícejazyčný
         management_modes:
           budget: Rozpočet
           buy: Prodej
@@ -3432,6 +3437,7 @@ cs:
         invoices: Faktury
         stripe_live_customer_id: ID zákazníka Stripe live
         stripe_test_customer_id: ID zákazníka Stripe test
+        multilingual: Vícejazyčný
         management_modes:
           budget: Rozpočet
           buy: Prodej
@@ -4655,6 +4661,11 @@ cs:
         add_collaborator_modal:
           title: Přidat spolupracovníka
           subtitle: Vyplňte prosím údaje o spolupracovníkovi
+          select_language: "Vyberte jazyk"
+          language: "Jazyk"
+          first_name: "Jméno"
+          last_name: "Příjmení"
+          email: "E-mail"
         tab:
           collaborators:
             title: Vaši spolupracovníci
@@ -5249,3 +5260,33 @@ cs:
     personnalization: Soubory cookie pro přizpůsobení
     advertising: Reklamní soubory cookie
     save: Uložit
+  language:
+    bg: Bulharština
+    ch: Čínština
+    hr: Chorvatština
+    cz: Čeština
+    nl: Nizozemština
+    en: Angličtina
+    fr: Francouzština
+    de: Němčina
+    gr: Řečtina
+    il: Hebrejština
+    hu: Maďarština
+    it: Italština
+    jp: Japonština
+    kr: Korejština
+    lt: Litevština
+    "no": Norština
+    pl: Polština
+    pt: Portugalština
+    ro: Rumunština
+    ru: Ruština
+    rs: Srbština
+    sk: Slovenština
+    si: Slovinština
+    es: Španělština
+    th: Thajština
+    tr: Turečtina
+    ua: Ukrajinština
+    vn: Vietnamština
+    sa: Arabština

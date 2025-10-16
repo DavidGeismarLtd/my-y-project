@@ -239,6 +239,8 @@ ko:
     syncs:
       last_lms_sync_date: 마지막 LMS 동기화
     field_hints:
+      organization:
+        multilingual: "활성화하면 조직 관리자는 협력자를 생성할 때 협력자의 언어를 설정할 수 있습니다. 그렇지 않으면 플랫폼의 기본 언어가 사용됩니다."
       product:
         product_access_period_in_days: 사용자가 제품에 액세스할 수 있는 일 수입니다.
         activation_date: "Riseup에서 사용자가 활성화됨으로 전환되는 날짜입니다. 활성화됨으로 전환되지 않은 사용자는 라이선스를 사용하지 않습니다. 이미 활성화됨으로 전환된 사용자에게는 작동하지 않습니다."
@@ -601,6 +603,7 @@ ko:
       invoices: 인보이스
       stripe_live_customer_id: Stripe 라이브 고객 ID
       stripe_test_customer_id: Stripe 테스트 고객 ID
+      multilingual: 다국어
       management_modes:
         budget: 예산
         buy: 판매
@@ -1430,6 +1433,7 @@ ko:
         invoices: 인보이스
         stripe_live_customer_id: Stripe 라이브 고객 ID
         stripe_test_customer_id: Stripe 테스트 고객 ID
+        multilingual: 다국어
         management_modes:
           budget: 예산
           buy: 판매
@@ -2265,6 +2269,7 @@ ko:
         invoices: 인보이스
         stripe_live_customer_id: Stripe 라이브 고객 ID
         stripe_test_customer_id: Stripe 테스트 고객 ID
+        multilingual: 다국어
         management_modes:
           budget: 예산
           buy: 판매
@@ -3258,6 +3263,7 @@ ko:
         invoices: 인보이스
         stripe_live_customer_id: Stripe 라이브 고객 ID
         stripe_test_customer_id: Stripe 테스트 고객 ID
+        multilingual: 다국어
         management_modes:
           budget: 예산
           buy: 판매
@@ -4475,6 +4481,11 @@ ko:
         add_collaborator_modal:
           title: 공동 작업자 추가
           subtitle: 공동 작업자의 세부 정보를 입력하세요.
+          select_language: "언어 선택"
+          language: "언어"
+          first_name: "이름"
+          last_name: "성"
+          email: "이메일"
         tab:
           collaborators:
             title: 공동 작업자
@@ -5063,3 +5074,33 @@ ko:
     personnalization: 개인화 쿠키
     advertising: 광고 쿠키
     save: 저장
+  language:
+    bg: 불가리아어
+    ch: 중국어
+    hr: 크로아티아어
+    cz: 체코어
+    nl: 네덜란드어
+    en: 영어
+    fr: 프랑스어
+    de: 독일어
+    gr: 그리스어
+    il: 히브리어
+    hu: 헝가리어
+    it: 이탈리아어
+    jp: 일본어
+    kr: 한국어
+    lt: 리투아니아어
+    "no": 노르웨이어
+    pl: 폴란드어
+    pt: 포르투갈어
+    ro: 루마니아어
+    ru: 러시아어
+    rs: 세르비아어
+    sk: 슬로바키아어
+    si: 슬로베니아어
+    es: 스페인어
+    th: 태국어
+    tr: 터키어
+    ua: 우크라이나어
+    vn: 베트남어
+    sa: 아랍어

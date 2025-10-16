@@ -267,8 +267,8 @@ bg:
               text_color: "Цвят на текста"
             select_options:
               layout:
-                image-right: "Изображение(я) вдясно"
-                image-left: "Изображение(я) вляво"
+                image-right: "Изображение(я) отдясно"
+                image-left: "Изображение(я) отляво"
             accessibility:
               section_label: "Съдържателен раздел"
               image_alt: "Съдържателна илюстрация"

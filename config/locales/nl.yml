@@ -239,6 +239,8 @@ nl:
     syncs:
       last_lms_sync_date: Laatste LMS-synchronisatie
     field_hints:
+      organization:
+        multilingual: "Als deze optie is ingeschakeld, kan de organisatiebeheerder de taal van de medewerker instellen bij het aanmaken. Anders wordt de standaardtaal van het platform gebruikt."
       product:
         product_access_period_in_days: Het aantal dagen dat de gebruiker toegang heeft tot het product.
         activation_date: "De datum waarop de gebruiker geactiveerd wordt op Rise Up. Voor een niet geactiveerde gebruiker wordt geen licentie gebruikt. Werkt alleen voor gebruikers die nog niet geactiveerd zijn."
@@ -601,6 +603,7 @@ nl:
       invoices: Facturen
       stripe_live_customer_id: Live klant-ID voor Stripe
       stripe_test_customer_id: Testklant-ID voor Stripe
+      multilingual: Meertalig
       management_modes:
         budget: Budget
         buy: Verkoop
@@ -1430,6 +1433,7 @@ nl:
         invoices: Facturen
         stripe_live_customer_id: Live klant-ID voor Stripe
         stripe_test_customer_id: Testklant-ID voor Stripe
+        multilingual: Meertalig
         management_modes:
           budget: Budget
           buy: Verkoop
@@ -2265,6 +2269,7 @@ nl:
         invoices: Facturen
         stripe_live_customer_id: Live klant-ID voor Stripe
         stripe_test_customer_id: Testklant-ID voor Stripe
+        multilingual: Meertalig
         management_modes:
           budget: Budget
           buy: Verkoop
@@ -3316,6 +3321,7 @@ nl:
         invoices: Facturen
         stripe_live_customer_id: Live klant-ID voor Stripe
         stripe_test_customer_id: Testklant-ID voor Stripe
+        multilingual: Meertalig
         management_modes:
           budget: Budget
           buy: Verkoop
@@ -4535,6 +4541,11 @@ nl:
         add_collaborator_modal:
           title: Een medewerker toevoegen
           subtitle: Vul de gegevens van de medewerker in
+          select_language: "Selecteer taal"
+          language: "Taal"
+          first_name: "Voornaam"
+          last_name: "Achternaam"
+          email: "E-mailadres"
         tab:
           collaborators:
             title: Uw medewerkers
@@ -5125,3 +5136,33 @@ nl:
     personnalization: Personaliseringscookies
     advertising: Advertentiecookies
     save: Opslaan
+  language:
+    bg: Bulgaars
+    ch: Chinees
+    hr: Kroatisch
+    cz: Tsjechisch
+    nl: Nederlands
+    en: Engels
+    fr: Frans
+    de: Duits
+    gr: Grieks
+    il: Hebreeuws
+    hu: Hongaars
+    it: Italiaans
+    jp: Japans
+    kr: Koreaans
+    lt: Litouws
+    "no": Noors
+    pl: Pools
+    pt: Portugees
+    ro: Roemeens
+    ru: Russisch
+    rs: Servisch
+    sk: Slowaaks
+    si: Sloveens
+    es: Spaans
+    th: Thais
+    tr: Turks
+    ua: Oekraïens
+    vn: Vietnamees
+    sa: Arabisch

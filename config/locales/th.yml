@@ -239,6 +239,8 @@ th:
     syncs:
       last_lms_sync_date: การประสานข้อมูล LMS ครั้งล่าสุด
     field_hints:
+      organization:
+        multilingual: "หากเปิดใช้งาน ผู้จัดการองค์กรจะสามารถตั้งค่าภาษาของผู้ร่วมมือเมื่อสร้างได้ มิเช่นนั้น จะใช้ภาษาเริ่มต้นของแพลตฟอร์ม"
       product:
         product_access_period_in_days: จำนวนวันซึ่งผู้ใช้จะสามารถเข้าถึงผลิตภัณฑ์ได้
         activation_date: "วันที่เปิดใช้งานผู้ใช้ใน Riseup ผู้ใช้ที่ยังไม่ได้เปิดใช้งานจะไม่นำใบอนุญาตไปใช้ มีเฉพาะผู้ใช้ที่ยังไม่ได้เปิดใช้งานเท่านั้น"
@@ -601,6 +603,7 @@ th:
       invoices: ใบแจ้งหนี้
       stripe_live_customer_id: ID ลูกค้า Stripe สด
       stripe_test_customer_id: "ID ลูกค้า Stripe \nการทดสอบ"
+      multilingual: หลากหลายภาษา
       management_modes:
         budget: งบประมาณ
         buy: ขาย
@@ -1430,6 +1433,7 @@ th:
         invoices: ใบแจ้งหนี้
         stripe_live_customer_id: ID ลูกค้า Stripe สด
         stripe_test_customer_id: "ID ลูกค้า Stripe \nการทดสอบ"
+        multilingual: หลากหลายภาษา
         management_modes:
           budget: งบประมาณ
           buy: การขาย
@@ -2265,6 +2269,7 @@ th:
         invoices: ใบแจ้งหนี้
         stripe_live_customer_id: ID ลูกค้า Stripe สด
         stripe_test_customer_id: "ID ลูกค้า Stripe \nการทดสอบ"
+        multilingual: หลายภาษา
         management_modes:
           budget: งบประมาณ
           buy: ขาย
@@ -3258,6 +3263,7 @@ th:
         invoices: ใบแจ้งหนี้
         stripe_live_customer_id: ID ลูกค้า Stripe สด
         stripe_test_customer_id: "ID ลูกค้า Stripe \nการทดสอบ"
+        multilingual: หลายภาษา
         management_modes:
           budget: งบประมาณ
           buy: ขาย
@@ -4475,6 +4481,11 @@ th:
         add_collaborator_modal:
           title: เพิ่มผู้ทำงานร่วมกัน
           subtitle: กรุณากรอกรายละเอียดของผู้ทำงานร่วมกัน
+          select_language: "เลือกภาษา"
+          language: "ภาษา"
+          first_name: "ชื่อ"
+          last_name: "นามสกุล"
+          email: "อีเมล"
         tab:
           collaborators:
             title: ผู้ทำงานร่วมกันของคุณ
@@ -5063,3 +5074,33 @@ th:
     personnalization: คุกกี้การปรับเปลี่ยนในแบบของคุณ
     advertising: คุกกี้โฆษณา
     save: บันทึก
+  language:
+    bg: ภาษาบัลแกเรีย
+    ch: จีน
+    hr: โครเอเชีย
+    cz: ภาษาเช็ก
+    nl: ภาษาดัตช์
+    en: ภาษาอังกฤษ
+    fr: ภาษาฝรั่งเศส
+    de: ภาษาเยอรมัน
+    gr: ภาษากรีก
+    il: ฮิบรู
+    hu: ฮังการี
+    it: ภาษาอิตาลี
+    jp: ภาษาญี่ปุ่น
+    kr: ภาษาเกาหลี
+    lt: ลิธัวเนีย
+    "no": นอร์เวย์
+    pl: ภาษาโปแลนด์
+    pt: ภาษาโปรตุเกส
+    ro: โรมาเนีย
+    ru: ภาษารัสเซีย
+    rs: ภาษาเซอร์เบีย
+    sk: สโลวัก
+    si: สโลเวเนีย
+    es: ภาษาสเปน
+    th: ภาษาไทย
+    tr: ภาษาตุรกี
+    ua: ยูเครน
+    vn: ภาษาเวียดนาม
+    sa: ภาษาอาหรับ

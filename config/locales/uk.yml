@@ -239,6 +239,8 @@ uk:
     syncs:
       last_lms_sync_date: Остання синхронізація LMS
     field_hints:
+      organization:
+        multilingual: "Якщо ввімкнено, менеджер організації зможе встановлювати мову для співробітника під час його створення. В іншому випадку буде використано мову платформи за замовчуванням."
       product:
         product_access_period_in_days: Кількість днів, протягом яких користувач матиме доступ до продукту.
         activation_date: "Дата, коли користувач буде активовано на Riseup. Користувач, який не активований, не використовує ліцензію. Працює лише для користувачів, які ще не активовані."
@@ -601,6 +603,7 @@ uk:
       invoices: Рахунки
       stripe_live_customer_id: Ідентифікатор клієнта Stripe live
       stripe_test_customer_id: Ідентифікатор клієнта Stripe test
+      multilingual: Багатомовність
       management_modes:
         budget: Бюджет
         buy: Продаж
@@ -1430,6 +1433,7 @@ uk:
         invoices: Рахунки
         stripe_live_customer_id: Ідентифікатор клієнта Stripe live
         stripe_test_customer_id: Ідентифікатор клієнта Stripe test
+        multilingual: Багатомовність
         management_modes:
           budget: Бюджет
           buy: Продаж
@@ -2265,6 +2269,7 @@ uk:
         invoices: Рахунки
         stripe_live_customer_id: Ідентифікатор клієнта Stripe live
         stripe_test_customer_id: Ідентифікатор клієнта Stripe test
+        multilingual: Багатомовний
         management_modes:
           budget: Бюджет
           buy: Продаж
@@ -3432,6 +3437,7 @@ uk:
         invoices: Рахунки
         stripe_live_customer_id: Ідентифікатор клієнта Stripe live
         stripe_test_customer_id: Ідентифікатор клієнта Stripe test
+        multilingual: Багатомовний
         management_modes:
           budget: Бюджет
           buy: Продаж
@@ -4655,6 +4661,11 @@ uk:
         add_collaborator_modal:
           title: Додати співавтора
           subtitle: Будь ласка, вкажіть інформацію про співавтора
+          select_language: "Вибрати мову"
+          language: "Мова"
+          first_name: "Ім'я"
+          last_name: "Прізвище"
+          email: "Ел. адреса"
         tab:
           collaborators:
             title: Ваші співавтори
@@ -5249,3 +5260,33 @@ uk:
     personnalization: Файли cookie для персоналізації
     advertising: Рекламні файли cookie
     save: Зберегти
+  language:
+    bg: Болгарська
+    ch: Китайська
+    hr: Хорватська
+    cz: Чеська
+    nl: Нідерландська
+    en: Англійська
+    fr: Французька
+    de: Німецька
+    gr: Грецька
+    il: Іврит
+    hu: Угорська
+    it: Італійська
+    jp: Японська
+    kr: Корейська
+    lt: Литовська
+    "no": Норвезька
+    pl: Польська
+    pt: Португальська
+    ro: Румунська
+    ru: Російська
+    rs: Сербська
+    sk: Словацька
+    si: Словенська
+    es: Іспанська
+    th: Тайська
+    tr: Турецька
+    ua: Українська
+    vn: В’єтнамська
+    sa: Арабська

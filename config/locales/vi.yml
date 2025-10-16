@@ -239,6 +239,8 @@ vi:
     syncs:
       last_lms_sync_date: Đồng bộ hóa lần cuối của LMS
     field_hints:
+      organization:
+        multilingual: "Nếu được bật, người quản lý tổ chức sẽ có thể thiết lập ngôn ngữ cho cộng tác viên khi tạo mới họ. Nếu không, ngôn ngữ mặc định của nền tảng sẽ được sử dụng."
       product:
         product_access_period_in_days: Số ngày mà người dùng sẽ có quyền truy cập vào sản phẩm.
         activation_date: "Ngày mà người dùng sẽ được kích hoạt trên Riseup. Người dùng chưa được kích hoạt không tiêu tốn giấy phép. Chỉ áp dụng cho người dùng chưa được kích hoạt."
@@ -601,6 +603,7 @@ vi:
       invoices: Hóa đơn
       stripe_live_customer_id: ID khách hàng Stripe trực tiếp
       stripe_test_customer_id: ID khách hàng thử nghiệm Stripe
+      multilingual: Đa ngôn ngữ
       management_modes:
         budget: Ngân sách
         buy: Bán hàng
@@ -1430,6 +1433,7 @@ vi:
         invoices: Hóa đơn
         stripe_live_customer_id: ID khách hàng Stripe bản chính thức
         stripe_test_customer_id: ID khách hàng thử nghiệm Stripe
+        multilingual: Đa ngôn ngữ
         management_modes:
           budget: Ngân sách
           buy: Bán
@@ -2265,6 +2269,7 @@ vi:
         invoices: Hóa đơn
         stripe_live_customer_id: ID khách hàng Stripe bản chính thức
         stripe_test_customer_id: ID khách hàng thử nghiệm Stripe
+        multilingual: Đa ngôn ngữ
         management_modes:
           budget: Ngân sách
           buy: Bán hàng
@@ -3258,6 +3263,7 @@ vi:
         invoices: Hóa đơn
         stripe_live_customer_id: ID khách hàng Stripe bản chính thức
         stripe_test_customer_id: ID khách hàng thử nghiệm Stripe
+        multilingual: Đa ngôn ngữ
         management_modes:
           budget: Ngân sách
           buy: Bán
@@ -4473,6 +4479,11 @@ vi:
         add_collaborator_modal:
           title: Thêm một cộng tác viên
           subtitle: Vui lòng điền thông tin chi tiết của cộng tác viên
+          select_language: "Chọn ngôn ngữ"
+          language: "Ngôn ngữ"
+          first_name: "Tên"
+          last_name: "Họ"
+          email: "Email"
         tab:
           collaborators:
             title: Cộng tác viên của bạn
@@ -5061,3 +5072,33 @@ vi:
     personnalization: Cookie cá nhân hóa
     advertising: Quảng cáo cookie
     save: Lưu
+  language:
+    bg: Tiếng Bulgaria
+    ch: Tiếng Trung Quốc
+    hr: Tiếng Croatia
+    cz: Tiếng Séc
+    nl: Tiếng Hà Lan
+    en: Tiếng Anh
+    fr: Tiếng Pháp
+    de: Tiếng Đức
+    gr: Tiếng Hy Lạp
+    il: Tiếng Do-Thái
+    hu: Tiếng Hungary
+    it: Tiếng Ý
+    jp: Tiếng Nhật Bản
+    kr: Tiếng Hàn Quốc
+    lt: Tiếng Litva
+    "no": Tiếng Na Uy
+    pl: Tiếng Ba Lan
+    pt: Tiếng Bồ Đào Nha
+    ro: Tiếng Rumani
+    ru: Tiếng Nga
+    rs: Tiếng Serbia
+    sk: Tiếng Slovak
+    si: Tiếng Slovenia
+    es: Tiếng Tây Ban Nha
+    th: Tiếng Thái
+    tr: Tiếng Thổ Nhĩ Kỳ
+    ua: Tiếng Ukraina
+    vn: Tiếng Việt
+    sa: Tiếng Ả Rập

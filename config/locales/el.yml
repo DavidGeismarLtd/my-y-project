@@ -239,6 +239,8 @@ el:
     syncs:
       last_lms_sync_date: Τελευταίος συγχρονισμός LMS
     field_hints:
+      organization:
+        multilingual: "Εάν ενεργοποιηθεί, ο διαχειριστής της οργάνωσης θα μπορεί να ορίσει τη γλώσσα του συνεργάτη κατά τη δημιουργία του. Διαφορετικά, θα χρησιμοποιείται η προεπιλεγμένη γλώσσα της πλατφόρμας."
       product:
         product_access_period_in_days: Ο αριθμός ημερών κατά τις οποίες ο χρήστης θα έχει πρόσβαση στο προϊόν.
         activation_date: "Η ημερομηνία κατά την οποία ο χρήστης θα ενεργοποιηθεί στο Riseup. Ένας μη ενεργοποιημένος χρήστης δεν καταναλώνει άδεια χρήσης. Ισχύει μόνο για χρήστες που δεν είναι ήδη ενεργοποιημένοι."
@@ -601,6 +603,7 @@ el:
       invoices: Τιμολόγια
       stripe_live_customer_id: Stripe ID πελάτη σε λειτουργία
       stripe_test_customer_id: ID πελάτη δοκιμής Stripe
+      multilingual: Πολύγλωσσο
       management_modes:
         budget: Προϋπολογισμός
         buy: Πώληση
@@ -1430,6 +1433,7 @@ el:
         invoices: Τιμολόγια
         stripe_live_customer_id: ID πελάτη σε πραγματικό χρόνο Stripe
         stripe_test_customer_id: ID πελάτη δοκιμής Stripe
+        multilingual: Πολύγλωσσο
         management_modes:
           budget: Προϋπολογισμός
           buy: Πώληση
@@ -2265,6 +2269,7 @@ el:
         invoices: Τιμολόγια
         stripe_live_customer_id: ID πελάτη σε πραγματικό χρόνο Stripe
         stripe_test_customer_id: ID πελάτη δοκιμής Stripe
+        multilingual: Πολυγλωσσικό
         management_modes:
           budget: Προϋπολογισμός
           buy: Πώληση
@@ -3316,6 +3321,7 @@ el:
         invoices: Τιμολόγια
         stripe_live_customer_id: ID πελάτη σε πραγματικό χρόνο Stripe
         stripe_test_customer_id: ID πελάτη δοκιμής Stripe
+        multilingual: Πολυγλωσσικό
         management_modes:
           budget: Προϋπολογισμός
           buy: Πώληση
@@ -4535,6 +4541,11 @@ el:
         add_collaborator_modal:
           title: Προσθέστε έναν συνεργάτη
           subtitle: Παρακαλώ συμπληρώστε τις λεπτομέρειες του συνεργάτη
+          select_language: "Επιλογή γλώσσας"
+          language: "Γλώσσα"
+          first_name: "Όνομα"
+          last_name: "Επώνυμο"
+          email: "Email"
         tab:
           collaborators:
             title: Οι συνεργάτες σας
@@ -5125,3 +5136,33 @@ el:
     personnalization: Cookies προσωποποίησης
     advertising: Cookies διαφημίσεων
     save: Αποθήκευση
+  language:
+    bg: Βουλγαρικά
+    ch: Κινέζικα
+    hr: Κροατικά
+    cz: Τσεχικά
+    nl: Ολλανδικά
+    en: Αγγλικά
+    fr: Γαλλικά
+    de: Γερμανικά
+    gr: Ελληνικά
+    il: Εβραϊκά
+    hu: Ουγγρικά
+    it: Ιταλικά
+    jp: Ιαπωνικά
+    kr: Κορεάτικα
+    lt: Λιθουανικά
+    "no": Νορβηγικά
+    pl: Πολωνικά
+    pt: Πορτογαλικά
+    ro: Ρουμανικά
+    ru: Ρωσικά
+    rs: Σερβικά
+    sk: Σλοβακικά
+    si: Σλοβενικά
+    es: Ισπανικά
+    th: Ταϊλανδική
+    tr: Τουρκικά
+    ua: Ουκρανικά
+    vn: Βιετναμικά
+    sa: Αραβικά

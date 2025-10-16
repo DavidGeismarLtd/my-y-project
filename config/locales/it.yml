@@ -239,6 +239,8 @@ it:
     syncs:
       last_lms_sync_date: Ultima sincronizzazione LMS
     field_hints:
+      organization:
+        multilingual: "Se abilitato, il responsabile dell'organizzazione potrà impostare la lingua del collaboratore durante la creazione. In caso contrario, verrà utilizzata la lingua predefinita della piattaforma."
       product:
         product_access_period_in_days: Il numero di giorni durante i quali l'utente avrà accesso al prodotto.
         activation_date: "La data in cui l'utente verrà attivato su Riseup. Un utente che non è attivato non consuma una licenza. Funziona solo per gli utenti che non sono già attivati."
@@ -601,6 +603,7 @@ it:
       invoices: Fatture
       stripe_live_customer_id: ID cliente Stripe live
       stripe_test_customer_id: ID cliente Stripe di prova
+      multilingual: Multilingue
       management_modes:
         budget: Budget
         buy: Vendita
@@ -1430,6 +1433,7 @@ it:
         invoices: Fatture
         stripe_live_customer_id: ID cliente Stripe live
         stripe_test_customer_id: ID cliente Stripe di prova
+        multilingual: Multilingue
         management_modes:
           budget: Budget
           buy: Vendita
@@ -2265,6 +2269,7 @@ it:
         invoices: Fatture
         stripe_live_customer_id: ID cliente Stripe live
         stripe_test_customer_id: ID cliente Stripe di prova
+        multilingual: Multilingue
         management_modes:
           budget: Budget
           buy: Vendita
@@ -3316,6 +3321,7 @@ it:
         invoices: Fatture
         stripe_live_customer_id: ID cliente Stripe live
         stripe_test_customer_id: ID cliente Stripe di prova
+        multilingual: Multilingue
         management_modes:
           budget: Budget
           buy: Vendita
@@ -4535,6 +4541,11 @@ it:
         add_collaborator_modal:
           title: Aggiungi un collaboratore
           subtitle: Compila i dati del collaboratore
+          select_language: "Seleziona lingua"
+          language: "Lingua"
+          first_name: "Nome"
+          last_name: "Cognome"
+          email: "Email"
         tab:
           collaborators:
             title: I tuoi collaboratori
@@ -5125,3 +5136,33 @@ it:
     personnalization: Cookie personalizzati
     advertising: Cookie pubblicitari
     save: Salva
+  language:
+    bg: Bulgaro
+    ch: Cinese
+    hr: Croato
+    cz: Ceco
+    nl: Olandese
+    en: Inglese
+    fr: Francese
+    de: Tedesco
+    gr: Greco
+    il: Ebraico
+    hu: Ungherese
+    it: Italiano
+    jp: Giapponese
+    kr: Coreano
+    lt: Lituano
+    "no": Norvegese
+    pl: Polacco
+    pt: Portoghese
+    ro: Rumeno
+    ru: Russo
+    rs: Serbo
+    sk: Slovacco
+    si: Sloveno
+    es: Spagnolo
+    th: Tailandese
+    tr: Turco
+    ua: Ucraino
+    vn: Vietnamita
+    sa: Arabo

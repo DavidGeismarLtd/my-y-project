@@ -239,6 +239,8 @@ ar:
     syncs:
       last_lms_sync_date: آخر مزامنة لـ LMS
     field_hints:
+      organization:
+        multilingual: "في حال التفعيل، سيتمكّن مدير المؤسسة من تحديد لغة المتعاون عند إنشائه. بخلاف ذلك، سيتم استخدام اللغة الافتراضية للمنصة."
       product:
         product_access_period_in_days: عدد الأيام التي سيتمكن فيها المستخدم من الوصول إلى المنتج.
         activation_date: "التاريخ الذي سيتم فيه تنشيط المستخدم على Riseup. لا يستهلك المستخدم غير النشط ترخيصًا. يعمل فقط مع المستخدمين غير النشطين بالفعل."
@@ -601,6 +603,7 @@ ar:
       invoices: الفواتير
       stripe_live_customer_id: معرّف عميل Stripe المباشر
       stripe_test_customer_id: معرّف عميل Stripe للاختبار
+      multilingual: متعدد اللغات
       management_modes:
         budget: الميزانية
         buy: بيع
@@ -1430,6 +1433,7 @@ ar:
         invoices: الفواتير
         stripe_live_customer_id: معرّف عميل Stripe المباشر
         stripe_test_customer_id: معرّف عميل Stripe للاختبار
+        multilingual: متعدد اللغات
         management_modes:
           budget: الميزانية
           buy: بيع
@@ -2265,6 +2269,7 @@ ar:
         invoices: الفواتير
         stripe_live_customer_id: معرّف عميل Stripe المباشر
         stripe_test_customer_id: معرّف عميل Stripe للاختبار
+        multilingual: متعدد اللغات
         management_modes:
           budget: الميزانية
           buy: بيع
@@ -3548,6 +3553,7 @@ ar:
         invoices: الفواتير
         stripe_live_customer_id: معرّف عميل Stripe المباشر
         stripe_test_customer_id: معرّف عميل Stripe للاختبار
+        multilingual: متعدد اللغات
         management_modes:
           budget: الميزانية
           buy: البيع
@@ -4773,6 +4779,11 @@ ar:
         add_collaborator_modal:
           title: إضافة متعاون
           subtitle: يرجى ملء بيانات المُشارِك
+          select_language: "اختر اللغة"
+          language: "اللّغة"
+          first_name: "الاسم الأول"
+          last_name: "الاسم الأخير"
+          email: "البريد الإلكتروني"
         tab:
           collaborators:
             title: المُشارِكون معك
@@ -5371,3 +5382,33 @@ ar:
     personnalization: ملفات تعريف الارتباط للتخصيص
     advertising: ملفات تعريف الارتباط للإعلانات
     save: حفظ
+  language:
+    bg: البلغارية
+    ch: الصينية
+    hr: الكرواتية
+    cz: التشيكية
+    nl: هولندي
+    en: الإنجليزية
+    fr: الفرنسية
+    de: الألمانية
+    gr: اليونانية
+    il: العبرية
+    hu: المجرية
+    it: الإيطالية
+    jp: اليابانية
+    kr: الكورية
+    lt: الليتوانية
+    "no": النرويجية
+    pl: البولندية
+    pt: البرتغالية
+    ro: الرومانية
+    ru: الروسية
+    rs: الصربية
+    sk: السلوفاكية
+    si: السلوفينية
+    es: الإسبانية
+    th: التايلندية
+    tr: التركية
+    ua: الأوكرانية
+    vn: الفيتنامية
+    sa: العربيّة

@@ -239,6 +239,8 @@ lt:
     syncs:
       last_lms_sync_date: Paskutinis LMS sinchronizavimas
     field_hints:
+      organization:
+        multilingual: "Jei įgalinta, organizacijos valdytojas galės nustatyti bendradarbio kalbą, kai jį kurs. Kitu atveju bus naudojama numatytoji platformos kalba."
       product:
         product_access_period_in_days: Dienų skaičius, per kurį vartotojas turės prieigą prie produkto.
         activation_date: "Vartotojo aktyvinimo \"Riseup\" platformoje data. Neaktyvintas vartotojas nenaudoja licencijos. Veikia tik su vartotojais, kurie dar nėra aktyvuoti."
@@ -601,6 +603,7 @@ lt:
       invoices: Sąskaitos faktūros
       stripe_live_customer_id: '„Stripe“ tiesioginio kliento ID'
       stripe_test_customer_id: '„Stripe“ testo kliento ID'
+      multilingual: Daugiakalbis
       management_modes:
         budget: Biudžetas
         buy: Pardavimas
@@ -1430,6 +1433,7 @@ lt:
         invoices: Sąskaitos faktūros
         stripe_live_customer_id: '„Stripe“ tiesioginio kliento ID'
         stripe_test_customer_id: '„Stripe“ testo kliento ID'
+        multilingual: Daugiakalbis
         management_modes:
           budget: Biudžetas
           buy: Pardavimas
@@ -2265,6 +2269,7 @@ lt:
         invoices: Sąskaitos faktūros
         stripe_live_customer_id: '„Stripe“ tiesioginio kliento ID'
         stripe_test_customer_id: '„Stripe“ testo kliento ID'
+        multilingual: Daugiakalbis
         management_modes:
           budget: Biudžetas
           buy: Pardavimas
@@ -3432,6 +3437,7 @@ lt:
         invoices: Sąskaitos faktūros
         stripe_live_customer_id: '„Stripe“ tiesioginio kliento ID'
         stripe_test_customer_id: '„Stripe“ testo kliento ID'
+        multilingual: Daugiakalbis
         management_modes:
           budget: Biudžetas
           buy: Pardavimas
@@ -4655,6 +4661,11 @@ lt:
         add_collaborator_modal:
           title: Pridėti bendradarbį
           subtitle: Užpildykite bendradarbio duomenis
+          select_language: "Pasirinkite kalbą"
+          language: "Kalba"
+          first_name: "Vardas"
+          last_name: "Pavardė"
+          email: "El. paštas"
         tab:
           collaborators:
             title: Jūsų bendradarbiai
@@ -5249,3 +5260,33 @@ lt:
     personnalization: Personalizavimo slapukai
     advertising: Reklamos slapukai
     save: Išsaugoti
+  language:
+    bg: Bulgarų
+    ch: Kinų
+    hr: Kroatų
+    cz: Čekų
+    nl: Olandų
+    en: Anglų
+    fr: Prancūzų
+    de: Vokiečių
+    gr: Graikų
+    il: Hebrajų
+    hu: Vengrų
+    it: Italų
+    jp: Japonų
+    kr: Korėjiečių
+    lt: Lietuvių
+    "no": Norvegų
+    pl: Lenkų
+    pt: Portugalų
+    ro: Rumunų
+    ru: Rusų
+    rs: Serbų
+    sk: Slovakų
+    si: Slovėnų
+    es: Ispanų
+    th: Tajų
+    tr: Turkų
+    ua: Ukrainiečių
+    vn: Vietnamiečių
+    sa: Arabų

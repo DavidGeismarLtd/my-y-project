@@ -268,7 +268,7 @@ he:
             select_options:
               layout:
                 image-right: "תמונה בצד ימין"
-                image-left: "תמונה(ות) משמאל"
+                image-left: "תמונה בצד שמאל"
             accessibility:
               section_label: "קטע תוכן"
               image_alt: "איור תוכן"

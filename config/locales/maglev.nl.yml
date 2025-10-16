@@ -192,9 +192,9 @@ nl:
               subtitle_color: "Ondertitelkleur"
               body_color: "Tekstkleur"
             accessibility:
-              section_label: "Hero sectie"
+              section_label: "Hero-sectie"
               buttons_group_label: "Actieknoppen"
-              image_alt: "Hero illustratie"
+              image_alt: "Illustratie van hero"
           author_simple:
             name: "Auteurs 1"
             settings:
@@ -270,9 +270,9 @@ nl:
                 image-right: "Afbeelding(en) rechts"
                 image-left: "Afbeelding(en) links"
             accessibility:
-              section_label: "Inhoudssectie"
-              image_alt: "Inhoudsillustratie"
-              video_title: "Inhoudsvideo"
+              section_label: "Sectie met inhoud"
+              image_alt: "Illustratie van inhoud"
+              video_title: "Inhoud van video"
           title_and_paragraph:
             name: "Titel en alinea"
             settings:
@@ -285,7 +285,7 @@ nl:
               title_color: "Titelkleur"
               text_color: "Tekstkleur"
             accessibility:
-              section_label: "Inhoudssectie"
+              section_label: "Sectie met inhoud"
           full_width_image:
             name: "Afbeelding volledige breedte"
             settings:
@@ -317,7 +317,7 @@ nl:
               phone_number: "Telefoonnummer"
               message: "Bericht"
             accessibility:
-              section_label: "Contactsectie"
+              section_label: "Sectie met contactgegevens"
               contact_info_label: "Contactgegevens"
               form_label: "Contactformulier"
           contact_with_image:
@@ -342,9 +342,9 @@ nl:
               message: "Bericht"
               send_message: "Bericht verzenden"
             accessibility:
-              section_label: "Contactsectie"
+              section_label: "Sectie met contactgegevens"
               form_label: "Contactformulier"
-              image_alt: "Contactillustratie"
+              image_alt: "Illustratie van contactgegevens"
           footer_02:
             name: "Voettekst 2"
             settings:
@@ -366,7 +366,7 @@ nl:
               subtitle_color: "Ondertitelkleur"
               subtitle: "Ondertitel"
             accessibility:
-              section_label: "Oproep tot actie sectie"
+              section_label: "Sectie met oproep tot actie"
               buttons_group_label: "Actieknoppen"
           cta_simple_centered_on_light_brand:
             name: "Eenvoudige CTA gecentreerd op lichte branding"
@@ -382,7 +382,7 @@ nl:
               subtitle_color: "Ondertitelkleur"
               subtitle: "Ondertitel"
             accessibility:
-              section_label: "Sectie oproep tot actie"
+              section_label: "Sectie met oproep tot actie"
               buttons_group_label: "Actieknoppen"
           cta_simple_justified_on_light_brand:
             name: "Eenvoudige CTA uitgevuld op lichte branding"
@@ -395,7 +395,7 @@ nl:
               title_color: "Titelkleur"
               secondary_cta: "Secundaire CTA"
             accessibility:
-              section_label: "Sectie oproep tot actie"
+              section_label: "Sectie met oproep tot actie"
               buttons_group_label: "Actieknoppen"
           cta_split_with_image:
             name: "CTA gesplitst met afbeelding"
@@ -409,9 +409,9 @@ nl:
               title_color: "Titelkleur"
               title: "Titel"
             accessibility:
-              section_label: "Sectie oproep tot actie"
+              section_label: "Sectie met oproep tot actie"
               buttons_group_label: "Actieknoppen"
-              image_alt: "Illustratie oproep tot actie"
+              image_alt: "Illustratie van oproep tot actie"
           underline_cta:
             name: "CTA onderstrepen"
             blocks:
@@ -438,7 +438,7 @@ nl:
                 description: "Beschrijving"
                 description_color: "Kleur van beschrijving"
             accessibility:
-              section_label: "Functiesectie"
+              section_label: "Sectie met functies"
               features_list_label: "Lijst met functies"
           header_simple:
             name: "Eenvoudige koptekst"
@@ -564,7 +564,7 @@ nl:
               section_label: "Sectie met klantverhalen"
               testimonials_list_label: "Klantverhalen"
               company_logo_alt: "Bedrijfslogo"
-              avatar_alt: "Klantfoto"
+              avatar_alt: "Foto van klant"
           testimonial_with_large_avatar:
             name: "Testimonial met grote avatar"
             settings:
@@ -575,10 +575,10 @@ nl:
               full_name: "Volledige naam"
               job_title: "Functietitel"
             accessibility:
-              section_label: "Sectie met klantverhaal"
-              avatar_alt: "Klantfoto"
+              section_label: "Sectie met klantverhalen"
+              avatar_alt: "Foto van klant"
           text_and_image_text_right_image_left:
-            name: "Tekst en afbeelding - tekst rechts, afbeelding links"
+            name: "Tekst en afbeelding - eenvoudig"
             settings:
               gradient_start: "Start verloop"
               gradient_end: "Einde verloop"
@@ -593,6 +593,6 @@ nl:
               title: "Titel"
               description: "Beschrijving"
             accessibility:
-              section_label: "Inhoudssectie"
-              image_alt: "Inhoudsillustratie"
-              video_title: "Inhoudsvideo"
+              section_label: "Sectie met inhoud"
+              image_alt: "Illustratie van inhoud"
+              video_title: "Inhoud van video"

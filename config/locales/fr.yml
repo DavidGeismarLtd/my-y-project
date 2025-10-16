@@ -239,6 +239,8 @@ fr:
     syncs:
       last_lms_sync_date: Dernière synchronisation LMS
     field_hints:
+      organization:
+        multilingual: "Si activé, le gestionnaire de l'organisation pourra définir la langue du collaborateur lors de sa création. Sinon, la langue par défaut de la plateforme sera utilisée."
       product:
         product_access_period_in_days: Le nombre de jours pendant lesquels l'utilisateur aura accès au produit.
         activation_date: "La date à laquelle l'utilisateur sera activé sur Riseup. Un utilisateur qui n'est pas activé ne consomme pas de licence. Fonctionne uniquement pour les utilisateurs qui ne sont pas déjà activés."
@@ -601,6 +603,7 @@ fr:
       invoices: Factures
       stripe_live_customer_id: ID client Stripe en production
       stripe_test_customer_id: ID client Stripe en test
+      multilingual: Multilingue
       management_modes:
         budget: au budget
         buy: à l'achat
@@ -858,8 +861,8 @@ fr:
         two_to_ten: De 2 à 11
         eleven_to_one_hundred: De 11 à 100
         more_than_one_hundred: Plus de 100
-        less_than_1000: Less than 1000
-        less_than_5000: Less than 5000
+        less_than_1000: Moins de 1 000
+        less_than_5000: Moins de 5 000
         more_than_5000: Plus de 5 000
       contact_levels:
         bep_cap: BEP CAP
@@ -1430,6 +1433,7 @@ fr:
         invoices: Factures
         stripe_live_customer_id: ID client Stripe en production
         stripe_test_customer_id: ID client Stripe en test
+        multilingual: Multilingue
         management_modes:
           budget: au budget
           buy: à l'achat
@@ -1687,8 +1691,8 @@ fr:
           two_to_ten: De 2 à 11
           eleven_to_one_hundred: De 11 à 100
           more_than_one_hundred: Plus de 100
-          less_than_1000: Less than 1000
-          less_than_5000: Less than 5000
+          less_than_1000: Moins de 1 000
+          less_than_5000: Moins de 5 000
           more_than_5000: Plus de 5 000
         contact_levels:
           bep_cap: BEP CAP
@@ -2265,6 +2269,7 @@ fr:
         invoices: Factures
         stripe_live_customer_id: ID client Stripe en production
         stripe_test_customer_id: ID client Stripe en test
+        multilingual: Multilingue
         management_modes:
           budget: au budget
           buy: à l'achat
@@ -2522,7 +2527,7 @@ fr:
           two_to_ten: De 2 à 11
           eleven_to_one_hundred: De 11 à 100
           more_than_one_hundred: Plus de 100
-          less_than_1000: Less than 1000
+          less_than_1000: Moins de 1 000
           less_than_5000: Moins de 5 000
           more_than_5000: Plus de 5 000
         contact_levels:
@@ -3316,6 +3321,7 @@ fr:
         invoices: Factures
         stripe_live_customer_id: ID client Stripe en production
         stripe_test_customer_id: ID client Stripe en test
+        multilingual: Multilingue
         management_modes:
           budget: au budget
           buy: à l'achat
@@ -3573,8 +3579,8 @@ fr:
           two_to_ten: De 2 à 11
           eleven_to_one_hundred: De 11 à 100
           more_than_one_hundred: Plus de 100
-          less_than_1000: Less than 1000
-          less_than_5000: Less than 5000
+          less_than_1000: Moins de 1 000
+          less_than_5000: Moins de 5 000
           more_than_5000: Plus de 5 000
         contact_levels:
           bep_cap: BEP CAP
@@ -4526,6 +4532,11 @@ fr:
         add_collaborator_modal:
           title: Ajouter un collaborateur
           subtitle: Veuillez renseigner les détails du collborateur
+          select_language: "Sélectionner la langue"
+          language: "Langue du site"
+          first_name: "Prénom"
+          last_name: "Nom"
+          email: "Adresse e-mail"
         tab:
           collaborators:
             title: Vos collaborateurs
@@ -5116,3 +5127,33 @@ fr:
     personnalization: Les cookies de personnalisation
     advertising: Les cookies de publicitaire
     save: Enregistrer
+  language:
+    bg: Bulgare
+    ch: Chinois
+    hr: Croate
+    cz: Tchèque
+    nl: Néerlandais
+    en: Anglais
+    fr: Français
+    de: Allemand
+    gr: Grec
+    il: Hébreu
+    hu: Hongrois
+    it: Italien
+    jp: Japonais
+    kr: Coréen
+    lt: Lituanien
+    "no": Norvégien
+    pl: Polonais
+    pt: Portugais
+    ro: Roumain
+    ru: Russe
+    rs: Serbe
+    sk: Slovaque
+    si: Slovène
+    es: Espagnol
+    th: Thaï
+    tr: Turc
+    ua: Ukrainien
+    vn: Vietnamien
+    sa: Arabe

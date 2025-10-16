@@ -239,6 +239,8 @@ sl:
     syncs:
       last_lms_sync_date: Zadnja sinhronizacija LMS
     field_hints:
+      organization:
+        multilingual: "Če je omogočeno, bo lahko upravitelj organizacije nastavil jezik sodelavca pri ustvarjanju. V nasprotnem primeru bo uporabljen privzeti jezik platforme."
       product:
         product_access_period_in_days: Število dni, v katerih bo uporabnik imel dostop do izdelka.
         activation_date: "Datum, ko bo uporabnik aktiviran na Rise Up. Neaktiviran uporabnik ne uporablja licence. Velja samo za uporabnike, ki še niso aktivirani."
@@ -601,6 +603,7 @@ sl:
       invoices: Računi
       stripe_live_customer_id: ID stranke Stripe v živo
       stripe_test_customer_id: ID testne stranke Stripe
+      multilingual: Večjezičnost
       management_modes:
         budget: Proračun
         buy: Prodaja
@@ -1430,6 +1433,7 @@ sl:
         invoices: Računi
         stripe_live_customer_id: ID stranke Stripe v živo
         stripe_test_customer_id: ID testne stranke Stripe
+        multilingual: Večjezičnost
         management_modes:
           budget: Proračun
           buy: Prodaja
@@ -2265,6 +2269,7 @@ sl:
         invoices: Računi
         stripe_live_customer_id: ID stranke Stripe v živo
         stripe_test_customer_id: ID testne stranke Stripe
+        multilingual: Večjezičnost
         management_modes:
           budget: Proračun
           buy: Prodaja
@@ -3432,6 +3437,7 @@ sl:
         invoices: Računi
         stripe_live_customer_id: ID stranke Stripe v živo
         stripe_test_customer_id: ID testne stranke Stripe
+        multilingual: Večjezičnost
         management_modes:
           budget: proračun
           buy: prodaja
@@ -4655,6 +4661,11 @@ sl:
         add_collaborator_modal:
           title: Dodajte sodelavca
           subtitle: Izpolnite podatke o sodelavcu
+          select_language: "Izberite jezik"
+          language: "Jezik"
+          first_name: "Ime"
+          last_name: "Priimek"
+          email: "E-pošta"
         tab:
           collaborators:
             title: Vaši sodelavci
@@ -5249,3 +5260,33 @@ sl:
     personnalization: Piškotki za prilagajanje
     advertising: Oglaševalski piškotki
     save: Shrani
+  language:
+    bg: Bolgarščina
+    ch: Kitajščina
+    hr: Hrvaščina
+    cz: Češčina
+    nl: Nizozemščina
+    en: Angleščina
+    fr: Francoščina
+    de: Nemščina
+    gr: Grščina
+    il: Hebrejščina
+    hu: Madžarščina
+    it: Italijanščina
+    jp: Japonščina
+    kr: Korejščina
+    lt: Litvanščina
+    "no": Norveščina
+    pl: Poljščina
+    pt: Portugalščina
+    ro: Romunščina
+    ru: Ruščina
+    rs: Srbščina
+    sk: Slovaščina
+    si: Slovenščina
+    es: Španščina
+    th: Tajščina
+    tr: Turščina
+    ua: Ukrajinščina
+    vn: Vietnamščina
+    sa: Arabščina

@@ -267,8 +267,8 @@ hu:
               text_color: "Szöveg színe"
             select_options:
               layout:
-                image-right: "Kép(ek) Jobbra"
-                image-left: "Kép(ek) balra"
+                image-right: "Képek jobbra"
+                image-left: "Képek balra"
             accessibility:
               section_label: "Tartalom szakasz"
               image_alt: "Tartalom illusztráció"

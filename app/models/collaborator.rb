@@ -21,6 +21,7 @@
 #  lms_suspension_date          :datetime
 #  onboarding_tour_completed    :boolean          default(FALSE), not null
 #  onboarding_tour_current_step :integer          default(0)
+#  preferred_language           :string
 #  provider                     :string
 #  remember_created_at          :datetime
 #  reset_password_sent_at       :datetime
@@ -45,7 +46,6 @@
 # Indexes
 #
 #  index_users_on_account_id                         (account_id)
-#  index_users_on_email_and_account_id               (email,account_id) UNIQUE
 #  index_users_on_invitation_token                   (invitation_token) UNIQUE
 #  index_users_on_invited_by_id                      (invited_by_id)
 #  index_users_on_invited_by_type_and_invited_by_id  (invited_by_type,invited_by_id)
@@ -53,6 +53,7 @@
 #  index_users_on_organization_id                    (organization_id)
 #  index_users_on_reset_password_token               (reset_password_token) UNIQUE
 #  index_users_on_username_and_account_id            (username,account_id) UNIQUE
+#  uniq_non_collab_email_per_account                 (lower((email)::text), account_id) UNIQUE WHERE (((type)::text <> 'Collaborator'::text) AND (email IS NOT NULL) AND ((email)::text <> ''::text))
 #
 class Collaborator < User
   attr_accessor :skip_password_validation

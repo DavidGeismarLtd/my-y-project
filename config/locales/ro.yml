@@ -239,6 +239,8 @@ ro:
     syncs:
       last_lms_sync_date: Ultima sincronizare LMS
     field_hints:
+      organization:
+        multilingual: "Dacă este activată, administratorul organizației va putea seta limba colaboratorului atunci când îl creează. În caz contrar, va fi utilizată limba implicită a platformei."
       product:
         product_access_period_in_days: Numărul de zile în care utilizatorul va avea acces la produs.
         activation_date: "Data la care utilizatorul va fi activat pe Riseup. Un utilizator care nu este activat nu consumă o licență. Funcționează doar pentru utilizatorii care nu sunt deja activați."
@@ -601,6 +603,7 @@ ro:
       invoices: Facturi
       stripe_live_customer_id: ID client Stripe live
       stripe_test_customer_id: ID client Stripe test
+      multilingual: Multilingv
       management_modes:
         budget: Buget
         buy: Vânzare
@@ -1430,6 +1433,7 @@ ro:
         invoices: Facturi
         stripe_live_customer_id: ID client Stripe live
         stripe_test_customer_id: ID client Stripe test
+        multilingual: Multilingv
         management_modes:
           budget: Buget
           buy: Vânzare
@@ -2265,6 +2269,7 @@ ro:
         invoices: Facturi
         stripe_live_customer_id: ID client Stripe live
         stripe_test_customer_id: ID client Stripe test
+        multilingual: Multilingv
         management_modes:
           budget: Buget
           buy: Vânzare
@@ -3374,6 +3379,7 @@ ro:
         invoices: Facturi
         stripe_live_customer_id: ID client Stripe live
         stripe_test_customer_id: ID client Stripe test
+        multilingual: Multilingv
         management_modes:
           budget: Buget
           buy: Vânzare
@@ -4595,6 +4601,11 @@ ro:
         add_collaborator_modal:
           title: Adăugați un colaborator
           subtitle: Vă rugăm să completați detaliile colaboratorului
+          select_language: "Selectați limba"
+          language: "Limbă"
+          first_name: "Prenume"
+          last_name: "Nume"
+          email: "E-mail"
         tab:
           collaborators:
             title: Colaboratorii dvs
@@ -5187,3 +5198,33 @@ ro:
     personnalization: Cookie-uri de personalizare
     advertising: Cookie-uri publicitare
     save: Salvează
+  language:
+    bg: Bulgară
+    ch: Chineză
+    hr: Croată
+    cz: Cehă
+    nl: Olandeză
+    en: Engleză
+    fr: Franceză
+    de: Germană
+    gr: Greacă
+    il: Ebraică
+    hu: Maghiară
+    it: Italiană
+    jp: Japoneză
+    kr: Coreeană
+    lt: Lituaniană
+    "no": Norvegiană
+    pl: Poloneză
+    pt: Portugheză
+    ro: Română
+    ru: Rusă
+    rs: Sârbă
+    sk: Slovacă
+    si: Slovenă
+    es: Spaniolă
+    th: Thailandeză
+    tr: Turcă
+    ua: Ucraineană
+    vn: Vietnameză
+    sa: Arabă

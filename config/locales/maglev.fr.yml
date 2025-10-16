@@ -578,7 +578,7 @@ fr:
               section_label: "Section témoignage"
               avatar_alt: "Photo du client"
           text_and_image_text_right_image_left:
-            name: "Texte et image - texte à droite, image à gauche"
+            name: "Texte et image simple"
             settings:
               gradient_start: "Début du dégradé"
               gradient_end: "Fin du dégradé"

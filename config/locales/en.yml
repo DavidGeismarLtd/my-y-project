@@ -239,6 +239,8 @@ en:
     syncs:
       last_lms_sync_date: Last LMS synchronization
     field_hints:
+      organization:
+        multilingual: "If enabled, the organization manager will be able to set the language of the collaborator when creating them. Otherwise the default language of the platform will be used."
       product:
         product_access_period_in_days: The number of days during which the user will have access to the product.
         activation_date: "The date at which the user will be activated on Riseup. A user that is not activated doesnt consume a licence. Only works for user that are not already activated."
@@ -609,6 +611,7 @@ en:
       invoices: Invoices
       stripe_live_customer_id: Stripe live customer ID
       stripe_test_customer_id: Stripe test customer ID
+      multilingual: Multilingual
       management_modes:
         budget: Budget
         buy: Sale
@@ -2086,6 +2089,11 @@ en:
         add_collaborator_modal:
           title: Add a collaborator
           subtitle: Please fill in the details of the collaborator
+          select_language: "Select language"
+          language: "Language"
+          first_name: "First name"
+          last_name: "Last name"
+          email: "Email"
         tab:
           collaborators:
             title: Your collaborators
@@ -2676,3 +2684,33 @@ en:
     personnalization: Personnalisation cookies
     advertising: Ads cookies
     save: Save
+  language:
+    bg: Bulgarian
+    ch: Chinese
+    hr: Croatian
+    cz: Czech
+    nl: Dutch
+    en: English
+    fr: French
+    de: German
+    gr: Greek
+    il: Hebrew
+    hu: Hungarian
+    it: Italian
+    jp: Japanese
+    kr: Korean
+    lt: Lithuanian
+    "no": Norwegian
+    pl: Polish
+    pt: Portuguese
+    ro: Romanian
+    ru: Russian
+    rs: Serbian
+    sk: Slovak
+    si: Slovenian
+    es: Spanish
+    th: Thai
+    tr: Turkish
+    ua: Ukrainian
+    vn: Vietnamese
+    sa: Arabic

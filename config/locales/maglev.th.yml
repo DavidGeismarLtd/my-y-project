@@ -268,7 +268,7 @@ th:
             select_options:
               layout:
                 image-right: "ภาพทางด้านขวา"
-                image-left: "ภาพทางซ้าย"
+                image-left: "ภาพทางด้านซ้าย"
             accessibility:
               section_label: "ส่วนเนื้อหา"
               image_alt: "ภาพประกอบเนื้อหา"

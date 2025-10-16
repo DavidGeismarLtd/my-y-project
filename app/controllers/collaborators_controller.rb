@@ -101,7 +101,7 @@ class CollaboratorsController < ApplicationController
             :first_name,
             :last_name,
             :email,
-            :language,
+            :preferred_language,
             :avatar
           )
   end

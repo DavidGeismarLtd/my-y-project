@@ -12,6 +12,7 @@
 #  lifecycle                              :string           default("live")
 #  management_mode                        :string           default("buy")
 #  message                                :text
+#  multilingual                           :boolean          default(FALSE)
 #  name                                   :string           not null
 #  phone                                  :string
 #  stripe_data                            :jsonb

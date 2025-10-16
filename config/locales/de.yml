@@ -239,6 +239,8 @@ de:
     syncs:
       last_lms_sync_date: Letzte LMS-Synchronisierung
     field_hints:
+      organization:
+        multilingual: "Wenn diese Option aktiviert ist, kann der Organisationsmanager die Sprache des Mitarbeiters bei der Erstellung festlegen. Andernfalls wird die Standardsprache der Plattform verwendet."
       product:
         product_access_period_in_days: Die Anzahl der Tage, an denen der Benutzer Zugriff auf das Produkt hat.
         activation_date: "Das Datum, an dem der Benutzer auf Riseup aktiviert wird. Ein Benutzer, der nicht aktiviert ist, verbraucht keine Lizenz. Funktioniert nur für Benutzer, die noch nicht aktiviert sind."
@@ -601,6 +603,7 @@ de:
       invoices: Rechnungen
       stripe_live_customer_id: Stripe Live-Kunden-ID
       stripe_test_customer_id: Stripe Testkunden-ID
+      multilingual: Mehrsprachig
       management_modes:
         budget: Haushalt
         buy: Verkauf
@@ -1430,6 +1433,7 @@ de:
         invoices: Rechnungen
         stripe_live_customer_id: Stripe Live-Kunden-ID
         stripe_test_customer_id: Stripe Testkunden-ID
+        multilingual: Mehrsprachig
         management_modes:
           budget: Budget
           buy: Verkauf
@@ -2265,6 +2269,7 @@ de:
         invoices: Rechnungen
         stripe_live_customer_id: Stripe Live-Kunden-ID
         stripe_test_customer_id: Stripe Testkunden-ID
+        multilingual: Mehrsprachig
         management_modes:
           budget: Budget
           buy: Verkauf
@@ -3316,6 +3321,7 @@ de:
         invoices: Rechnungen
         stripe_live_customer_id: Stripe Live-Kunden-ID
         stripe_test_customer_id: Stripe Testkunden-ID
+        multilingual: Mehrsprachig
         management_modes:
           budget: Budget
           buy: Verkauf
@@ -4535,6 +4541,11 @@ de:
         add_collaborator_modal:
           title: Mitarbeiter hinzufügen
           subtitle: Bitte geben Sie die Daten des Mitarbeiters ein
+          select_language: "Sprache auswählen"
+          language: "Sprache"
+          first_name: "Vorname"
+          last_name: "Nachname"
+          email: "E-Mail"
         tab:
           collaborators:
             title: Ihre Mitarbeiter
@@ -5125,3 +5136,33 @@ de:
     personnalization: Personalisierungs-Cookies
     advertising: Werbe-Cookies
     save: Speichern
+  language:
+    bg: Bulgarisch
+    ch: Chinesisch
+    hr: Kroatisch
+    cz: Tschechisch
+    nl: Niederländisch
+    en: English
+    fr: Französisch
+    de: Deutsch
+    gr: Griechisch
+    il: Hebräisch
+    hu: Ungarisch
+    it: Italienisch
+    jp: Japanisch
+    kr: Koreanisch
+    lt: Litauisch
+    "no": Norwegisch
+    pl: Polnisch
+    pt: Portugiesisch
+    ro: Rumänisch
+    ru: Russisch
+    rs: Serbisch
+    sk: Slowakisch
+    si: Slowenisch
+    es: Spanisch
+    th: Thai
+    tr: Türkisch
+    ua: Ukrainisch
+    vn: Vietnamesisch
+    sa: Arabisch

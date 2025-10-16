@@ -267,8 +267,8 @@ uk:
               text_color: "Колір тексту"
             select_options:
               layout:
-                image-right: "Зображення праворуч"
-                image-left: "Зображення ліворуч"
+                image-right: "Зображення (зображення) праворуч"
+                image-left: "Зображення (зображення) ліворуч"
             accessibility:
               section_label: "Розділ контенту"
               image_alt: "Ілюстрація контенту"

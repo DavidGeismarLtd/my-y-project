@@ -239,6 +239,8 @@
     syncs:
       last_lms_sync_date: Siste LMS synkronisering
     field_hints:
+      organization:
+        multilingual: "Hvis aktivert, vil organisasjonsansvarlig kunne angi språket til samarbeidspartneren når de opprettes. Ellers vil standardspråket til plattformen bli brukt."
       product:
         product_access_period_in_days: Antall dager brukeren skal ha tilgang til produktet for.
         activation_date: "Datoen da brukeren blir aktivert på Riseup. En bruker som ikke er aktivert spiser ikke en lisens. Fungerer bare for brukeren som ikke er aktivert fra før."
@@ -601,6 +603,7 @@
       invoices: Fakturaer
       stripe_live_customer_id: Stripe live kunde-ID
       stripe_test_customer_id: Stripe prøve kunde-ID
+      multilingual: Flerspråklig
       management_modes:
         budget: Budsjett
         buy: Salg
@@ -1430,6 +1433,7 @@
         invoices: Fakturaer
         stripe_live_customer_id: Stripe live kunde-ID
         stripe_test_customer_id: Stripe prøve kunde-ID
+        multilingual: Flerspråklig
         management_modes:
           budget: Budsjett
           buy: Salg
@@ -2265,6 +2269,7 @@
         invoices: Fakturaer
         stripe_live_customer_id: Stripe live kunde-ID
         stripe_test_customer_id: Stripe prøve kunde-ID
+        multilingual: Flerspråklig
         management_modes:
           budget: Budsjett
           buy: Salg
@@ -3316,6 +3321,7 @@
         invoices: Fakturaer
         stripe_live_customer_id: Stripe live kunde-ID
         stripe_test_customer_id: Stripe prøve kunde-ID
+        multilingual: Flerspråklig
         management_modes:
           budget: Budsjett
           buy: Salg
@@ -4535,6 +4541,11 @@
         add_collaborator_modal:
           title: Legg til en samarbeidspartner
           subtitle: Vennligst fyll ut detaljer om samarbeidspartneren
+          select_language: "Velg språk"
+          language: "Språk"
+          first_name: "Fornavn"
+          last_name: "Etternavn"
+          email: "E-post"
         tab:
           collaborators:
             title: Dine samarbeidspartnere
@@ -5125,3 +5136,33 @@
     personnalization: Personnalisation cookies
     advertising: Informasjonskapsler for reklame
     save: Lagre
+  language:
+    bg: Bulgarsk
+    ch: Kinesisk
+    hr: Kroatisk
+    cz: Tsjekkisk
+    nl: Nederlandsk
+    en: Engelsk
+    fr: Fransk
+    de: Tysk
+    gr: Gresk
+    il: Hebraisk
+    hu: Ungarsk
+    it: Italiensk
+    jp: Japansk
+    kr: Koreansk
+    lt: Litauisk
+    "no": Norsk
+    pl: Polsk
+    pt: Portugisisk
+    ro: Rumensk
+    ru: Russisk
+    rs: Serbisk
+    sk: Slovakisk
+    si: Slovensk
+    es: Spansk
+    th: Thai
+    tr: Tyrkisk
+    ua: Ukrainsk
+    vn: Vietnamesisk
+    sa: Arabisk

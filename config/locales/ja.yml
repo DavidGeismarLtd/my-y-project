@@ -239,6 +239,8 @@ ja:
     syncs:
       last_lms_sync_date: 最後のLMS同期
     field_hints:
+      organization:
+        multilingual: "有効にすると、組織管理者は協力者を作成するときに協力者の言語を設定できるようになります。それ以外の場合は、プラットフォームのデフォルト言語が使用されます。"
       product:
         product_access_period_in_days: ユーザーが製品にアクセスできる日数。
         activation_date: "Riseup でユーザーが有効化済みになる日付。有効化済みでないユーザーは、ライセンスを消費しません。まだ有効化済みでないユーザーに対してのみ機能します。"
@@ -601,6 +603,7 @@ ja:
       invoices: 請求書
       stripe_live_customer_id: Stripeライブ顧客ID
       stripe_test_customer_id: Stripeテスト顧客ID
+      multilingual: 多言語
       management_modes:
         budget: 予算
         buy: 販売
@@ -1430,6 +1433,7 @@ ja:
         invoices: 請求書
         stripe_live_customer_id: Stripeライブ顧客ID
         stripe_test_customer_id: Stripeテスト顧客ID
+        multilingual: 多言語
         management_modes:
           budget: 予算
           buy: 販売
@@ -2265,6 +2269,7 @@ ja:
         invoices: 請求書
         stripe_live_customer_id: Stripeライブ顧客ID
         stripe_test_customer_id: Stripeテスト顧客ID
+        multilingual: 多言語
         management_modes:
           budget: 予算
           buy: 販売
@@ -3258,6 +3263,7 @@ ja:
         invoices: 請求書
         stripe_live_customer_id: Stripeライブ顧客ID
         stripe_test_customer_id: Stripeテスト顧客ID
+        multilingual: 多言語
         management_modes:
           budget: 予算
           buy: 販売
@@ -4475,6 +4481,11 @@ ja:
         add_collaborator_modal:
           title: コラボレーターを追加する
           subtitle: コラボレーターの詳細を入力してください
+          select_language: "言語を選択"
+          language: "言語"
+          first_name: "名"
+          last_name: "姓"
+          email: "メール"
         tab:
           collaborators:
             title: あなたの共同作業者
@@ -5063,3 +5074,33 @@ ja:
     personnalization: パーソナライズCookie
     advertising: 広告Cookie
     save: 保存する
+  language:
+    bg: ブルガリア語
+    ch: 中国語
+    hr: クロアチア語
+    cz: チェコ語
+    nl: オランダ語
+    en: 英語
+    fr: フランス語
+    de: ドイツ語
+    gr: ギリシャ語
+    il: ヘブライ語
+    hu: ハンガリー語
+    it: イタリア語
+    jp: 日本語
+    kr: 韓国語
+    lt: リトアニア語
+    "no": ノルウェー語
+    pl: ポーランド語
+    pt: ポルトガル語
+    ro: ルーマニア語
+    ru: ロシア語
+    rs: セルビア語
+    sk: スロバキア語
+    si: スロベニア語
+    es: スペイン語
+    th: タイ語
+    tr: トルコ語
+    ua: ウクライナ語
+    vn: ベトナム語
+    sa: アラビア語

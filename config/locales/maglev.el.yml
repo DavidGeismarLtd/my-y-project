@@ -267,8 +267,8 @@ el:
               text_color: "Χρώμα κειμένου"
             select_options:
               layout:
-                image-right: "Εικόνα(ες) δεξιά"
-                image-left: "Εικόνα(ες) αριστερά"
+                image-right: "Εικόνα(-ες) δεξιά"
+                image-left: "Εικόνα(-ες) αριστερά"
             accessibility:
               section_label: "Ενότητα περιεχομένου"
               image_alt: "Εικονογράφηση περιεχομένου"

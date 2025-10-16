@@ -268,7 +268,7 @@ hr:
             select_options:
               layout:
                 image-right: "Slika(e) desno"
-                image-left: "<slika> s lijeve strane"
+                image-left: "Slika(e) lijevo"
             accessibility:
               section_label: "Odjeljak sadržaja"
               image_alt: "Ilustracija sadržaja"

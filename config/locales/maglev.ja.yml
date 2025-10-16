@@ -267,8 +267,8 @@ ja:
               text_color: "テキストの色"
             select_options:
               layout:
-                image-right: "画像（複数可）右"
-                image-left: "画像（左）"
+                image-right: "右の画像"
+                image-left: "左の画像"
             accessibility:
               section_label: "コンテンツセクション"
               image_alt: "コンテンツのイラスト"

@@ -1,39 +1,15 @@
 module LearningManagementSystems
   module RiseUp
     class CreateUserService < ApplicationService
-      attr_accessor :user, :account, :user_activation_date
+      attr_accessor :user, :account, :user_activation_date, :language
 
       MAX_RETRIES = 3
-
-      SUPPORTED_LANGUAGES = {
-        'en' => 'english',
-        'fr' => 'french',
-        'es' => 'spanish',
-        'de' => 'german',
-        'it' => 'italian',
-        'pt' => 'portuguese',
-        'nl' => 'dutch',
-        'ru' => 'russian',
-        'zh' => 'chinese',
-        'ja' => 'japanese',
-        'ar' => 'arabic',
-        'th' => 'thai',
-        'pl' => 'polish',
-        'bg' => 'bulgarian',
-        'cs' => 'czech',
-        'el' => 'greek',
-        'ko' => 'korean',
-        'tr' => 'turkish',
-        'vi' => 'vietnamese',
-        'sr' => 'serbian',
-        'br' => 'brazilian',
-        'uk' => 'ukrainian'
-      }
 
       def initialize(user:, user_activation_date: nil)
         self.account = user.account
         self.user = user
         self.user_activation_date = user_activation_date
+        self.language = fetch_rise_up_language(user.preferred_language) || fetch_rise_up_language(account.default_language_code) || 'french'
         super()
       end
 
@@ -79,13 +55,13 @@ module LearningManagementSystems
         base_params
       end
 
-      # 
+      def fetch_rise_up_language(language_code)
+        ::RiseUp::Languages::SUPPORTED_LANGUAGES.find { |lang| lang[:shortname] == language_code.upcase }.try(:[], :translationfile)
+      end
+
 
       def rise_up_user_base_params(retry_count = 0)
         # with indifferent access supported language
-
-        language = SUPPORTED_LANGUAGES[account.default_language_code] || 'french'
-
         {
           email: user.email,
           username: username(retry_count),

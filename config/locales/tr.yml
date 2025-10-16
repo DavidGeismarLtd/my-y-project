@@ -239,6 +239,8 @@ tr:
     syncs:
       last_lms_sync_date: Son LMS senkronizasyonu
     field_hints:
+      organization:
+        multilingual: "Etkinleştirilirse, organizasyon yöneticisi, i̇ş birliği yapan kişiyi oluştururken dilini ayarlayabilecektir. Aksi takdirde platformun varsayılan dili kullanılacaktır."
       product:
         product_access_period_in_days: Kullanıcının ürüne erişebileceği gün sayısı.
         activation_date: "Kullanıcının Riseup'ta etkinleştirileceği tarih. Etkinleştirilmemiş bir kullanıcı lisans tüketmez. Yalnızca henüz etkinleştirilmemiş kullanıcılar için geçerlidir."
@@ -601,6 +603,7 @@ tr:
       invoices: Faturalar
       stripe_live_customer_id: Stripe canlı müşteri kimliği
       stripe_test_customer_id: Stripe test müşteri kimliği
+      multilingual: Çok dilli
       management_modes:
         budget: Bütçe
         buy: Satış
@@ -1430,6 +1433,7 @@ tr:
         invoices: Faturalar
         stripe_live_customer_id: Stripe canlı müşteri kimliği
         stripe_test_customer_id: Stripe test müşteri kimliği
+        multilingual: Çok dilli
         management_modes:
           budget: Bütçe
           buy: Satış
@@ -2265,6 +2269,7 @@ tr:
         invoices: Faturalar
         stripe_live_customer_id: Stripe canlı müşteri kimliği
         stripe_test_customer_id: Stripe test müşteri kimliği
+        multilingual: Çok Dilli
         management_modes:
           budget: Bütçe
           buy: Satış
@@ -3316,6 +3321,7 @@ tr:
         invoices: Faturalar
         stripe_live_customer_id: Stripe canlı müşteri kimliği
         stripe_test_customer_id: Stripe test müşteri kimliği
+        multilingual: Çok Dilli
         management_modes:
           budget: Bütçe
           buy: Satış
@@ -4535,6 +4541,11 @@ tr:
         add_collaborator_modal:
           title: Ortak çalışan ekle
           subtitle: Lütfen ortak çalışanın bilgilerini doldurun
+          select_language: "Dil seçin"
+          language: "Dil"
+          first_name: "Adı"
+          last_name: "Soyadı"
+          email: "E-posta"
         tab:
           collaborators:
             title: Ortak çalışanlarınız
@@ -5125,3 +5136,33 @@ tr:
     personnalization: Kişiselleştirme çerezleri
     advertising: Reklam çerezleri
     save: Kaydedin
+  language:
+    bg: Bulgarca
+    ch: Çince
+    hr: Hırvatça
+    cz: Çekçe
+    nl: Flemenkçe
+    en: İngilizce
+    fr: Fransızca
+    de: Almanca
+    gr: Yunanca
+    il: İbranice
+    hu: Macarca
+    it: İtalyan
+    jp: Japonca
+    kr: Korece
+    lt: Litvanya Dili
+    "no": Norveççe
+    pl: Lehçe
+    pt: Portekizce
+    ro: Romence
+    ru: Rusça
+    rs: Sırpça
+    sk: Slovakça
+    si: Slovence
+    es: İspanyolca
+    th: Tay dili
+    tr: Türkçe
+    ua: Ukraynaca
+    vn: Vietnam Dili
+    sa: Arapça

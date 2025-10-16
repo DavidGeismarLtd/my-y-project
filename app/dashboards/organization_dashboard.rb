@@ -67,7 +67,7 @@ class OrganizationDashboard < Administrate::BaseDashboard
     stripe_live_customer_id: Field::String,
     stripe_test_customer_id: Field::String,
     custom_field_values: Field::HasMany.with_options(export: false),
-
+    multilingual: Field::Boolean
   }.freeze
 
   # COLLECTION_ATTRIBUTES
@@ -108,6 +108,7 @@ class OrganizationDashboard < Administrate::BaseDashboard
     lms_configuration: %i[
       three_sixty_learning_group_items
       rise_up_group_items
+      multilingual
     ],
     consumption: %i[
       valid_grouped_organization_credits
@@ -143,6 +144,7 @@ class OrganizationDashboard < Administrate::BaseDashboard
     configuration: %i[
       enable_collaborator_upload
       create_collaborator_on_lms_from_import
+      multilingual
     ],
     lms_configuration: %i[
       rise_up_groups

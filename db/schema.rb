@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.2].define(version: 2025_09_10_092436) do
+ActiveRecord::Schema[7.2].define(version: 2025_10_16_121121) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_stat_statements"
   enable_extension "plpgsql"
@@ -144,6 +144,21 @@ ActiveRecord::Schema[7.2].define(version: 2025_09_10_092436) do
     t.index ["blob_id", "variation_digest"], name: "index_active_storage_variant_records_uniqueness", unique: true
   end
 
+  create_table "addresses", force: :cascade do |t|
+    t.bigint "user_id", null: false
+    t.string "first_name"
+    t.string "last_name"
+    t.string "company_name"
+    t.string "line_1"
+    t.string "line_2"
+    t.string "zipcode"
+    t.string "city"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.string "country"
+    t.index ["user_id"], name: "index_addresses_on_user_id"
+  end
+
   create_table "app_options", force: :cascade do |t|
     t.string "name", null: false
     t.datetime "created_at", null: false
@@ -198,6 +213,12 @@ ActiveRecord::Schema[7.2].define(version: 2025_09_10_092436) do
     t.string "argumentable_type", null: false
     t.bigint "argumentable_id", null: false
     t.index ["argumentable_type", "argumentable_id"], name: "index_arguments_programs_on_argumentable"
+  end
+
+  create_table "arguments_programs", id: false, force: :cascade do |t|
+    t.bigint "argument_id", null: false
+    t.bigint "program_id", null: false
+    t.index ["argument_id", "program_id"], name: "index_arguments_programs_on_argument_id_and_program_id"
   end
 
   create_table "authors", force: :cascade do |t|
@@ -439,6 +460,28 @@ ActiveRecord::Schema[7.2].define(version: 2025_09_10_092436) do
     t.index ["product_id"], name: "index_entities_products_on_product_id"
   end
 
+  create_table "faq_items", force: :cascade do |t|
+    t.string "question"
+    t.text "answer"
+    t.integer "position"
+  end
+
+  create_table "flipper_features", force: :cascade do |t|
+    t.string "key", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["key"], name: "index_flipper_features_on_key", unique: true
+  end
+
+  create_table "flipper_gates", force: :cascade do |t|
+    t.string "feature_key", null: false
+    t.string "key", null: false
+    t.string "value"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["feature_key", "key", "value"], name: "index_flipper_gates_on_feature_key_and_key_and_value", unique: true
+  end
+
   create_table "forced_revocation_links", force: :cascade do |t|
     t.bigint "account_id", null: false
     t.bigint "product_id", null: false
@@ -551,6 +594,13 @@ ActiveRecord::Schema[7.2].define(version: 2025_09_10_092436) do
     t.index ["account_id"], name: "index_global_configs_on_account_id"
     t.index ["stripe_account"], name: "index_global_configs_on_stripe_account", using: :gin
     t.index ["stripe_account_link"], name: "index_global_configs_on_stripe_account_link", using: :gin
+  end
+
+  create_table "groups", force: :cascade do |t|
+    t.jsonb "lms_data", default: "{}", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["lms_data"], name: "index_groups_on_lms_data", using: :gin
   end
 
   create_table "import_jobs", force: :cascade do |t|
@@ -671,6 +721,13 @@ ActiveRecord::Schema[7.2].define(version: 2025_09_10_092436) do
     t.index ["learning_item_type", "learning_item_id"], name: "index_programs_skills_on_learning_item"
     t.index ["skill_id", "learning_item_id", "learning_item_type"], name: "index_learning_items_skills_on_skill_id_item_id_type", unique: true
     t.index ["skill_id"], name: "index_learning_items_skills_on_skill_id"
+  end
+
+  create_table "legal_notice_acceptances", force: :cascade do |t|
+    t.bigint "user_id", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["user_id"], name: "index_legal_notice_acceptances_on_user_id"
   end
 
   create_table "line_items", force: :cascade do |t|
@@ -913,6 +970,7 @@ ActiveRecord::Schema[7.2].define(version: 2025_09_10_092436) do
     t.bigint "catalog_id"
     t.string "paystack_live_customer_id"
     t.string "paystack_test_customer_id"
+    t.boolean "multilingual", default: false
     t.index ["account_id"], name: "index_organizations_on_account_id"
     t.index ["catalog_id"], name: "index_organizations_on_catalog_id"
   end
@@ -1092,6 +1150,37 @@ ActiveRecord::Schema[7.2].define(version: 2025_09_10_092436) do
     t.index ["account_id"], name: "index_products_testimonials_on_account_id"
     t.index ["product_id"], name: "index_products_testimonials_on_product_id"
     t.index ["testimonial_id"], name: "index_products_testimonials_on_testimonial_id"
+  end
+
+  create_table "programs", force: :cascade do |t|
+    t.string "title"
+    t.string "headline"
+    t.text "description"
+    t.integer "duration_in_hours"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.boolean "featured"
+    t.jsonb "lms_data", default: "{}", null: false
+    t.bigint "author_id"
+    t.boolean "published", default: false
+    t.string "dpc_number"
+    t.integer "position"
+    t.text "goals"
+    t.index ["author_id"], name: "index_programs_on_author_id"
+    t.index ["lms_data"], name: "index_programs_on_lms_data", using: :gin
+  end
+
+  create_table "prospects", force: :cascade do |t|
+    t.string "sellsy_prospect_id"
+    t.string "third_name"
+    t.string "third_type"
+    t.string "contact_name"
+    t.string "contact_forename"
+    t.string "contact_email"
+    t.string "contact_mobile"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.string "third_email"
   end
 
   create_table "quotes", force: :cascade do |t|
@@ -1825,6 +1914,7 @@ ActiveRecord::Schema[7.2].define(version: 2025_09_10_092436) do
     t.string "paystack_test_customer_id"
     t.datetime "lms_suspension_date"
     t.string "username", null: false
+    t.string "preferred_language"
     t.index "lower((email)::text), account_id", name: "uniq_non_collab_email_per_account", unique: true, where: "(((type)::text <> 'Collaborator'::text) AND (email IS NOT NULL) AND ((email)::text <> ''::text))"
     t.index ["account_id"], name: "index_users_on_account_id"
     t.index ["invitation_token"], name: "index_users_on_invitation_token", unique: true

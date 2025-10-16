@@ -239,6 +239,8 @@ he:
     syncs:
       last_lms_sync_date: סנכרון LMS אחרון
     field_hints:
+      organization:
+        multilingual: "אם מופעל, מנהל הארגון יוכל להגדיר את שפת המשתף פעולה בעת יצירתו. אחרת, תשתמש השפה המוגדרת כברירת מחדל בפלטפורמה."
       product:
         product_access_period_in_days: מספר הימים שבהם המשתמש יקבל גישה למוצר.
         activation_date: "התאריך שבו המשתמש יופעל ב-Riseup. משתמש שאינו מופעל אינו צורך רישיון. פועל רק למשתמשים שאינם מופעלים כבר."
@@ -601,6 +603,7 @@ he:
       invoices: חשבוניות
       stripe_live_customer_id: מזהה לקוח חי ב-Stripe
       stripe_test_customer_id: מספר זיהוי לקוח בדיקה ב-Stripe
+      multilingual: רב-לשוני
       management_modes:
         budget: תקציב
         buy: מכירה
@@ -1430,6 +1433,7 @@ he:
         invoices: חשבוניות
         stripe_live_customer_id: מספר זיהוי לקוח חי ב-Stripe
         stripe_test_customer_id: מספר זיהוי לקוח בדיקה ב-Stripe
+        multilingual: רב-לשוני
         management_modes:
           budget: תקציב
           buy: מכירה
@@ -2265,6 +2269,7 @@ he:
         invoices: חשבוניות
         stripe_live_customer_id: מספר זיהוי לקוח חי ב-Stripe
         stripe_test_customer_id: מספר זיהוי לקוח בדיקה ב-Stripe
+        multilingual: רב-לשוני
         management_modes:
           budget: תקציב
           buy: מכירה
@@ -3432,6 +3437,7 @@ he:
         invoices: חשבוניות
         stripe_live_customer_id: מספר זיהוי לקוח חי ב-Stripe
         stripe_test_customer_id: מספר זיהוי לקוח בדיקה ב-Stripe
+        multilingual: רב-לשוני
         management_modes:
           budget: תקציב
           buy: מכירה
@@ -4655,6 +4661,11 @@ he:
         add_collaborator_modal:
           title: הוסף משתף פעולה
           subtitle: אנא מלא את פרטי משתף הפעולה
+          select_language: "בחר שפה"
+          language: "שפה"
+          first_name: "שם פרטי"
+          last_name: "שם משפחה"
+          email: "דואר אלקטרוני"
         tab:
           collaborators:
             title: משתפי הפעולה שלך
@@ -5249,3 +5260,33 @@ he:
     personnalization: עוגיות התאמה אישית
     advertising: עוגיות פרסום
     save: שמור
+  language:
+    bg: בולגרית
+    ch: סינית
+    hr: קרואטית
+    cz: צ’כית
+    nl: הולנדית
+    en: אנגלית
+    fr: צרפתית
+    de: גרמנית
+    gr: יוונית
+    il: עברית
+    hu: הונגרית
+    it: איטלקית
+    jp: יפנית
+    kr: קוריאנית
+    lt: ליטאית
+    "no": נורווגית
+    pl: פולנית
+    pt: פורטוגזית
+    ro: רומנית
+    ru: רוסית
+    rs: סרבית
+    sk: סלובקית
+    si: סלובנית
+    es: ספרדית
+    th: תאית
+    tr: טורקית
+    ua: אוקראינית
+    vn: וייטנאמית
+    sa: ערבית

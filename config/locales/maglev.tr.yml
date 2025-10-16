@@ -268,7 +268,7 @@ tr:
             select_options:
               layout:
                 image-right: "Resim(ler) Sağ"
-                image-left: "Resim(ler) Solda"
+                image-left: "Resim(ler) Sol"
             accessibility:
               section_label: "İçerik bölümü"
               image_alt: "İçerik çizimi"

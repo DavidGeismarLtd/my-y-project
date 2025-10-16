@@ -267,8 +267,8 @@ cs:
               text_color: "Barva textu"
             select_options:
               layout:
-                image-right: "Obrázek(y) vpravo"
-                image-left: "Obrázek(y) vlevo"
+                image-right: "Obrázek/obrázky vpravo"
+                image-left: "Obrázek/obrázky vlevo"
             accessibility:
               section_label: "Sekce obsahu"
               image_alt: "Ilustrace obsahu"

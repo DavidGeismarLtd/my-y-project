@@ -239,6 +239,8 @@ sk:
     syncs:
       last_lms_sync_date: Posledná synchronizácia LMS
     field_hints:
+      organization:
+        multilingual: "Ak je táto možnosť povolená, správca organizácie bude môcť pri vytváraní spolupracovníka nastaviť jeho jazyk. V opačnom prípade sa použije predvolený jazyk platformy."
       product:
         product_access_period_in_days: Počet dní, počas ktorých bude mať používateľ prístup k produktu.
         activation_date: "Dátum, kedy bude používateľ aktivovaný na Riseup. Používateľ, ktorý nie je aktivovaný, nekonzumuje licenciu. Funguje len pre používateľov, ktorí ešte nie sú aktivovaní."
@@ -601,6 +603,7 @@ sk:
       invoices: Faktúry
       stripe_live_customer_id: Stripe live zákaznícke ID
       stripe_test_customer_id: Stripe testovacie zákaznícke ID
+      multilingual: Viacjazyčný
       management_modes:
         budget: Rozpočet
         buy: Predaj
@@ -1430,6 +1433,7 @@ sk:
         invoices: Faktúry
         stripe_live_customer_id: Stripe live zákaznícke ID
         stripe_test_customer_id: Stripe testovacie zákaznícke ID
+        multilingual: Viacjazyčný
         management_modes:
           budget: Rozpočet
           buy: Predaj
@@ -2265,6 +2269,7 @@ sk:
         invoices: Faktúry
         stripe_live_customer_id: Stripe live zákaznícke ID
         stripe_test_customer_id: Stripe testovacie zákaznícke ID
+        multilingual: Viacjazyčné
         management_modes:
           budget: Rozpočet
           buy: Predaj
@@ -3432,6 +3437,7 @@ sk:
         invoices: Faktúry
         stripe_live_customer_id: Stripe live zákaznícke ID
         stripe_test_customer_id: Stripe testovacie zákaznícke ID
+        multilingual: Viacjazyčné
         management_modes:
           budget: Rozpočet
           buy: Predaj
@@ -4655,6 +4661,11 @@ sk:
         add_collaborator_modal:
           title: Pridať spolupracovníka
           subtitle: Vyplňte prosím údaje o spolupracovníkovi
+          select_language: "Vyberte jazyk"
+          language: "Jazyk"
+          first_name: "Meno"
+          last_name: "Priezvisko"
+          email: "E-mail"
         tab:
           collaborators:
             title: Vaši spolupracovníci
@@ -5249,3 +5260,33 @@ sk:
     personnalization: Súbory cookie na prispôsobenie
     advertising: Reklamné súbory cookie
     save: Uložiť
+  language:
+    bg: Bulharčina
+    ch: Čínština
+    hr: Chorvátčina
+    cz: Čeština
+    nl: Holandčina
+    en: Angličtina
+    fr: Francúzština
+    de: Nemčina
+    gr: Gréčtina
+    il: Hebrejčina
+    hu: Maďarčina
+    it: Taliančina
+    jp: Japončina
+    kr: Kórejčina
+    lt: Litovčina
+    "no": Nórčina
+    pl: Poľština
+    pt: Portugalčina
+    ro: Rumunčina
+    ru: Ruština
+    rs: Srbčina
+    sk: Slovenčina
+    si: Slovinsky
+    es: Španielsky
+    th: Thajský
+    tr: Turecký
+    ua: Ukrajinský
+    vn: Vietnamský
+    sa: Arabský

@@ -267,8 +267,8 @@ sl:
               text_color: "Barva besedila"
             select_options:
               layout:
-                image-right: "Slika(e) na desni"
-                image-left: "Levi položaj slik"
+                image-right: "Slika(e) desno"
+                image-left: "Slika(e) levo"
             accessibility:
               section_label: "Odsek vsebine"
               image_alt: "Ilustracija vsebine"

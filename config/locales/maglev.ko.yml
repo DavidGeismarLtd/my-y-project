@@ -267,8 +267,8 @@ ko:
               text_color: "텍스트 색상"
             select_options:
               layout:
-                image-right: "이미지(들) 오른쪽"
-                image-left: "이미지 왼쪽"
+                image-right: "오른쪽에 이미지 있음"
+                image-left: "왼쪽에 이미지 있음"
             accessibility:
               section_label: "콘텐츠 섹션"
               image_alt: "콘텐츠 일러스트레이션"

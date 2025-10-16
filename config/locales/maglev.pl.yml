@@ -267,8 +267,8 @@ pl:
               text_color: "Kolor tekstu"
             select_options:
               layout:
-                image-right: "Obraz(y) po prawej"
-                image-left: "Obraz(y) po lewej"
+                image-right: "Obraz(y) po prawej stronie"
+                image-left: "Obraz(y) po lewej stronie"
             accessibility:
               section_label: "Sekcja treści"
               image_alt: "Ilustracja treści"

@@ -239,6 +239,8 @@ ru:
     syncs:
       last_lms_sync_date: Последняя синхронизация LMS
     field_hints:
+      organization:
+        multilingual: "Если этот параметр включен, менеджер организации сможет устанавливать язык сотрудника при его создании. В противном случае будет использоваться язык платформы по умолчанию."
       product:
         product_access_period_in_days: Количество дней, в течение которых у пользователя будет доступ к продукту.
         activation_date: "Дата, когда пользователь будет активирован в Riseup. Пользователь, который не активирован, не потребляет лицензию. Работает только для пользователей, которые еще не активированы."
@@ -601,6 +603,7 @@ ru:
       invoices: Счета-фактуры
       stripe_live_customer_id: Идентификатор действующего клиента Stripe
       stripe_test_customer_id: Идентификатор тестового клиента Stripe
+      multilingual: Многоязычность
       management_modes:
         budget: Бюджет
         buy: Продажа
@@ -1430,6 +1433,7 @@ ru:
         invoices: Счета-фактуры
         stripe_live_customer_id: Идентификатор действующего клиента Stripe
         stripe_test_customer_id: Идентификатор тестового клиента Stripe
+        multilingual: Многоязычность
         management_modes:
           budget: Бюджет
           buy: Продажа
@@ -2265,6 +2269,7 @@ ru:
         invoices: Счета-фактуры
         stripe_live_customer_id: Идентификатор действующего клиента Stripe
         stripe_test_customer_id: Идентификатор тестового клиента Stripe
+        multilingual: Многоязычный
         management_modes:
           budget: Бюджет
           buy: Продажа
@@ -3432,6 +3437,7 @@ ru:
         invoices: Счета-фактуры
         stripe_live_customer_id: Идентификатор действующего клиента Stripe
         stripe_test_customer_id: Идентификатор тестового клиента Stripe
+        multilingual: Многоязычный
         management_modes:
           budget: Бюджет
           buy: Продажа
@@ -4655,6 +4661,11 @@ ru:
         add_collaborator_modal:
           title: Добавить сотрудника
           subtitle: Укажите информацию о сотруднике
+          select_language: "Выберите язык"
+          language: "Язык"
+          first_name: "Имя"
+          last_name: "Фамилия"
+          email: "Эл. почта"
         tab:
           collaborators:
             title: Ваши сотрудники
@@ -5249,3 +5260,33 @@ ru:
     personnalization: Файлы cookie персонализации
     advertising: Рекламные файлы cookie
     save: Сохранить
+  language:
+    bg: Болгарский
+    ch: китайский
+    hr: Хорватский
+    cz: Чешский
+    nl: Голландский
+    en: Английский
+    fr: Французский
+    de: Немецкий
+    gr: Греческий
+    il: Иврит
+    hu: Венгерский
+    it: итальянский
+    jp: Японский
+    kr: Корейский
+    lt: Литовский
+    "no": Норвежский
+    pl: Польский
+    pt: Португальский
+    ro: Румынский
+    ru: Русский
+    rs: Сербский
+    sk: Словацкий
+    si: Словенский
+    es: Испанский
+    th: Тайский
+    tr: Турецкий
+    ua: Украинский
+    vn: Вьетнамский
+    sa: арабский

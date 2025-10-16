@@ -2,7 +2,7 @@ de:
   maglev:
     prompts:
       translate_page:
-        translate_text: "Übersetze den folgenden Text nach %{language_code}: #{text}"
+        translate_text: "Übersetze den folgenden Text in %{language_code}: #{text}"
     themes:
       classic:
         categories:
@@ -578,7 +578,7 @@ de:
               section_label: "Erfahrungsberichte-Bereich"
               avatar_alt: "Kundenfoto"
           text_and_image_text_right_image_left:
-            name: "Text und Bild - Text rechts, Bild links"
+            name: "Text und Bild Einfach"
             settings:
               gradient_start: "Farbverlaufsstart"
               gradient_end: "Farbverlaufsende"

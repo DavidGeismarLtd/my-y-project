@@ -239,6 +239,8 @@ hu:
     syncs:
       last_lms_sync_date: Utolsó LMS szinkronizáció
     field_hints:
+      organization:
+        multilingual: "Ha engedélyezve van, a szervezeti menedzser beállíthatja a közreműködő nyelvét a létrehozásakor. Egyébként a platform alapértelmezett nyelve lesz használva."
       product:
         product_access_period_in_days: A napok száma, ameddig a felhasználó hozzáfér a termékhez.
         activation_date: "A dátum, amikor a felhasználó aktiválva lesz a Riseup-on. A nem aktivált felhasználó nem használ fel licencet. Csak olyan felhasználóknál működik, akik még nincsenek aktiválva."
@@ -601,6 +603,7 @@ hu:
       invoices: Számlák
       stripe_live_customer_id: Élő Stripe-ügyfélazonosító
       stripe_test_customer_id: Stripe teszt ügyfélazonosító
+      multilingual: Többnyelvű
       management_modes:
         budget: Költségvetés
         buy: Eladás
@@ -1430,6 +1433,7 @@ hu:
         invoices: Számlák
         stripe_live_customer_id: Élő Stripe-ügyfélazonosító
         stripe_test_customer_id: Stripe teszt ügyfélazonosító
+        multilingual: Többnyelvű
         management_modes:
           budget: Költségvetés
           buy: Eladás
@@ -2265,6 +2269,7 @@ hu:
         invoices: Számlák
         stripe_live_customer_id: Élő Stripe-ügyfélazonosító
         stripe_test_customer_id: Stripe teszt ügyfélazonosító
+        multilingual: Többnyelvű
         management_modes:
           budget: Költségvetés
           buy: Eladás
@@ -3316,6 +3321,7 @@ hu:
         invoices: Számlák
         stripe_live_customer_id: Élő Stripe-ügyfélazonosító
         stripe_test_customer_id: Stripe teszt ügyfélazonosító
+        multilingual: Többnyelvű
         management_modes:
           budget: Költségvetés
           buy: Eladás
@@ -4535,6 +4541,11 @@ hu:
         add_collaborator_modal:
           title: Munkatárs hozzáadása
           subtitle: Kérjük, töltse ki a munkatárs adatait
+          select_language: "Válasszon nyelvet"
+          language: "Nyelv"
+          first_name: "Keresztnév"
+          last_name: "Vezetéknév"
+          email: "E-mail"
         tab:
           collaborators:
             title: Munkatársai
@@ -5125,3 +5136,33 @@ hu:
     personnalization: Személyre szabási sütik
     advertising: Hirdetési sütik
     save: Mentés
+  language:
+    bg: Bolgár
+    ch: Kínai
+    hr: Horvát
+    cz: Cseh
+    nl: Holland
+    en: Angol
+    fr: Francia
+    de: Német
+    gr: Görög
+    il: Héber
+    hu: Magyar
+    it: Olasz
+    jp: Japán
+    kr: Koreai
+    lt: Litván
+    "no": Norvég
+    pl: Lengyel
+    pt: Portugál
+    ro: Román
+    ru: Orosz
+    rs: Szerb
+    sk: Szlovák
+    si: Szlovén
+    es: Spanyol
+    th: Thai
+    tr: Török
+    ua: Ukrán
+    vn: Vietnámi
+    sa: Arab

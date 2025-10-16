@@ -267,7 +267,7 @@ vi:
               text_color: "Màu chữ"
             select_options:
               layout:
-                image-right: "Hình ảnh ở bên phải"
+                image-right: "Hình ảnh bên phải"
                 image-left: "Hình ảnh bên trái"
             accessibility:
               section_label: "Phần nội dung"

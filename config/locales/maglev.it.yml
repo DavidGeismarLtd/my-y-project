@@ -192,9 +192,9 @@ it:
               subtitle_color: "Colore sottotitolo"
               body_color: "Colore testo"
             accessibility:
-              section_label: "Sezione principale"
+              section_label: "Sezione banner"
               buttons_group_label: "Pulsanti di azione"
-              image_alt: "Illustrazione principale"
+              image_alt: "Illustrazione banner"
           author_simple:
             name: "Autori #1"
             settings:
@@ -270,9 +270,9 @@ it:
                 image-right: "Immagine/i a destra"
                 image-left: "Immagine/i a sinistra"
             accessibility:
-              section_label: "Sezione contenuti"
-              image_alt: "Illustrazione contenuti"
-              video_title: "Video contenuti"
+              section_label: "Sezione contenuto"
+              image_alt: "Illustrazione contenuto"
+              video_title: "Video contenuto"
           title_and_paragraph:
             name: "Titolo e paragrafo"
             settings:
@@ -285,7 +285,7 @@ it:
               title_color: "Colore titolo"
               text_color: "Colore testo"
             accessibility:
-              section_label: "Sezione contenuti"
+              section_label: "Sezione contenuto"
           full_width_image:
             name: "Immagine a larghezza piena"
             settings:
@@ -344,7 +344,7 @@ it:
             accessibility:
               section_label: "Sezione contatti"
               form_label: "Modulo di contatto"
-              image_alt: "Illustrazione del contatto"
+              image_alt: "Illustrazione contatto"
           footer_02:
             name: "Piè di pagina #2"
             settings:
@@ -382,7 +382,7 @@ it:
               subtitle_color: "Colore sottotitolo"
               subtitle: "Sottotitolo"
             accessibility:
-              section_label: "Sezione di invito all'azione"
+              section_label: "Sezione invito all'azione"
               buttons_group_label: "Pulsanti di azione"
           cta_simple_justified_on_light_brand:
             name: "CTA semplice giustificata su marchio chiaro"
@@ -395,7 +395,7 @@ it:
               title_color: "Colore titolo"
               secondary_cta: "CTA secondaria"
             accessibility:
-              section_label: "Sezione di invito all'azione"
+              section_label: "Sezione invito all'azione"
               buttons_group_label: "Pulsanti di azione"
           cta_split_with_image:
             name: "CTA, separata con immagine"
@@ -438,8 +438,8 @@ it:
                 description: "Descrizione"
                 description_color: "Colore descrizione"
             accessibility:
-              section_label: "Sezione delle funzioni"
-              features_list_label: "Elenco delle funzioni"
+              section_label: "Sezione delle funzionalità"
+              features_list_label: "Elenco delle funzionalità"
           header_simple:
             name: "Intestazione semplice"
             settings:
@@ -594,5 +594,5 @@ it:
               description: "Descrizione"
             accessibility:
               section_label: "Sezione del contenuto"
-              image_alt: "Illustrazione del contenuto"
-              video_title: "Video contenuti"
+              image_alt: "Illustrazione contenuto"
+              video_title: "Video contenuto"

@@ -18,7 +18,7 @@ module Organizations
       title
       job
       password
-      language
+      preferred_language
       lang
       automatic_deletion
       additional_information
@@ -137,6 +137,7 @@ module Organizations
         first_name: raw_data['first_name'],
         last_name: raw_data['last_name'],
         username: raw_data['username'],
+        preferred_language: raw_data['preferred_language'],
         lms_id: raw_data['lms_id'],
         account_id: organization.account.id,
         lms_data: raw_data

@@ -239,6 +239,8 @@ bg:
     syncs:
       last_lms_sync_date: Последна LMS синхронизация
     field_hints:
+      organization:
+        multilingual: "Ако е активирана, организацията ще може да зададе езика на сътрудника при създаването му. В противен случай ще се използва езикът по подразбиране на платформата."
       product:
         product_access_period_in_days: Броят дни, през които потребителят ще има достъп до продукта.
         activation_date: "Датата, на която потребителят ще бъде активиран в Riseup. Потребител, който не е активиран, не използва лиценз. Работи само за потребители, които все още не са активирани."
@@ -601,6 +603,7 @@ bg:
       invoices: Фактури
       stripe_live_customer_id: Идентификационен номер на активен клиент в Stripe
       stripe_test_customer_id: Идентификационен номер на тестов клиент в Stripe
+      multilingual: Многоезичен
       management_modes:
         budget: Бюджет
         buy: Продажба
@@ -1430,6 +1433,7 @@ bg:
         invoices: Фактури
         stripe_live_customer_id: Идентификационен номер на активен клиент в Stripe
         stripe_test_customer_id: Идентификационен номер на тестов клиент в Stripe
+        multilingual: Многоезичен
         management_modes:
           budget: Бюджет
           buy: Продажба
@@ -2265,6 +2269,7 @@ bg:
         invoices: Фактури
         stripe_live_customer_id: Идентификационен номер на активен клиент в Stripe
         stripe_test_customer_id: Идентификационен номер на тестов клиент в Stripe
+        multilingual: Многоезичен
         management_modes:
           budget: Бюджет
           buy: Продажба
@@ -3316,6 +3321,7 @@ bg:
         invoices: Фактури
         stripe_live_customer_id: Идентификационен номер на активен клиент в Stripe
         stripe_test_customer_id: Идентификационен номер на тестов клиент в Stripe
+        multilingual: Многоезичен
         management_modes:
           budget: Бюджет
           buy: Продажба
@@ -4535,6 +4541,11 @@ bg:
         add_collaborator_modal:
           title: Добавяне на сътрудник
           subtitle: Моля, попълнете данните на сътрудника
+          select_language: "Изберете език"
+          language: "Език"
+          first_name: "Собствено име"
+          last_name: "Фамилия"
+          email: "Имейл"
         tab:
           collaborators:
             title: Вашите сътрудници
@@ -5125,3 +5136,33 @@ bg:
     personnalization: '„Бисквитки“ за персонализация'
     advertising: '„Бисквитки“ за реклами'
     save: Запази
+  language:
+    bg: Български
+    ch: Китайски
+    hr: Хърватски
+    cz: Чешки
+    nl: Холандски
+    en: Английски
+    fr: Френски
+    de: Немски
+    gr: Гръцки
+    il: Иврит
+    hu: Унгарски
+    it: Италиански
+    jp: Японски
+    kr: Корейски
+    lt: Литовски
+    "no": Норвежки
+    pl: Полски
+    pt: Португалски
+    ro: Румънски
+    ru: Руски
+    rs: Сръбски
+    sk: Словашки
+    si: Словенски
+    es: Испански
+    th: Тайландски
+    tr: Турски
+    ua: Украински
+    vn: Виетнамски
+    sa: Арабски
