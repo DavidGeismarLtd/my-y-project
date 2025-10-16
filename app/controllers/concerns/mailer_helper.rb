@@ -6,6 +6,6 @@ module MailerHelper
   end
 
   def account_mailer_from
-    "<noreply@#{full_domain}.io>"
+    "<noreply@#{domain}>"
   end
 end
