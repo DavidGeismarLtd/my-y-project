@@ -56,6 +56,8 @@ module LearningManagementSystems
       end
 
       def fetch_rise_up_language(language_code)
+        return unless language_code.present?
+
         ::RiseUp::Languages::SUPPORTED_LANGUAGES.find { |lang| lang[:shortname] == language_code.upcase }.try(:[], :translationfile)
       end
 
