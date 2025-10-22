@@ -85,6 +85,7 @@ namespace :admin do
   resources :pages, except: [:create, :new, :destroy]
 
   resources :organizations do
+    get :export, on: :collection
     patch :remove_organization_owner, on: :member
   end
   resources :organization_credits, only: [:show, :new, :create, :destroy]

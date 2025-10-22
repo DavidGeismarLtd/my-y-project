@@ -1,5 +1,6 @@
 module Admin
   class OrganizationsController < Admin::ApplicationController
+    include AdministrateExportable::Exporter
     helper_method :learners_count_select_values
 
     def new

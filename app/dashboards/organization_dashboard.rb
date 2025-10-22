@@ -11,29 +11,35 @@ class OrganizationDashboard < Administrate::BaseDashboard
   # on pages throughout the dashboard.
   ATTRIBUTE_TYPES = {
     name: Field::String,
-    phone: Field::String,
+    phone: Field::String.with_options(export: false),
     organization_owner: Field::HasOne.with_options(
       searchable: true,
       searchable_fields: ['email']
     ),
     catalog: Field::BelongsTo.with_options(
-      display_attribute_if: ->(_resource) { ActsAsTenant.current_tenant.catalog_mode_multi? }
+      display_attribute_if: ->(_resource) { ActsAsTenant.current_tenant.catalog_mode_multi? },
+      export: false
     ),
-    quotes: Field::HasMany,
+    quotes: Field::HasMany.with_options(export: false),
     allow_quote_requests: Field::Boolean.with_options(
-      display_attribute_if: ->(_resource) { ActsAsTenant.current_tenant.stripe_active }
+      display_attribute_if: ->(_resource) { ActsAsTenant.current_tenant.stripe_active },
+      export: false
     ),
-    billing_detail: Field::HasOne,
-    logo: Field::ActiveStorage,
-    invoices: Field::HasMany,
-    training_budget_total: Field::Number.with_options(display_attribute_if: lambda { |resource|
+    billing_detail: Field::HasOne.with_options(export: false),
+    logo: Field::ActiveStorage.with_options(export: false),
+    invoices: Field::HasMany.with_options(export: false),
+    training_budget_total: Field::Number.with_options(
+      display_attribute_if: lambda { |resource|
                                                                               resource.management_mode_budget?
-                                                                            }),
+                                                                            },
+                                                                          export: false
+    ),
     collaborators_count: Field::Number,
-    tax_number: Field::String,
-    organization_collaborators: Field::HasMany,
-    valid_credits: Field::HasMany.with_options(display_attribute_if: ->(resource) { resource.management_mode_buy? }),
-    used_credits: Field::HasMany.with_options(display_attribute_if: ->(resource) { resource.management_mode_buy? }),
+    tax_number: Field::String.with_options(export: false),
+    valid_credits: Field::HasMany.with_options(display_attribute_if: ->(resource) { resource.management_mode_buy? }, export: false
+    ),
+    used_credits: Field::HasMany.with_options(display_attribute_if: ->(resource) { resource.management_mode_buy? }, export: false
+    ),
     valid_grouped_organization_credits: GroupedOrganizationCreditsField.with_options(display_attribute_if: lambda { |resource|
                                                                                                              resource.management_mode_buy?
                                                                                                            }),
@@ -42,30 +48,36 @@ class OrganizationDashboard < Administrate::BaseDashboard
                                                                                                           }),
     training_budget_transactions: Field::HasMany.with_options(display_attribute_if: lambda { |resource|
                                                                                       resource.management_mode_budget?
-                                                                                    }),
-    create_collaborator_on_lms_from_import: Field::Boolean,
-    allow_buy_budget: Field::Boolean,
-    enable_collaborator_upload: Field::Boolean,
-    collaborators: Field::HasMany,
+                                                                                    }, export: false
+    ),
+    create_collaborator_on_lms_from_import: Field::Boolean.with_options(export: false),
+    allow_buy_budget: Field::Boolean.with_options(export: false),
+    enable_collaborator_upload: Field::Boolean.with_options(export: false),
+    collaborators: Field::HasMany.with_options(transform_on_export: ->(field) { field.data.map(&:email).join(', ') }),
     three_sixty_learning_group_items: Field::HasMany.with_options(display_attribute_if: lambda { |_resource|
                                                                                           ActsAsTenant.current_tenant.lms_type_three_sixty_learning?
-                                                                                        }),
+                                                                                        }, export: false
+    ),
     rise_up_group_items: Field::HasMany.with_options(display_attribute_if: lambda { |_resource|
                                                                              ActsAsTenant.current_tenant.lms_type_rise_up?
-                                                                           }),
+                                                                           }, export: false
+    ),
     rise_up_groups: Field::HasMany.with_options(display_attribute_if: lambda { |_resource|
                                                                         ActsAsTenant.current_tenant.lms_type_rise_up?
-                                                                      }),
+                                                                      }, export: false
+    ),
     three_sixty_learning_groups: Field::HasMany.with_options(display_attribute_if: lambda { |_resource|
                                                                                      ActsAsTenant.current_tenant.lms_type_three_sixty_learning?
-                                                                                   }),
-    payment_transactions: Field::HasMany,
-    registrations: Field::HasMany,
-    management_mode: ImprovedSelectField.with_options(
-      collection: Organization.present_management_modes
+                                                                                   }, export: false
     ),
-    stripe_live_customer_id: Field::String,
-    stripe_test_customer_id: Field::String,
+    payment_transactions: Field::HasMany.with_options(export: false),
+    registrations: Field::HasMany.with_options(transform_on_export: ->(field) { field.data.map { |r| "#{r.user.email} - #{r.learning_item.lms_name}" }.join(', ') }),
+    management_mode: ImprovedSelectField.with_options(
+      collection: Organization.present_management_modes,
+      export: false
+    ),
+    stripe_live_customer_id: Field::String.with_options(export: false),
+    stripe_test_customer_id: Field::String.with_options(export: false),
     custom_field_values: Field::HasMany.with_options(export: false),
     multilingual: Field::Boolean
   }.freeze
