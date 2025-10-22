@@ -8,7 +8,10 @@ module Lms
 
       class_methods do
         def upsert_from_rise_up(lms_module, account)
+          puts "[DEBUG] upsert_from_rise_up called with lms_module.id=#{lms_module.id}, account.id=#{account.id}"
+
           training = ::RiseUp::Training.find_by(lms_id: lms_module.idtraining, account_id: account.id)
+          puts "[DEBUG] Found training: #{training&.id || 'nil'}"
 
           return unless training
 
@@ -21,10 +24,17 @@ module Lms
             position: lms_module.position
           }.merge(rise_up_translatable_attributes(lms_module, account))
 
+          puts "[DEBUG] Merged attrs keys: #{attrs.keys}"
+
           ru_module = find_or_initialize_by(lms_id: lms_module.id.to_s, account_id: account.id)
+          puts "[DEBUG] Module #{ru_module.persisted? ? 'found' : 'initialized'}, id=#{ru_module.id}"
 
           ru_module.assign_attributes(attrs)
+          puts "[DEBUG] About to save module with attrs assigned"
+
           ru_module.save!
+          puts "[DEBUG] Module saved successfully, id=#{ru_module.id}"
+
           ru_module.reload
         end
 
