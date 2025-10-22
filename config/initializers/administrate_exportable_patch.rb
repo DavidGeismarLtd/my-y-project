@@ -47,6 +47,11 @@ module AdministrateExportable
         field.display_tiers
       when ::Administrate::Field::JSONB.to_s
         field.data
+      when GroupedOrganizationCreditsField.to_s
+        # field.data returns a hash
+        field.data.map do |product, credit_count|
+          "#{product.yunoo_title}: #{credit_count}"
+        end.join(', ')
       when ImprovedSelectField.to_s
         if field.attribute == :publication_status
           field.to_a
@@ -57,17 +62,17 @@ module AdministrateExportable
         field.to_s
       end
     end
-    
+
     def headers
       results = attributes_to_export.map do |attribute_key, type|
-        attr_key = attribute_key.to_s 
+        attr_key = attribute_key.to_s
 
         if type == TrixTranslatableField
           build_translatable_headers(attr_key)
         elsif type.respond_to?(:deferred_class)
           if translatable_classes.include?(type.deferred_class) || attr_key == "publication_status"
              build_translatable_headers(attr_key)
-          else 
+          else
             I18n.t(
               "helpers.label.#{resource_class.name.downcase}.#{attr_key}",
               default: attr_key,

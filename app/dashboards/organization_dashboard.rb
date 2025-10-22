@@ -71,7 +71,7 @@ class OrganizationDashboard < Administrate::BaseDashboard
                                                                                    }, export: false
     ),
     payment_transactions: Field::HasMany.with_options(export: false),
-    registrations: Field::HasMany.with_options(transform_on_export: ->(field) { field.data.map { |r| "#{r.user.email} - #{r.learning_item.lms_name}" }.join(', ') }),
+    registrations: Field::HasMany.with_options(transform_on_export: ->(field) { field.data.map { |r| "#{r.user.email} - #{r.learning_item.lms_name} - #{r.created_at}" }.join(', ') }),
     management_mode: ImprovedSelectField.with_options(
       collection: Organization.present_management_modes,
       export: false
