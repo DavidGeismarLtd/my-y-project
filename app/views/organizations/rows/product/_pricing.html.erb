@@ -1,4 +1,4 @@
-<% unless product.acquisition_mode_free? %>
+<% unless product.acquisition_mode_free? || product.acquisition_mode_no_payment? %>
   <div class='mb-2 flex items-center text-sm'>
     <i class="fa-fw fa-solid fa-tag mr-1 w-4 h-4"></i>
     <span class="truncate" title="<%= format_price(product,  product.price_in_currency(current_currency.code)) %>"><%= format_price(product,  product.price_in_currency(current_currency.code)) %></span>
