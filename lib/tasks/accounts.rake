@@ -21,6 +21,25 @@ namespace :accounts do
     end
   end
 
+
+  desc 'migrate riseup modules'
+  task migrate_immerscio_riseup_modules: :environment do
+    account = Account.find_by_name('immerscio')
+    immerscio.lms_client.retrieve_all_pages_modules.each do |lms_module|
+      RiseUp::Module.upsert_from_rise_up(lms_module, account)
+    end
+  end
+
+  desc 'migrate riseup modules'
+  task migrate_riseup_modules: :environment do
+    Account.where(lms_type: 'rise_up').find_each do |account|
+      account.lms_client.retrieve_all_pages_modules.each do |lms_module|
+        RiseUp::Module.upsert_from_rise_up(lms_module, account)
+      end
+    end
+  end
+
+
   desc 'Destroys previous account owner and creates a new one'
   task :switch_account_owner, %i[account_name account_owner_email] => [:environment] do |_task, args|
     account = Account.find_by_name(args[:account_name])
@@ -81,7 +100,7 @@ namespace :accounts do
       Language.create!(code: locale, name: locale, slug: locale.parameterize)
     end
   end
-  
+
   desc 'Add Languags'
   task :add_languages, %i[languages account_name] => [:environment] do |_task, args|
     account = Account.find_by_name(args[:account_name])
@@ -213,7 +232,7 @@ namespace :accounts do
   # bundle exec heroku run bundle exec rake accounts:create_demo_account\["virginie","virginie.theiss@riseup.ai","false","fr","","EUR","","rise_up","true","nil","true","nil","nil","nil","nil","nil","7017b197f4b97457a7345ecda603a32f","f9608b619e6b7ddc84b24bbb1d7f66f5","https://virginie-theiss.riseup.ai/","kQV7jibWjlfGUCxhj02hC5Ce5JssftrfnJ0Sv5wgdozK2FXHT4spwTfRRGKiHdcc"\] --app yunoo-b2c-prod
 
   # bundle exec heroku run bundle exec rake accounts:create_demo_account\["david-2","davidgeismar@yunoo.io","false","fr","","EUR","","rise_up","true","nil","true","nil","nil","nil","nil","nil","nil","nil","nil","nil"\] --app yunoo-b2c-prod
-      
+
   # bundle exec heroku run bundle exec rake accounts:create_demo_account\["post","davidgeismar@yunoo.io","false","fr","en","EUR","","rise_up","true","stripe","true","post.lu","nil","true","nil","nil","nil","nil","nil","nil"\] --app yunoo-b2c-prod
 
 
@@ -230,12 +249,12 @@ namespace :accounts do
 
   #  heroku run bundle exec rake accounts:create_demo_account\["atlantic","davidgeismar@yunoo.io","false","fr","","EUR","","rise_up","true","nil","true","groupe-atlantic.fr","nil","true","nil","nil","19b244bb14019db9b6f972bfe9cf87f9","9b8781a1ef4d4f6d04030d5ba804fa31","https://campus.groupe-atlantic.com/","jxWBUIZoWaIag085brxLFKGFtlAF11RLqrH0TDsl7i8iXzcgi1UhF4mTB8Eju8Ko","nil","nil"\] --app yunoo-b2c-prod
   # heroku run bundle exec rake accounts:create_demo_account\["signo","davidgeismar@yunoo.io","false","en","","EUR","","rise_up","true","nil","true","signo.no","nil","true","nil","nil","nil","nil","nil","nil","nil","nil"\] --app yunoo-b2c-prod
-  
+
 
   # heroku run bundle exec rake accounts:create_demo_account\["lecr","davidgeismar@yunoo.io","false","en","","EUR","","rise_up","true","nil","true","signo.no","nil","true","nil","nil","nil","nil","nil","nil","nil","nil"\] --app yunoo-b2c-prod
-  # heroku run bundle exec rake accounts:create_demo_account\["publi-topex","davidgeismar@yunoo.io","nil","fr","","EUR","","rise_up","true","nil","true","nil","https://www.publi-topex.com/images/LogoHeaderv2.png?v2","true","Le droit et le géomètre-expert Ingénierie – Maîtrise d'œuvre Immobilier – Copropriété – Urbanisme","education","nil","nil","nil","nil","production","aws"\] --app yunoo-b2c-prod
+  # heroku run bundle exec rake accounts:create_demo_account\["rya","davidgeismar@yunoo.io","nil","en","","GBP","","rise_up","true","nil","true","nil","https://www.publi-topex.com/images/LogoHeaderv2.png?v2","true","We enable people to thrive on the water by promoting safe boating and sailing in the UK. As a membership organisation, we provide world-leading training and publications and are the home of the British Sailing Team","education","nil","nil","nil","nil","production","aws"\] --app yunoo-b2c-prod
 
-  # heroku run bundle exec rake accounts:create_demo_account\["mbs-education","davidgeismar@yunoo.io","nil","fr","","EUR","","moodle","true","nil","true","mbs-education.com","nil","true","nil","nil","nil","nil","nil","nil","",""\] --app yunoo-b2c-prod  
+  # heroku run bundle exec rake accounts:create_demo_account\["mbs-education","davidgeismar@yunoo.io","nil","fr","","EUR","","moodle","true","nil","true","mbs-education.com","nil","true","nil","nil","nil","nil","nil","nil","",""\] --app yunoo-b2c-prod
   # heroku run bundle exec rake accounts:create_demo_account\["ibped","davidgeismar@yunoo.io","nil","fr","","EUR","","rise_up","true","nil","true","","nil","true","nil","nil","nil","nil","nil","nil","production","aws"\] --app yunoo-b2c-prod
 
 
