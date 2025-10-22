@@ -50,7 +50,11 @@ module AdministrateExportable
       when GroupedOrganizationCreditsField.to_s
         # field.data returns a hash
         field.data.map do |product, credit_count|
-          "#{product.yunoo_title}: #{credit_count}"
+          if product
+            "#{product.yunoo_title}: #{credit_count}"
+          else
+            "Universal: #{credit_count}"
+          end
         end.join(', ')
       when ImprovedSelectField.to_s
         if field.attribute == :publication_status

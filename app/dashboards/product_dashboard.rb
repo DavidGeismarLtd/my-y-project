@@ -242,12 +242,15 @@ class ProductDashboard < Administrate::BaseDashboard
       collection: Product.present_payment_modes,
       hide_attribute_if: ->(product) { !product.purchasable? }
     ),
-    order: Field::Number,
-    invoice_request: Field::Boolean,
+    order: Field::Number.with_options(
+      export: false
+    ),
+    invoice_request: Field::Boolean.with_options(export: false),
     duration_in_minutes: Field::Number,
     ranking_percentage: Field::Number,
     catalogs: Field::HasMany.with_options(
-      display_attribute_if: ->(_resource) { ActsAsTenant.current_tenant.catalog_mode_multi? }
+      display_attribute_if: ->(_resource) { ActsAsTenant.current_tenant.catalog_mode_multi? },
+      export: false
     ),
     activation_date: Field::Date.with_options(
       export: false,
