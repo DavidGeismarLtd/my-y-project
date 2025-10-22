@@ -12,28 +12,85 @@ module Lms
 
           return unless training
 
-          base_attributes = {
+          attrs = {
             lms_data: lms_module,
             lms_id: lms_module.id,
             lms_name: lms_module.title,
             rise_up_training_id: training.id,
             account_id: account.id,
             position: lms_module.position
-          }
-          existing_module = find_by(lms_id: lms_module.id.to_s, account_id: account.id)
-          if existing_module
-            existing_module.update!(base_attributes.merge(rise_up_translatable_attributes(lms_module, account)))
-          else
-            create(base_attributes.merge(rise_up_translatable_attributes(lms_module, account)))
+          }.merge(rise_up_translatable_attributes(lms_module, account))
+
+          ru_module = find_or_initialize_by(lms_id: lms_module.id.to_s, account_id: account.id)
+
+          ru_module.assign_attributes(attrs)
+          ru_module.save!
+          ru_module.reload
+        end
+
+            # Maps Rise Up translations onto per-locale columns.
+        # - For each account language (e.g. "en", "fr"), we try:
+        #   1) exact locale match ("en-US" == "en-us"),
+        #   2) primary language match ("en" -> any "en-*"),
+        #   3) fallback to the top-level/default language.
+        # - yunoo_title_<code> comes from translation['title'] (or top-level title as a last resort)
+        # - description_<code> comes from translation['description'] (or top-level description if available)
+        def rise_up_translatable_attributes(lms_module, account)
+          translations = Array(lms_module.translations)
+          top_lang     = normalize_locale(lms_module.language)
+
+          Rails.logger.info("[RiseUp::Module] Building translatable attributes " \
+                            "for module=#{lms_module.id} default_lang=#{top_lang} " \
+                            "account_langs=#{account.available_languages_codes.inspect}")
+
+          account.available_languages_codes.each_with_object({}) do |code, hash|
+            want = normalize_locale(code)
+            tr   = pick_translation_for(want, translations, top_lang)
+
+            # Title: prefer translation title, then top-level title
+            title = tr&.dig('title') || lms_module.title
+            # Description: prefer translation description, then top-level description if present
+            description = tr&.dig('description')
+            description ||= lms_module.respond_to?(:description) ? lms_module.description : nil
+
+            hash["yunoo_title_#{code}"] = title
+            hash["description_#{code}"] = description
+
+            Rails.logger.info("[RiseUp::Module] Mapped lang='#{code}' -> " \
+                              "picked_lang='#{tr&.dig('language') || top_lang}' " \
+                              "title_present=#{title.present?} description_present=#{description.present?}")
           end
         end
 
-        # we initialize each language with what's sent from LMS
-        def rise_up_translatable_attributes(lms_module, account)
-          account.available_languages_codes.each_with_object({}) do |language_code, hash|
-            hash["yunoo_title_#{language_code}"] = lms_module.title
-            hash["description_#{language_code}"] = Nokogiri::HTML(lms_module.description).text
+
+        # Choose the best translation for the requested language code.
+        # Assumes `translations` is an array of hashes with string keys.
+        def pick_translation_for(want, translations, top_lang)
+          # 1) exact locale match
+          exact = translations.find { |t| normalize_locale(t['language']) == want }
+          if exact
+            Rails.logger.debug("[RiseUp::Module] pick_translation_for want=#{want} -> exact=#{exact['language']}")
+            return exact
           end
+
+          # 2) primary language match (e.g., "en" -> any "en-*")
+          want_prefix = want.split('-').first
+          prefix = translations.find { |t| normalize_locale(t['language']).split('-').first == want_prefix }
+          if prefix
+            Rails.logger.debug("[RiseUp::Module] pick_translation_for want=#{want} -> primary=#{prefix['language']}")
+            return prefix
+          end
+
+          # 3) fallback to the default (top-level) language
+          top = translations.find { |t| normalize_locale(t['language']) == top_lang } ||
+                translations.find { |t| normalize_locale(t['language']).split('-').first == top_lang.split('-').first }
+
+          Rails.logger.debug("[RiseUp::Module] pick_translation_for want=#{want} -> fallback_to_top=#{top&.dig('language') || top_lang}")
+          top
+        end
+
+        def normalize_locale(locale)
+          locale.to_s.strip.tr('_', '-').downcase
         end
       end
     end

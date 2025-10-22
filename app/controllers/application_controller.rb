@@ -30,6 +30,9 @@ class ApplicationController < ActionController::Base
     return products_path if session['user_return_to']&.include?('/robots')
 
     redirection_path = stored_location_for(resource)
+
+    Rails.logger.info "After sign in path for #{resource.email} is #{redirection_path}"
+
     if resource.manager? || resource.account_owner?
       redirection_path || '/admin'
     elsif resource.organization_owner?
@@ -41,6 +44,7 @@ class ApplicationController < ActionController::Base
     elsif resource.collaborator?
       nil
     else
+      Rails.logger.info "User #{resource.email} is not a manager, organization owner or collaborator"
       redirection_path || root_path
     end
   end
