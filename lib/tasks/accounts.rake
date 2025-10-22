@@ -24,9 +24,9 @@ namespace :accounts do
 
   desc 'migrate riseup modules'
   task migrate_immerscio_riseup_modules: :environment do
-    account = Account.find_by_name('immerscio')
+    immerscio = Account.find_by_name('immerscio')
     immerscio.lms_client.retrieve_all_pages_modules.each do |lms_module|
-      RiseUp::Module.upsert_from_rise_up(lms_module, account)
+      RiseUp::Module.upsert_from_rise_up(lms_module, immerscio)
     end
   end
 
