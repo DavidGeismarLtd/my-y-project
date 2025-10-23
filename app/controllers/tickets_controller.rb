@@ -26,7 +26,7 @@ class TicketsController < ApplicationController
           return redirect_to product_path(I18n.locale, product)
         end
       end
-      redirect_to contact_path(I18n.locale)
+      redirect_back(fallback_location: root_path)
     else
       Rails.logger.error "Ticket failed to save: #{@ticket.errors.full_messages}"
       flash.now[:error] = @ticket.errors.full_messages.join('</br>')
