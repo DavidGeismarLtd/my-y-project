@@ -227,7 +227,7 @@ nl:
           content_text_centered:
             name: "Tekst gecentreerd"
             settings:
-              with_large_padding: "Met grote marge"
+              spacing_size: "Afstandsgrootte"
               gradient_start: "Start verloop"
               gradient_end: "Einde verloop"
               size: "Grootte"
@@ -240,7 +240,7 @@ nl:
           content_video:
             name: "Inhoudsvideo"
             settings:
-              with_large_padding: "Met grote marge"
+              spacing_size: "Afstandsgrootte"
               gradient_start: "Start verloop"
               gradient_end: "Einde verloop"
               size: "Grootte"
@@ -253,6 +253,7 @@ nl:
               gradient_end: "Einde verloop"
               size: "Grootte"
               layout: "Indeling"
+              spacing_size: "Ruimte grootte"
               title: "Titel"
               subtitle: "Ondertitel"
               text: "Beschrijving"
@@ -279,6 +280,7 @@ nl:
               gradient_start: "Start verloop"
               gradient_end: "Einde verloop"
               size: "Grootte"
+              spacing_size: "Ruimte grootte"
               title: "Titel"
               center_text: "Tekst centreren"
               text: "Tekst"
@@ -304,6 +306,7 @@ nl:
             name: "Contactverdeling met patroon"
             settings:
               size: "Grootte"
+              spacing_size: "Ruimte grootte"
               title: "Titel"
               subtitle: "Ondertitel"
               address: "Adres"
@@ -326,6 +329,7 @@ nl:
               gradient_start: "Start verloop"
               gradient_end: "Einde verloop"
               size: "Grootte"
+              spacing_size: "Ruimte grootte"
               title: "Titel"
               subtitle: "Ondertitel"
               layout: "Indeling"
@@ -359,6 +363,7 @@ nl:
               gradient_start: "Start verloop"
               gradient_end: "Einde verloop"
               size: "Grootte"
+              spacing_size: "Ruimte grootte"
               show_primary_cta: "Primaire CTA weergeven"
               show_secondary_cta: "Secundaire CTA weergeven"
               title: "Titel"
@@ -375,6 +380,7 @@ nl:
               gradient_start: "Start verloop"
               gradient_end: "Einde verloop"
               size: "Grootte"
+              spacing_size: "Ruimte grootte"
               show_primary_cta: "Primaire CTA weergeven"
               show_secondary_cta: "Secundaire CTA weergeven"
               title: "Titel"
@@ -391,6 +397,7 @@ nl:
               gradient_start: "Start verloop"
               gradient_end: "Einde verloop"
               size: "Grootte"
+              spacing_size: "Ruimte grootte"
               title: "Titel"
               title_color: "Titelkleur"
               secondary_cta: "Secundaire CTA"
@@ -404,6 +411,7 @@ nl:
               gradient_start: "Start verloop"
               gradient_end: "Einde verloop"
               size: "Grootte"
+              spacing_size: "Ruimte grootte"
               show_primary_cta: "Primaire CTA weergeven"
               show_secondary_cta: "Secundaire CTA weergeven"
               title_color: "Titelkleur"
@@ -426,6 +434,7 @@ nl:
               gradient_start: "Start verloop"
               gradient_end: "Einde verloop"
               size: "Grootte"
+              spacing_size: "Ruimte grootte"
               title: "Titel"
               subtitle: "Ondertitel"
               title_color: "Titelkleur"
@@ -446,6 +455,7 @@ nl:
               gradient_start: "Start verloop"
               gradient_end: "Einde verloop"
               size: "Grootte"
+              spacing_size: "Ruimte grootte"
               gradient_opacity: "Verloopdekking"
               title_color: "Titelkleur"
               subtitle_color: "Ondertitelkleur"
@@ -493,6 +503,7 @@ nl:
               gradient_start: "Start verloop"
               gradient_end: "Einde verloop"
               size: "Grootte"
+              spacing_size: "Afstandsgrootte"
               with_title: "Titel weergeven"
               title: "Titel"
               title_color: "Titelkleur"
@@ -539,6 +550,7 @@ nl:
               gradient_start: "Start verloop"
               gradient_end: "Einde verloop"
               size: "Grootte"
+              spacing_size: "Afstandsgrootte"
             blocks:
               label: "Statistieken"
               stat:
@@ -552,6 +564,7 @@ nl:
             name: "Testimonial naast elkaar"
             settings:
               size: "Grootte"
+              spacing_size: "Afstandsgrootte"
             blocks:
               label: "Klantverhaal"
               testimonial:
@@ -568,8 +581,8 @@ nl:
           testimonial_with_large_avatar:
             name: "Testimonial met grote avatar"
             settings:
-              with_large_padding: "Met grote marge"
               size: "Grootte"
+              spacing_size: "Afstandsgrootte"
               content: "Inhoud"
               avatar: "Avatar"
               full_name: "Volledige naam"
@@ -584,6 +597,7 @@ nl:
               gradient_end: "Einde verloop"
               layout: "Indeling"
               size: "Grootte"
+              spacing_size: "Afstandsgrootte"
               title_color: "Titelkleur"
               description_color: "Beschrijvingskleur"
               image: "Afbeelding"

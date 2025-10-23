@@ -19,13 +19,7 @@ category: testimonials
 
 # Please visit: https://docs.maglev.dev/concepts/setting for more explanation.
 settings:
-  - label: "with large padding"
-    id: with_large_padding
-    type: checkbox
-    default: false
-    advanced: true
-
-  - label: "Size"
+  - label: "Text size"
     id: size
     type: select
     select_options:
@@ -38,6 +32,20 @@ settings:
       - label: "Extra Large"
         value: "extra_large"
     default: "medium"
+    advanced: true
+
+  - label: "Spacing size"
+    id: spacing_size
+    type: select
+    select_options:
+      - label: "Small"
+        value: "small"
+      - label: "Medium"
+        value: "medium"
+      - label: "Large"
+        value: "large"
+    default: "medium"
+    advanced: true
 
   - label: "Content"
     id: content
@@ -65,5 +73,5 @@ sample:
     avatar: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=facearea&facepad=2&w=256&h=256&q=80"
     full_name: "Sarah Johnson"
     job_title: "Product Manager at TechCorp"
-    with_large_padding: false
     size: "medium"
+    spacing_size: "medium"

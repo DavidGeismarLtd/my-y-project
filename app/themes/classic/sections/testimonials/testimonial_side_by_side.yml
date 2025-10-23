@@ -19,7 +19,7 @@ category: testimonials
 
 # Please visit: https://docs.maglev.dev/concepts/setting for more explanation.
 settings:
-  - label: "Size"
+  - label: "Text size"
     id: size
     type: select
     select_options:
@@ -32,6 +32,20 @@ settings:
       - label: "Extra Large"
         value: "extra_large"
     default: "medium"
+    advanced: true
+
+  - label: "Spacing size"
+    id: spacing_size
+    type: select
+    select_options:
+      - label: "Small"
+        value: "small"
+      - label: "Medium"
+        value: "medium"
+      - label: "Large"
+        value: "large"
+    default: "medium"
+    advanced: true
 # Definition of the blocks.
 # You can define as many types of blocks as you want.
 # Definition of the blocks.

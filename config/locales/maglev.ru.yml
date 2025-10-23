@@ -227,7 +227,7 @@ ru:
           content_text_centered:
             name: "Текст по центру"
             settings:
-              with_large_padding: "С большими отступами"
+              spacing_size: "Размер интервала"
               gradient_start: "Начало градиента"
               gradient_end: "Конец градиента"
               size: "Размер"
@@ -240,7 +240,7 @@ ru:
           content_video:
             name: "Контентное видео"
             settings:
-              with_large_padding: "С большими отступами"
+              spacing_size: "Размер интервала"
               gradient_start: "Начало градиента"
               gradient_end: "Конец градиента"
               size: "Размер"
@@ -253,6 +253,7 @@ ru:
               gradient_end: "Конец градиента"
               size: "Размер"
               layout: "Разметка"
+              spacing_size: "Размер интервала"
               title: "Заглавие"
               subtitle: "Подзаголовок"
               text: "Описание"
@@ -279,6 +280,7 @@ ru:
               gradient_start: "Начало градиента"
               gradient_end: "Конец градиента"
               size: "Размер"
+              spacing_size: "Размер интервала"
               title: "Заглавие"
               center_text: "Выровнять текст по центру"
               text: "Текст"
@@ -304,6 +306,7 @@ ru:
             name: "Контакт, разделенный узором"
             settings:
               size: "Размер"
+              spacing_size: "Размер интервала"
               title: "Заглавие"
               subtitle: "Подзаголовок"
               address: "Адрес"
@@ -326,6 +329,7 @@ ru:
               gradient_start: "Начало градиента"
               gradient_end: "Конец градиента"
               size: "Размер"
+              spacing_size: "Размер интервала"
               title: "Заглавие"
               subtitle: "Подзаголовок"
               layout: "Разметка"
@@ -359,6 +363,7 @@ ru:
               gradient_start: "Начало градиента"
               gradient_end: "Конец градиента"
               size: "Размер"
+              spacing_size: "Размер интервала"
               show_primary_cta: "Показать основной CTA"
               show_secondary_cta: "Показать дополнительный CTA"
               title: "Заглавие"
@@ -375,6 +380,7 @@ ru:
               gradient_start: "Начало градиента"
               gradient_end: "Конец градиента"
               size: "Размер"
+              spacing_size: "Размер интервала"
               show_primary_cta: "Показать основной CTA"
               show_secondary_cta: "Показать дополнительный CTA"
               title: "Заглавие"
@@ -391,6 +397,7 @@ ru:
               gradient_start: "Начало градиента"
               gradient_end: "Конец градиента"
               size: "Размер"
+              spacing_size: "Размер интервала"
               title: "Заглавие"
               title_color: "Цвет заголовка"
               secondary_cta: "Второстепенный CTA"
@@ -404,6 +411,7 @@ ru:
               gradient_start: "Начало градиента"
               gradient_end: "Конец градиента"
               size: "Размер"
+              spacing_size: "Размер интервала"
               show_primary_cta: "Показать основной CTA"
               show_secondary_cta: "Показать дополнительный CTA"
               title_color: "Цвет заголовка"
@@ -426,6 +434,7 @@ ru:
               gradient_start: "Начало градиента"
               gradient_end: "Конец градиента"
               size: "Размер"
+              spacing_size: "Размер интервала"
               title: "Заглавие"
               subtitle: "Подзаголовок"
               title_color: "Цвет заголовка"
@@ -446,6 +455,7 @@ ru:
               gradient_start: "Начало градиента"
               gradient_end: "Конец градиента"
               size: "Размер"
+              spacing_size: "Размер интервала"
               gradient_opacity: "Непрозрачность градиента"
               title_color: "Цвет заголовка"
               subtitle_color: "Цвет подзаголовка"
@@ -493,6 +503,7 @@ ru:
               gradient_start: "Начало градиента"
               gradient_end: "Конец градиента"
               size: "Размер"
+              spacing_size: "Размер интервала"
               with_title: "Показать заголовок"
               title: "Заглавие"
               title_color: "Цвет заголовка"
@@ -539,6 +550,7 @@ ru:
               gradient_start: "Начало градиента"
               gradient_end: "Конец градиента"
               size: "Размер"
+              spacing_size: "Размер интервала"
             blocks:
               label: "Статистика"
               stat:
@@ -552,6 +564,7 @@ ru:
             name: "Отзыв рядом"
             settings:
               size: "Размер"
+              spacing_size: "Размер интервала"
             blocks:
               label: "Отзыв"
               testimonial:
@@ -568,8 +581,8 @@ ru:
           testimonial_with_large_avatar:
             name: "Отзыв с большим аватаром"
             settings:
-              with_large_padding: "С большими отступами"
               size: "Размер"
+              spacing_size: "Размер интервала"
               content: "Содержание"
               avatar: "Аватар"
               full_name: "ФИО"
@@ -584,6 +597,7 @@ ru:
               gradient_end: "Конец градиента"
               layout: "Разметка"
               size: "Размер"
+              spacing_size: "Размер интервала"
               title_color: "Цвет заголовка"
               description_color: "Цвет описания"
               image: "Изображение"

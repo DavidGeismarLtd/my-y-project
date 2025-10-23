@@ -227,7 +227,7 @@ it:
           content_text_centered:
             name: "Testo centrato"
             settings:
-              with_large_padding: "Con spaziatura ampia"
+              spacing_size: "Dimensione spaziatura"
               gradient_start: "Inizio sfumatura"
               gradient_end: "Fine sfumatura"
               size: "Dimensione"
@@ -240,7 +240,7 @@ it:
           content_video:
             name: "Video contenuti"
             settings:
-              with_large_padding: "Con spaziatura ampia"
+              spacing_size: "Dimensione spaziatura"
               gradient_start: "Inizio sfumatura"
               gradient_end: "Fine sfumatura"
               size: "Dimensione"
@@ -253,6 +253,7 @@ it:
               gradient_end: "Fine sfumatura"
               size: "Dimensione"
               layout: "Layout"
+              spacing_size: "Dimensione spaziatura"
               title: "Titolo"
               subtitle: "Sottotitolo"
               text: "Descrizione"
@@ -279,6 +280,7 @@ it:
               gradient_start: "Inizio sfumatura"
               gradient_end: "Fine sfumatura"
               size: "Dimensione"
+              spacing_size: "Dimensione spaziatura"
               title: "Titolo"
               center_text: "Centra il testo"
               text: "Testo"
@@ -304,6 +306,7 @@ it:
             name: "Contatti, separati con motivo"
             settings:
               size: "Dimensione"
+              spacing_size: "Dimensione spaziatura"
               title: "Titolo"
               subtitle: "Sottotitolo"
               address: "Indirizzo"
@@ -326,6 +329,7 @@ it:
               gradient_start: "Inizio sfumatura"
               gradient_end: "Fine sfumatura"
               size: "Dimensione"
+              spacing_size: "Dimensione spaziatura"
               title: "Titolo"
               subtitle: "Sottotitolo"
               layout: "Layout"
@@ -359,6 +363,7 @@ it:
               gradient_start: "Inizio sfumatura"
               gradient_end: "Fine sfumatura"
               size: "Dimensione"
+              spacing_size: "Dimensione spaziatura"
               show_primary_cta: "Mostra CTA principale"
               show_secondary_cta: "Mostra CTA secondaria"
               title: "Titolo"
@@ -375,6 +380,7 @@ it:
               gradient_start: "Inizio sfumatura"
               gradient_end: "Fine sfumatura"
               size: "Dimensione"
+              spacing_size: "Dimensione spaziatura"
               show_primary_cta: "Mostra CTA principale"
               show_secondary_cta: "Mostra CTA secondaria"
               title: "Titolo"
@@ -391,6 +397,7 @@ it:
               gradient_start: "Inizio sfumatura"
               gradient_end: "Fine sfumatura"
               size: "Dimensione"
+              spacing_size: "Dimensione spaziatura"
               title: "Titolo"
               title_color: "Colore titolo"
               secondary_cta: "CTA secondaria"
@@ -404,6 +411,7 @@ it:
               gradient_start: "Inizio sfumatura"
               gradient_end: "Fine sfumatura"
               size: "Dimensione"
+              spacing_size: "Dimensione spaziatura"
               show_primary_cta: "Mostra CTA principale"
               show_secondary_cta: "Mostra CTA secondaria"
               title_color: "Colore titolo"
@@ -426,6 +434,7 @@ it:
               gradient_start: "Inizio sfumatura"
               gradient_end: "Fine sfumatura"
               size: "Dimensione"
+              spacing_size: "Dimensione spaziatura"
               title: "Titolo"
               subtitle: "Sottotitolo"
               title_color: "Colore titolo"
@@ -446,6 +455,7 @@ it:
               gradient_start: "Inizio sfumatura"
               gradient_end: "Fine sfumatura"
               size: "Dimensione"
+              spacing_size: "Dimensione spaziatura"
               gradient_opacity: "Opacità sfumatura"
               title_color: "Colore titolo"
               subtitle_color: "Colore sottotitolo"
@@ -493,6 +503,7 @@ it:
               gradient_start: "Inizio sfumatura"
               gradient_end: "Fine sfumatura"
               size: "Dimensione"
+              spacing_size: "Dimensione spaziatura"
               with_title: "Mostra titolo"
               title: "Titolo"
               title_color: "Colore titolo"
@@ -539,6 +550,7 @@ it:
               gradient_start: "Inizio sfumatura"
               gradient_end: "Fine sfumatura"
               size: "Dimensione"
+              spacing_size: "Dimensione spaziatura"
             blocks:
               label: "Statistica"
               stat:
@@ -552,6 +564,7 @@ it:
             name: "Testimonianze affiancate"
             settings:
               size: "Dimensione"
+              spacing_size: "Dimensione spaziatura"
             blocks:
               label: "Testimonianza"
               testimonial:
@@ -568,8 +581,8 @@ it:
           testimonial_with_large_avatar:
             name: "Testimonianza con avatar grande"
             settings:
-              with_large_padding: "Con spaziatura ampia"
               size: "Dimensione"
+              spacing_size: "Dimensione spaziatura"
               content: "Contenuto"
               avatar: "Avatar"
               full_name: "Nome completo"
@@ -584,6 +597,7 @@ it:
               gradient_end: "Fine sfumatura"
               layout: "Layout"
               size: "Dimensione"
+              spacing_size: "Dimensione spaziatura"
               title_color: "Colore titolo"
               description_color: "Colore descrizione"
               image: "Immagine"

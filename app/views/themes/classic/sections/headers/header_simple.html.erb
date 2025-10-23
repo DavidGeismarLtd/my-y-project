@@ -1,14 +1,12 @@
-<% wrapper_klasses = maglev_section.settings.with_large_padding.true? ? "py-32" : "#{maglev_section_spacing(maglev_section.settings.size)}" %>
-<% title_klasses = maglev_section.settings.with_large_padding.true? ? "#{maglev_title_classes(maglev_section.settings.size)}" : "#{maglev_title_classes(maglev_section.settings.size)}"  %>
-<% subtitle_klasses = maglev_section.settings.with_large_padding.true? ? "#{maglev_text_classes(maglev_section.settings.size)}" : "#{maglev_text_classes(maglev_section.settings.size)}"  %>
+<% section_padding = maglev_section_padding(maglev_section.settings.spacing_size) %>
+<% section_max_width = maglev_section_max_width(maglev_section.settings.spacing_size) %>
 
-
-<%= maglev_section.wrapper_tag.section class: "relative #{wrapper_klasses}", style: "background-image: url('#{section.settings.background_image.url}'); background-size: cover; background-position: center;", role: "banner", "aria-label": t('maglev.themes.classic.sections.header_simple.accessibility.section_label') do %>
+<%= maglev_section.wrapper_tag.section class: "relative #{section_padding}", style: "background-image: url('#{section.settings.background_image.url}'); background-size: cover; background-position: center;", role: "banner", "aria-label": t('maglev.themes.classic.sections.header_simple.accessibility.section_label') do %>
   <div class="absolute inset-0" style="background-image: linear-gradient(to right, <%= section.settings.gradient_start %>, <%= section.settings.gradient_end %>); opacity: <%= section.settings.gradient_opacity %>;"></div>
-  <div class="relative mx-auto max-w-7xl px-6 lg:px-8">
+  <div class="relative mx-auto <%= section_max_width %> px-6 lg:px-8">
     <div class="mx-auto max-w-2xl lg:mx-0">
-      <%= maglev_section.setting_tag :title, html_tag: "h1", class: "#{title_klasses}", style: "color: #{section.settings.title_color};" %>
-      <%= maglev_section.setting_tag :subtitle, html_tag: "div", class: "#{subtitle_klasses}", style: "color: #{section.settings.subtitle_color};" %>
+      <%= maglev_section.setting_tag :title, html_tag: "h1", class: "#{maglev_title_classes(maglev_section.settings.size)}", style: "color: #{section.settings.title_color};" %>
+      <%= maglev_section.setting_tag :subtitle, html_tag: "div", class: "#{maglev_text_classes(maglev_section.settings.size)}", style: "color: #{section.settings.subtitle_color};" %>
     </div>
   </div>
 <% end %>

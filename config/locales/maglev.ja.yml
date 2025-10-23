@@ -227,7 +227,7 @@ ja:
           content_text_centered:
             name: "中央揃えのテキスト"
             settings:
-              with_large_padding: "大きいパディングあり"
+              spacing_size: "スペーシングサイズ"
               gradient_start: "グラデーション開始"
               gradient_end: "グラデーション終了"
               size: "サイズ"
@@ -240,7 +240,7 @@ ja:
           content_video:
             name: "コンテンツビデオ"
             settings:
-              with_large_padding: "大きいパディングあり"
+              spacing_size: "スペーシングサイズ"
               gradient_start: "グラデーション開始"
               gradient_end: "グラデーション終了"
               size: "サイズ"
@@ -253,6 +253,7 @@ ja:
               gradient_end: "グラデーションの終了"
               size: "サイズ"
               layout: "レイアウト"
+              spacing_size: "スペーシングサイズ"
               title: "タイトル"
               subtitle: "字幕"
               text: "説明"
@@ -279,6 +280,7 @@ ja:
               gradient_start: "グラデーションの開始"
               gradient_end: "グラデーションの終了"
               size: "サイズ"
+              spacing_size: "スペーシングサイズ"
               title: "タイトル"
               center_text: "中央揃え"
               text: "テキスト"
@@ -304,6 +306,7 @@ ja:
             name: "パターンで分割された連絡先"
             settings:
               size: "サイズ"
+              spacing_size: "スペーシングサイズ"
               title: "タイトル"
               subtitle: "字幕"
               address: "住所"
@@ -326,6 +329,7 @@ ja:
               gradient_start: "グラデーションの開始"
               gradient_end: "グラデーションの終了"
               size: "サイズ"
+              spacing_size: "間隔サイズ"
               title: "タイトル"
               subtitle: "字幕"
               layout: "レイアウト"
@@ -359,6 +363,7 @@ ja:
               gradient_start: "グラデーション開始"
               gradient_end: "グラデーション終了"
               size: "サイズ"
+              spacing_size: "間隔サイズ"
               show_primary_cta: "プライマリCTAを表示"
               show_secondary_cta: "セカンダリCTAを表示"
               title: "タイトル"
@@ -375,6 +380,7 @@ ja:
               gradient_start: "グラデーション開始"
               gradient_end: "グラデーション終了"
               size: "サイズ"
+              spacing_size: "間隔サイズ"
               show_primary_cta: "プライマリCTAを表示"
               show_secondary_cta: "セカンダリCTAを表示"
               title: "タイトル"
@@ -391,6 +397,7 @@ ja:
               gradient_start: "グラデーション開始"
               gradient_end: "グラデーション終了"
               size: "サイズ"
+              spacing_size: "間隔サイズ"
               title: "タイトル"
               title_color: "タイトルの色"
               secondary_cta: "セカンダリCTA"
@@ -404,6 +411,7 @@ ja:
               gradient_start: "グラデーション開始"
               gradient_end: "グラデーション終了"
               size: "サイズ"
+              spacing_size: "間隔サイズ"
               show_primary_cta: "プライマリCTAを表示"
               show_secondary_cta: "セカンダリCTAを表示"
               title_color: "タイトルの色"
@@ -426,6 +434,7 @@ ja:
               gradient_start: "グラデーション開始"
               gradient_end: "グラデーション終了"
               size: "サイズ"
+              spacing_size: "間隔サイズ"
               title: "タイトル"
               subtitle: "字幕"
               title_color: "タイトルの色"
@@ -446,6 +455,7 @@ ja:
               gradient_start: "グラデーション開始"
               gradient_end: "グラデーション終了"
               size: "サイズ"
+              spacing_size: "間隔サイズ"
               gradient_opacity: "グラデーションの不透明度"
               title_color: "タイトルの色"
               subtitle_color: "サブタイトルの色"
@@ -493,6 +503,7 @@ ja:
               gradient_start: "グラデーション開始"
               gradient_end: "グラデーション終了"
               size: "サイズ"
+              spacing_size: "間隔サイズ"
               with_title: "タイトルを表示"
               title: "タイトル"
               title_color: "タイトルの色"
@@ -539,6 +550,7 @@ ja:
               gradient_start: "グラデーションの開始"
               gradient_end: "グラデーションの終了"
               size: "サイズ"
+              spacing_size: "間隔サイズ"
             blocks:
               label: "統計"
               stat:
@@ -552,6 +564,7 @@ ja:
             name: "並んだお客様の声"
             settings:
               size: "サイズ"
+              spacing_size: "間隔サイズ"
             blocks:
               label: "お客様の声"
               testimonial:
@@ -568,8 +581,8 @@ ja:
           testimonial_with_large_avatar:
             name: "大きなアイコン付きのお客様の声"
             settings:
-              with_large_padding: "大きなパディング付き"
               size: "サイズ"
+              spacing_size: "間隔サイズ"
               content: "コンテンツ"
               avatar: "アイコン"
               full_name: "フルネーム"
@@ -584,6 +597,7 @@ ja:
               gradient_end: "グラデーションの終了"
               layout: "レイアウト"
               size: "サイズ"
+              spacing_size: "間隔サイズ"
               title_color: "タイトルの色"
               description_color: "説明の色"
               image: "画像"

@@ -227,7 +227,7 @@ sl:
           content_text_centered:
             name: "Besedilo na sredini"
             settings:
-              with_large_padding: "Z veliko notranjega oblazinjenja"
+              spacing_size: "Velikost razmika"
               gradient_start: "Začetek gradienta"
               gradient_end: "Konec gradienta"
               size: "Velikost"
@@ -240,7 +240,7 @@ sl:
           content_video:
             name: "Video z vsebino"
             settings:
-              with_large_padding: "Z veliko notranjega oblazinjenja"
+              spacing_size: "Velikost razmika"
               gradient_start: "Začetek gradienta"
               gradient_end: "Konec gradienta"
               size: "Velikost"
@@ -253,6 +253,7 @@ sl:
               gradient_end: "Konec gradienta"
               size: "Velikost"
               layout: "Postavitev"
+              spacing_size: "Velikost razmika"
               title: "Naslov"
               subtitle: "Podnapis"
               text: "Opis"
@@ -279,6 +280,7 @@ sl:
               gradient_start: "Začetek gradienta"
               gradient_end: "Konec gradienta"
               size: "Velikost"
+              spacing_size: "Velikost razmika"
               title: "Naslov"
               center_text: "Sredinsko besedilo"
               text: "Besedilo"
@@ -304,6 +306,7 @@ sl:
             name: "Kontaktna razdelitev z vzorcem"
             settings:
               size: "Velikost"
+              spacing_size: "Velikost razmika"
               title: "Naslov"
               subtitle: "Podnapis"
               address: "Naslov"
@@ -326,6 +329,7 @@ sl:
               gradient_start: "Začetek gradienta"
               gradient_end: "Konec gradienta"
               size: "Velikost"
+              spacing_size: "Velikost razmika"
               title: "Naslov"
               subtitle: "Podnapis"
               layout: "Postavitev"
@@ -359,6 +363,7 @@ sl:
               gradient_start: "Začetek gradienta"
               gradient_end: "Konec gradienta"
               size: "Velikost"
+              spacing_size: "Velikost razmika"
               show_primary_cta: "Pokaži primarni CTA"
               show_secondary_cta: "Pokaži sekundarni CTA"
               title: "Naslov"
@@ -375,6 +380,7 @@ sl:
               gradient_start: "Začetek gradienta"
               gradient_end: "Konec gradienta"
               size: "Velikost"
+              spacing_size: "Velikost razmika"
               show_primary_cta: "Pokaži primarni CTA"
               show_secondary_cta: "Pokaži sekundarni CTA"
               title: "Naslov"
@@ -391,6 +397,7 @@ sl:
               gradient_start: "Začetek gradienta"
               gradient_end: "Konec gradienta"
               size: "Velikost"
+              spacing_size: "Velikost razmika"
               title: "Naslov"
               title_color: "Barva naslova"
               secondary_cta: "Sekundarni CTA"
@@ -404,6 +411,7 @@ sl:
               gradient_start: "Začetek gradienta"
               gradient_end: "Konec gradienta"
               size: "Velikost"
+              spacing_size: "Velikost razmika"
               show_primary_cta: "Pokaži primarni CTA"
               show_secondary_cta: "Pokaži sekundarni CTA"
               title_color: "Barva naslova"
@@ -426,6 +434,7 @@ sl:
               gradient_start: "Začetek gradienta"
               gradient_end: "Konec gradienta"
               size: "Velikost"
+              spacing_size: "Velikost razmika"
               title: "Naslov"
               subtitle: "Podnapis"
               title_color: "Barva naslova"
@@ -446,6 +455,7 @@ sl:
               gradient_start: "Začetek gradienta"
               gradient_end: "Konec gradienta"
               size: "Velikost"
+              spacing_size: "Velikost razmika"
               gradient_opacity: "Prosojnost gradienta"
               title_color: "Barva naslova"
               subtitle_color: "Barva podnapisa"
@@ -493,6 +503,7 @@ sl:
               gradient_start: "Začetek gradienta"
               gradient_end: "Konec gradienta"
               size: "Velikost"
+              spacing_size: "Velikost razmika"
               with_title: "Pokaži naslov"
               title: "Naslov"
               title_color: "Barva naslova"
@@ -539,6 +550,7 @@ sl:
               gradient_start: "Začetek gradienta"
               gradient_end: "Konec gradienta"
               size: "Velikost"
+              spacing_size: "Velikost razmika"
             blocks:
               label: "Statistika"
               stat:
@@ -552,6 +564,7 @@ sl:
             name: "Pričevanje drug ob drugem"
             settings:
               size: "Velikost"
+              spacing_size: "Velikost razmika"
             blocks:
               label: "Pričevanje"
               testimonial:
@@ -568,8 +581,8 @@ sl:
           testimonial_with_large_avatar:
             name: "Pričevanje z velikim avatarjem"
             settings:
-              with_large_padding: "Z veliko notranjo obrobo"
               size: "Velikost"
+              spacing_size: "Velikost razmika"
               content: "Vsebina"
               avatar: "Avatar"
               full_name: "Polno ime"
@@ -584,6 +597,7 @@ sl:
               gradient_end: "Konec gradienta"
               layout: "Postavitev"
               size: "Velikost"
+              spacing_size: "Velikost razmika"
               title_color: "Barva naslova"
               description_color: "Barva opisa"
               image: "Slika"

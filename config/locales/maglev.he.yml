@@ -227,7 +227,7 @@ he:
           content_text_centered:
             name: "טקסט ממורכז"
             settings:
-              with_large_padding: "עם ריפוד גדול"
+              spacing_size: "גודל ריווח"
               gradient_start: "תחילת דהייה"
               gradient_end: "סיום דהייה"
               size: "גודל"
@@ -240,7 +240,7 @@ he:
           content_video:
             name: "וידאו תוכן"
             settings:
-              with_large_padding: "עם ריפוד גדול"
+              spacing_size: "גודל ריווח"
               gradient_start: "תחילת דהייה"
               gradient_end: "סיום דהייה"
               size: "גודל"
@@ -253,6 +253,7 @@ he:
               gradient_end: "סיום מדרון"
               size: "גודל"
               layout: "פריסה"
+              spacing_size: "גודל ריווח"
               title: "כותרת"
               subtitle: "כותרת משנה"
               text: "תיאור"
@@ -279,6 +280,7 @@ he:
               gradient_start: "התחלת מדרון"
               gradient_end: "סיום מדרון"
               size: "גודל"
+              spacing_size: "גודל ריווח"
               title: "כותרת"
               center_text: "מרכז את הטקסט"
               text: "טקסט"
@@ -304,6 +306,7 @@ he:
             name: "יצירת קשר עם חלוקה בתבנית"
             settings:
               size: "גודל"
+              spacing_size: "גודל ריווח"
               title: "כותרת"
               subtitle: "כותרת משנה"
               address: "כתובת"
@@ -326,6 +329,7 @@ he:
               gradient_start: "התחלת מדרון"
               gradient_end: "סיום מדרון"
               size: "גודל"
+              spacing_size: "גודל רווח"
               title: "כותרת"
               subtitle: "כותרת משנה"
               layout: "פריסה"
@@ -359,6 +363,7 @@ he:
               gradient_start: "תחילת דהייה"
               gradient_end: "סיום דהייה"
               size: "גודל"
+              spacing_size: "גודל רווח"
               show_primary_cta: "הצג קריאה לפעולה ראשית"
               show_secondary_cta: "הצג קריאה לפעולה משנית"
               title: "כותרת"
@@ -375,6 +380,7 @@ he:
               gradient_start: "תחילת דהייה"
               gradient_end: "סיום דהייה"
               size: "גודל"
+              spacing_size: "גודל רווח"
               show_primary_cta: "הצג קריאה לפעולה ראשית"
               show_secondary_cta: "הצג קריאה לפעולה משנית"
               title: "כותרת"
@@ -391,6 +397,7 @@ he:
               gradient_start: "תחילת דהייה"
               gradient_end: "סיום דהייה"
               size: "גודל"
+              spacing_size: "גודל רווח"
               title: "כותרת"
               title_color: "צבע כותרת"
               secondary_cta: "קריאת פעולה משנית"
@@ -404,6 +411,7 @@ he:
               gradient_start: "תחילת דהייה"
               gradient_end: "סיום דהייה"
               size: "גודל"
+              spacing_size: "גודל רווח"
               show_primary_cta: "הצג קריאה לפעולה ראשית"
               show_secondary_cta: "הצג קריאה לפעולה משנית"
               title_color: "צבע כותרת"
@@ -426,6 +434,7 @@ he:
               gradient_start: "תחילת דהייה"
               gradient_end: "סיום דהייה"
               size: "גודל"
+              spacing_size: "גודל רווח"
               title: "כותרת"
               subtitle: "כותרת משנה"
               title_color: "צבע כותרת"
@@ -446,6 +455,7 @@ he:
               gradient_start: "תחילת דהייה"
               gradient_end: "סיום דהייה"
               size: "גודל"
+              spacing_size: "גודל רווח"
               gradient_opacity: "אטימות דהייה"
               title_color: "צבע כותרת"
               subtitle_color: "צבע כותרת משנה"
@@ -493,6 +503,7 @@ he:
               gradient_start: "תחילת דהייה"
               gradient_end: "סיום דהייה"
               size: "גודל"
+              spacing_size: "גודל רווח"
               with_title: "הצג כותרת"
               title: "כותרת"
               title_color: "צבע כותרת"
@@ -539,6 +550,7 @@ he:
               gradient_start: "תחילת דהייה"
               gradient_end: "סיום דהייה"
               size: "גודל"
+              spacing_size: "גודל רווח"
             blocks:
               label: "סטטיסטיקה"
               stat:
@@ -552,6 +564,7 @@ he:
             name: "המלצה צמודה"
             settings:
               size: "גודל"
+              spacing_size: "גודל רווח"
             blocks:
               label: "עדות"
               testimonial:
@@ -568,8 +581,8 @@ he:
           testimonial_with_large_avatar:
             name: "המלצה עם אווטאר גדול"
             settings:
-              with_large_padding: "עם ריפוד גדול"
               size: "גודל"
+              spacing_size: "גודל רווח"
               content: "תוכן"
               avatar: "אווטאר"
               full_name: "שם מלא"
@@ -584,6 +597,7 @@ he:
               gradient_end: "סיום דהייה"
               layout: "פריסה"
               size: "גודל"
+              spacing_size: "גודל רווח"
               title_color: "צבע כותרת"
               description_color: "צבע תיאור"
               image: "תמונה"

@@ -1,5 +1,7 @@
-<%= maglev_section.wrapper_tag.section class: "stat-simple bg-white #{maglev_section_spacing(maglev_section.settings.size)}", style: "background-image: linear-gradient(to right, #{section.settings.gradient_start}, #{section.settings.gradient_end});" do %>
-  <div class="mx-auto max-w-7xl px-6 lg:px-8">
+<% section_padding = maglev_section_padding(maglev_section.settings.spacing_size) %>
+<% section_max_width = maglev_section_max_width(maglev_section.settings.spacing_size) %>
+<%= maglev_section.wrapper_tag.section class: "stat-simple bg-white #{section_padding}", style: "background-image: linear-gradient(to right, #{section.settings.gradient_start}, #{section.settings.gradient_end});" do %>
+  <div class="mx-auto <%= section_max_width %> px-6 lg:px-8">
     <dl class="flex flex-wrap justify-center gap-x-8 gap-y-16 text-center">
       <% maglev_section.blocks.each do |maglev_block| %>
         <%= maglev_block.wrapper_tag.div class: "flex w-80 flex-col gap-y-4" do %>

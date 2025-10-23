@@ -1,5 +1,7 @@
-<%= maglev_section.wrapper_tag.section class: "contact-with-image-section #{maglev_section_spacing(maglev_section.settings.size)}", style: "background-image: linear-gradient(to right, #{section.settings.gradient_start}, #{section.settings.gradient_end});", role: "region", "aria-label": t('maglev.themes.classic.sections.contact_with_image.accessibility.section_label') do %>
-  <div class="mx-auto max-w-7xl px-6 lg:px-8">
+<% section_padding = maglev_section_padding(maglev_section.settings.spacing_size) %>
+<% section_max_width = maglev_section_max_width(maglev_section.settings.spacing_size) %>
+<%= maglev_section.wrapper_tag.section class: "contact-with-image-section #{section_padding}", style: "background-image: linear-gradient(to right, #{section.settings.gradient_start}, #{section.settings.gradient_end});", role: "region", "aria-label": t('maglev.themes.classic.sections.contact_with_image.accessibility.section_label') do %>
+  <div class="mx-auto <%= section_max_width %> px-6 lg:px-8">
     <!-- Content Grid -->
     <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center <%= maglev_section.settings.layout.to_s.strip == 'image-left' ? 'lg:grid-cols-2' : '' %>">
       <!-- Image Section -->

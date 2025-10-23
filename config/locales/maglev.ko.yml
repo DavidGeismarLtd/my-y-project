@@ -227,7 +227,7 @@ ko:
           content_text_centered:
             name: "텍스트 가운데 정렬"
             settings:
-              with_large_padding: "큰 패딩 포함"
+              spacing_size: "간격 크기"
               gradient_start: "그라데이션 시작"
               gradient_end: "그라데이션 끝"
               size: "크기"
@@ -240,7 +240,7 @@ ko:
           content_video:
             name: "콘텐츠 동영상"
             settings:
-              with_large_padding: "큰 패딩 포함"
+              spacing_size: "간격 크기"
               gradient_start: "그라데이션 시작"
               gradient_end: "그라데이션 끝"
               size: "크기"
@@ -253,6 +253,7 @@ ko:
               gradient_end: "그라데이션 끝"
               size: "크기"
               layout: "레이아웃"
+              spacing_size: "간격 크기"
               title: "제목"
               subtitle: "자막"
               text: "설명"
@@ -279,6 +280,7 @@ ko:
               gradient_start: "그라데이션 시작"
               gradient_end: "그라데이션 끝"
               size: "크기"
+              spacing_size: "간격 크기"
               title: "제목"
               center_text: "텍스트 가운데 맞춤"
               text: "텍스트"
@@ -304,6 +306,7 @@ ko:
             name: "패턴으로 분할된 연락처"
             settings:
               size: "크기"
+              spacing_size: "간격 크기"
               title: "제목"
               subtitle: "자막"
               address: "주소"
@@ -326,6 +329,7 @@ ko:
               gradient_start: "그라데이션 시작"
               gradient_end: "그라데이션 끝"
               size: "크기"
+              spacing_size: "간격 크기"
               title: "제목"
               subtitle: "자막"
               layout: "레이아웃"
@@ -359,6 +363,7 @@ ko:
               gradient_start: "그라데이션 시작"
               gradient_end: "그라데이션 끝"
               size: "크기"
+              spacing_size: "간격 크기"
               show_primary_cta: "기본 CTA 표시"
               show_secondary_cta: "보조 CTA 표시"
               title: "제목"
@@ -375,6 +380,7 @@ ko:
               gradient_start: "그라데이션 시작"
               gradient_end: "그라데이션 끝"
               size: "크기"
+              spacing_size: "간격 크기"
               show_primary_cta: "기본 CTA 표시"
               show_secondary_cta: "보조 CTA 표시"
               title: "제목"
@@ -391,6 +397,7 @@ ko:
               gradient_start: "그라데이션 시작"
               gradient_end: "그라데이션 끝"
               size: "크기"
+              spacing_size: "간격 크기"
               title: "제목"
               title_color: "제목 색상"
               secondary_cta: "보조 CTA"
@@ -404,6 +411,7 @@ ko:
               gradient_start: "그라데이션 시작"
               gradient_end: "그라데이션 끝"
               size: "크기"
+              spacing_size: "간격 크기"
               show_primary_cta: "기본 CTA 표시"
               show_secondary_cta: "보조 CTA 표시"
               title_color: "제목 색상"
@@ -426,6 +434,7 @@ ko:
               gradient_start: "그라데이션 시작"
               gradient_end: "그라데이션 끝"
               size: "크기"
+              spacing_size: "간격 크기"
               title: "제목"
               subtitle: "자막"
               title_color: "제목 색상"
@@ -446,6 +455,7 @@ ko:
               gradient_start: "그라데이션 시작"
               gradient_end: "그라데이션 끝"
               size: "크기"
+              spacing_size: "간격 크기"
               gradient_opacity: "그라데이션 불투명도"
               title_color: "제목 색상"
               subtitle_color: "자막 색상"
@@ -493,6 +503,7 @@ ko:
               gradient_start: "그라데이션 시작"
               gradient_end: "그라데이션 끝"
               size: "크기"
+              spacing_size: "간격 크기"
               with_title: "제목 표시"
               title: "제목"
               title_color: "제목 색상"
@@ -539,6 +550,7 @@ ko:
               gradient_start: "그라데이션 시작"
               gradient_end: "그라데이션 끝"
               size: "크기"
+              spacing_size: "간격 크기"
             blocks:
               label: "통계"
               stat:
@@ -552,6 +564,7 @@ ko:
             name: "나란히 있는 추천글"
             settings:
               size: "크기"
+              spacing_size: "간격 크기"
             blocks:
               label: "추천글"
               testimonial:
@@ -568,8 +581,8 @@ ko:
           testimonial_with_large_avatar:
             name: "큰 아바타가 있는 추천글"
             settings:
-              with_large_padding: "큰 패딩 포함"
               size: "크기"
+              spacing_size: "간격 크기"
               content: "내용"
               avatar: "아바타"
               full_name: "성명"
@@ -584,6 +597,7 @@ ko:
               gradient_end: "그라데이션 끝"
               layout: "레이아웃"
               size: "크기"
+              spacing_size: "간격 크기"
               title_color: "제목 색상"
               description_color: "설명 색상"
               image: "이미지"

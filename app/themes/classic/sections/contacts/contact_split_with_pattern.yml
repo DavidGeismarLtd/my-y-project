@@ -21,7 +21,7 @@ category: contacts
 # A setting type can be one of the following values: text, image, link, collection_item, checkbox, color and icon.
 # Please visit: https://docs.maglev.dev/concepts/setting for more explanation.
 settings:
-  - label: "Size"
+  - label: "Text size"
     id: size
     type: select
     select_options:
@@ -34,6 +34,20 @@ settings:
       - label: "Extra Large"
         value: "extra_large"
     default: "medium"
+    advanced: true
+
+  - label: "Spacing size"
+    id: spacing_size
+    type: select
+    select_options:
+      - label: "Small"
+        value: "small"
+      - label: "Medium"
+        value: "medium"
+      - label: "Large"
+        value: "large"
+    default: "medium"
+    advanced: true
 
   - label: "Title"
     id: title
