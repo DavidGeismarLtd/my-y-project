@@ -41,6 +41,8 @@ module Admin
         flash[:error] = I18n.t('admin.registration_requests.missing_stripe_price_id')
       rescue InconsistentStripePaymentModeError => e
         flash[:error] = I18n.t('admin.registration_requests.inconsistent_stripe_payment_mode')
+      rescue  Stripe::InvalidRequestError => e
+        flash[:error] = e.message
       ensure
         redirect_to admin_registration_requests_path(requested_resource)
       end
