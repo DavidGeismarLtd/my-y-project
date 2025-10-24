@@ -227,7 +227,7 @@ bg:
           content_text_centered:
             name: "Центриран текст"
             settings:
-              with_large_padding: "С голям отстъп"
+              spacing_size: "Размер на разстоянието"
               gradient_start: "Начало на градиента"
               gradient_end: "Край на градиента"
               size: "Размер"
@@ -240,7 +240,7 @@ bg:
           content_video:
             name: "Видео със съдържание"
             settings:
-              with_large_padding: "С голям отстъп"
+              spacing_size: "Размер на разстоянието"
               gradient_start: "Начало на градиента"
               gradient_end: "Край на градиента"
               size: "Размер"
@@ -253,6 +253,7 @@ bg:
               gradient_end: "Край на градиента"
               size: "Размер"
               layout: "Оформление"
+              spacing_size: "Размер на разстоянието"
               title: "Заглавие"
               subtitle: "Субтитри"
               text: "Описание"
@@ -279,6 +280,7 @@ bg:
               gradient_start: "Начало на градиента"
               gradient_end: "Край на градиента"
               size: "Размер"
+              spacing_size: "Размер на разстоянието"
               title: "Заглавие"
               center_text: "Центриран текст"
               text: "Текст"
@@ -304,6 +306,7 @@ bg:
             name: "Контакт, разделен с шаблон"
             settings:
               size: "Размер"
+              spacing_size: "Размер на разстоянието"
               title: "Заглавие"
               subtitle: "Субтитри"
               address: "Адрес"
@@ -326,6 +329,7 @@ bg:
               gradient_start: "Начало на градиента"
               gradient_end: "Край на градиента"
               size: "Размер"
+              spacing_size: "Размер на разстоянието"
               title: "Заглавие"
               subtitle: "Субтитри"
               layout: "Оформление"
@@ -359,6 +363,7 @@ bg:
               gradient_start: "Начало на градиента"
               gradient_end: "Край на градиента"
               size: "Размер"
+              spacing_size: "Размер на разстоянието"
               show_primary_cta: "Показване на основен CTA"
               show_secondary_cta: "Показване на вторичен CTA"
               title: "Заглавие"
@@ -375,6 +380,7 @@ bg:
               gradient_start: "Начало на градиента"
               gradient_end: "Край на градиента"
               size: "Размер"
+              spacing_size: "Размер на разстоянието"
               show_primary_cta: "Показване на основен CTA"
               show_secondary_cta: "Показване на вторичен CTA"
               title: "Заглавие"
@@ -391,6 +397,7 @@ bg:
               gradient_start: "Начало на градиента"
               gradient_end: "Край на градиента"
               size: "Размер"
+              spacing_size: "Размер на разстоянието"
               title: "Заглавие"
               title_color: "Цвят на заглавието"
               secondary_cta: "Вторичен CTA"
@@ -404,6 +411,7 @@ bg:
               gradient_start: "Начало на градиента"
               gradient_end: "Край на градиента"
               size: "Размер"
+              spacing_size: "Размер на разстоянието"
               show_primary_cta: "Показване на основен CTA"
               show_secondary_cta: "Показване на вторичен CTA"
               title_color: "Цвят на заглавието"
@@ -426,6 +434,7 @@ bg:
               gradient_start: "Начало на градиента"
               gradient_end: "Край на градиента"
               size: "Размер"
+              spacing_size: "Размер на разстоянието"
               title: "Заглавие"
               subtitle: "Субтитри"
               title_color: "Цвят на заглавието"
@@ -446,6 +455,7 @@ bg:
               gradient_start: "Начало на градиента"
               gradient_end: "Край на градиента"
               size: "Размер"
+              spacing_size: "Размер на разстоянието"
               gradient_opacity: "Непрозрачност на градиента"
               title_color: "Цвят на заглавието"
               subtitle_color: "Цвят на субтитрите"
@@ -493,6 +503,7 @@ bg:
               gradient_start: "Начало на градиента"
               gradient_end: "Край на градиента"
               size: "Размер"
+              spacing_size: "Размер на разстоянието"
               with_title: "Показване на заглавие"
               title: "Заглавие"
               title_color: "Цвят на заглавието"
@@ -539,6 +550,7 @@ bg:
               gradient_start: "Начало на градиента"
               gradient_end: "Край на градиента"
               size: "Размер"
+              spacing_size: "Размер на разстоянието"
             blocks:
               label: "Статистика"
               stat:
@@ -552,6 +564,7 @@ bg:
             name: "Препоръка една до друга"
             settings:
               size: "Размер"
+              spacing_size: "Размер на разстоянието"
             blocks:
               label: "Отзив"
               testimonial:
@@ -568,8 +581,8 @@ bg:
           testimonial_with_large_avatar:
             name: "Препоръка с голям аватар"
             settings:
-              with_large_padding: "С голям отстъп"
               size: "Размер"
+              spacing_size: "Размер на разстоянието"
               content: "Съдържание"
               avatar: "Аватар"
               full_name: "Пълно име"
@@ -584,6 +597,7 @@ bg:
               gradient_end: "Край на градиента"
               layout: "Оформление"
               size: "Размер"
+              spacing_size: "Размер на разстоянието"
               title_color: "Цвят на заглавието"
               description_color: "Цвят на описанието"
               image: "Изображение"

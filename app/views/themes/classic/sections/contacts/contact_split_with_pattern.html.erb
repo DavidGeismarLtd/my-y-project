@@ -12,8 +12,10 @@
   }
   ```
 -->
-<%= maglev_section.wrapper_tag.section class: "#{maglev_section_spacing(maglev_section.settings.size)} relative", role: "region", "aria-label": t('maglev.themes.classic.sections.contact_split_with_pattern.accessibility.section_label') do %>
-  <div class="mx-auto grid max-w-7xl grid-cols-1 lg:grid-cols-2">
+<% section_padding = maglev_section_padding(maglev_section.settings.spacing_size) %>
+<% section_max_width = maglev_section_max_width(maglev_section.settings.spacing_size) %>
+<%= maglev_section.wrapper_tag.section class: "#{section_padding} relative", role: "region", "aria-label": t('maglev.themes.classic.sections.contact_split_with_pattern.accessibility.section_label') do %>
+  <div class="mx-auto grid <%= section_max_width %> grid-cols-1 lg:grid-cols-2">
     <div class="relative px-6  pt-12 sm:pt-16 lg:static lg:px-8">
       <div class="mx-auto max-w-xl lg:mx-0 lg:max-w-lg">
         <div class="absolute inset-y-0 left-0 -z-10 w-full overflow-hidden bg-gray-100 ring-1 ring-gray-900/10 lg:w-1/2">

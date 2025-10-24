@@ -25,7 +25,7 @@ category: ctas
 # Please visit: https://docs.maglev.dev/concepts/setting for more explanation.
 settings:
 
-- label: "Size"
+- label: "Text size"
   id: size
   type: select
   select_options:
@@ -38,6 +38,20 @@ settings:
     - label: "Extra Large"
       value: "extra_large"
   default: "medium"
+  advanced: true
+
+- label: "Spacing size"
+  id: spacing_size
+  type: select
+  select_options:
+    - label: "Small"
+      value: "small"
+    - label: "Medium"
+      value: "medium"
+    - label: "Large"
+      value: "large"
+  default: "medium"
+  advanced: true
 
 - label: "with large padding"
   id: with_large_padding

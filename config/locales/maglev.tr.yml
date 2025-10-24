@@ -227,7 +227,7 @@ tr:
           content_text_centered:
             name: "Ortalanmış metin içeriği"
             settings:
-              with_large_padding: "Geniş dolgulu"
+              spacing_size: "Boşluk boyutu"
               gradient_start: "Gradyan başlangıcı"
               gradient_end: "Gradyan sonu"
               size: "Boyut"
@@ -240,7 +240,7 @@ tr:
           content_video:
             name: "İçerik videosu"
             settings:
-              with_large_padding: "Geniş dolgulu"
+              spacing_size: "Boşluk boyutu"
               gradient_start: "Gradyan başlangıcı"
               gradient_end: "Gradyan sonu"
               size: "Boyut"
@@ -253,6 +253,7 @@ tr:
               gradient_end: "Gradyan sonu"
               size: "Boyut"
               layout: "Düzen"
+              spacing_size: "Aralık boyutu"
               title: "Başlık"
               subtitle: "Alt yazı"
               text: "Açıklama"
@@ -279,6 +280,7 @@ tr:
               gradient_start: "Gradyan başlangıcı"
               gradient_end: "Gradyan sonu"
               size: "Boyut"
+              spacing_size: "Aralık boyutu"
               title: "Başlık"
               center_text: "Metni ortala"
               text: "Metin"
@@ -304,6 +306,7 @@ tr:
             name: "Desenli bölünmüş iletişim"
             settings:
               size: "Boyut"
+              spacing_size: "Aralık boyutu"
               title: "Başlık"
               subtitle: "Alt yazı"
               address: "Adres"
@@ -326,6 +329,7 @@ tr:
               gradient_start: "Gradyan başlangıcı"
               gradient_end: "Gradyan sonu"
               size: "Boyut"
+              spacing_size: "Aralık boyutu"
               title: "Başlık"
               subtitle: "Alt yazı"
               layout: "Düzen"
@@ -359,6 +363,7 @@ tr:
               gradient_start: "Gradyan başlangıcı"
               gradient_end: "Gradyan sonu"
               size: "Boyut"
+              spacing_size: "Aralık boyutu"
               show_primary_cta: "Birincil CTA'yı göster"
               show_secondary_cta: "İkincil CTA'yı göster"
               title: "Başlık"
@@ -375,6 +380,7 @@ tr:
               gradient_start: "Gradyan başlangıcı"
               gradient_end: "Gradyan sonu"
               size: "Boyut"
+              spacing_size: "Aralık boyutu"
               show_primary_cta: "Birincil CTA'yı göster"
               show_secondary_cta: "İkincil CTA'yı göster"
               title: "Başlık"
@@ -391,6 +397,7 @@ tr:
               gradient_start: "Gradyan başlangıcı"
               gradient_end: "Gradyan sonu"
               size: "Boyut"
+              spacing_size: "Aralık boyutu"
               title: "Başlık"
               title_color: "Başlık rengi"
               secondary_cta: "İkincil CTA"
@@ -404,6 +411,7 @@ tr:
               gradient_start: "Gradyan başlangıcı"
               gradient_end: "Gradyan sonu"
               size: "Boyut"
+              spacing_size: "Aralık boyutu"
               show_primary_cta: "Birincil CTA'yı göster"
               show_secondary_cta: "İkincil CTA'yı göster"
               title_color: "Başlık rengi"
@@ -426,6 +434,7 @@ tr:
               gradient_start: "Gradyan başlangıcı"
               gradient_end: "Gradyan sonu"
               size: "Boyut"
+              spacing_size: "Aralık boyutu"
               title: "Başlık"
               subtitle: "Alt yazı"
               title_color: "Başlık rengi"
@@ -446,6 +455,7 @@ tr:
               gradient_start: "Gradyan başlangıcı"
               gradient_end: "Gradyan sonu"
               size: "Boyut"
+              spacing_size: "Aralık boyutu"
               gradient_opacity: "Gradyan opaklığı"
               title_color: "Başlık rengi"
               subtitle_color: "Alt yazı rengi"
@@ -493,6 +503,7 @@ tr:
               gradient_start: "Gradyan başlangıcı"
               gradient_end: "Gradyan sonu"
               size: "Boyut"
+              spacing_size: "Aralık boyutu"
               with_title: "Başlığı göster"
               title: "Başlık"
               title_color: "Başlık rengi"
@@ -539,6 +550,7 @@ tr:
               gradient_start: "Gradyan başlangıcı"
               gradient_end: "Gradyan sonu"
               size: "Boyut"
+              spacing_size: "Aralık boyutu"
             blocks:
               label: "İstatistik"
               stat:
@@ -552,6 +564,7 @@ tr:
             name: "Yan yana referans"
             settings:
               size: "Boyut"
+              spacing_size: "Aralık boyutu"
             blocks:
               label: "Referans"
               testimonial:
@@ -568,8 +581,8 @@ tr:
           testimonial_with_large_avatar:
             name: "Büyük profil resimli referans"
             settings:
-              with_large_padding: "Geniş dolgulu"
               size: "Boyut"
+              spacing_size: "Aralık boyutu"
               content: "İçerik"
               avatar: "Profil resmi"
               full_name: "Ad Soyad"
@@ -584,6 +597,7 @@ tr:
               gradient_end: "Gradyan sonu"
               layout: "Düzen"
               size: "Boyut"
+              spacing_size: "Aralık boyutu"
               title_color: "Başlık rengi"
               description_color: "Açıklama rengi"
               image: "Resim"

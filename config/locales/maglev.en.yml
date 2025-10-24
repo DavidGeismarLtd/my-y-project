@@ -227,7 +227,7 @@ en:
           content_text_centered:
             name: "Text centered"
             settings:
-              with_large_padding: "With large padding"
+              spacing_size: "Spacing size"
               gradient_start: "Gradient start"
               gradient_end: "Gradient end"
               size: "Size"
@@ -240,7 +240,7 @@ en:
           content_video:
             name: "Content video"
             settings:
-              with_large_padding: "With large padding"
+              spacing_size: "Spacing size"
               gradient_start: "Gradient start"
               gradient_end: "Gradient end"
               size: "Size"
@@ -251,8 +251,9 @@ en:
             settings:
               gradient_start: "Gradient start"
               gradient_end: "Gradient end"
-              size: "Size"
+              size: "Text size"
               layout: "Layout"
+              spacing_size: "Spacing size"
               title: "Title"
               subtitle: "Subtitle"
               text: "Description"
@@ -278,7 +279,8 @@ en:
             settings:
               gradient_start: "Gradient start"
               gradient_end: "Gradient end"
-              size: "Size"
+              size: "Text size"
+              spacing_size: "Spacing size"
               title: "Title"
               center_text: "Center text"
               text: "Text"
@@ -303,7 +305,8 @@ en:
           contact_split_with_pattern:
             name: "Contact split with pattern"
             settings:
-              size: "Size"
+              size: "Text size"
+              spacing_size: "Spacing size"
               title: "Title"
               subtitle: "Subtitle"
               address: "Address"
@@ -325,7 +328,8 @@ en:
             settings:
               gradient_start: "Gradient start"
               gradient_end: "Gradient end"
-              size: "Size"
+              size: "Text size"
+              spacing_size: "Spacing size"
               title: "Title"
               subtitle: "Subtitle"
               layout: "Layout"
@@ -358,7 +362,8 @@ en:
               with_large_padding: "With large padding"
               gradient_start: "Gradient start"
               gradient_end: "Gradient end"
-              size: "Size"
+              size: "Text size"
+              spacing_size: "Spacing size"
               show_primary_cta: "Show primary CTA"
               show_secondary_cta: "Show secondary CTA"
               title: "Title"
@@ -374,7 +379,8 @@ en:
               with_large_padding: "With large padding"
               gradient_start: "Gradient start"
               gradient_end: "Gradient end"
-              size: "Size"
+              size: "Text size"
+              spacing_size: "Spacing size"
               show_primary_cta: "Show primary CTA"
               show_secondary_cta: "Show secondary CTA"
               title: "Title"
@@ -390,7 +396,8 @@ en:
               with_large_padding: "With large padding"
               gradient_start: "Gradient start"
               gradient_end: "Gradient end"
-              size: "Size"
+              size: "Text size"
+              spacing_size: "Spacing size"
               title: "Title"
               title_color: "Title color"
               secondary_cta: "Secondary CTA"
@@ -403,7 +410,8 @@ en:
               with_large_padding: "With large padding"
               gradient_start: "Gradient start"
               gradient_end: "Gradient end"
-              size: "Size"
+              size: "Text size"
+              spacing_size: "Spacing size"
               show_primary_cta: "Show primary CTA"
               show_secondary_cta: "Show secondary CTA"
               title_color: "Title color"
@@ -425,7 +433,8 @@ en:
             settings:
               gradient_start: "Gradient start"
               gradient_end: "Gradient end"
-              size: "Size"
+              size: "Text size"
+              spacing_size: "Spacing size"
               title: "Title"
               subtitle: "Subtitle"
               title_color: "Title color"
@@ -445,7 +454,8 @@ en:
             settings:
               gradient_start: "Gradient start"
               gradient_end: "Gradient end"
-              size: "Size"
+              size: "Text size"
+              spacing_size: "Spacing size"
               gradient_opacity: "Gradient opacity"
               title_color: "Title color"
               subtitle_color: "Subtitle color"
@@ -492,7 +502,8 @@ en:
               with_large_padding: "With large padding"
               gradient_start: "Gradient start"
               gradient_end: "Gradient end"
-              size: "Size"
+              size: "Text size"
+              spacing_size: "Spacing size"
               with_title: "Show title"
               title: "Title"
               title_color: "Title color"
@@ -538,7 +549,8 @@ en:
             settings:
               gradient_start: "Gradient start"
               gradient_end: "Gradient end"
-              size: "Size"
+              size: "Text size"
+              spacing_size: "Spacing size"
             blocks:
               label: "Stat"
               stat:
@@ -551,7 +563,8 @@ en:
           testimonial_side_by_side:
             name: "Testimonial side by side"
             settings:
-              size: "Size"
+              size: "Text size"
+              spacing_size: "Spacing size"
             blocks:
               label: "Testimonial"
               testimonial:
@@ -568,8 +581,8 @@ en:
           testimonial_with_large_avatar:
             name: "Testimonial with large avatar"
             settings:
-              with_large_padding: "With large padding"
-              size: "Size"
+              size: "Text size"
+              spacing_size: "Spacing size"
               content: "Content"
               avatar: "Avatar"
               full_name: "Full name"
@@ -583,7 +596,8 @@ en:
               gradient_start: "Gradient start"
               gradient_end: "Gradient end"
               layout: "Layout"
-              size: "Size"
+              size: "Text size"
+              spacing_size: "Spacing size"
               title_color: "Title color"
               description_color: "Description color"
               image: "Image"

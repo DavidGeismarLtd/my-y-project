@@ -227,7 +227,7 @@ de:
           content_text_centered:
             name: "Text zentriert"
             settings:
-              with_large_padding: "Mit großem Abstand"
+              spacing_size: "Abstandsgröße"
               gradient_start: "Farbverlaufsstart"
               gradient_end: "Farbverlaufsende"
               size: "Größe"
@@ -240,7 +240,7 @@ de:
           content_video:
             name: "Inhaltsvideo"
             settings:
-              with_large_padding: "Mit großem Abstand"
+              spacing_size: "Abstandsgröße"
               gradient_start: "Farbverlaufsstart"
               gradient_end: "Farbverlaufsende"
               size: "Größe"
@@ -253,6 +253,7 @@ de:
               gradient_end: "Farbverlaufsende"
               size: "Größe"
               layout: "Layout"
+              spacing_size: "Abstandsgröße"
               title: "Titel"
               subtitle: "Untertitel"
               text: "Beschreibung"
@@ -279,6 +280,7 @@ de:
               gradient_start: "Farbverlaufsstart"
               gradient_end: "Farbverlaufsende"
               size: "Größe"
+              spacing_size: "Abstandsgröße"
               title: "Titel"
               center_text: "Text zentrieren"
               text: "Text"
@@ -304,6 +306,7 @@ de:
             name: "Kontakt aufgeteilt mit Muster"
             settings:
               size: "Größe"
+              spacing_size: "Abstandsgröße"
               title: "Titel"
               subtitle: "Untertitel"
               address: "Adresse"
@@ -326,6 +329,7 @@ de:
               gradient_start: "Farbverlaufsstart"
               gradient_end: "Farbverlaufsende"
               size: "Größe"
+              spacing_size: "Abstandsgröße"
               title: "Titel"
               subtitle: "Untertitel"
               layout: "Layout"
@@ -359,6 +363,7 @@ de:
               gradient_start: "Farbverlaufsstart"
               gradient_end: "Farbverlaufsende"
               size: "Größe"
+              spacing_size: "Abstandsgröße"
               show_primary_cta: "Primären CTA anzeigen"
               show_secondary_cta: "Sekundären CTA anzeigen"
               title: "Titel"
@@ -375,6 +380,7 @@ de:
               gradient_start: "Farbverlaufsstart"
               gradient_end: "Farbverlaufsende"
               size: "Größe"
+              spacing_size: "Abstandsgröße"
               show_primary_cta: "Primären CTA anzeigen"
               show_secondary_cta: "Sekundären CTA anzeigen"
               title: "Titel"
@@ -391,6 +397,7 @@ de:
               gradient_start: "Farbverlaufsstart"
               gradient_end: "Farbverlaufsende"
               size: "Größe"
+              spacing_size: "Abstandsgröße"
               title: "Titel"
               title_color: "Titelfarbe"
               secondary_cta: "Sekundärer CTA"
@@ -404,6 +411,7 @@ de:
               gradient_start: "Farbverlaufsstart"
               gradient_end: "Farbverlaufsende"
               size: "Größe"
+              spacing_size: "Abstandsgröße"
               show_primary_cta: "Primären CTA anzeigen"
               show_secondary_cta: "Sekundären CTA anzeigen"
               title_color: "Titelfarbe"
@@ -426,6 +434,7 @@ de:
               gradient_start: "Farbverlaufsstart"
               gradient_end: "Farbverlaufsende"
               size: "Größe"
+              spacing_size: "Abstandsgröße"
               title: "Titel"
               subtitle: "Untertitel"
               title_color: "Titelfarbe"
@@ -446,6 +455,7 @@ de:
               gradient_start: "Farbverlaufsstart"
               gradient_end: "Farbverlaufsende"
               size: "Größe"
+              spacing_size: "Abstandsgröße"
               gradient_opacity: "Farbverlauf-Deckkraft"
               title_color: "Titelfarbe"
               subtitle_color: "Untertitelfarbe"
@@ -493,6 +503,7 @@ de:
               gradient_start: "Farbverlaufsstart"
               gradient_end: "Farbverlaufsende"
               size: "Größe"
+              spacing_size: "Abstandsgröße"
               with_title: "Titel anzeigen"
               title: "Titel"
               title_color: "Titelfarbe"
@@ -539,6 +550,7 @@ de:
               gradient_start: "Farbverlaufsstart"
               gradient_end: "Farbverlaufsende"
               size: "Größe"
+              spacing_size: "Abstandsgröße"
             blocks:
               label: "Statistik"
               stat:
@@ -552,6 +564,7 @@ de:
             name: "Erfahrungsbericht nebeneinander"
             settings:
               size: "Größe"
+              spacing_size: "Abstandsgröße"
             blocks:
               label: "Erfahrungsbericht"
               testimonial:
@@ -568,8 +581,8 @@ de:
           testimonial_with_large_avatar:
             name: "Erfahrungsbericht mit großem Avatar"
             settings:
-              with_large_padding: "Mit großem Abstand"
               size: "Größe"
+              spacing_size: "Abstandsgröße"
               content: "Inhalt"
               avatar: "Avatar"
               full_name: "Vollständiger Name"
@@ -584,6 +597,7 @@ de:
               gradient_end: "Farbverlaufsende"
               layout: "Layout"
               size: "Größe"
+              spacing_size: "Abstandsgröße"
               title_color: "Titelfarbe"
               description_color: "Beschreibungsfarbe"
               image: "Bild"

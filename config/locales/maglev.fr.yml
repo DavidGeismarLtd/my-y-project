@@ -227,7 +227,7 @@ fr:
           content_text_centered:
             name: "Texte centré"
             settings:
-              with_large_padding: "Avec grand espacement"
+              spacing_size: "Taille de l'espacement"
               gradient_start: "Début du dégradé"
               gradient_end: "Fin du dégradé"
               size: "Taille"
@@ -240,7 +240,7 @@ fr:
           content_video:
             name: "Contenu vidéo"
             settings:
-              with_large_padding: "Avec grand espacement"
+              spacing_size: "Taille de l'espacement"
               gradient_start: "Début du dégradé"
               gradient_end: "Fin du dégradé"
               size: "Taille"
@@ -251,8 +251,9 @@ fr:
             settings:
               gradient_start: "Dégradé de début"
               gradient_end: "Couleur de fin"
-              size: "Taille"
+              size: "Taille du texte"
               layout: "Mise en page"
+              spacing_size: "Taille de l'espacement"
               title: "Titre"
               subtitle: "Sous-titre"
               text: "Description"
@@ -278,7 +279,8 @@ fr:
             settings:
               gradient_start: "Début du dégradé"
               gradient_end: "Fin du dégradé"
-              size: "Taille"
+              size: "Taille du texte"
+              spacing_size: "Taille de l'espacement"
               title: "Titre"
               center_text: "Centrer le texte"
               text: "Texte"
@@ -303,7 +305,8 @@ fr:
           contact_split_with_pattern:
             name: "Contact séparé avec motif"
             settings:
-              size: "Taille"
+              size: "Taille du texte"
+              spacing_size: "Taille de l'espacement"
               title: "Titre"
               subtitle: "Sous-titre"
               address: "Adresse de facturation"
@@ -325,7 +328,8 @@ fr:
             settings:
               gradient_start: "Début du dégradé"
               gradient_end: "Fin du dégradé"
-              size: "Taille"
+              size: "Taille du texte"
+              spacing_size: "Taille de l'espacement"
               title: "Titre"
               subtitle: "Sous-titre"
               layout: "Mise en page"
@@ -358,7 +362,8 @@ fr:
               with_large_padding: "Avec grand espacement"
               gradient_start: "Début du dégradé"
               gradient_end: "Fin du dégradé"
-              size: "Taille"
+              size: "Taille du texte"
+              spacing_size: "Taille de l'espacement"
               show_primary_cta: "Afficher l'appel à l'action principal"
               show_secondary_cta: "Afficher l'appel à l'action secondaire"
               title: "Titre"
@@ -374,7 +379,8 @@ fr:
               with_large_padding: "Avec grand espacement"
               gradient_start: "Début du dégradé"
               gradient_end: "Fin du dégradé"
-              size: "Taille"
+              size: "Taille du texte"
+              spacing_size: "Taille de l'espacement"
               show_primary_cta: "Afficher l'appel à l'action principal"
               show_secondary_cta: "Afficher l'appel à l'action secondaire"
               title: "Titre"
@@ -390,7 +396,8 @@ fr:
               with_large_padding: "Avec grand espacement"
               gradient_start: "Début du dégradé"
               gradient_end: "Fin du dégradé"
-              size: "Taille"
+              size: "Taille du texte"
+              spacing_size: "Taille de l'espacement"
               title: "Titre"
               title_color: "Couleur du titre"
               secondary_cta: "CTA secondaire"
@@ -403,7 +410,8 @@ fr:
               with_large_padding: "Avec grand espacement"
               gradient_start: "Début du dégradé"
               gradient_end: "Fin du dégradé"
-              size: "Taille"
+              size: "Taille du texte"
+              spacing_size: "Taille de l'espacement"
               show_primary_cta: "Afficher l'appel à l'action principal"
               show_secondary_cta: "Afficher l'appel à l'action secondaire"
               title_color: "Couleur du titre"
@@ -425,7 +433,8 @@ fr:
             settings:
               gradient_start: "Début du dégradé"
               gradient_end: "Fin du dégradé"
-              size: "Taille"
+              size: "Taille du texte"
+              spacing_size: "Taille de l'espacement"
               title: "Titre"
               subtitle: "Sous-titre"
               title_color: "Couleur du titre"
@@ -445,7 +454,8 @@ fr:
             settings:
               gradient_start: "Début du dégradé"
               gradient_end: "Fin du dégradé"
-              size: "Taille"
+              size: "Taille du texte"
+              spacing_size: "Taille de l'espacement"
               gradient_opacity: "Opacité du dégradé"
               title_color: "Couleur du titre"
               subtitle_color: "Couleur du sous-titre"
@@ -492,7 +502,8 @@ fr:
               with_large_padding: "Avec grand espacement"
               gradient_start: "Début du dégradé"
               gradient_end: "Fin du dégradé"
-              size: "Taille"
+              size: "Taille du texte"
+              spacing_size: "Taille de l'espacement"
               with_title: "Afficher le titre"
               title: "Titre"
               title_color: "Couleur du titre"
@@ -538,7 +549,8 @@ fr:
             settings:
               gradient_start: "Début du dégradé"
               gradient_end: "Fin du dégradé"
-              size: "Taille"
+              size: "Taille du texte"
+              spacing_size: "Taille de l'espacement"
             blocks:
               label: "Statistique"
               stat:
@@ -551,7 +563,8 @@ fr:
           testimonial_side_by_side:
             name: "Témoignage côte à côte"
             settings:
-              size: "Taille"
+              size: "Taille du texte"
+              spacing_size: "Taille de l'espacement"
             blocks:
               label: "Témoignage"
               testimonial:
@@ -568,8 +581,8 @@ fr:
           testimonial_with_large_avatar:
             name: "Témoignage avec grand avatar"
             settings:
-              with_large_padding: "Avec grand espacement"
-              size: "Taille"
+              size: "Taille du texte"
+              spacing_size: "Taille de l'espacement"
               content: "Contenu"
               avatar: "Avatar"
               full_name: "Nom et prénom"
@@ -583,7 +596,8 @@ fr:
               gradient_start: "Début du dégradé"
               gradient_end: "Fin du dégradé"
               layout: "Mise en page"
-              size: "Taille"
+              size: "Taille du texte"
+              spacing_size: "Taille de l'espacement"
               title_color: "Couleur du titre"
               description_color: "Couleur de la description"
               image: "Image"

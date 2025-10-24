@@ -1,15 +1,14 @@
-<% wrapper_klasses = maglev_section.settings.with_large_padding.true? ? "py-32" : "py-6" %>
-<% title_klasses = maglev_section.settings.with_large_padding.true? ? "text-2xl font-bold leading-[normal] mb-[8px]" : "text-2xl font-bold leading-[normal] mb-[8px]"  %>
-<% subtitle_klasses = maglev_section.settings.with_large_padding.true? ? "text-xl" : "text-lg"  %>
+<% section_padding = maglev_section_padding(maglev_section.settings.spacing_size) %>
+<% section_max_width = maglev_section_max_width(maglev_section.settings.spacing_size) %>
 
-<%= maglev_section.wrapper_tag.section class: "bg-white px-6 lg:px-8 #{wrapper_klasses} relative", style: "background-image: url('#{section.settings.background_image.url}'); background-size: cover; background-position: center;" do %>
+<%= maglev_section.wrapper_tag.section class: "bg-white px-6 lg:px-8 #{section_padding} relative", style: "background-image: url('#{section.settings.background_image.url}'); background-size: cover; background-position: center;" do %>
   <!-- Gradient Background -->
   <div class="absolute inset-0 z-0" style="background-image: linear-gradient(to right, <%= section.settings.gradient_start %>, <%= section.settings.gradient_end %>); opacity: <%= section.settings.gradient_opacity %>;"></div>
 
   <!-- Content Wrapper -->
   <div class="relative z-10 mx-auto max-w-2xl text-center">
-    <%= maglev_section.setting_tag :title, html_tag: "h1", class: "font-bold tracking-tight #{title_klasses}" , style: "color: #{section.settings.title_color};"  %>
-    <%= maglev_section.setting_tag :body, html_tag: 'p', class: "mt-6 leading-8 #{subtitle_klasses}", style: "color: #{section.settings.body_color};"  %>
+    <%= maglev_section.setting_tag :title, html_tag: "h1", class: "font-bold tracking-tight text-2xl leading-[normal] mb-[8px]" , style: "color: #{section.settings.title_color};"  %>
+    <%= maglev_section.setting_tag :body, html_tag: 'p', class: "mt-6 leading-8 text-lg", style: "color: #{section.settings.body_color};"  %>
   </div>
 <% end %>
 

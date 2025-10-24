@@ -227,7 +227,7 @@ hr:
           content_text_centered:
             name: "Tekst centriran"
             settings:
-              with_large_padding: "S velikim paddingom"
+              spacing_size: "Veličina razmaka"
               gradient_start: "Početak gradijenta"
               gradient_end: "Kraj gradijenta"
               size: "Veličina"
@@ -240,7 +240,7 @@ hr:
           content_video:
             name: "Video sa sadržajem"
             settings:
-              with_large_padding: "S velikim paddingom"
+              spacing_size: "Veličina razmaka"
               gradient_start: "Početak gradijenta"
               gradient_end: "Kraj gradijenta"
               size: "Veličina"
@@ -253,6 +253,7 @@ hr:
               gradient_end: "Kraj gradijenta"
               size: "Veličina"
               layout: "Izgled"
+              spacing_size: "Veličina razmaka"
               title: "Naslov"
               subtitle: "Podnaslov"
               text: "Opis"
@@ -279,6 +280,7 @@ hr:
               gradient_start: "Početak gradijenta"
               gradient_end: "Kraj gradijenta"
               size: "Veličina"
+              spacing_size: "Veličina razmaka"
               title: "Naslov"
               center_text: "Središnji tekst"
               text: "Tekst"
@@ -304,6 +306,7 @@ hr:
             name: "Kontakt podijeljen uz uzorak"
             settings:
               size: "Veličina"
+              spacing_size: "Veličina razmaka"
               title: "Naslov"
               subtitle: "Podnaslov"
               address: "Adresa"
@@ -326,6 +329,7 @@ hr:
               gradient_start: "Početak gradijenta"
               gradient_end: "Kraj gradijenta"
               size: "Veličina"
+              spacing_size: "Veličina razmaka"
               title: "Naslov"
               subtitle: "Podnaslov"
               layout: "Izgled"
@@ -359,6 +363,7 @@ hr:
               gradient_start: "Početak gradijenta"
               gradient_end: "Kraj gradijenta"
               size: "Veličina"
+              spacing_size: "Veličina razmaka"
               show_primary_cta: "Prikaži primarni CTA"
               show_secondary_cta: "Prikaži sekundarni CTA"
               title: "Naslov"
@@ -375,6 +380,7 @@ hr:
               gradient_start: "Početak gradijenta"
               gradient_end: "Kraj gradijenta"
               size: "Veličina"
+              spacing_size: "Veličina razmaka"
               show_primary_cta: "Prikaži primarni CTA"
               show_secondary_cta: "Prikaži sekundarni CTA"
               title: "Naslov"
@@ -391,6 +397,7 @@ hr:
               gradient_start: "Početak gradijenta"
               gradient_end: "Kraj gradijenta"
               size: "Veličina"
+              spacing_size: "Veličina razmaka"
               title: "Naslov"
               title_color: "Boja naslova"
               secondary_cta: "Sekundarni CTA"
@@ -404,6 +411,7 @@ hr:
               gradient_start: "Početak gradijenta"
               gradient_end: "Kraj gradijenta"
               size: "Veličina"
+              spacing_size: "Veličina razmaka"
               show_primary_cta: "Prikaži primarni CTA"
               show_secondary_cta: "Prikaži sekundarni CTA"
               title_color: "Boja naslova"
@@ -426,6 +434,7 @@ hr:
               gradient_start: "Početak gradijenta"
               gradient_end: "Kraj gradijenta"
               size: "Veličina"
+              spacing_size: "Veličina razmaka"
               title: "Naslov"
               subtitle: "Podnaslov"
               title_color: "Boja naslova"
@@ -446,6 +455,7 @@ hr:
               gradient_start: "Početak gradijenta"
               gradient_end: "Kraj gradijenta"
               size: "Veličina"
+              spacing_size: "Veličina razmaka"
               gradient_opacity: "Neprozirnost gradijenta"
               title_color: "Boja naslova"
               subtitle_color: "Boja podnaslova"
@@ -493,6 +503,7 @@ hr:
               gradient_start: "Početak gradijenta"
               gradient_end: "Kraj gradijenta"
               size: "Veličina"
+              spacing_size: "Veličina razmaka"
               with_title: "Prikaži naslov"
               title: "Naslov"
               title_color: "Boja naslova"
@@ -539,6 +550,7 @@ hr:
               gradient_start: "Početak gradijenta"
               gradient_end: "Kraj gradijenta"
               size: "Veličina"
+              spacing_size: "Veličina razmaka"
             blocks:
               label: "Statistika"
               stat:
@@ -552,6 +564,7 @@ hr:
             name: "Bočni prikaz preporuka"
             settings:
               size: "Veličina"
+              spacing_size: "Veličina razmaka"
             blocks:
               label: "Iskaz"
               testimonial:
@@ -568,8 +581,8 @@ hr:
           testimonial_with_large_avatar:
             name: "Preporuka s velikim avatarom"
             settings:
-              with_large_padding: "S velikim paddingom"
               size: "Veličina"
+              spacing_size: "Veličina razmaka"
               content: "Sadržaj"
               avatar: "Avatar"
               full_name: "Puno ime"
@@ -584,6 +597,7 @@ hr:
               gradient_end: "Kraj gradijenta"
               layout: "Izgled"
               size: "Veličina"
+              spacing_size: "Veličina razmaka"
               title_color: "Boja naslova"
               description_color: "Boja opisa"
               image: "Slika"

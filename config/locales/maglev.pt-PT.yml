@@ -1,0 +1,612 @@
+pt:
+  maglev:
+    prompts:
+      translate_page:
+        translate_text: "Traduza o seguinte texto para %{language_code}: #{text}"
+    themes:
+      classic:
+        categories:
+          accounts:
+            name: "Contas"
+          authors:
+            name: "Autores"
+          categories:
+            name: "Categorias"
+          contacts:
+            name: "Contactos"
+          contents:
+            name: "Conteúdos"
+          ctas:
+            name: "Chamadas para a Ação"
+          features:
+            name: "Funcionalidades"
+          footers:
+            name: "Rodapés"
+          headers:
+            name: "Cabeçalhos"
+          heroes:
+            name: "Destaques"
+          highlights:
+            name: "Realces"
+          logo_clouds:
+            name: "Nuvens de logótipos"
+          navbars:
+            name: "Barras de navegação"
+          news:
+            name: "Notícias"
+          shop:
+            name: "Loja"
+          stats:
+            name: "Estatísticas"
+          testimonials:
+            name: "Testemunhos"
+        style:
+          settings:
+            primary_font: "Fonte principal"
+            tag_background_color: "Cor de fundo da etiqueta (em breve)"
+            tag_text_color: "Cor do texto da etiqueta (em breve)"
+            callback_modal_divider: "Modal"
+            base_text_color: "Cor do texto base"
+            btn_primary_divider: "Botão principal"
+            btn_primary_hint: "Exemplos de botões principais: Descobrir, comprar agora"
+            btn_primary_background_color: "Cor de fundo"
+            btn_primary_text_color: "Cor do texto"
+            btn_secondary_divider: "Botão secundário"
+            btn_secondary_hint: "Exemplo de botão secundário: Adicionar ao carrinho"
+            btn_secondary_background_color: "Cor de fundo"
+            btn_secondary_text_color: "Cor do texto"
+            btn_tertiary_divider: "Botão terciário"
+            btn_tertiary_hint: "Exemplo de botão terciário: Ir para o carrinho"
+            btn_tertiary_background_color: "Cor de fundo"
+            btn_tertiary_text_color: "Cor do texto"
+            background_gradient_divider: "Gradiente"
+            background_gradient_hint: "Páginas de exemplo: página inicial, cartão de objetivos de treinamento"
+            background_gradient_start: "Cor inicial"
+            background_gradient_end: "Cor final"
+            text_color_on_gradient: "Cor do texto no gradiente"
+        sections:
+          navbar_simple:
+            name: "Cabeçalho"
+            settings:
+              with_cart: "Com carrinho"
+              logo: "Logótipo"
+              mobile_logo: "Logotipo móvel"
+              display_search: "Exibir pesquisa"
+              hide_login: "Ocultar o início de sessão"
+              sticky_navbar: "Navbar fixo"
+            blocks:
+              label: "Menu"
+              menu_link:
+                label: "Etiqueta"
+                link: "Ligação"
+              child_link:
+                label: "Etiqueta"
+                link: "Ligação"
+                icon: "Ícone"
+          navbar_constrained:
+            name: "Navbar limitada"
+            settings:
+              with_cart: "Com carrinho"
+              logo: "Logótipo"
+              mobile_logo: "Logótipo para dispositivos móveis"
+              display_search: "Exibir pesquisa"
+              with_currency: "Com moeda"
+              login_link: "Hiperligação de início de sessão"
+              hide_login: "Ocultar o início de sessão"
+              sticky_navbar: "Navbar fixo"
+            blocks:
+              label: "Hiperligações de navegação"
+              menu_link:
+                label: "Etiqueta"
+                link: "Ligação"
+              child_link:
+                label: "Etiqueta"
+                link: "Ligação"
+                icon: "Ícone"
+              side_link:
+                label: "Etiqueta"
+                link: "Ligação"
+              side_child_link:
+                label: "Etiqueta"
+                link: "Ligação"
+                icon: "Ícone"
+          shop_all_products:
+            name: "Todos os produtos"
+            settings:
+              header_gradient_start: "Início do gradiente do cabeçalho"
+              header_gradient_end: "Fim do gradiente do cabeçalho"
+              title_color: "Cor do título"
+              subtitle_color: "Cor da legenda"
+              with_text: "Com texto"
+              title: "Título"
+              subtitle: "Legendas"
+              display_filters: "Exibir filtro?"
+            blocks:
+              label: "Produtos"
+              list_item:
+                settings:
+                  product: "Produto"
+          content_text_left:
+            name: "Texto simples"
+            settings:
+              with_large_padding: "Com espaçamento grande"
+              gradient_start: "Gradient start"
+              gradient_end: "Cor final"
+              size: "Tamanho"
+              title: "Título"
+              background_image: "Imagem de fundo"
+              gradient_opacity: "Opacidade do gradiente"
+              title_color: "Cor do título"
+              body: "Corpo"
+              body_color: "Cor do corpo"
+          select_account:
+            name: "Selecionar conta"
+            settings:
+              title: "Título principal"
+              individual_account_divider: "Conta individual"
+              individual_account_title: "Título"
+              individual_account_body: "Texto"
+              team_account_divider: "Conta de equipa"
+              team_account_title: "Título"
+              team_account_body: "Texto"
+              existing_account_divider: "Conta existente"
+              existing_account_title: "Título"
+              existing_account_body: "Texto"
+          contact_simple:
+            name: "Contacte-nos"
+            settings:
+              title: "Título à esquerda"
+              body: "Texto à esquerda"
+              form_title: "Título do formulário"
+          footer_01:
+            name: "Rodapé"
+            settings:
+              text_color: "Cor do texto"
+              catch_phrase: "Frase de efeito"
+              logo: "Logótipo"
+            blocks:
+              menu_link: "Link do menu"
+              social_media: "Redes sociais"
+              menu_link_settings:
+                label: "Etiqueta"
+                link: "URL"
+              social_media_settings:
+                icon: "Ícone"
+                url: "URL"
+          hero_split_with_image:
+            name: "Divisão com imagem"
+            settings:
+              gradient_start: "Início do gradiente"
+              gradient_end: "Fim do gradiente"
+              size: "Tamanho"
+              show_primary_cta: "Mostrar CTA primário"
+              show_secondary_cta: "Mostrar CTA secundário"
+              primary_cta_link: "Hiperligação CTA primário"
+              secondary_cta_link: "Hiperligação CTA secundário"
+              image: "Imagem"
+              image_contained: "Imagem contida"
+              title: "Título"
+              subtitle: "Legenda"
+              body: "Corpo"
+              title_color: "Cor do título"
+              subtitle_color: "Cor da legenda"
+              body_color: "Cor do corpo"
+            accessibility:
+              section_label: "Secção de destaque"
+              buttons_group_label: "Botões de ação"
+              image_alt: "Ilustração de destaque"
+          author_simple:
+            name: "Autores #1"
+            settings:
+              gradient_start: "Início do gradiente"
+              gradient_end: "Fim do gradiente"
+              size: "Tamanho"
+              title_color: "Cor do título"
+              subtitle_color: "Cor da legenda"
+              title: "Título"
+              subtitle: "Legenda"
+          all_categories:
+            name: "Todas as categorias"
+            settings:
+              with_text: "Com texto"
+              title: "Título"
+              subtitle: "Legenda"
+          shop_featured_products:
+            name: "Produtos em destaque"
+            settings:
+              gradient_start: "Início do gradiente"
+              gradient_end: "Fim do gradiente"
+              size: "Tamanho"
+              header_gradient_start: "Início do gradiente do cabeçalho"
+              header_gradient_end: "Fim do gradiente do cabeçalho"
+              with_text: "Com texto"
+              title: "Título"
+              title_color: "Cor do título"
+              subtitle: "Legenda"
+              subtitle_color: "Cor da legenda"
+          content_text_centered:
+            name: "Texto centrado"
+            settings:
+              spacing_size: "Tamanho do espaçamento"
+              gradient_start: "Início do gradiente"
+              gradient_end: "Fim do gradiente"
+              size: "Tamanho"
+              background_image: "Imagem de fundo"
+              gradient_opacity: "Opacidade do gradiente"
+              title: "Título"
+              body: "Corpo"
+              title_color: "Cor do título"
+              body_color: "Cor do corpo"
+          content_video:
+            name: "Vídeo de conteúdo"
+            settings:
+              spacing_size: "Tamanho do espaçamento"
+              gradient_start: "Início do gradiente"
+              gradient_end: "Fim do gradiente"
+              size: "Tamanho"
+              gradient_opacity: "Opacidade do gradiente"
+              video_url: "URL do vídeo"
+          text_and_image:
+            name: "Texto e imagem"
+            settings:
+              gradient_start: "Início do gradiente"
+              gradient_end: "Fim do gradiente"
+              size: "Tamanho"
+              layout: "Disposição"
+              spacing_size: "Tamanho do espaçamento"
+              title: "Título"
+              subtitle: "Legenda"
+              text: "Descrição"
+              image: "Imagem"
+              video_url: "URL do vídeo"
+              video_autoplay: "Reproduzir vídeo automaticamente"
+              video_loop: "Loop de vídeo"
+              show_primary_cta: "Mostrar CTA primário"
+              primary_cta_link: "Hiperligação CTA primário"
+              title_color: "Cor do título"
+              subtitle_color: "Cor das legendas"
+              text_color: "Cor do texto"
+            select_options:
+              layout:
+                image-right: "Imagem(ns) à direita"
+                image-left: "Imagem(ns) à esquerda"
+            accessibility:
+              section_label: "Secção de conteúdo"
+              image_alt: "Ilustração de conteúdo"
+              video_title: "Vídeo de conteúdo"
+          title_and_paragraph:
+            name: "Título e parágrafo"
+            settings:
+              gradient_start: "Início do gradiente"
+              gradient_end: "Fim do gradiente"
+              size: "Tamanho"
+              spacing_size: "Tamanho do espaçamento"
+              title: "Título"
+              center_text: "Centralizar texto"
+              text: "Texto"
+              title_color: "Cor do título"
+              text_color: "Cor do texto"
+            accessibility:
+              section_label: "Secção de conteúdo"
+          full_width_image:
+            name: "Imagem de largura total"
+            settings:
+              gradient_start: "Início do gradiente"
+              gradient_end: "Fim do gradiente"
+              size: "Tamanho"
+              image: "Imagem"
+              image_fit: "Ajuste da imagem"
+              image_alignment: "Alinhamento da imagem"
+          new_organization:
+            name: "Nova organização"
+            settings:
+              title: "Título"
+              body: "Corpo"
+          contact_split_with_pattern:
+            name: "Contacto dividido com padrão"
+            settings:
+              size: "Tamanho"
+              spacing_size: "Tamanho do espaçamento"
+              title: "Título"
+              subtitle: "Legenda"
+              address: "Morada"
+              email: "E-mail"
+              phone: "Telefone"
+              button_text: "Texto do botão"
+            form:
+              first_name: "Nome"
+              last_name: "Apelido"
+              email: "E-mail"
+              phone_number: "Número de telefone"
+              message: "Mensagem"
+            accessibility:
+              section_label: "Secção de contacto"
+              contact_info_label: "Informações de contacto"
+              form_label: "Formulário de contacto"
+          contact_with_image:
+            name: "Contacto com imagem"
+            settings:
+              gradient_start: "Início do gradiente"
+              gradient_end: "Fim do gradiente"
+              size: "Tamanho"
+              spacing_size: "Tamanho do espaçamento"
+              title: "Título"
+              subtitle: "Legenda"
+              layout: "Disposição"
+              image: "Imagem"
+              button_text: "Texto do botão"
+              title_color: "Cor do título"
+              subtitle_color: "Cor das legendas"
+              text_color: "Cor do texto"
+            form:
+              first_name: "Nome"
+              last_name: "Apelido"
+              email: "E-mail"
+              phone_number: "Número de telefone"
+              message: "Mensagem"
+              send_message: "Enviar mensagem"
+            accessibility:
+              section_label: "Secção de contacto"
+              form_label: "Formulário de contacto"
+              image_alt: "Ilustração de contacto"
+          footer_02:
+            name: "Rodapé #2"
+            settings:
+              caption: "Legenda"
+              gradient_start: "Início do gradiente"
+              gradient_end: "Fim do gradiente"
+              size: "Tamanho"
+          cta_simple_centered:
+            name: "CTA simples centralizado"
+            settings:
+              with_large_padding: "Com preenchimento grande"
+              gradient_start: "Início do gradiente"
+              gradient_end: "Fim do gradiente"
+              size: "Tamanho"
+              spacing_size: "Tamanho do espaçamento"
+              show_primary_cta: "Mostrar CTA principal"
+              show_secondary_cta: "Mostrar CTA secundário"
+              title: "Título"
+              title_color: "Cor do título"
+              subtitle_color: "Cor da legenda"
+              subtitle: "Legenda"
+            accessibility:
+              section_label: "Secção de chamada para ação"
+              buttons_group_label: "Botões de ação"
+          cta_simple_centered_on_light_brand:
+            name: "CTA simples centralizado na marca clara"
+            settings:
+              with_large_padding: "Com preenchimento grande"
+              gradient_start: "Início do gradiente"
+              gradient_end: "Fim do gradiente"
+              size: "Tamanho"
+              spacing_size: "Tamanho do espaçamento"
+              show_primary_cta: "Mostrar CTA principal"
+              show_secondary_cta: "Mostrar CTA secundário"
+              title: "Título"
+              title_color: "Cor do título"
+              subtitle_color: "Cor da legenda"
+              subtitle: "Legenda"
+            accessibility:
+              section_label: "Secção de chamada para ação"
+              buttons_group_label: "Botões de ação"
+          cta_simple_justified_on_light_brand:
+            name: "CTA simples justificado na marca clara"
+            settings:
+              with_large_padding: "Com preenchimento grande"
+              gradient_start: "Início do gradiente"
+              gradient_end: "Fim do gradiente"
+              size: "Tamanho"
+              spacing_size: "Tamanho do espaçamento"
+              title: "Título"
+              title_color: "Cor do título"
+              secondary_cta: "CTA secundário"
+            accessibility:
+              section_label: "Secção de chamada para ação"
+              buttons_group_label: "Botões de ação"
+          cta_split_with_image:
+            name: "CTA dividido com imagem"
+            settings:
+              with_large_padding: "Com preenchimento grande"
+              gradient_start: "Início do gradiente"
+              gradient_end: "Fim do gradiente"
+              size: "Tamanho"
+              spacing_size: "Tamanho do espaçamento"
+              show_primary_cta: "Mostrar CTA principal"
+              show_secondary_cta: "Mostrar CTA secundário"
+              title_color: "Cor do título"
+              title: "Título"
+            accessibility:
+              section_label: "Secção de chamada para ação"
+              buttons_group_label: "Botões de ação"
+              image_alt: "Ilustração de chamada para ação"
+          underline_cta:
+            name: "Sublinhar CTA"
+            blocks:
+              label: "Blocos de CTA"
+              list_item:
+                title: "Título"
+                description: "Descrição"
+                link: "Ligação"
+          feature_simple:
+            name: "Funcionalidade simples"
+            settings:
+              gradient_start: "Início do gradiente"
+              gradient_end: "Fim do gradiente"
+              size: "Tamanho"
+              spacing_size: "Tamanho do espaçamento"
+              title: "Título"
+              subtitle: "Legenda"
+              title_color: "Cor do título"
+              subtitle_color: "Cor da legenda"
+            blocks:
+              label: "Funcionalidade"
+              feature:
+                title: "Título"
+                title_color: "Cor do título"
+                description: "Descrição"
+                description_color: "Cor da descrição"
+            accessibility:
+              section_label: "Secção de funcionalidades"
+              features_list_label: "Lista de funcionalidades"
+          header_simple:
+            name: "Cabeçalho simples"
+            settings:
+              gradient_start: "Início do gradiente"
+              gradient_end: "Fim do gradiente"
+              size: "Tamanho"
+              spacing_size: "Tamanho do espaçamento"
+              gradient_opacity: "Opacidade do gradiente"
+              title_color: "Cor do título"
+              subtitle_color: "Cor da legenda"
+              background_image: "Imagem de fundo"
+              title: "Título"
+              with_large_padding: "Com preenchimento grande"
+              subtitle: "Legenda"
+            accessibility:
+              section_label: "Cabeçalho da página"
+          header_with_stats:
+            name: "Cabeçalho com estatísticas"
+            settings:
+              title: "Título"
+              subtitle: "Legenda"
+              background_image: "Imagem de fundo"
+              gradient_start: "Início do gradiente"
+              gradient_end: "Fim do gradiente"
+              size: "Tamanho"
+              gradient_opacity: "Opacidade do gradiente"
+              title_color: "Cor do título"
+              subtitle_color: "Cor da legenda"
+            blocks:
+              links:
+                link: "Ligação"
+              stat:
+                title: "Título"
+          highlight_simple:
+            name: "Destaque simples"
+            settings:
+              gradient_start: "Início do gradiente"
+              gradient_end: "Fim do gradiente"
+              size: "Tamanho"
+              title: "Título"
+              title_color: "Cor do título"
+            blocks:
+              label: "Destaque"
+              highlight:
+                title: "Título"
+                title_color: "Cor do título"
+                background_color: "Cor de fundo"
+          logo_cloud_simple_with_heading:
+            name: "Nuvem de logótipos simples com título"
+            settings:
+              with_large_padding: "Com preenchimento grande"
+              gradient_start: "Início do gradiente"
+              gradient_end: "Fim do gradiente"
+              size: "Tamanho"
+              spacing_size: "Tamanho do espaçamento"
+              with_title: "Mostrar título"
+              title: "Título"
+              title_color: "Cor do título"
+            blocks:
+              label: "Logótipo"
+              logo:
+                image: "Imagem"
+                link: "Ligação"
+            accessibility:
+              section_label: "Secção de logótipos de parceiros"
+              logos_list_label: "Lista de logótipos de parceiros"
+              logo_alt: "Logótipo do parceiro"
+          new_latest:
+            name: "Últimas notícias"
+            settings:
+              title: "Título"
+            blocks:
+              label: "Notícias"
+              news:
+                image: "Imagem"
+                title: "Título"
+                category: "Categoria"
+                date: "Data"
+                title_color: "Cor do título"
+                link: "Ligação"
+          our_latest_news:
+            name: "As nossas últimas notícias"
+            settings:
+              title: "Título"
+            blocks:
+              label: "Itens de notícias"
+              list_item:
+                image: "Imagem"
+                date: "Data"
+                tag: "Etiqueta"
+                title: "Título"
+                description: "Descrição"
+                profile_picture: "Foto de perfil"
+                author_name: "Nome do autor"
+                author_function: "Função do autor"
+          stat_simple:
+            name: "Estatística simples"
+            settings:
+              gradient_start: "Início do gradiente"
+              gradient_end: "Fim do gradiente"
+              size: "Tamanho"
+              spacing_size: "Tamanho do espaçamento"
+            blocks:
+              label: "Estatística"
+              stat:
+                title_color: "Cor do título"
+                description_color: "Cor da descrição"
+                icon_color: "Cor do ícone"
+                icon: "Ícone"
+                title: "Título"
+                description: "Descrição"
+          testimonial_side_by_side:
+            name: "Testemunho lado a lado"
+            settings:
+              size: "Tamanho"
+              spacing_size: "Tamanho do espaçamento"
+            blocks:
+              label: "Depoimento"
+              testimonial:
+                content: "Conteúdo"
+                avatar: "Avatar"
+                company_logo: "Logótipo da empresa"
+                full_name: "Nome completo"
+                job_title: "Cargo"
+            accessibility:
+              section_label: "Secção de testemunhos"
+              testimonials_list_label: "Testemunhos de clientes"
+              company_logo_alt: "Logótipo da empresa"
+              avatar_alt: "Foto do cliente"
+          testimonial_with_large_avatar:
+            name: "Testemunho com avatar grande"
+            settings:
+              size: "Tamanho"
+              spacing_size: "Tamanho do espaçamento"
+              content: "Conteúdo"
+              avatar: "Avatar"
+              full_name: "Nome completo"
+              job_title: "Cargo"
+            accessibility:
+              section_label: "Secção de testemunhos"
+              avatar_alt: "Foto do cliente"
+          text_and_image_text_right_image_left:
+            name: "Texto e imagem - texto à direita, imagem à esquerda"
+            settings:
+              gradient_start: "Início do gradiente"
+              gradient_end: "Fim do gradiente"
+              layout: "Disposição"
+              size: "Tamanho"
+              spacing_size: "Tamanho do espaçamento"
+              title_color: "Cor do título"
+              description_color: "Cor da descrição"
+              image: "Imagem"
+              video_url: "URL do vídeo"
+              video_autoplay: "Reprodução automática de vídeo"
+              video_loop: "Loop de vídeo"
+              title: "Título"
+              description: "Descrição"
+            accessibility:
+              section_label: "Secção de conteúdo"
+              image_alt: "Ilustração de conteúdo"
+              video_title: "Vídeo de conteúdo"

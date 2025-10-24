@@ -227,7 +227,7 @@ uk:
           content_text_centered:
             name: "Текст по центру"
             settings:
-              with_large_padding: "З великим відступом"
+              spacing_size: "Розмір інтервалу"
               gradient_start: "Початок градієнта"
               gradient_end: "Кінець градієнта"
               size: "Розмір"
@@ -240,7 +240,7 @@ uk:
           content_video:
             name: "Контентне відео"
             settings:
-              with_large_padding: "З великим відступом"
+              spacing_size: "Розмір інтервалу"
               gradient_start: "Початок градієнта"
               gradient_end: "Кінець градієнта"
               size: "Розмір"
@@ -253,6 +253,7 @@ uk:
               gradient_end: "Кінець градієнта"
               size: "Розмір"
               layout: "Макет"
+              spacing_size: "Розмір інтервалу"
               title: "Заголовок"
               subtitle: "Субтитри"
               text: "Опис"
@@ -279,6 +280,7 @@ uk:
               gradient_start: "Початок градієнта"
               gradient_end: "Кінець градієнта"
               size: "Розмір"
+              spacing_size: "Розмір інтервалу"
               title: "Заголовок"
               center_text: "Вирівняти текст по центру"
               text: "Текст"
@@ -304,6 +306,7 @@ uk:
             name: "Контакти, розділені візерунком"
             settings:
               size: "Розмір"
+              spacing_size: "Розмір інтервалу"
               title: "Заголовок"
               subtitle: "Субтитри"
               address: "Адреса"
@@ -326,6 +329,7 @@ uk:
               gradient_start: "Початок градієнта"
               gradient_end: "Кінець градієнта"
               size: "Розмір"
+              spacing_size: "Розмір інтервалу"
               title: "Заголовок"
               subtitle: "Субтитри"
               layout: "Макет"
@@ -359,6 +363,7 @@ uk:
               gradient_start: "Початок градієнта"
               gradient_end: "Кінець градієнта"
               size: "Розмір"
+              spacing_size: "Розмір інтервалу"
               show_primary_cta: "Показати основний CTA"
               show_secondary_cta: "Показати вторинний CTA"
               title: "Заголовок"
@@ -375,6 +380,7 @@ uk:
               gradient_start: "Початок градієнта"
               gradient_end: "Кінець градієнта"
               size: "Розмір"
+              spacing_size: "Розмір інтервалу"
               show_primary_cta: "Показати основний CTA"
               show_secondary_cta: "Показати вторинний CTA"
               title: "Заголовок"
@@ -391,6 +397,7 @@ uk:
               gradient_start: "Початок градієнта"
               gradient_end: "Кінець градієнта"
               size: "Розмір"
+              spacing_size: "Розмір інтервалу"
               title: "Заголовок"
               title_color: "Колір заголовка"
               secondary_cta: "Додатковий CTA"
@@ -404,6 +411,7 @@ uk:
               gradient_start: "Початок градієнта"
               gradient_end: "Кінець градієнта"
               size: "Розмір"
+              spacing_size: "Розмір інтервалу"
               show_primary_cta: "Показати основний CTA"
               show_secondary_cta: "Показати вторинний CTA"
               title_color: "Колір заголовка"
@@ -426,6 +434,7 @@ uk:
               gradient_start: "Початок градієнта"
               gradient_end: "Кінець градієнта"
               size: "Розмір"
+              spacing_size: "Розмір інтервалу"
               title: "Заголовок"
               subtitle: "Субтитри"
               title_color: "Колір заголовка"
@@ -446,6 +455,7 @@ uk:
               gradient_start: "Початок градієнта"
               gradient_end: "Кінець градієнта"
               size: "Розмір"
+              spacing_size: "Розмір інтервалу"
               gradient_opacity: "Непрозорість градієнта"
               title_color: "Колір заголовка"
               subtitle_color: "Колір субтитрів"
@@ -493,6 +503,7 @@ uk:
               gradient_start: "Початок градієнта"
               gradient_end: "Кінець градієнта"
               size: "Розмір"
+              spacing_size: "Розмір інтервалу"
               with_title: "Показати заголовок"
               title: "Заголовок"
               title_color: "Колір заголовка"
@@ -539,6 +550,7 @@ uk:
               gradient_start: "Початок градієнта"
               gradient_end: "Кінець градієнта"
               size: "Розмір"
+              spacing_size: "Розмір інтервалу"
             blocks:
               label: "Статистика"
               stat:
@@ -552,6 +564,7 @@ uk:
             name: "Відгук поруч"
             settings:
               size: "Розмір"
+              spacing_size: "Розмір інтервалу"
             blocks:
               label: "Відгук"
               testimonial:
@@ -568,8 +581,8 @@ uk:
           testimonial_with_large_avatar:
             name: "Відгук із великим аватаром"
             settings:
-              with_large_padding: "З великим відступом"
               size: "Розмір"
+              spacing_size: "Розмір інтервалу"
               content: "Зміст"
               avatar: "Аватар"
               full_name: "Ім'я та прізвище"
@@ -584,6 +597,7 @@ uk:
               gradient_end: "Кінець градієнта"
               layout: "Макет"
               size: "Розмір"
+              spacing_size: "Розмір інтервалу"
               title_color: "Колір заголовка"
               description_color: "Колір опису"
               image: "Зображення"

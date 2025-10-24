@@ -227,7 +227,7 @@ vi:
           content_text_centered:
             name: "Văn bản căn giữa"
             settings:
-              with_large_padding: "Với khoảng cách lớn"
+              spacing_size: "Kích thước khoảng cách"
               gradient_start: "Bắt đầu gradient"
               gradient_end: "Kết thúc gradient"
               size: "Kích thước"
@@ -240,7 +240,7 @@ vi:
           content_video:
             name: "Video nội dung"
             settings:
-              with_large_padding: "Với khoảng cách lớn"
+              spacing_size: "Kích thước khoảng cách"
               gradient_start: "Bắt đầu gradient"
               gradient_end: "Kết thúc gradient"
               size: "Kích thước"
@@ -253,6 +253,7 @@ vi:
               gradient_end: "Kết thúc gradient"
               size: "Kích thước"
               layout: "Bố cục"
+              spacing_size: "Kích thước khoảng cách"
               title: "Tiêu đề"
               subtitle: "Phụ đề"
               text: "Mô tả"
@@ -279,6 +280,7 @@ vi:
               gradient_start: "Bắt đầu gradient"
               gradient_end: "Kết thúc gradient"
               size: "Kích thước"
+              spacing_size: "Kích thước khoảng cách"
               title: "Tiêu đề"
               center_text: "Căn giữa văn bản"
               text: "Văn bản"
@@ -304,6 +306,7 @@ vi:
             name: "Phân chia liên hệ với mẫu"
             settings:
               size: "Kích thước"
+              spacing_size: "Kích thước khoảng cách"
               title: "Tiêu đề"
               subtitle: "Phụ đề"
               address: "Địa chỉ"
@@ -326,6 +329,7 @@ vi:
               gradient_start: "Bắt đầu gradient"
               gradient_end: "Kết thúc gradient"
               size: "Kích thước"
+              spacing_size: "Kích thước khoảng cách"
               title: "Tiêu đề"
               subtitle: "Phụ đề"
               layout: "Bố cục"
@@ -359,6 +363,7 @@ vi:
               gradient_start: "Bắt đầu gradient"
               gradient_end: "Kết thúc gradient"
               size: "Kích thước"
+              spacing_size: "Kích thước khoảng cách"
               show_primary_cta: "Hiển thị nút CTA chính"
               show_secondary_cta: "Hiển thị nút CTA phụ"
               title: "Tiêu đề"
@@ -375,6 +380,7 @@ vi:
               gradient_start: "Bắt đầu gradient"
               gradient_end: "Kết thúc gradient"
               size: "Kích thước"
+              spacing_size: "Kích thước khoảng cách"
               show_primary_cta: "Hiển thị nút CTA chính"
               show_secondary_cta: "Hiển thị nút CTA phụ"
               title: "Tiêu đề"
@@ -391,6 +397,7 @@ vi:
               gradient_start: "Bắt đầu gradient"
               gradient_end: "Kết thúc gradient"
               size: "Kích thước"
+              spacing_size: "Kích thước khoảng cách"
               title: "Tiêu đề"
               title_color: "Màu tiêu đề"
               secondary_cta: "Kêu gọi hành động phụ"
@@ -404,6 +411,7 @@ vi:
               gradient_start: "Bắt đầu gradient"
               gradient_end: "Kết thúc gradient"
               size: "Kích thước"
+              spacing_size: "Kích thước khoảng cách"
               show_primary_cta: "Hiển thị nút CTA chính"
               show_secondary_cta: "Hiển thị nút CTA phụ"
               title_color: "Màu tiêu đề"
@@ -426,6 +434,7 @@ vi:
               gradient_start: "Bắt đầu gradient"
               gradient_end: "Kết thúc gradient"
               size: "Kích thước"
+              spacing_size: "Kích thước khoảng cách"
               title: "Tiêu đề"
               subtitle: "Phụ đề"
               title_color: "Màu tiêu đề"
@@ -446,6 +455,7 @@ vi:
               gradient_start: "Bắt đầu gradient"
               gradient_end: "Kết thúc gradient"
               size: "Kích thước"
+              spacing_size: "Kích thước khoảng cách"
               gradient_opacity: "Độ mờ gradient"
               title_color: "Màu tiêu đề"
               subtitle_color: "Màu phụ đề"
@@ -493,6 +503,7 @@ vi:
               gradient_start: "Bắt đầu gradient"
               gradient_end: "Kết thúc gradient"
               size: "Kích thước"
+              spacing_size: "Kích thước khoảng cách"
               with_title: "Hiển thị tiêu đề"
               title: "Tiêu đề"
               title_color: "Màu tiêu đề"
@@ -539,6 +550,7 @@ vi:
               gradient_start: "Bắt đầu gradient"
               gradient_end: "Kết thúc gradient"
               size: "Kích thước"
+              spacing_size: "Kích thước khoảng cách"
             blocks:
               label: "Thống kê"
               stat:
@@ -552,6 +564,7 @@ vi:
             name: "Lời chứng thực kề nhau"
             settings:
               size: "Kích thước"
+              spacing_size: "Kích thước khoảng cách"
             blocks:
               label: "Lời chứng thực"
               testimonial:
@@ -568,8 +581,8 @@ vi:
           testimonial_with_large_avatar:
             name: "Lời chứng thực với ảnh đại diện lớn"
             settings:
-              with_large_padding: "Với khoảng cách lớn"
               size: "Kích thước"
+              spacing_size: "Kích thước khoảng cách"
               content: "Nội dung"
               avatar: "Ảnh đại diện"
               full_name: "Họ và tên"
@@ -584,6 +597,7 @@ vi:
               gradient_end: "Kết thúc gradient"
               layout: "Bố cục"
               size: "Kích thước"
+              spacing_size: "Kích thước khoảng cách"
               title_color: "Màu tiêu đề"
               description_color: "Màu mô tả"
               image: "Hình ảnh"

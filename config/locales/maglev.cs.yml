@@ -227,7 +227,7 @@ cs:
           content_text_centered:
             name: "Text centrovaný"
             settings:
-              with_large_padding: "S velkým odsazením"
+              spacing_size: "Velikost mezer"
               gradient_start: "Počáteční barva přechodu"
               gradient_end: "Koncová barva přechodu"
               size: "Velikost"
@@ -240,7 +240,7 @@ cs:
           content_video:
             name: "Obsah video"
             settings:
-              with_large_padding: "S velkým odsazením"
+              spacing_size: "Velikost mezer"
               gradient_start: "Počáteční barva přechodu"
               gradient_end: "Koncová barva přechodu"
               size: "Velikost"
@@ -253,6 +253,7 @@ cs:
               gradient_end: "Konec přechodu"
               size: "Velikost"
               layout: "Rozložení"
+              spacing_size: "Velikost mezer"
               title: "Název"
               subtitle: "Podnadpis"
               text: "Popis"
@@ -279,6 +280,7 @@ cs:
               gradient_start: "Začátek přechodu"
               gradient_end: "Konec přechodu"
               size: "Velikost"
+              spacing_size: "Velikost mezer"
               title: "Název"
               center_text: "Střed textu"
               text: "Text"
@@ -304,6 +306,7 @@ cs:
             name: "Kontakt rozdělený vzorem"
             settings:
               size: "Velikost"
+              spacing_size: "Velikost mezer"
               title: "Název"
               subtitle: "Podnadpis"
               address: "Adresa"
@@ -326,6 +329,7 @@ cs:
               gradient_start: "Začátek přechodu"
               gradient_end: "Konec přechodu"
               size: "Velikost"
+              spacing_size: "Velikost mezer"
               title: "Název"
               subtitle: "Podnadpis"
               layout: "Rozložení"
@@ -359,6 +363,7 @@ cs:
               gradient_start: "Začátek přechodu"
               gradient_end: "Konec přechodu"
               size: "Velikost"
+              spacing_size: "Velikost mezer"
               show_primary_cta: "Zobrazit primární CTA"
               show_secondary_cta: "Zobrazit sekundární CTA"
               title: "Název"
@@ -375,6 +380,7 @@ cs:
               gradient_start: "Začátek přechodu"
               gradient_end: "Konec přechodu"
               size: "Velikost"
+              spacing_size: "Velikost mezer"
               show_primary_cta: "Zobrazit primární CTA"
               show_secondary_cta: "Zobrazit sekundární CTA"
               title: "Název"
@@ -391,6 +397,7 @@ cs:
               gradient_start: "Začátek přechodu"
               gradient_end: "Konec přechodu"
               size: "Velikost"
+              spacing_size: "Velikost mezer"
               title: "Název"
               title_color: "Barva nadpisu"
               secondary_cta: "Sekundární CTA"
@@ -404,6 +411,7 @@ cs:
               gradient_start: "Začátek přechodu"
               gradient_end: "Konec přechodu"
               size: "Velikost"
+              spacing_size: "Velikost mezer"
               show_primary_cta: "Zobrazit primární CTA"
               show_secondary_cta: "Zobrazit sekundární CTA"
               title_color: "Barva nadpisu"
@@ -426,6 +434,7 @@ cs:
               gradient_start: "Začátek přechodu"
               gradient_end: "Konec přechodu"
               size: "Velikost"
+              spacing_size: "Velikost mezer"
               title: "Název"
               subtitle: "Podnadpis"
               title_color: "Barva nadpisu"
@@ -446,6 +455,7 @@ cs:
               gradient_start: "Začátek přechodu"
               gradient_end: "Konec přechodu"
               size: "Velikost"
+              spacing_size: "Velikost mezer"
               gradient_opacity: "Neprůhlednost přechodu"
               title_color: "Barva nadpisu"
               subtitle_color: "Barva podnadpisu"
@@ -493,6 +503,7 @@ cs:
               gradient_start: "Začátek přechodu"
               gradient_end: "Konec přechodu"
               size: "Velikost"
+              spacing_size: "Velikost mezer"
               with_title: "Zobrazit nadpis"
               title: "Název"
               title_color: "Barva nadpisu"
@@ -539,6 +550,7 @@ cs:
               gradient_start: "Začátek přechodu"
               gradient_end: "Konec přechodu"
               size: "Velikost"
+              spacing_size: "Velikost mezer"
             blocks:
               label: "Statistika"
               stat:
@@ -552,6 +564,7 @@ cs:
             name: "Posudek vedle sebe"
             settings:
               size: "Velikost"
+              spacing_size: "Velikost mezer"
             blocks:
               label: "Reference"
               testimonial:
@@ -568,8 +581,8 @@ cs:
           testimonial_with_large_avatar:
             name: "Posudek s velkým avatarem"
             settings:
-              with_large_padding: "S velkým odsazením"
               size: "Velikost"
+              spacing_size: "Velikost mezer"
               content: "Obsah"
               avatar: "Avatar"
               full_name: "Celé jméno"
@@ -584,6 +597,7 @@ cs:
               gradient_end: "Konec přechodu"
               layout: "Rozložení"
               size: "Velikost"
+              spacing_size: "Velikost mezer"
               title_color: "Barva nadpisu"
               description_color: "Barva popisu"
               image: "Obrázek"

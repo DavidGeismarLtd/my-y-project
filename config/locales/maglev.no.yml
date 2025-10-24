@@ -227,7 +227,7 @@
           content_text_centered:
             name: "Tekst sentrert"
             settings:
-              with_large_padding: "Med stor utfylling"
+              spacing_size: "Størrelse på mellomrom"
               gradient_start: "Gradientstart"
               gradient_end: "Gradient slutt"
               size: "Størrelse"
@@ -240,7 +240,7 @@
           content_video:
             name: "Videoinnhold"
             settings:
-              with_large_padding: "Med stor utfylling"
+              spacing_size: "Størrelse på mellomrom"
               gradient_start: "Gradientstart"
               gradient_end: "Gradient slutt"
               size: "Størrelse"
@@ -253,6 +253,7 @@
               gradient_end: "Gradient end"
               size: "Størrelse"
               layout: "Oppsett"
+              spacing_size: "Avstandsstørrelse"
               title: "Tittel"
               subtitle: "Undertittel"
               text: "Beskrivelse"
@@ -279,6 +280,7 @@
               gradient_start: "Gradient start"
               gradient_end: "Gradient end"
               size: "Størrelse"
+              spacing_size: "Avstandsstørrelse"
               title: "Tittel"
               center_text: "Sentertekst"
               text: "Tekst"
@@ -304,6 +306,7 @@
             name: "Kontakt delt med mønster"
             settings:
               size: "Størrelse"
+              spacing_size: "Avstandsstørrelse"
               title: "Tittel"
               subtitle: "Undertittel"
               address: "Adresse"
@@ -326,6 +329,7 @@
               gradient_start: "Gradient start"
               gradient_end: "Gradient end"
               size: "Størrelse"
+              spacing_size: "Mellomromsstørrelse"
               title: "Tittel"
               subtitle: "Undertittel"
               layout: "Oppsett"
@@ -359,6 +363,7 @@
               gradient_start: "Gradient start"
               gradient_end: "Gradient slutt"
               size: "Størrelse"
+              spacing_size: "Mellomromsstørrelse"
               show_primary_cta: "Vis primær CTA"
               show_secondary_cta: "Vis sekundær CTA"
               title: "Tittel"
@@ -375,6 +380,7 @@
               gradient_start: "Gradient start"
               gradient_end: "Gradient slutt"
               size: "Størrelse"
+              spacing_size: "Mellomromsstørrelse"
               show_primary_cta: "Vis primær CTA"
               show_secondary_cta: "Vis sekundær CTA"
               title: "Tittel"
@@ -391,6 +397,7 @@
               gradient_start: "Gradient start"
               gradient_end: "Gradient slutt"
               size: "Størrelse"
+              spacing_size: "Mellomromsstørrelse"
               title: "Tittel"
               title_color: "Tittelfarge"
               secondary_cta: "Sekundær CTA"
@@ -404,6 +411,7 @@
               gradient_start: "Gradient start"
               gradient_end: "Gradient slutt"
               size: "Størrelse"
+              spacing_size: "Mellomromsstørrelse"
               show_primary_cta: "Vis primær CTA"
               show_secondary_cta: "Vis sekundær CTA"
               title_color: "Tittelfarge"
@@ -426,6 +434,7 @@
               gradient_start: "Gradient start"
               gradient_end: "Gradient slutt"
               size: "Størrelse"
+              spacing_size: "Mellomromsstørrelse"
               title: "Tittel"
               subtitle: "Undertittel"
               title_color: "Tittelfarge"
@@ -446,6 +455,7 @@
               gradient_start: "Gradient start"
               gradient_end: "Gradient slutt"
               size: "Størrelse"
+              spacing_size: "Mellomromsstørrelse"
               gradient_opacity: "Gradient opasitet"
               title_color: "Tittelfarge"
               subtitle_color: "Undertittelfarge"
@@ -493,6 +503,7 @@
               gradient_start: "Gradient start"
               gradient_end: "Gradient slutt"
               size: "Størrelse"
+              spacing_size: "Mellomromsstørrelse"
               with_title: "Vis tittel"
               title: "Tittel"
               title_color: "Tittelfarge"
@@ -539,6 +550,7 @@
               gradient_start: "Gradientstart"
               gradient_end: "Gradient slutt"
               size: "Størrelse"
+              spacing_size: "Mellomromsstørrelse"
             blocks:
               label: "Statistikk"
               stat:
@@ -552,6 +564,7 @@
             name: "Uttalelse side ved side"
             settings:
               size: "Størrelse"
+              spacing_size: "Mellomromsstørrelse"
             blocks:
               label: "Uttalelse"
               testimonial:
@@ -568,8 +581,8 @@
           testimonial_with_large_avatar:
             name: "Uttalelse med stor profilbilde"
             settings:
-              with_large_padding: "Med stor polstring"
               size: "Størrelse"
+              spacing_size: "Mellomromsstørrelse"
               content: "Innhold"
               avatar: "Profilbilde"
               full_name: "Fullt navn"
@@ -584,6 +597,7 @@
               gradient_end: "Gradient slutt"
               layout: "Oppsett"
               size: "Størrelse"
+              spacing_size: "Mellomromsstørrelse"
               title_color: "Tittelfarge"
               description_color: "Beskrivelsesfarge"
               image: "Bilde"
