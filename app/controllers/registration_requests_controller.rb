@@ -3,6 +3,10 @@ class RegistrationRequestsController < ApplicationController
   include IdentifyUserSupport
 
   def new
+    if current_user&.admin?
+      flash[:error] = "Administrators can't request registrations"
+      return redirect_to root_path
+    end
     @product = Product.find(params[:product_id]) if params[:product_id].present?
     @registration_request = RegistrationRequest.new
     @registration_request.line_items = [LineItem.new(product: @product)] if @product
