@@ -1,10 +1,9 @@
+<% section_padding = maglev_section_padding(maglev_section.settings.spacing_size) %>
+<% section_max_width = maglev_section_max_width(maglev_section.settings.spacing_size) %>
 
-<% wrapper_klasses = maglev_section.settings.with_large_padding.true? ? "py-32" : "#{maglev_section_spacing(maglev_section.settings.size)}" %>
-<% title_klasses = maglev_section.settings.with_large_padding.true? ? "#{maglev_title_classes(maglev_section.settings.size)}" : "#{maglev_title_classes(maglev_section.settings.size)}"  %>
-
-<%= maglev_section.wrapper_tag.section class: "#{wrapper_klasses}", style: "background-image: linear-gradient(to right, #{section.settings.gradient_start}, #{section.settings.gradient_end});", role: "region", "aria-label": t('maglev.themes.classic.sections.logo_cloud_simple_with_heading.accessibility.section_label') do %>
-  <div class="mx-auto max-w-7xl px-6 lg:px-8">
-    <%= maglev_section.setting_tag :title, html_tag: "h2", class: "text-center #{title_klasses}", style: "color: #{section.settings.title_color};" if maglev_section.settings.with_title.true? %>
+<%= maglev_section.wrapper_tag.section class: "#{section_padding}", style: "background-image: linear-gradient(to right, #{section.settings.gradient_start}, #{section.settings.gradient_end});", role: "region", "aria-label": t('maglev.themes.classic.sections.logo_cloud_simple_with_heading.accessibility.section_label') do %>
+  <div class="mx-auto <%= section_max_width %> px-6 lg:px-8">
+    <%= maglev_section.setting_tag :title, html_tag: "h2", class: "text-center #{maglev_title_classes(maglev_section.settings.size)}", style: "color: #{section.settings.title_color};" if maglev_section.settings.with_title.true? %>
     <div class="mx-auto mt-10 flex flex-wrap justify-center items-center gap-x-8 gap-y-10 sm:gap-x-10" role="list" aria-label="<%= t('maglev.themes.classic.sections.logo_cloud_simple_with_heading.accessibility.logos_list_label') %>">
       <% maglev_section.blocks.each do |maglev_block| %>
         <%= maglev_block.wrapper_tag.div role: "listitem" do %>

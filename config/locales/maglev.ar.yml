@@ -227,7 +227,7 @@ ar:
           content_text_centered:
             name: "نص متوسط"
             settings:
-              with_large_padding: "مع مساحة متروكة كبيرة"
+              spacing_size: "حجم التباعد"
               gradient_start: "بداية التدرج"
               gradient_end: "نهاية التدرج"
               size: "الحجم"
@@ -240,7 +240,7 @@ ar:
           content_video:
             name: "فيديو المحتوى"
             settings:
-              with_large_padding: "مع مساحة متروكة كبيرة"
+              spacing_size: "حجم التباعد"
               gradient_start: "بداية التدرج"
               gradient_end: "نهاية التدرج"
               size: "الحجم"
@@ -253,6 +253,7 @@ ar:
               gradient_end: "نهاية التدرج"
               size: "الحجم"
               layout: "التخطيط"
+              spacing_size: "حجم التباعد"
               title: "العنوان"
               subtitle: "ترجمة الشاشة"
               text: "الوصف"
@@ -279,6 +280,7 @@ ar:
               gradient_start: "بداية التدرج"
               gradient_end: "نهاية التدرج"
               size: "الحجم"
+              spacing_size: "حجم التباعد"
               title: "العنوان"
               center_text: "توسيط النص"
               text: "نص"
@@ -304,6 +306,7 @@ ar:
             name: "جهة اتصال مقسمة بنمط"
             settings:
               size: "الحجم"
+              spacing_size: "حجم التباعد"
               title: "العنوان"
               subtitle: "ترجمة الشاشة"
               address: "العنوان"
@@ -326,6 +329,7 @@ ar:
               gradient_start: "بداية التدرج"
               gradient_end: "نهاية التدرج"
               size: "الحجم"
+              spacing_size: "حجم التباعد"
               title: "العنوان"
               subtitle: "ترجمة الشاشة"
               layout: "التخطيط"
@@ -359,6 +363,7 @@ ar:
               gradient_start: "بداية التدرج"
               gradient_end: "نهاية التدرج"
               size: "الحجم"
+              spacing_size: "حجم التباعد"
               show_primary_cta: "إظهار CTA الأساسي"
               show_secondary_cta: "إظهار CTA الثانوي"
               title: "العنوان"
@@ -375,6 +380,7 @@ ar:
               gradient_start: "بداية التدرج"
               gradient_end: "نهاية التدرج"
               size: "الحجم"
+              spacing_size: "حجم التباعد"
               show_primary_cta: "إظهار CTA الأساسي"
               show_secondary_cta: "إظهار CTA الثانوي"
               title: "العنوان"
@@ -391,6 +397,7 @@ ar:
               gradient_start: "بداية التدرج"
               gradient_end: "نهاية التدرج"
               size: "الحجم"
+              spacing_size: "حجم التباعد"
               title: "العنوان"
               title_color: "لون العنوان"
               secondary_cta: "CTA ثانوي"
@@ -404,6 +411,7 @@ ar:
               gradient_start: "بداية التدرج"
               gradient_end: "نهاية التدرج"
               size: "الحجم"
+              spacing_size: "حجم التباعد"
               show_primary_cta: "إظهار CTA الأساسي"
               show_secondary_cta: "إظهار CTA الثانوي"
               title_color: "لون العنوان"
@@ -426,6 +434,7 @@ ar:
               gradient_start: "بداية التدرج"
               gradient_end: "نهاية التدرج"
               size: "الحجم"
+              spacing_size: "حجم التباعد"
               title: "العنوان"
               subtitle: "ترجمة الشاشة"
               title_color: "لون العنوان"
@@ -446,6 +455,7 @@ ar:
               gradient_start: "بداية التدرج"
               gradient_end: "نهاية التدرج"
               size: "الحجم"
+              spacing_size: "حجم التباعد"
               gradient_opacity: "تعتيم التدرج"
               title_color: "لون العنوان"
               subtitle_color: "لون العنوان الفرعي"
@@ -493,6 +503,7 @@ ar:
               gradient_start: "بداية التدرج"
               gradient_end: "نهاية التدرج"
               size: "الحجم"
+              spacing_size: "حجم التباعد"
               with_title: "إظهار العنوان"
               title: "العنوان"
               title_color: "لون العنوان"
@@ -539,6 +550,7 @@ ar:
               gradient_start: "بداية التدرج"
               gradient_end: "نهاية التدرج"
               size: "الحجم"
+              spacing_size: "حجم التباعد"
             blocks:
               label: "إحصائية"
               stat:
@@ -552,6 +564,7 @@ ar:
             name: "شهادة جنبًا إلى جنب"
             settings:
               size: "الحجم"
+              spacing_size: "حجم التباعد"
             blocks:
               label: "شهادة"
               testimonial:
@@ -568,8 +581,8 @@ ar:
           testimonial_with_large_avatar:
             name: "شهادة مع الصورة الرمزية الكبيرة"
             settings:
-              with_large_padding: "مع مساحة متروكة كبيرة"
               size: "الحجم"
+              spacing_size: "حجم التباعد"
               content: "محتوى"
               avatar: "الصورة الرمزية"
               full_name: "الاسم بالكامل"
@@ -584,6 +597,7 @@ ar:
               gradient_end: "نهاية التدرج"
               layout: "التخطيط"
               size: "الحجم"
+              spacing_size: "حجم التباعد"
               title_color: "لون العنوان"
               description_color: "لون الوصف"
               image: "صورة"

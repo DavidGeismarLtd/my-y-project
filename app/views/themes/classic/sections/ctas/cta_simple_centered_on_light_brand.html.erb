@@ -1,12 +1,11 @@
-<% wrapper_klasses = maglev_section.settings.with_large_padding.true? ? "px-6 py-24 sm:px-6 sm:py-32 lg:px-8"  : "px-3 #{maglev_section_spacing(maglev_section.settings.size)} sm:px-3 lg:px-4" %>
-<% title_klasses = maglev_section.settings.with_large_padding.true? ? "#{maglev_title_classes(maglev_section.settings.size)}" : "#{maglev_title_classes(maglev_section.settings.size)}"  %>
-<% subtitle_klasses = maglev_section.settings.with_large_padding.true? ? "#{maglev_text_classes(maglev_section.settings.size)}" : "#{maglev_text_classes(maglev_section.settings.size)}"  %>
+<% section_padding = maglev_section_padding(maglev_section.settings.spacing_size) %>
+<% section_max_width = maglev_section_max_width(maglev_section.settings.spacing_size) %>
 
-<%= maglev_section.wrapper_tag.section class: wrapper_klasses, style: "background-image: linear-gradient(to right, #{section.settings.gradient_start}, #{section.settings.gradient_end});", role: "region", "aria-label": t('maglev.themes.classic.sections.cta_simple_centered_on_light_brand.accessibility.section_label') do %>
+<%= maglev_section.wrapper_tag.section class: "px-3 #{section_padding} sm:px-3 lg:px-4", style: "background-image: linear-gradient(to right, #{section.settings.gradient_start}, #{section.settings.gradient_end});", role: "region", "aria-label": t('maglev.themes.classic.sections.cta_simple_centered_on_light_brand.accessibility.section_label') do %>
   <div class="px-6 sm:px-6 lg:px-8">
-    <div class="mx-auto max-w-2xl text-center">
-      <%= maglev_section.setting_tag :title, html_tag: "h2", class: "#{title_klasses} font-bold tracking-tight text-black", style: "color: #{section.settings.title_color}" %>
-      <%= maglev_section.setting_tag :subtitle, html_tag: "div", class: "#{subtitle_klasses} mx-auto mt-4 max-w-xl text-black", style: "color: #{section.settings.subtitle_color}" %>
+    <div class="mx-auto <%= section_max_width %> text-center">
+      <%= maglev_section.setting_tag :title, html_tag: "h2", class: "#{maglev_title_classes(maglev_section.settings.size)} font-bold tracking-tight text-black", style: "color: #{section.settings.title_color}" %>
+      <%= maglev_section.setting_tag :subtitle, html_tag: "div", class: "#{maglev_text_classes(maglev_section.settings.size)} mx-auto mt-4 max-w-xl text-black", style: "color: #{section.settings.subtitle_color}" %>
       <div class="mt-[24px] flex items-center justify-center gap-x-6" role="group" aria-label="<%= t('maglev.themes.classic.sections.cta_simple_centered_on_light_brand.accessibility.buttons_group_label') %>">
         <% if maglev_section.settings.show_primary_cta.true? %>
           <div class="<%= maglev_button_classes(maglev_section.settings.size) %> !mt-0">

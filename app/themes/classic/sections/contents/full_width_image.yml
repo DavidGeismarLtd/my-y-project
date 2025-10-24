@@ -47,6 +47,7 @@ settings:
       - label: "Contain"
         value: "contain"
     default: "cover"
+    advanced: true
 
   - label: "Image alignment"
     id: image_alignment
@@ -71,6 +72,7 @@ settings:
       - label: "Bottom Right"
         value: "bottom-right"
     default: "center"
+    advanced: true
 
 # Definition of the blocks.
 # You can define as many types of blocks as you want.

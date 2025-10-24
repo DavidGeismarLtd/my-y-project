@@ -227,7 +227,7 @@ el:
           content_text_centered:
             name: "Κείμενο κεντραρισμένο"
             settings:
-              with_large_padding: "Με μεγάλη επένδυση"
+              spacing_size: "Μέγεθος διαστήματος"
               gradient_start: "Έναρξη διαβάθμισης"
               gradient_end: "Λήξη διαβάθμισης"
               size: "Μέγεθος"
@@ -240,7 +240,7 @@ el:
           content_video:
             name: "Βίντεο περιεχομένου"
             settings:
-              with_large_padding: "Με μεγάλη επένδυση"
+              spacing_size: "Μέγεθος διαστήματος"
               gradient_start: "Έναρξη διαβάθμισης"
               gradient_end: "Λήξη διαβάθμισης"
               size: "Μέγεθος"
@@ -253,6 +253,7 @@ el:
               gradient_end: "Τέλος διαβάθμισης"
               size: "Μέγεθος"
               layout: "Διάταξη"
+              spacing_size: "Μέγεθος διαστήματος"
               title: "Τίτλος"
               subtitle: "Υπότιτλος"
               text: "Περιγραφή"
@@ -279,6 +280,7 @@ el:
               gradient_start: "Έναρξη διαβάθμισης"
               gradient_end: "Τέλος διαβάθμισης"
               size: "Μέγεθος"
+              spacing_size: "Μέγεθος διαστήματος"
               title: "Τίτλος"
               center_text: "Κεντράρισμα κειμένου"
               text: "Κείμενο"
@@ -304,6 +306,7 @@ el:
             name: "Επαφή χωρισμένη με μοτίβο"
             settings:
               size: "Μέγεθος"
+              spacing_size: "Μέγεθος διαστήματος"
               title: "Τίτλος"
               subtitle: "Υπότιτλος"
               address: "Διεύθυνση"
@@ -326,6 +329,7 @@ el:
               gradient_start: "Έναρξη διαβάθμισης"
               gradient_end: "Τέλος διαβάθμισης"
               size: "Μέγεθος"
+              spacing_size: "Μέγεθος διαστήματος"
               title: "Τίτλος"
               subtitle: "Υπότιτλος"
               layout: "Διάταξη"
@@ -359,6 +363,7 @@ el:
               gradient_start: "Έναρξη διαβάθμισης"
               gradient_end: "Λήξη διαβάθμισης"
               size: "Μέγεθος"
+              spacing_size: "Μέγεθος διαστήματος"
               show_primary_cta: "Εμφάνιση βασικής κύριας ενέργειας (CTA)"
               show_secondary_cta: "Εμφάνιση δευτερογενούς ενέργειας (CTA)"
               title: "Τίτλος"
@@ -375,6 +380,7 @@ el:
               gradient_start: "Έναρξη διαβάθμισης"
               gradient_end: "Λήξη διαβάθμισης"
               size: "Μέγεθος"
+              spacing_size: "Μέγεθος διαστήματος"
               show_primary_cta: "Εμφάνιση βασικής κύριας ενέργειας (CTA)"
               show_secondary_cta: "Εμφάνιση δευτερογενούς ενέργειας (CTA)"
               title: "Τίτλος"
@@ -391,6 +397,7 @@ el:
               gradient_start: "Έναρξη διαβάθμισης"
               gradient_end: "Λήξη διαβάθμισης"
               size: "Μέγεθος"
+              spacing_size: "Μέγεθος διαστήματος"
               title: "Τίτλος"
               title_color: "Χρώμα τίτλου"
               secondary_cta: "Δευτερεύουσα CTA"
@@ -404,6 +411,7 @@ el:
               gradient_start: "Έναρξη διαβάθμισης"
               gradient_end: "Λήξη διαβάθμισης"
               size: "Μέγεθος"
+              spacing_size: "Μέγεθος διαστήματος"
               show_primary_cta: "Εμφάνιση βασικής κύριας ενέργειας (CTA)"
               show_secondary_cta: "Εμφάνιση δευτερογενούς ενέργειας (CTA)"
               title_color: "Χρώμα τίτλου"
@@ -426,6 +434,7 @@ el:
               gradient_start: "Έναρξη διαβάθμισης"
               gradient_end: "Λήξη διαβάθμισης"
               size: "Μέγεθος"
+              spacing_size: "Μέγεθος διαστήματος"
               title: "Τίτλος"
               subtitle: "Υπότιτλος"
               title_color: "Χρώμα τίτλου"
@@ -446,6 +455,7 @@ el:
               gradient_start: "Έναρξη διαβάθμισης"
               gradient_end: "Λήξη διαβάθμισης"
               size: "Μέγεθος"
+              spacing_size: "Μέγεθος διαστήματος"
               gradient_opacity: "Διαφάνεια διαβάθμισης"
               title_color: "Χρώμα τίτλου"
               subtitle_color: "Χρώμα υπότιτλου"
@@ -493,6 +503,7 @@ el:
               gradient_start: "Έναρξη διαβάθμισης"
               gradient_end: "Λήξη διαβάθμισης"
               size: "Μέγεθος"
+              spacing_size: "Μέγεθος διαστήματος"
               with_title: "Εμφάνιση τίτλου"
               title: "Τίτλος"
               title_color: "Χρώμα τίτλου"
@@ -539,6 +550,7 @@ el:
               gradient_start: "Έναρξη διαβάθμισης"
               gradient_end: "Λήξη διαβάθμισης"
               size: "Μέγεθος"
+              spacing_size: "Μέγεθος διαστήματος"
             blocks:
               label: "Στατιστικό"
               stat:
@@ -552,6 +564,7 @@ el:
             name: "Μαρτυρία δίπλα-δίπλα"
             settings:
               size: "Μέγεθος"
+              spacing_size: "Μέγεθος διαστήματος"
             blocks:
               label: "Μαρτυρία"
               testimonial:
@@ -568,8 +581,8 @@ el:
           testimonial_with_large_avatar:
             name: "Μαρτυρία με μεγάλο άβαταρ"
             settings:
-              with_large_padding: "Με μεγάλη επένδυση"
               size: "Μέγεθος"
+              spacing_size: "Μέγεθος διαστήματος"
               content: "Περιεχόμενο"
               avatar: "Άβαταρ"
               full_name: "Πλήρες όνομα"
@@ -584,6 +597,7 @@ el:
               gradient_end: "Λήξη διαβάθμισης"
               layout: "Διάταξη"
               size: "Μέγεθος"
+              spacing_size: "Μέγεθος διαστήματος"
               title_color: "Χρώμα τίτλου"
               description_color: "Χρώμα περιγραφής"
               image: "Εικόνα"

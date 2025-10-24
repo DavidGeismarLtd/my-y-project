@@ -227,7 +227,7 @@ sk:
           content_text_centered:
             name: "Text vycentrovaný"
             settings:
-              with_large_padding: "S veľkým orámovaním"
+              spacing_size: "Veľkosť medzery"
               gradient_start: "Začiatok prechodu"
               gradient_end: "Koniec prechodu"
               size: "Veľkosť"
@@ -240,7 +240,7 @@ sk:
           content_video:
             name: "Video obsahu"
             settings:
-              with_large_padding: "S veľkým orámovaním"
+              spacing_size: "Veľkosť medzery"
               gradient_start: "Začiatok prechodu"
               gradient_end: "Koniec prechodu"
               size: "Veľkosť"
@@ -253,6 +253,7 @@ sk:
               gradient_end: "Koniec prechodu"
               size: "Veľkosť"
               layout: "Rozloženie"
+              spacing_size: "Veľkosť medzery"
               title: "Názov"
               subtitle: "Podnadpis"
               text: "Popis"
@@ -279,6 +280,7 @@ sk:
               gradient_start: "Začiatok prechodu"
               gradient_end: "Koniec prechodu"
               size: "Veľkosť"
+              spacing_size: "Veľkosť medzery"
               title: "Názov"
               center_text: "Centrovať text"
               text: "Text"
@@ -304,6 +306,7 @@ sk:
             name: "Rozdelenie kontaktu so vzorom"
             settings:
               size: "Veľkosť"
+              spacing_size: "Veľkosť medzery"
               title: "Názov"
               subtitle: "Titulky"
               address: "Adresa"
@@ -326,6 +329,7 @@ sk:
               gradient_start: "Začiatok prechodu"
               gradient_end: "Koniec prechodu"
               size: "Veľkosť"
+              spacing_size: "Veľkosť medzery"
               title: "Názov"
               subtitle: "Titulky"
               layout: "Rozloženie"
@@ -359,6 +363,7 @@ sk:
               gradient_start: "Začiatok prechodu"
               gradient_end: "Koniec prechodu"
               size: "Veľkosť"
+              spacing_size: "Veľkosť medzery"
               show_primary_cta: "Zobraziť primárne CTA"
               show_secondary_cta: "Zobraziť sekundárne CTA"
               title: "Názov"
@@ -375,6 +380,7 @@ sk:
               gradient_start: "Začiatok prechodu"
               gradient_end: "Koniec prechodu"
               size: "Veľkosť"
+              spacing_size: "Veľkosť medzery"
               show_primary_cta: "Zobraziť primárne CTA"
               show_secondary_cta: "Zobraziť sekundárne CTA"
               title: "Názov"
@@ -391,6 +397,7 @@ sk:
               gradient_start: "Začiatok prechodu"
               gradient_end: "Koniec prechodu"
               size: "Veľkosť"
+              spacing_size: "Veľkosť medzery"
               title: "Názov"
               title_color: "Farba názvu"
               secondary_cta: "Sekundárne CTA"
@@ -404,6 +411,7 @@ sk:
               gradient_start: "Začiatok prechodu"
               gradient_end: "Koniec prechodu"
               size: "Veľkosť"
+              spacing_size: "Veľkosť medzery"
               show_primary_cta: "Zobraziť primárne CTA"
               show_secondary_cta: "Zobraziť sekundárne CTA"
               title_color: "Farba názvu"
@@ -426,6 +434,7 @@ sk:
               gradient_start: "Začiatok prechodu"
               gradient_end: "Koniec prechodu"
               size: "Veľkosť"
+              spacing_size: "Veľkosť medzery"
               title: "Názov"
               subtitle: "Podnadpis"
               title_color: "Farba názvu"
@@ -446,6 +455,7 @@ sk:
               gradient_start: "Začiatok prechodu"
               gradient_end: "Koniec prechodu"
               size: "Veľkosť"
+              spacing_size: "Veľkosť medzery"
               gradient_opacity: "Nepriehľadnosť prechodu"
               title_color: "Farba názvu"
               subtitle_color: "Farba podnadpisu"
@@ -493,6 +503,7 @@ sk:
               gradient_start: "Začiatok prechodu"
               gradient_end: "Koniec prechodu"
               size: "Veľkosť"
+              spacing_size: "Veľkosť medzery"
               with_title: "Zobraziť názov"
               title: "Názov"
               title_color: "Farba názvu"
@@ -539,6 +550,7 @@ sk:
               gradient_start: "Začiatok prechodu"
               gradient_end: "Koniec prechodu"
               size: "Veľkosť"
+              spacing_size: "Veľkosť medzery"
             blocks:
               label: "Štatistika"
               stat:
@@ -552,6 +564,7 @@ sk:
             name: "Referencia vedľa seba"
             settings:
               size: "Veľkosť"
+              spacing_size: "Veľkosť medzery"
             blocks:
               label: "Referencia"
               testimonial:
@@ -568,8 +581,8 @@ sk:
           testimonial_with_large_avatar:
             name: "Referencia s veľkým avatarom"
             settings:
-              with_large_padding: "S veľkým vnútorným okrajom"
               size: "Veľkosť"
+              spacing_size: "Veľkosť medzery"
               content: "Obsah"
               avatar: "Avatar"
               full_name: "Celé meno"
@@ -584,6 +597,7 @@ sk:
               gradient_end: "Koniec prechodu"
               layout: "Rozloženie"
               size: "Veľkosť"
+              spacing_size: "Veľkosť medzery"
               title_color: "Farba názvu"
               description_color: "Farba popisu"
               image: "Obrázok"

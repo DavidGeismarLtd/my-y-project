@@ -1369,6 +1369,8 @@ presets:
             settings:
               title: "{{ legacy_pages.privacy_policy.title }}"
               text: "{{ legacy_pages.privacy_policy.body }}"
+              size: "medium"
+              spacing_size: "medium"
             blocks: []
           - type: "footer_01"
             settings: *shared_footer_settings
@@ -1385,6 +1387,8 @@ presets:
             settings:
               title: "{{ legacy_pages.terms.title }}"
               text: "{{ legacy_pages.terms.body }}"
+              size: "medium"
+              spacing_size: "medium"
             blocks: []
           - type: "footer_01"
             settings: *shared_footer_settings

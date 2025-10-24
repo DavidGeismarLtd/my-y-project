@@ -227,7 +227,7 @@ lt:
           content_text_centered:
             name: "Tekstas centre"
             settings:
-              with_large_padding: "Su dideliu atstumu"
+              spacing_size: "Tarpų dydis"
               gradient_start: "Gradiento pradžia"
               gradient_end: "Gradiento pabaiga"
               size: "Dydis"
@@ -240,7 +240,7 @@ lt:
           content_video:
             name: "Turinio vaizdo įrašas"
             settings:
-              with_large_padding: "Su dideliu atstumu"
+              spacing_size: "Tarpų dydis"
               gradient_start: "Gradiento pradžia"
               gradient_end: "Gradiento pabaiga"
               size: "Dydis"
@@ -253,6 +253,7 @@ lt:
               gradient_end: "Pereinamasis pabaigos taškas"
               size: "Dydis"
               layout: "Išdėstymas"
+              spacing_size: "Tarpų dydis"
               title: "Pavadinimas"
               subtitle: "Antraštė"
               text: "Aprašymas"
@@ -279,6 +280,7 @@ lt:
               gradient_start: "Pereinamasis pradžios taškas"
               gradient_end: "Pereinamasis pabaigos taškas"
               size: "Dydis"
+              spacing_size: "Tarpų dydis"
               title: "Antraštė"
               center_text: "Centruoti tekstą"
               text: "Tekstas"
@@ -304,6 +306,7 @@ lt:
             name: "Kontaktas padalintas su modeliu"
             settings:
               size: "Dydis"
+              spacing_size: "Tarpų dydis"
               title: "Antraštė"
               subtitle: "Antraštė"
               address: "Adresas"
@@ -326,6 +329,7 @@ lt:
               gradient_start: "Pereinamasis pradžios taškas"
               gradient_end: "Pereinamasis pabaigos taškas"
               size: "Dydis"
+              spacing_size: "Tarpų dydis"
               title: "Antraštė"
               subtitle: "Antraštė"
               layout: "Išdėstymas"
@@ -359,6 +363,7 @@ lt:
               gradient_start: "Pereinamasis paleidimas"
               gradient_end: "Pereinamasis pabaigimas"
               size: "Dydis"
+              spacing_size: "Tarpų dydis"
               show_primary_cta: "Rodyti pirminį CTA"
               show_secondary_cta: "Rodyti antrinį CTA"
               title: "Antraštė"
@@ -375,6 +380,7 @@ lt:
               gradient_start: "Pereinamasis paleidimas"
               gradient_end: "Pereinamasis pabaigimas"
               size: "Dydis"
+              spacing_size: "Tarpų dydis"
               show_primary_cta: "Rodyti pirminį CTA"
               show_secondary_cta: "Rodyti antrinį CTA"
               title: "Antraštė"
@@ -391,6 +397,7 @@ lt:
               gradient_start: "Pereinamasis paleidimas"
               gradient_end: "Pereinamasis pabaigimas"
               size: "Dydis"
+              spacing_size: "Tarpų dydis"
               title: "Antraštė"
               title_color: "Antraštės spalva"
               secondary_cta: "Antrinis CTA"
@@ -404,6 +411,7 @@ lt:
               gradient_start: "Pereinamasis paleidimas"
               gradient_end: "Pereinamasis pabaigimas"
               size: "Dydis"
+              spacing_size: "Tarpų dydis"
               show_primary_cta: "Rodyti pirminį CTA"
               show_secondary_cta: "Rodyti antrinį CTA"
               title_color: "Antraštės spalva"
@@ -426,6 +434,7 @@ lt:
               gradient_start: "Pereinamasis paleidimas"
               gradient_end: "Gradianto pabaiga"
               size: "Dydis"
+              spacing_size: "Tarpų dydis"
               title: "Pavadinimas"
               subtitle: "Antraštė"
               title_color: "Pavadinimo spalva"
@@ -446,6 +455,7 @@ lt:
               gradient_start: "Gradianto pradžia"
               gradient_end: "Gradianto pabaiga"
               size: "Dydis"
+              spacing_size: "Tarpų dydis"
               gradient_opacity: "Gradianto nepermatomumas"
               title_color: "Pavadinimo spalva"
               subtitle_color: "Antraštės spalva"
@@ -493,6 +503,7 @@ lt:
               gradient_start: "Gradianto pradžia"
               gradient_end: "Gradianto pabaiga"
               size: "Dydis"
+              spacing_size: "Tarpų dydis"
               with_title: "Rodyti pavadinimą"
               title: "Pavadinimas"
               title_color: "Pavadinimo spalva"
@@ -539,6 +550,7 @@ lt:
               gradient_start: "Gradianto pradžia"
               gradient_end: "Gradianto pabaiga"
               size: "Dydis"
+              spacing_size: "Tarpų dydis"
             blocks:
               label: "Statistika"
               stat:
@@ -552,6 +564,7 @@ lt:
             name: "Atsiliepimas vienas šalia kito"
             settings:
               size: "Dydis"
+              spacing_size: "Tarpų dydis"
             blocks:
               label: "Atsiliepimas"
               testimonial:
@@ -568,8 +581,8 @@ lt:
           testimonial_with_large_avatar:
             name: "Atsiliepimas su dideliu avataru"
             settings:
-              with_large_padding: "Su dideliu užpildu"
               size: "Dydis"
+              spacing_size: "Tarpų dydis"
               content: "Turinys"
               avatar: "Avataras"
               full_name: "Pilnas vardas"
@@ -584,6 +597,7 @@ lt:
               gradient_end: "Gradianto pabaiga"
               layout: "Išdėstymas"
               size: "Dydis"
+              spacing_size: "Tarpų dydis"
               title_color: "Pavadinimo spalva"
               description_color: "Aprašymo spalva"
               image: "Vaizdas"

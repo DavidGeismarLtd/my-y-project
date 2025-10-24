@@ -227,7 +227,7 @@ th:
           content_text_centered:
             name: "ข้อความกึ่งกลาง"
             settings:
-              with_large_padding: "มีระยะขอบขนาดใหญ่"
+              spacing_size: "ขนาดระยะห่าง"
               gradient_start: "จุดเริ่มต้นของการไล่ระดับสี"
               gradient_end: "จุดสิ้นสุดของการไล่ระดับสี"
               size: "ขนาด"
@@ -240,7 +240,7 @@ th:
           content_video:
             name: "วิดีโอเนื้อหา"
             settings:
-              with_large_padding: "มีระยะขอบขนาดใหญ่"
+              spacing_size: "ขนาดระยะห่าง"
               gradient_start: "จุดเริ่มต้นของการไล่ระดับสี"
               gradient_end: "จุดสิ้นสุดของการไล่ระดับสี"
               size: "ขนาด"
@@ -253,6 +253,7 @@ th:
               gradient_end: "จุดสิ้นสุดการไล่สี"
               size: "ขนาด"
               layout: "เค้าโครง"
+              spacing_size: "ขนาดช่องว่าง"
               title: "ชื่อ"
               subtitle: "คำบรรยาย"
               text: "คำอธิบาย"
@@ -279,6 +280,7 @@ th:
               gradient_start: "จุดเริ่มต้นการไล่สี"
               gradient_end: "จุดสิ้นสุดการไล่สี"
               size: "ขนาด"
+              spacing_size: "ขนาดช่องว่าง"
               title: "ชื่อ"
               center_text: "จัดข้อความกึ่งกลาง"
               text: "ข้อความ"
@@ -304,6 +306,7 @@ th:
             name: "แยกการติดต่อพร้อมรูปแบบ"
             settings:
               size: "ขนาด"
+              spacing_size: "ขนาดช่องว่าง"
               title: "ชื่อ"
               subtitle: "คำบรรยาย"
               address: "ที่อยู่"
@@ -326,6 +329,7 @@ th:
               gradient_start: "จุดเริ่มต้นการไล่สี"
               gradient_end: "จุดสิ้นสุดการไล่สี"
               size: "ขนาด"
+              spacing_size: "ขนาดระยะห่าง"
               title: "ชื่อ"
               subtitle: "คำบรรยาย"
               layout: "เค้าโครง"
@@ -359,6 +363,7 @@ th:
               gradient_start: "จุดเริ่มต้นของการไล่ระดับสี"
               gradient_end: "จุดสิ้นสุดของการไล่ระดับสี"
               size: "ขนาด"
+              spacing_size: "ขนาดระยะห่าง"
               show_primary_cta: "แสดง CTA หลัก"
               show_secondary_cta: "แสดง CTA รอง"
               title: "ชื่อ"
@@ -375,6 +380,7 @@ th:
               gradient_start: "จุดเริ่มต้นการไล่ระดับสี"
               gradient_end: "จุดสิ้นสุดการไล่ระดับสี"
               size: "ขนาด"
+              spacing_size: "ขนาดระยะห่าง"
               show_primary_cta: "แสดง CTA หลัก"
               show_secondary_cta: "แสดง CTA รอง"
               title: "ชื่อ"
@@ -391,6 +397,7 @@ th:
               gradient_start: "จุดเริ่มต้นการไล่ระดับสี"
               gradient_end: "จุดสิ้นสุดการไล่ระดับสี"
               size: "ขนาด"
+              spacing_size: "ขนาดระยะห่าง"
               title: "ชื่อ"
               title_color: "สีของชื่อเรื่อง"
               secondary_cta: "CTA รอง"
@@ -404,6 +411,7 @@ th:
               gradient_start: "จุดเริ่มต้นการไล่ระดับสี"
               gradient_end: "จุดสิ้นสุดการไล่ระดับสี"
               size: "ขนาด"
+              spacing_size: "ขนาดระยะห่าง"
               show_primary_cta: "แสดง CTA หลัก"
               show_secondary_cta: "แสดง CTA รอง"
               title_color: "สีของชื่อเรื่อง"
@@ -426,6 +434,7 @@ th:
               gradient_start: "จุดเริ่มต้นการไล่ระดับสี"
               gradient_end: "จุดสิ้นสุดการไล่ระดับสี"
               size: "ขนาด"
+              spacing_size: "ขนาดระยะห่าง"
               title: "ชื่อ"
               subtitle: "คำบรรยาย"
               title_color: "สีของชื่อเรื่อง"
@@ -446,6 +455,7 @@ th:
               gradient_start: "จุดเริ่มต้นการไล่ระดับสี"
               gradient_end: "จุดสิ้นสุดการไล่ระดับสี"
               size: "ขนาด"
+              spacing_size: "ขนาดระยะห่าง"
               gradient_opacity: "ความทึบของการไล่ระดับสี"
               title_color: "สีของชื่อเรื่อง"
               subtitle_color: "สีของคำบรรยาย"
@@ -493,6 +503,7 @@ th:
               gradient_start: "จุดเริ่มต้นการไล่ระดับสี"
               gradient_end: "จุดสิ้นสุดการไล่ระดับสี"
               size: "ขนาด"
+              spacing_size: "ขนาดระยะห่าง"
               with_title: "แสดงชื่อเรื่อง"
               title: "ชื่อ"
               title_color: "สีของชื่อเรื่อง"
@@ -539,6 +550,7 @@ th:
               gradient_start: "จุดเริ่มต้นการไล่ระดับสี"
               gradient_end: "จุดสิ้นสุดการไล่ระดับสี"
               size: "ขนาด"
+              spacing_size: "ขนาดระยะห่าง"
             blocks:
               label: "สถิติ"
               stat:
@@ -552,6 +564,7 @@ th:
             name: "คำนิยมแบบเคียงข้างกัน"
             settings:
               size: "ขนาด"
+              spacing_size: "ขนาดระยะห่าง"
             blocks:
               label: "คำรับรอง"
               testimonial:
@@ -568,8 +581,8 @@ th:
           testimonial_with_large_avatar:
             name: "คำนิยมพร้อมอวาตาร์ขนาดใหญ่"
             settings:
-              with_large_padding: "มีการเว้นระยะขอบขนาดใหญ่"
               size: "ขนาด"
+              spacing_size: "ขนาดระยะห่าง"
               content: "เนื้อหา"
               avatar: "ภาพประจำตัว"
               full_name: "ชื่อเต็ม"
@@ -584,6 +597,7 @@ th:
               gradient_end: "จุดสิ้นสุดการไล่ระดับสี"
               layout: "เค้าโครง"
               size: "ขนาด"
+              spacing_size: "ขนาดระยะห่าง"
               title_color: "สีของชื่อเรื่อง"
               description_color: "สีของคำอธิบาย"
               image: "รูปภาพ"

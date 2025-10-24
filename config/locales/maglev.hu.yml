@@ -227,7 +227,7 @@ hu:
           content_text_centered:
             name: "Középre igazított szöveg"
             settings:
-              with_large_padding: "Nagy margóval"
+              spacing_size: "Térköz mérete"
               gradient_start: "Színátmenet kezdete"
               gradient_end: "Színátmenet vége"
               size: "Méret"
@@ -240,7 +240,7 @@ hu:
           content_video:
             name: "Tartalmi videó"
             settings:
-              with_large_padding: "Nagy margóval"
+              spacing_size: "Térköz mérete"
               gradient_start: "Színátmenet kezdete"
               gradient_end: "Színátmenet vége"
               size: "Méret"
@@ -253,6 +253,7 @@ hu:
               gradient_end: "Gradiens vége"
               size: "Méret"
               layout: "Elrendezés"
+              spacing_size: "Térközméret"
               title: "Cím"
               subtitle: "Felirat"
               text: "Leírás"
@@ -279,6 +280,7 @@ hu:
               gradient_start: "Gradiens kezdete"
               gradient_end: "Gradiens vége"
               size: "Méret"
+              spacing_size: "Térközméret"
               title: "Cím"
               center_text: "Szöveg igazítása középre"
               text: "Szöveg"
@@ -304,6 +306,7 @@ hu:
             name: "Kapcsolatfelvétel mintával elosztva"
             settings:
               size: "Méret"
+              spacing_size: "Térközméret"
               title: "Cím"
               subtitle: "Felirat"
               address: "Cím"
@@ -326,6 +329,7 @@ hu:
               gradient_start: "Gradiens kezdete"
               gradient_end: "Gradiens vége"
               size: "Méret"
+              spacing_size: "Térköz mérete"
               title: "Cím"
               subtitle: "Felirat"
               layout: "Elrendezés"
@@ -359,6 +363,7 @@ hu:
               gradient_start: "Átmenet kezdete"
               gradient_end: "Átmenet vége"
               size: "Méret"
+              spacing_size: "Térköz mérete"
               show_primary_cta: "Elsődleges CTA megjelenítése"
               show_secondary_cta: "Másodlagos CTA megjelenítése"
               title: "Cím"
@@ -375,6 +380,7 @@ hu:
               gradient_start: "Átmenet kezdete"
               gradient_end: "Átmenet vége"
               size: "Méret"
+              spacing_size: "Térköz mérete"
               show_primary_cta: "Elsődleges CTA megjelenítése"
               show_secondary_cta: "Másodlagos CTA megjelenítése"
               title: "Cím"
@@ -391,6 +397,7 @@ hu:
               gradient_start: "Átmenet kezdete"
               gradient_end: "Átmenet vége"
               size: "Méret"
+              spacing_size: "Térköz mérete"
               title: "Cím"
               title_color: "Cím színe"
               secondary_cta: "Másodlagos CTA"
@@ -404,6 +411,7 @@ hu:
               gradient_start: "Átmenet kezdete"
               gradient_end: "Átmenet vége"
               size: "Méret"
+              spacing_size: "Térköz mérete"
               show_primary_cta: "Elsődleges CTA megjelenítése"
               show_secondary_cta: "Másodlagos CTA megjelenítése"
               title_color: "Cím színe"
@@ -426,6 +434,7 @@ hu:
               gradient_start: "Átmenet kezdete"
               gradient_end: "Átmenet vége"
               size: "Méret"
+              spacing_size: "Térköz mérete"
               title: "Cím"
               subtitle: "Felirat"
               title_color: "Cím színe"
@@ -446,6 +455,7 @@ hu:
               gradient_start: "Átmenet kezdete"
               gradient_end: "Átmenet vége"
               size: "Méret"
+              spacing_size: "Térköz mérete"
               gradient_opacity: "Átmenet átlátszatlansága"
               title_color: "Cím színe"
               subtitle_color: "Felirat színe"
@@ -493,6 +503,7 @@ hu:
               gradient_start: "Átmenet kezdete"
               gradient_end: "Átmenet vége"
               size: "Méret"
+              spacing_size: "Térköz mérete"
               with_title: "Cím megjelenítése"
               title: "Cím"
               title_color: "Cím színe"
@@ -539,6 +550,7 @@ hu:
               gradient_start: "Átmenet kezdete"
               gradient_end: "Átmenet vége"
               size: "Méret"
+              spacing_size: "Térköz mérete"
             blocks:
               label: "Statisztika"
               stat:
@@ -552,6 +564,7 @@ hu:
             name: "Egymás melletti ajánlás"
             settings:
               size: "Méret"
+              spacing_size: "Térköz mérete"
             blocks:
               label: "Vélemény"
               testimonial:
@@ -568,8 +581,8 @@ hu:
           testimonial_with_large_avatar:
             name: "Ajánlás nagy avatarral"
             settings:
-              with_large_padding: "Nagy margóval"
               size: "Méret"
+              spacing_size: "Térköz mérete"
               content: "Tartalom"
               avatar: "Avatar"
               full_name: "Teljes név"
@@ -584,6 +597,7 @@ hu:
               gradient_end: "Átmenet vége"
               layout: "Elrendezés"
               size: "Méret"
+              spacing_size: "Térköz mérete"
               title_color: "Cím színe"
               description_color: "Leírás színe"
               image: "Kép"

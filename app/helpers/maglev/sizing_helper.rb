@@ -85,6 +85,28 @@ module Maglev::SizingHelper
     end
   end
 
+  def maglev_section_max_width(size = 'medium')
+    case size.to_s.downcase
+    when 'small'
+      'max-w-4xl'
+    when 'large'
+      'max-w-[95rem]'
+    else # medium (default)
+      'max-w-7xl'
+    end
+  end
+
+  def maglev_section_padding(size = 'medium')
+    case size.to_s.downcase
+    when 'small'
+      'py-12'
+    when 'large'
+      'py-24'
+    else # medium (default)
+      'py-20'
+    end
+  end
+
   # Convenience method to get all sizing classes at once
   def maglev_sizing_classes(size = 'medium')
     {

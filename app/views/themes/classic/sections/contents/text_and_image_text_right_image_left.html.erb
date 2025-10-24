@@ -1,5 +1,7 @@
-<%= maglev_section.wrapper_tag.section class: "#{maglev_section_spacing(maglev_section.settings.size)}", style: "background-image: linear-gradient(to right, #{section.settings.gradient_start}, #{section.settings.gradient_end});", role: "region", "aria-label": t('maglev.themes.classic.sections.text_and_image_text_right_image_left.accessibility.section_label') do %>
-  <div class="container mx-auto max-w-7xl px-6 lg:px-8 flex flex-col lg:flex-row items-start space-y-8 lg:space-y-0 <%= maglev_section.settings.layout.to_s.strip == 'text-left' ? 'lg:flex-row-reverse' : '' %>">
+<% section_padding = maglev_section_padding(maglev_section.settings.spacing_size) %>
+<% section_max_width = maglev_section_max_width(maglev_section.settings.spacing_size) %>
+<%= maglev_section.wrapper_tag.section class: "#{section_padding}", style: "background-image: linear-gradient(to right, #{section.settings.gradient_start}, #{section.settings.gradient_end});", role: "region", "aria-label": t('maglev.themes.classic.sections.text_and_image_text_right_image_left.accessibility.section_label') do %>
+  <div class="container mx-auto <%= section_max_width %> px-6 lg:px-8 flex flex-col lg:flex-row items-start space-y-8 lg:space-y-0 <%= maglev_section.settings.layout.to_s.strip == 'text-left' ? 'lg:flex-row-reverse' : '' %>">
 
     <!-- Image/Video on the left -->
     <div class="w-full lg:w-1/2 lg:px-4">

@@ -227,7 +227,7 @@ pl:
           content_text_centered:
             name: "Tekst wyśrodkowany"
             settings:
-              with_large_padding: "Z dużym odstępem"
+              spacing_size: "Rozmiar odstępu"
               gradient_start: "Początek gradientu"
               gradient_end: "Koniec gradientu"
               size: "Rozmiar"
@@ -240,7 +240,7 @@ pl:
           content_video:
             name: "Wideo z treści"
             settings:
-              with_large_padding: "Z dużym odstępem"
+              spacing_size: "Rozmiar odstępu"
               gradient_start: "Początek gradientu"
               gradient_end: "Koniec gradientu"
               size: "Rozmiar"
@@ -253,6 +253,7 @@ pl:
               gradient_end: "Koniec gradientu"
               size: "Rozmiar"
               layout: "Układ"
+              spacing_size: "Rozmiar odstępu"
               title: "Nazwa"
               subtitle: "Podtytuł"
               text: "Opis"
@@ -279,6 +280,7 @@ pl:
               gradient_start: "Początek gradientu"
               gradient_end: "Koniec gradientu"
               size: "Rozmiar"
+              spacing_size: "Rozmiar odstępu"
               title: "Nazwa"
               center_text: "Wyśrodkuj tekst"
               text: "Tekst"
@@ -304,6 +306,7 @@ pl:
             name: "Kontakt podzielony z wzorem"
             settings:
               size: "Rozmiar"
+              spacing_size: "Rozmiar odstępu"
               title: "Nazwa"
               subtitle: "Podtytuł"
               address: "Adres"
@@ -326,6 +329,7 @@ pl:
               gradient_start: "Początek gradientu"
               gradient_end: "Koniec gradientu"
               size: "Rozmiar"
+              spacing_size: "Wielkość odstępu"
               title: "Nazwa"
               subtitle: "Podtytuł"
               layout: "Układ"
@@ -359,6 +363,7 @@ pl:
               gradient_start: "Początek gradientu"
               gradient_end: "Koniec gradientu"
               size: "Rozmiar"
+              spacing_size: "Wielkość odstępu"
               show_primary_cta: "Pokaż główne CTA"
               show_secondary_cta: "Pokaż drugorzędne CTA"
               title: "Nazwa"
@@ -375,6 +380,7 @@ pl:
               gradient_start: "Początek gradientu"
               gradient_end: "Koniec gradientu"
               size: "Rozmiar"
+              spacing_size: "Wielkość odstępu"
               show_primary_cta: "Pokaż główne CTA"
               show_secondary_cta: "Pokaż drugorzędne CTA"
               title: "Nazwa"
@@ -391,6 +397,7 @@ pl:
               gradient_start: "Początek gradientu"
               gradient_end: "Koniec gradientu"
               size: "Rozmiar"
+              spacing_size: "Wielkość odstępu"
               title: "Nazwa"
               title_color: "Kolor tytułu"
               secondary_cta: "Drugie wezwanie do działania"
@@ -404,6 +411,7 @@ pl:
               gradient_start: "Początek gradientu"
               gradient_end: "Koniec gradientu"
               size: "Rozmiar"
+              spacing_size: "Wielkość odstępu"
               show_primary_cta: "Pokaż główne CTA"
               show_secondary_cta: "Pokaż drugorzędne CTA"
               title_color: "Kolor tytułu"
@@ -426,6 +434,7 @@ pl:
               gradient_start: "Początek gradientu"
               gradient_end: "Koniec gradientu"
               size: "Rozmiar"
+              spacing_size: "Wielkość odstępu"
               title: "Nazwa"
               subtitle: "Podtytuł"
               title_color: "Kolor tytułu"
@@ -446,6 +455,7 @@ pl:
               gradient_start: "Początek gradientu"
               gradient_end: "Koniec gradientu"
               size: "Rozmiar"
+              spacing_size: "Wielkość odstępu"
               gradient_opacity: "Przezroczystość gradientu"
               title_color: "Kolor tytułu"
               subtitle_color: "Kolor podtytułu"
@@ -493,6 +503,7 @@ pl:
               gradient_start: "Początek gradientu"
               gradient_end: "Koniec gradientu"
               size: "Rozmiar"
+              spacing_size: "Wielkość odstępu"
               with_title: "Pokaż tytuł"
               title: "Nazwa"
               title_color: "Kolor tytułu"
@@ -539,6 +550,7 @@ pl:
               gradient_start: "Początek gradientu"
               gradient_end: "Koniec gradientu"
               size: "Rozmiar"
+              spacing_size: "Wielkość odstępu"
             blocks:
               label: "Statystyka"
               stat:
@@ -552,6 +564,7 @@ pl:
             name: "Referencje obok siebie"
             settings:
               size: "Rozmiar"
+              spacing_size: "Wielkość odstępu"
             blocks:
               label: "Referencja"
               testimonial:
@@ -568,8 +581,8 @@ pl:
           testimonial_with_large_avatar:
             name: "Referencje z dużym awatarem"
             settings:
-              with_large_padding: "Z dużym odstępem"
               size: "Rozmiar"
+              spacing_size: "Wielkość odstępu"
               content: "Treści"
               avatar: "Awatara"
               full_name: "Nazwisko i imię"
@@ -584,6 +597,7 @@ pl:
               gradient_end: "Koniec gradientu"
               layout: "Układ"
               size: "Rozmiar"
+              spacing_size: "Wielkość odstępu"
               title_color: "Kolor tytułu"
               description_color: "Kolor opisu"
               image: "Obraz"
