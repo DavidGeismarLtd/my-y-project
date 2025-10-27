@@ -176,6 +176,7 @@ sr-Latn:
           hero_split_with_image:
             name: "Podeljeno sa slikom"
             settings:
+              spacing_size: "Veličina razmaka"
               gradient_start: "Početak gradijenta"
               gradient_end: "Kraj gradijenta"
               size: "Veličina"
@@ -422,6 +423,8 @@ sr-Latn:
               image_alt: "Ilustracija poziva na akciju"
           underline_cta:
             name: "Podvuci CTA"
+            settings:
+              spacing_size: "Veličina razmaka"
             blocks:
               label: "CTA blokovi"
               list_item:
@@ -485,6 +488,7 @@ sr-Latn:
           highlight_simple:
             name: "Isticanje jednostavno"
             settings:
+              spacing_size: "Veličina razmaka"
               gradient_start: "Početak gradijenta"
               gradient_end: "Kraj gradijenta"
               size: "Veličina"

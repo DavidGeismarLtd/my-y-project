@@ -70,6 +70,7 @@ settings:
       - label: "Image Left"
         value: "image-left"
     default: "image-right"
+    advanced: true
 
   - label: "Title"
     id: title

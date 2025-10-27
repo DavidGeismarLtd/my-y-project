@@ -176,6 +176,7 @@ zh:
           hero_split_with_image:
             name: "分割圖片"
             settings:
+              spacing_size: "間距大小"
               gradient_start: "漸層開始"
               gradient_end: "漸層結束"
               size: "尺寸"
@@ -422,6 +423,8 @@ zh:
               image_alt: "行動呼籲插圖"
           underline_cta:
             name: "底線行動呼籲"
+            settings:
+              spacing_size: "間距大小"
             blocks:
               label: "行動呼籲區塊"
               list_item:
@@ -485,6 +488,7 @@ zh:
           highlight_simple:
             name: "簡易強調"
             settings:
+              spacing_size: "間距大小"
               gradient_start: "漸層開始"
               gradient_end: "漸層結束"
               size: "大小"

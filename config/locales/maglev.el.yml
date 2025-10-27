@@ -176,6 +176,7 @@ el:
           hero_split_with_image:
             name: "Διαίρεση με εικόνα"
             settings:
+              spacing_size: "Μέγεθος διαστήματος"
               gradient_start: "Έναρξη διαβάθμισης"
               gradient_end: "Λήξη διαβάθμισης"
               size: "Μέγεθος"
@@ -422,6 +423,8 @@ el:
               image_alt: "Εικονογράφηση πρόσκλησης σε δράση"
           underline_cta:
             name: "Υπογράμμιση CTA"
+            settings:
+              spacing_size: "Μέγεθος διαστήματος"
             blocks:
               label: "Μπλοκ CTA"
               list_item:
@@ -485,6 +488,7 @@ el:
           highlight_simple:
             name: "Απλό τονισμένο"
             settings:
+              spacing_size: "Μέγεθος διαστήματος"
               gradient_start: "Έναρξη διαβάθμισης"
               gradient_end: "Λήξη διαβάθμισης"
               size: "Μέγεθος"

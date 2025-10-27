@@ -176,6 +176,7 @@ ru:
           hero_split_with_image:
             name: "Разделить с изображением"
             settings:
+              spacing_size: "Размер интервала"
               gradient_start: "Начало градиента"
               gradient_end: "Конец градиента"
               size: "Размер"
@@ -422,6 +423,8 @@ ru:
               image_alt: "Иллюстрация призыва к действию"
           underline_cta:
             name: "CTA с подчеркиванием"
+            settings:
+              spacing_size: "Размер интервала"
             blocks:
               label: "Блоки CTA"
               list_item:
@@ -485,6 +488,7 @@ ru:
           highlight_simple:
             name: "Простое выделение"
             settings:
+              spacing_size: "Размер интервала"
               gradient_start: "Начало градиента"
               gradient_end: "Конец градиента"
               size: "Размер"

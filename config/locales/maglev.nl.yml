@@ -176,6 +176,7 @@ nl:
           hero_split_with_image:
             name: "Gesplitst met afbeelding"
             settings:
+              spacing_size: "Afstand grootte"
               gradient_start: "Start verloop"
               gradient_end: "Einde verloop"
               size: "Grootte"
@@ -422,6 +423,8 @@ nl:
               image_alt: "Illustratie van oproep tot actie"
           underline_cta:
             name: "CTA onderstrepen"
+            settings:
+              spacing_size: "Afstand grootte"
             blocks:
               label: "CTA-blokken"
               list_item:
@@ -485,6 +488,7 @@ nl:
           highlight_simple:
             name: "Eenvoudige markering"
             settings:
+              spacing_size: "Afstand grootte"
               gradient_start: "Start verloop"
               gradient_end: "Einde verloop"
               size: "Grootte"

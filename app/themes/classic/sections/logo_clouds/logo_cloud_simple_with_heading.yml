@@ -21,12 +21,6 @@ category: logo_clouds
 # A setting type can be one of the following values: text, image, link, collection_item, checkbox, color and icon.
 # Please visit: https://docs.maglev.dev/concepts/setting for more explanation.
 settings:
-  - label: "with large padding"
-    id: with_large_padding
-    type: checkbox
-    default: false
-    advanced: true
-
   - label: "Gradient Start"
     id: gradient_start
     type: color
@@ -70,7 +64,6 @@ settings:
   - label: "Show title"
     id: with_title
     type: checkbox
-    advanced: true
     default: true
 
   - label: "Title"
@@ -108,7 +101,6 @@ blocks_label: "Logo"
 # (it's also be useful when taking a screenshot of the section).
 sample:
   settings:
-    with_large_padding: false
     gradient_start: "#ffffff"
     gradient_end: "#FFFFFF"
     size: "medium"

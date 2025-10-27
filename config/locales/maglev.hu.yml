@@ -176,6 +176,7 @@ hu:
           hero_split_with_image:
             name: "Megosztás képpel"
             settings:
+              spacing_size: "Térköz mérete"
               gradient_start: "Színátmenet kezdete"
               gradient_end: "Színátmenet vége"
               size: "Méret"
@@ -422,6 +423,8 @@ hu:
               image_alt: "Cselekvésre ösztönző illusztráció"
           underline_cta:
             name: "Aláhúzott CTA"
+            settings:
+              spacing_size: "Térköz mérete"
             blocks:
               label: "CTA-blokkok"
               list_item:
@@ -485,6 +488,7 @@ hu:
           highlight_simple:
             name: "Egyszerű kiemelés"
             settings:
+              spacing_size: "Térköz mérete"
               gradient_start: "Átmenet kezdete"
               gradient_end: "Átmenet vége"
               size: "Méret"

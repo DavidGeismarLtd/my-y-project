@@ -20,6 +20,19 @@ singleton: true
 # A setting type can be one of the following values: text, image, link, collection_item, checkbox, color and icon.
 # Please visit: https://docs.maglev.dev/concepts/setting for more explanation.
 settings:
+  - label: "Spacing size"
+    id: spacing_size
+    type: select
+    select_options:
+      - label: "Small"
+        value: "small"
+      - label: "Medium"
+        value: "medium"
+      - label: "Large"
+        value: "large"
+    default: "medium"
+    advanced: true
+
   - label: "Gradient Start"
     id: gradient_start
     type: color
@@ -35,13 +48,6 @@ settings:
   - label: "Show primary cta"
     id: show_primary_cta
     type: checkbox
-    advanced: true
-    default: true
-
-  - label: "Show secondary cta"
-    id: show_secondary_cta
-    type: checkbox
-    advanced: true
     default: true
 
   - label: "Primary CTA link"
@@ -51,6 +57,11 @@ settings:
     default:
       text: "Get Started"
       href: "#"
+
+  - label: "Show secondary cta"
+    id: show_secondary_cta
+    type: checkbox
+    default: true
 
   - label: "Secondary CTA link"
     id: secondary_cta_link
@@ -108,6 +119,7 @@ settings:
 # (it's also be useful when taking a screenshot of the section).
 sample:
   settings:
+    spacing_size: "medium"
     title: "Data to enrich your online business"
     subtitle: "Your business growth partner"
     body: "Value your time and money"

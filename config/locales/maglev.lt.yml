@@ -176,6 +176,7 @@ lt:
           hero_split_with_image:
             name: "Padalinta su vaizdu"
             settings:
+              spacing_size: "Tarpų dydis"
               gradient_start: "Gradiento pradžia"
               gradient_end: "Gradiento pabaiga"
               size: "Dydis"
@@ -422,6 +423,8 @@ lt:
               image_alt: "Raginkite veikti iliustracija"
           underline_cta:
             name: "Pabraukti CTA"
+            settings:
+              spacing_size: "Tarpų dydis"
             blocks:
               label: "CTA blokai"
               list_item:
@@ -485,6 +488,7 @@ lt:
           highlight_simple:
             name: "Paprastas paryškinimas"
             settings:
+              spacing_size: "Tarpų dydis"
               gradient_start: "Gradianto pradžia"
               gradient_end: "Gradianto pabaiga"
               size: "Dydis"

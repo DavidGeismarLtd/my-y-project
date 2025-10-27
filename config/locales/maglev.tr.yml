@@ -176,6 +176,7 @@ tr:
           hero_split_with_image:
             name: "Resim ile bölünmüş"
             settings:
+              spacing_size: "Boşluk boyutu"
               gradient_start: "Gradyan başlangıcı"
               gradient_end: "Gradyan sonu"
               size: "Boyut"
@@ -422,6 +423,8 @@ tr:
               image_alt: "Harekete geçirici mesaj çizimi"
           underline_cta:
             name: "Altı çizili CTA"
+            settings:
+              spacing_size: "Boşluk boyutu"
             blocks:
               label: "CTA Blokları"
               list_item:
@@ -485,6 +488,7 @@ tr:
           highlight_simple:
             name: "Basit vurgu"
             settings:
+              spacing_size: "Boşluk boyutu"
               gradient_start: "Gradyan başlangıcı"
               gradient_end: "Gradyan sonu"
               size: "Boyut"

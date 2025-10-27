@@ -176,6 +176,7 @@ en-CA:
           hero_split_with_image:
             name: "Split with image"
             settings:
+              spacing_size: "Spacing size"
               gradient_start: "Gradient start"
               gradient_end: "Gradient end"
               size: "Size"
@@ -422,6 +423,8 @@ en-CA:
               image_alt: "Call to action illustration"
           underline_cta:
             name: "Underline CTA"
+            settings:
+              spacing_size: "Spacing size"
             blocks:
               label: "CTA Blocks"
               list_item:
@@ -485,6 +488,7 @@ en-CA:
           highlight_simple:
             name: "Highlight simple"
             settings:
+              spacing_size: "Spacing size"
               gradient_start: "Gradient start"
               gradient_end: "Gradient end"
               size: "Size"

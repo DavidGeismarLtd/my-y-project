@@ -176,6 +176,7 @@ ro:
           hero_split_with_image:
             name: "Împarte cu imagine"
             settings:
+              spacing_size: "Dimensiunea spațiului"
               gradient_start: "Început gradient"
               gradient_end: "Sfârșit gradient"
               size: "Dimensiune"
@@ -422,6 +423,8 @@ ro:
               image_alt: "Ilustrație de îndemn la acțiune"
           underline_cta:
             name: "Subliniază CTA"
+            settings:
+              spacing_size: "Dimensiunea spațiului"
             blocks:
               label: "Blocuri CTA"
               list_item:
@@ -485,6 +488,7 @@ ro:
           highlight_simple:
             name: "Evidențiere simplă"
             settings:
+              spacing_size: "Dimensiunea spațiului"
               gradient_start: "Început gradient"
               gradient_end: "Sfârșit gradient"
               size: "Dimensiune"

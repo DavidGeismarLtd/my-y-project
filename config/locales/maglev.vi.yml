@@ -176,6 +176,7 @@ vi:
           hero_split_with_image:
             name: "Phân chia với hình ảnh"
             settings:
+              spacing_size: "Kích thước khoảng cách"
               gradient_start: "Bắt đầu gradient"
               gradient_end: "Kết thúc gradient"
               size: "Kích thước"
@@ -422,6 +423,8 @@ vi:
               image_alt: "Minh họa kêu gọi hành động"
           underline_cta:
             name: "Gạch chân CTA"
+            settings:
+              spacing_size: "Kích thước khoảng cách"
             blocks:
               label: "Khối CTA"
               list_item:
@@ -485,6 +488,7 @@ vi:
           highlight_simple:
             name: "Nổi bật đơn giản"
             settings:
+              spacing_size: "Kích thước khoảng cách"
               gradient_start: "Bắt đầu gradient"
               gradient_end: "Kết thúc gradient"
               size: "Kích thước"
