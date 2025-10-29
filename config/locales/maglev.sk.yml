@@ -176,6 +176,7 @@ sk:
           hero_split_with_image:
             name: "Rozdelené s obrázkom"
             settings:
+              spacing_size: "Veľkosť medzery"
               gradient_start: "Začiatok prechodu"
               gradient_end: "Koniec prechodu"
               size: "Veľkosť"
@@ -422,6 +423,8 @@ sk:
               image_alt: "Ilustrácia výzvy na akciu"
           underline_cta:
             name: "Podčiarknutie CTA"
+            settings:
+              spacing_size: "Veľkosť medzery"
             blocks:
               label: "Bloky CTA"
               list_item:
@@ -485,6 +488,7 @@ sk:
           highlight_simple:
             name: "Jednoduché zvýraznenie"
             settings:
+              spacing_size: "Veľkosť medzery"
               gradient_start: "Začiatok prechodu"
               gradient_end: "Koniec prechodu"
               size: "Veľkosť"

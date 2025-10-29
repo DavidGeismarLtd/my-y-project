@@ -1,8 +1,22 @@
+<%
+  # Custom spacing for hero section
+  hero_padding = case maglev_section.settings.spacing_size.to_s.downcase
+    when 'small' then 'py-20'
+    when 'large' then 'py-48'
+    else 'py-36' # medium
+  end
+
+  hero_max_width = case maglev_section.settings.spacing_size.to_s.downcase
+    when 'small' then 'max-w-4xl'
+    when 'large' then 'max-w-[95rem]'
+    else 'max-w-7xl' # medium
+  end
+%>
 
 <%= maglev_section.wrapper_tag.section class: "relative", style: "background-image: linear-gradient(to right, #{section.settings.gradient_start}, #{section.settings.gradient_end});", role: "banner", "aria-label": t('maglev.themes.classic.sections.hero_split_with_image.accessibility.section_label') do %>
 
-  <div class="mx-auto max-w-7xl lg:grid lg:grid-cols-12 lg:gap-x-8 lg:px-8">
-    <div class="px-6 pb-24 pt-24 sm:pb-32 lg:col-span-7 lg:px-0 lg:pb-36 lg:pt-36 xl:col-span-6">
+  <div class="mx-auto <%= hero_max_width %> lg:grid lg:grid-cols-12 lg:gap-x-8 lg:px-8">
+    <div class="px-6 <%= hero_padding %> lg:col-span-7 lg:px-0 xl:col-span-6">
       <div class="mx-auto max-w-lg lg:mx-0">
         <%= maglev_section.setting_tag :title, html_tag: "h1", class: "text-[32px] font-bold leading-[normal]", style: "color: #{section.settings.title_color}" %>
         <%= maglev_section.setting_tag :subtitle, html_tag: "h2", class: "section-subtitle text-[var(--btn-primary-background-color)] text-xl font-semibold leading-[normal] mb-[16px] mt-[12px]" %>

@@ -176,6 +176,7 @@ es:
           hero_split_with_image:
             name: "Dividir con imagen"
             settings:
+              spacing_size: "Tamaño del espaciado"
               gradient_start: "Inicio del degradado"
               gradient_end: "Fin del degradado"
               size: "Tamaño"
@@ -422,6 +423,8 @@ es:
               image_alt: "Ilustración de llamada a la acción"
           underline_cta:
             name: "Subrayar CTA"
+            settings:
+              spacing_size: "Tamaño del espaciado"
             blocks:
               label: "Bloques de CTA"
               list_item:
@@ -485,6 +488,7 @@ es:
           highlight_simple:
             name: "Destacado simple"
             settings:
+              spacing_size: "Tamaño del espaciado"
               gradient_start: "Inicio del degradado"
               gradient_end: "Fin del degradado"
               size: "Tamaño"

@@ -53,12 +53,6 @@ settings:
   default: "medium"
   advanced: true
 
-- label: "with large padding"
-  id: with_large_padding
-  type: checkbox
-  default: false
-  advanced: true
-
 
 - label: "Gradient Start"
   id: gradient_start
@@ -71,19 +65,6 @@ settings:
   type: color
   default: '#FFFFFF'
   advanced: true
-
-- label: "Show primary cta"
-  id: show_primary_cta
-  type: checkbox
-  advanced: true
-  default: true
-
-- label: "Show secondary cta"
-  id: show_secondary_cta
-  type: checkbox
-  advanced: true
-  default: true
-
 
 - label: "Title"
   id: title
@@ -113,19 +94,27 @@ settings:
 # Definition of the blocks.
 # You can define as many types of blocks as you want.
 # Definition of the blocks.
+- label: "Show primary cta"
+  id: show_primary_cta
+  type: checkbox
+  default: true
+
 - label: "Primary CTA"
   id: primary_cta
   type: link
-  default: "#"
   with_text: true
   default:
     text: "S'abonner"
     href: "#"
 
+- label: "Show secondary cta"
+  id: show_secondary_cta
+  type: checkbox
+  default: true
+
 - label: "Secondary CTA"
   id: secondary_cta
   type: link
-  default: "#"
   with_text: true
   default:
     text: "Découvrez notre catalogue"

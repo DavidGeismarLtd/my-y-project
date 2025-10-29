@@ -176,6 +176,7 @@ fr:
           hero_split_with_image:
             name: "Séparation avec image"
             settings:
+              spacing_size: "Taille de l'espacement"
               gradient_start: "Début du dégradé"
               gradient_end: "Fin du dégradé"
               size: "Taille"
@@ -422,6 +423,8 @@ fr:
               image_alt: "Illustration d'appel à l'action"
           underline_cta:
             name: "Souligner l'appel à l'action"
+            settings:
+              spacing_size: "Taille de l'espacement"
             blocks:
               label: "Blocs d'appel à l'action"
               list_item:
@@ -485,6 +488,7 @@ fr:
           highlight_simple:
             name: "Mise en valeur simple"
             settings:
+              spacing_size: "Taille de l'espacement"
               gradient_start: "Début du dégradé"
               gradient_end: "Fin du dégradé"
               size: "Taille"

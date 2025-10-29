@@ -176,6 +176,7 @@ he:
           hero_split_with_image:
             name: "חלוקה עם תמונה"
             settings:
+              spacing_size: "גודל ריווח"
               gradient_start: "תחילת דהייה"
               gradient_end: "סיום דהייה"
               size: "גודל"
@@ -422,6 +423,8 @@ he:
               image_alt: "איור קריאה לפעולה"
           underline_cta:
             name: "קו תחתון לקריאה לפעולה"
+            settings:
+              spacing_size: "גודל ריווח"
             blocks:
               label: "בלוקים של קריאה לפעולה"
               list_item:
@@ -485,6 +488,7 @@ he:
           highlight_simple:
             name: "הדגשה פשוטה"
             settings:
+              spacing_size: "גודל ריווח"
               gradient_start: "תחילת דהייה"
               gradient_end: "סיום דהייה"
               size: "גודל"

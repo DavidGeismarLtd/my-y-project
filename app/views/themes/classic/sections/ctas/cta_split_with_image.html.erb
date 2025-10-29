@@ -1,8 +1,8 @@
 <% section_padding = maglev_section_padding(maglev_section.settings.spacing_size) %>
 <% section_max_width = maglev_section_max_width(maglev_section.settings.spacing_size) %>
 
-<%= maglev_section.wrapper_tag.section class: "px-3 #{section_padding} sm:px-3 lg:px-4", role: "region", "aria-label": t('maglev.themes.classic.sections.cta_split_with_image.accessibility.section_label') do %>
-  <div style="background-image: linear-gradient(to right, <%= section.settings.gradient_start %>, <%= section.settings.gradient_end %>);">
+<%= maglev_section.wrapper_tag.section class: "px-3 #{section_padding} sm:px-3 lg:px-4", style: "background-image: linear-gradient(to right, #{section.settings.gradient_start}, #{section.settings.gradient_end});", role: "region", "aria-label": t('maglev.themes.classic.sections.cta_split_with_image.accessibility.section_label') do %>
+  <div>
     <div class="mx-auto <%= section_max_width %> px-6 lg:flex lg:items-center lg:justify-between lg:px-8 lg:gap-8">
       <div class="lg:flex lg:flex-grow lg:flex-col lg:items-start lg:justify-between lg:w-1/2">
         <%= maglev_section.setting_tag :title, html_tag: "h2", class: "#{maglev_title_classes(maglev_section.settings.size)} font-bold tracking-tight text-black", style: "color: #{section.settings.title_color};"  %>

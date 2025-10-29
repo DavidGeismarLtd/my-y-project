@@ -176,6 +176,7 @@ bg:
           hero_split_with_image:
             name: "Разделяне с изображение"
             settings:
+              spacing_size: "Размер на разстоянието"
               gradient_start: "Начало на градиента"
               gradient_end: "Край на градиента"
               size: "Размер"
@@ -422,6 +423,8 @@ bg:
               image_alt: "Илюстрация за призив към действие"
           underline_cta:
             name: "Подчертан CTA"
+            settings:
+              spacing_size: "Размер на разстоянието"
             blocks:
               label: "CTA блокове"
               list_item:
@@ -485,6 +488,7 @@ bg:
           highlight_simple:
             name: "Опростено открояване"
             settings:
+              spacing_size: "Размер на разстоянието"
               gradient_start: "Начало на градиента"
               gradient_end: "Край на градиента"
               size: "Размер"

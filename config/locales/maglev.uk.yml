@@ -176,6 +176,7 @@ uk:
           hero_split_with_image:
             name: "Розділення із зображенням"
             settings:
+              spacing_size: "Розмір інтервалу"
               gradient_start: "Початок градієнта"
               gradient_end: "Кінець градієнта"
               size: "Розмір"
@@ -422,6 +423,8 @@ uk:
               image_alt: "Ілюстрація заклику до дії"
           underline_cta:
             name: "Підкреслений CTA"
+            settings:
+              spacing_size: "Розмір інтервалу"
             blocks:
               label: "Блоки CTA"
               list_item:
@@ -485,6 +488,7 @@ uk:
           highlight_simple:
             name: "Просте виділення"
             settings:
+              spacing_size: "Розмір інтервалу"
               gradient_start: "Початок градієнта"
               gradient_end: "Кінець градієнта"
               size: "Розмір"

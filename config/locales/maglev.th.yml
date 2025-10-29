@@ -176,6 +176,7 @@ th:
           hero_split_with_image:
             name: "แยกส่วนด้วยรูปภาพ"
             settings:
+              spacing_size: "ขนาดช่องว่าง"
               gradient_start: "เริ่มต้นการไล่ระดับสี"
               gradient_end: "จุดสิ้นสุดของการไล่ระดับสี"
               size: "ขนาด"
@@ -422,6 +423,8 @@ th:
               image_alt: "ภาพประกอบกระตุ้นการตัดสินใจ"
           underline_cta:
             name: "ขีดเส้นใต้ CTA"
+            settings:
+              spacing_size: "ขนาดช่องว่าง"
             blocks:
               label: "บล็อก CTA"
               list_item:
@@ -485,6 +488,7 @@ th:
           highlight_simple:
             name: "ไฮไลต์แบบง่าย"
             settings:
+              spacing_size: "ขนาดช่องว่าง"
               gradient_start: "จุดเริ่มต้นการไล่ระดับสี"
               gradient_end: "จุดสิ้นสุดการไล่ระดับสี"
               size: "ขนาด"

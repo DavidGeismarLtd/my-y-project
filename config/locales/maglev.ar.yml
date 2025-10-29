@@ -176,6 +176,7 @@ ar:
           hero_split_with_image:
             name: "تقسيم مع صورة"
             settings:
+              spacing_size: "حجم التباعد"
               gradient_start: "بداية التدرج"
               gradient_end: "نهاية التدرج"
               size: "الحجم"
@@ -422,6 +423,8 @@ ar:
               image_alt: "توضيح الحث على اتخاذ إجراء"
           underline_cta:
             name: "تسطير CTA"
+            settings:
+              spacing_size: "حجم التباعد"
             blocks:
               label: "مربعات CTA"
               list_item:
@@ -485,6 +488,7 @@ ar:
           highlight_simple:
             name: "تمييز بسيط"
             settings:
+              spacing_size: "حجم التباعد"
               gradient_start: "بداية التدرج"
               gradient_end: "نهاية التدرج"
               size: "الحجم"

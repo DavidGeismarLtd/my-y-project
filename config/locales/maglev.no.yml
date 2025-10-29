@@ -176,6 +176,7 @@
           hero_split_with_image:
             name: "Delt med bilde"
             settings:
+              spacing_size: "Mellomromstørrelse"
               gradient_start: "Gradientstart"
               gradient_end: "Gradient slutt"
               size: "Størrelse"
@@ -422,6 +423,8 @@
               image_alt: "Illustrasjon for oppfordring til handling"
           underline_cta:
             name: "Understrek CTA"
+            settings:
+              spacing_size: "Mellomromstørrelse"
             blocks:
               label: "CTA-blokker"
               list_item:
@@ -485,6 +488,7 @@
           highlight_simple:
             name: "Utheving enkel"
             settings:
+              spacing_size: "Mellomromstørrelse"
               gradient_start: "Gradient start"
               gradient_end: "Gradient slutt"
               size: "Størrelse"

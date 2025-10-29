@@ -105,7 +105,6 @@ settings:
   - label: "Show primary CTA"
     id: show_primary_cta
     type: checkbox
-    advanced: true
     default: true
 
   - label: "Primary CTA link"

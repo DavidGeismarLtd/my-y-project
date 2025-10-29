@@ -1,7 +1,7 @@
-<%= maglev_section.wrapper_tag.section class: 'py-20', style: "background-image: linear-gradient(to right, #{section.settings.gradient_start}, #{section.settings.gradient_end});" do %>
-  <div class="mx-auto max-w-7xl px-6 lg:px-8">
+<%= maglev_section.wrapper_tag.section class: "#{maglev_section_padding(maglev_section.settings.spacing_size)}", style: "background-image: linear-gradient(to right, #{section.settings.gradient_start}, #{section.settings.gradient_end});" do %>
+  <div class="mx-auto <%= maglev_section_max_width(maglev_section.settings.spacing_size) %> px-6 lg:px-8">
     <!-- Title -->
-    <%= maglev_section.setting_tag :title, html_tag: "h2", class: "text-center text-3xl font-semibold leading-8 text-gray-900 mb-6", style: "color: #{section.settings.title_color}"  %>
+    <%= maglev_section.setting_tag :title, html_tag: "h2", class: "text-center #{maglev_title_classes(maglev_section.settings.size)} mb-6", style: "color: #{section.settings.title_color}"  %>
     
     <!-- Grid Container for Cards -->
     <div class="mx-auto mt-10 grid max-w-lg grid-cols-1 md:grid-cols-2 lg:grid-cols-4 items-center gap-x-8 gap-y-10 sm:max-w-xl sm:gap-x-10 lg:mx-0 lg:max-w-none">
