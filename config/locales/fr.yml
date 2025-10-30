@@ -4466,7 +4466,7 @@ fr:
           validate_assignations: Vérifier vos inscriptions
           success: "C'est terminé !"
         success:
-          title: Félécitations vos invitations ont été envoyées.
+          title: Félicitations vos invitations ont été envoyées.
           subtitle: 'Dans quelques minutes, vous recevrez un e-mail récapitulatif de cette transaction. Pour voir les mises à jour sur votre tableau de bord, veuillez recharger la page.'
           reload_dashboard: Mettre à jour le tableau de bord
       enroll_collaborators_wizard:
