@@ -47,7 +47,7 @@ style_settings:
     id: primary_font
     type: select
     select_options:
-      ["Montserrat", "Roboto Condensed", "Raleway", "Inter", "Open Sans"]
+      ["Montserrat", "Roboto Condensed", "Raleway", "Inter", "Open Sans", "Figtree"]
     default: "Open Sans"
 
   - label: "Primary button"
