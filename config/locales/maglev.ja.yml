@@ -176,6 +176,7 @@ ja:
           hero_split_with_image:
             name: "画像との分割"
             settings:
+              spacing_size: "スペーシングサイズ"
               gradient_start: "グラデーション開始"
               gradient_end: "グラデーション終了"
               size: "サイズ"
@@ -422,6 +423,8 @@ ja:
               image_alt: "行動喚起のイラスト"
           underline_cta:
             name: "CTAに下線"
+            settings:
+              spacing_size: "スペーシングサイズ"
             blocks:
               label: "CTAブロック"
               list_item:
@@ -485,6 +488,7 @@ ja:
           highlight_simple:
             name: "ハイライトシンプル"
             settings:
+              spacing_size: "スペーシングサイズ"
               gradient_start: "グラデーション開始"
               gradient_end: "グラデーション終了"
               size: "サイズ"

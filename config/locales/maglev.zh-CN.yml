@@ -176,6 +176,7 @@ zh-CN:
           hero_split_with_image:
             name: "图像分割"
             settings:
+              spacing_size: "间距大小"
               gradient_start: "渐变起始色"
               gradient_end: "渐变结束色"
               size: "大小"
@@ -422,6 +423,8 @@ zh-CN:
               image_alt: "号召性用语插图"
           underline_cta:
             name: "下划线行动号召"
+            settings:
+              spacing_size: "间距大小"
             blocks:
               label: "行动号召区块"
               list_item:
@@ -485,6 +488,7 @@ zh-CN:
           highlight_simple:
             name: "简单高亮"
             settings:
+              spacing_size: "间距大小"
               gradient_start: "渐变起始色"
               gradient_end: "渐变结束色"
               size: "大小"

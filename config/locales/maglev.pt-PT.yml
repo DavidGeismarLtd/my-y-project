@@ -176,6 +176,7 @@ pt:
           hero_split_with_image:
             name: "Divisão com imagem"
             settings:
+              spacing_size: "Tamanho do espaçamento"
               gradient_start: "Início do gradiente"
               gradient_end: "Fim do gradiente"
               size: "Tamanho"
@@ -422,6 +423,8 @@ pt:
               image_alt: "Ilustração de chamada para ação"
           underline_cta:
             name: "Sublinhar CTA"
+            settings:
+              spacing_size: "Tamanho do espaçamento"
             blocks:
               label: "Blocos de CTA"
               list_item:
@@ -485,6 +488,7 @@ pt:
           highlight_simple:
             name: "Destaque simples"
             settings:
+              spacing_size: "Tamanho do espaçamento"
               gradient_start: "Início do gradiente"
               gradient_end: "Fim do gradiente"
               size: "Tamanho"

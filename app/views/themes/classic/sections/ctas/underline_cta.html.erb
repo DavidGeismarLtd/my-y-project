@@ -1,5 +1,5 @@
-<%= maglev_section.wrapper_tag.section class: "underline-cta-section py-20" do %>
-<div class="mx-auto max-w-7xl px-6 lg:px-8">
+<%= maglev_section.wrapper_tag.section class: "underline-cta-section #{maglev_section_padding(maglev_section.settings.spacing_size)}" do %>
+<div class="mx-auto <%= maglev_section_max_width(maglev_section.settings.spacing_size) %> px-6 lg:px-8">
   <!-- CTA Blocks -->
   <% maglev_section.blocks.each_with_index do |maglev_block, index| %>
     <% is_even = index.even? %>

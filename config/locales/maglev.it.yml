@@ -176,6 +176,7 @@ it:
           hero_split_with_image:
             name: "Dividi con immagine"
             settings:
+              spacing_size: "Dimensione spaziatura"
               gradient_start: "Inizio sfumatura"
               gradient_end: "Fine sfumatura"
               size: "Dimensione"
@@ -422,6 +423,8 @@ it:
               image_alt: "Illustrazione dell'invito all'azione"
           underline_cta:
             name: "CTA sottolineata"
+            settings:
+              spacing_size: "Dimensione spaziatura"
             blocks:
               label: "Blocchi CTA"
               list_item:
@@ -485,6 +488,7 @@ it:
           highlight_simple:
             name: "Evidenziazione semplice"
             settings:
+              spacing_size: "Dimensione spaziatura"
               gradient_start: "Inizio sfumatura"
               gradient_end: "Fine sfumatura"
               size: "Dimensione"

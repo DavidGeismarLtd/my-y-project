@@ -19,14 +19,14 @@ module RegistrationRequests
       @payment_link ||= Stripe::PaymentLink.create(
         payment_link_params,
         stripe_headers(
-          account: account, 
+          account: account,
           requested_mode: registration_request.stripe_payment_link_mode
         )
       )
     end
 
     def payment_link_params
-      { 
+      {
         line_items: registration_request.build_stripe_line_items,
         automatic_tax: {  enabled: account.global_config.stripe_tax },
         billing_address_collection: 'auto',

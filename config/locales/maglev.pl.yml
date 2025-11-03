@@ -176,6 +176,7 @@ pl:
           hero_split_with_image:
             name: "Podział z obrazem"
             settings:
+              spacing_size: "Rozmiar odstępu"
               gradient_start: "Początek gradientu"
               gradient_end: "Koniec gradientu"
               size: "Rozmiar"
@@ -422,6 +423,8 @@ pl:
               image_alt: "Ilustracja wezwania do działania"
           underline_cta:
             name: "Podkreśl CTA"
+            settings:
+              spacing_size: "Rozmiar odstępu"
             blocks:
               label: "Bloki CTA"
               list_item:
@@ -485,6 +488,7 @@ pl:
           highlight_simple:
             name: "Wyróżnienie proste"
             settings:
+              spacing_size: "Rozmiar odstępu"
               gradient_start: "Początek gradientu"
               gradient_end: "Koniec gradientu"
               size: "Rozmiar"

@@ -176,6 +176,7 @@ de:
           hero_split_with_image:
             name: "Aufgeteilt mit Bild"
             settings:
+              spacing_size: "Abstandsgröße"
               gradient_start: "Farbverlaufsstart"
               gradient_end: "Farbverlaufsende"
               size: "Größe"
@@ -422,6 +423,8 @@ de:
               image_alt: "Call-to-Action-Illustration"
           underline_cta:
             name: "CTA unterstreichen"
+            settings:
+              spacing_size: "Abstandsgröße"
             blocks:
               label: "CTA-Blöcke"
               list_item:
@@ -485,6 +488,7 @@ de:
           highlight_simple:
             name: "Einfache Hervorhebung"
             settings:
+              spacing_size: "Abstandsgröße"
               gradient_start: "Farbverlaufsstart"
               gradient_end: "Farbverlaufsende"
               size: "Größe"

@@ -176,6 +176,7 @@ ko:
           hero_split_with_image:
             name: "이미지로 분할"
             settings:
+              spacing_size: "간격 크기"
               gradient_start: "그라데이션 시작"
               gradient_end: "그라데이션 끝"
               size: "크기"
@@ -422,6 +423,8 @@ ko:
               image_alt: "클릭 유도형 행동 일러스트레이션"
           underline_cta:
             name: "CTA 밑줄"
+            settings:
+              spacing_size: "간격 크기"
             blocks:
               label: "CTA 블록"
               list_item:
@@ -485,6 +488,7 @@ ko:
           highlight_simple:
             name: "단순 강조 표시"
             settings:
+              spacing_size: "간격 크기"
               gradient_start: "그라데이션 시작"
               gradient_end: "그라데이션 끝"
               size: "크기"
