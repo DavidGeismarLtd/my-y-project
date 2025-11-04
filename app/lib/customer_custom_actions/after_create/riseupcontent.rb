@@ -59,6 +59,7 @@ module CustomerCustomActions
         end
       rescue StandardError => e
         Rails.logger.error("[HubSpot] Unexpected error sending event #{event_name} for #{email}: #{e.class} - #{e.message}")
+        Sentry.capture_exception(e)
         false
       end
     end
