@@ -21,7 +21,7 @@
         2.  [how to add ssl for a new custom domain](#orgf3360d1)
         3.  [creating a new demo<sub>account</sub>](#org11c9d02)
 
-    
+
 <a id="orgd25b6f9"></a>
 
 # Setup
@@ -111,6 +111,110 @@ Download all translation files from Crowdin
 
 `$ make download-translations`
 
+## Manual setup (without Docker)
+
+If you're setting up locally without Docker, follow these steps:
+
+1. Install Ruby
+
+   ```bash
+   rvm install ruby-3.2.0 --with-openssl-dir=/opt/homebrew/opt/openssl@1.1/
+   ```
+
+2. Create gemset
+
+   ```bash
+   rvm use 3.2.0@monetisation --create
+   ```
+
+3. Setup env vars for local, ask a developer to get .env.local file.
+To be able to download maglev-pro gem, set `GITHUB_TOKEN`, ask a token to Didier if needed.
+
+4. Install Ruby dependencies
+
+   ```bash
+   bundle
+   ```
+
+   - If problems with `sassc`, remove and reinstall Command Line Tools (you'll temporarily lose Git):
+
+     ```bash
+     sudo rm -rf /Library/Developer/CommandLineTools
+     xcode-select --install
+     sudo xcode-select -s /Library/Developer/CommandLineTools
+     sudo xcodebuild -license accept
+     ```
+
+5. Create `ecommmerce_saas_multitenant_development` database.
+
+6. Load schema
+
+   ```bash
+   rails db:schema:load
+   ```
+
+7. Run migrations
+
+   ```bash
+   rails db:migrate
+   ```
+
+   - If needed to add pgsql extensions:
+
+     ```bash
+     psql -U $SUPERUSER -h localhost -d ecommmerce_saas_multitenant_development -c "CREATE EXTENSION IF NOT EXISTS pg_stat_statements;"
+     ```
+
+8. Seed database
+
+   ```bash
+   rails db:seed
+   ```
+
+9. Install Node.js 18
+
+   ```bash
+   nvm install 18
+   ```
+
+10. Use Node.js 18
+
+   ```bash
+   nvm use 18
+   ```
+
+11. Install JS/CSS dependencies
+
+    ```bash
+    yarn install
+    ```
+
+12. In a terminal, run the webpack dev server
+
+    ```bash
+    ./bin/webpack-dev-server
+    ```
+
+13. In another terminal, run Tailwind watcher
+
+    ```bash
+    bin/rails tailwindcss:watch
+    ```
+
+14. Create the Maglev site
+
+    ```bash
+    bundle exec rake "maglev:create_yunoo_site[riseup-fr-en-eur-gbp-maglev-with-stripe-enterprise]"
+    ```
+
+15. Launch Rails server
+
+    ```bash
+    rails s
+    ```
+
+    Local URL: http://riseup-fr-en-eur-gbp-maglev-with-stripe-enterprise.lvh.me:3000/fr
+
 # Staging env ?
 
 Staging env  is connected to stripe staging platform account called YUNOO-STAGING
@@ -199,7 +303,7 @@ Configure the behavior of subscriptions in Stripe here : https://dashboard.strip
 What is the behavior on Yunoo's side ?
 - Yunoo reacts to stripe cancelation events
     - In B2C it will remove access from the resource on the LMS
-        - Tests 
+        - Tests
             - Subscription is created with the right period attributes
             - on Cancel event subscription is deleted
             - on update event subscription is updated (cancel_at attribute should be updated)
@@ -268,7 +372,7 @@ Tableau de bord > session de parcours > selectionner votre session > options ava
 
 <https://medium.com/@saurabh6790/generate-wildcard-ssl-certificate-using-lets-encrypt-certbot-273e432794d7>
 
-1.  
+1.
 
     sudo certbot certonly --manual \
      --preferred-challenges=dns \
@@ -609,7 +713,7 @@ core_course_create_courses
 core_course_get_categories
 core_course_get_contents
 core_course_get_courses
-core_enrol_get_enrolled_users	
+core_enrol_get_enrolled_users
 core_group_add_group_members
 core_group_get_groups
 core_user_create_users
