@@ -252,7 +252,7 @@ de:
             settings:
               gradient_start: "Farbverlaufsstart"
               gradient_end: "Farbverlaufsende"
-              size: "Größe"
+              size: "Textgröße"
               layout: "Layout"
               spacing_size: "Abstandsgröße"
               title: "Titel"
@@ -280,7 +280,7 @@ de:
             settings:
               gradient_start: "Farbverlaufsstart"
               gradient_end: "Farbverlaufsende"
-              size: "Größe"
+              size: "Textgröße"
               spacing_size: "Abstandsgröße"
               title: "Titel"
               center_text: "Text zentrieren"
@@ -306,7 +306,7 @@ de:
           contact_split_with_pattern:
             name: "Kontakt aufgeteilt mit Muster"
             settings:
-              size: "Größe"
+              size: "Textgröße"
               spacing_size: "Abstandsgröße"
               title: "Titel"
               subtitle: "Untertitel"
@@ -329,7 +329,7 @@ de:
             settings:
               gradient_start: "Farbverlaufsstart"
               gradient_end: "Farbverlaufsende"
-              size: "Größe"
+              size: "Textgröße"
               spacing_size: "Abstandsgröße"
               title: "Titel"
               subtitle: "Untertitel"
@@ -363,7 +363,7 @@ de:
               with_large_padding: "Mit großem Abstand"
               gradient_start: "Farbverlaufsstart"
               gradient_end: "Farbverlaufsende"
-              size: "Größe"
+              size: "Textgröße"
               spacing_size: "Abstandsgröße"
               show_primary_cta: "Primären CTA anzeigen"
               show_secondary_cta: "Sekundären CTA anzeigen"
@@ -380,7 +380,7 @@ de:
               with_large_padding: "Mit großem Abstand"
               gradient_start: "Farbverlaufsstart"
               gradient_end: "Farbverlaufsende"
-              size: "Größe"
+              size: "Textgröße"
               spacing_size: "Abstandsgröße"
               show_primary_cta: "Primären CTA anzeigen"
               show_secondary_cta: "Sekundären CTA anzeigen"
@@ -397,7 +397,7 @@ de:
               with_large_padding: "Mit großem Abstand"
               gradient_start: "Farbverlaufsstart"
               gradient_end: "Farbverlaufsende"
-              size: "Größe"
+              size: "Textgröße"
               spacing_size: "Abstandsgröße"
               title: "Titel"
               title_color: "Titelfarbe"
@@ -411,7 +411,7 @@ de:
               with_large_padding: "Mit großem Abstand"
               gradient_start: "Farbverlaufsstart"
               gradient_end: "Farbverlaufsende"
-              size: "Größe"
+              size: "Textgröße"
               spacing_size: "Abstandsgröße"
               show_primary_cta: "Primären CTA anzeigen"
               show_secondary_cta: "Sekundären CTA anzeigen"
@@ -436,7 +436,7 @@ de:
             settings:
               gradient_start: "Farbverlaufsstart"
               gradient_end: "Farbverlaufsende"
-              size: "Größe"
+              size: "Textgröße"
               spacing_size: "Abstandsgröße"
               title: "Titel"
               subtitle: "Untertitel"
@@ -457,7 +457,7 @@ de:
             settings:
               gradient_start: "Farbverlaufsstart"
               gradient_end: "Farbverlaufsende"
-              size: "Größe"
+              size: "Textgröße"
               spacing_size: "Abstandsgröße"
               gradient_opacity: "Farbverlauf-Deckkraft"
               title_color: "Titelfarbe"
@@ -506,7 +506,7 @@ de:
               with_large_padding: "Mit großem Abstand"
               gradient_start: "Farbverlaufsstart"
               gradient_end: "Farbverlaufsende"
-              size: "Größe"
+              size: "Textgröße"
               spacing_size: "Abstandsgröße"
               with_title: "Titel anzeigen"
               title: "Titel"
@@ -553,7 +553,7 @@ de:
             settings:
               gradient_start: "Farbverlaufsstart"
               gradient_end: "Farbverlaufsende"
-              size: "Größe"
+              size: "Textgröße"
               spacing_size: "Abstandsgröße"
             blocks:
               label: "Statistik"
@@ -567,7 +567,7 @@ de:
           testimonial_side_by_side:
             name: "Erfahrungsbericht nebeneinander"
             settings:
-              size: "Größe"
+              size: "Textgröße"
               spacing_size: "Abstandsgröße"
             blocks:
               label: "Erfahrungsbericht"
@@ -585,7 +585,7 @@ de:
           testimonial_with_large_avatar:
             name: "Erfahrungsbericht mit großem Avatar"
             settings:
-              size: "Größe"
+              size: "Textgröße"
               spacing_size: "Abstandsgröße"
               content: "Inhalt"
               avatar: "Avatar"
@@ -600,7 +600,7 @@ de:
               gradient_start: "Farbverlaufsstart"
               gradient_end: "Farbverlaufsende"
               layout: "Layout"
-              size: "Größe"
+              size: "Textgröße"
               spacing_size: "Abstandsgröße"
               title_color: "Titelfarbe"
               description_color: "Beschreibungsfarbe"
