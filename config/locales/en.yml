@@ -1536,7 +1536,7 @@ en:
         subject: "Your request was approved subject to payment"
         title: "Your request was approved subject to payment"
         greeting: "Hello %{customer_name},"
-        message: "Your request for the training %{learning_items_titles} has been approved. You can now proceed to payment to get access to your training"
+        message: "Your request for the training %{learning_items_titles} has been approved. You can now proceed to payment"
         button_text: "Pay now"
       request_approved:
         subject: "Your request was approved"
@@ -1779,7 +1779,7 @@ en:
         title: "Discover their courses"
     footer:
       account: Account
-      ressources: Ressources
+      ressources: Resources
       links: Links
     learners:
       learner:
