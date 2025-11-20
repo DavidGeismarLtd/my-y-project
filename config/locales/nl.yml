@@ -240,7 +240,7 @@ nl:
       last_lms_sync_date: Laatste LMS-synchronisatie
     field_hints:
       organization:
-        multilingual: "Als deze optie is ingeschakeld, kan de organisatiebeheerder de taal van de medewerker instellen bij het aanmaken. Anders wordt de standaardtaal van het platform gebruikt."
+        multilingual: "Als deze functie is ingeschakeld, kan de organisatiebeheerder bij het aanmaken van een medewerker de taal instellen. Anders wordt de standaardtaal van het platform gebruikt."
       product:
         product_access_period_in_days: Het aantal dagen dat de gebruiker toegang heeft tot het product.
         activation_date: "De datum waarop de gebruiker geactiveerd wordt op Rise Up. Voor een niet geactiveerde gebruiker wordt geen licentie gebruikt. Werkt alleen voor gebruikers die nog niet geactiveerd zijn."
@@ -4541,7 +4541,7 @@ nl:
         add_collaborator_modal:
           title: Een medewerker toevoegen
           subtitle: Vul de gegevens van de medewerker in
-          select_language: "Selecteer taal"
+          select_language: "Taal selecteren"
           language: "Taal"
           first_name: "Voornaam"
           last_name: "Achternaam"

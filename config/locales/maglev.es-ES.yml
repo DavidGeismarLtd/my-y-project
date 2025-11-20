@@ -269,8 +269,8 @@ es:
               text_color: "Color del texto"
             select_options:
               layout:
-                image-right: "Imagen(es) a la derecha"
-                image-left: "Imagen(es) a la izquierda"
+                image-right: "Imágenes a la derecha"
+                image-left: "Imágenes a la izquierda"
             accessibility:
               section_label: "Sección de contenido"
               image_alt: "Ilustración de contenido"
@@ -280,7 +280,7 @@ es:
             settings:
               gradient_start: "Inicio del degradado"
               gradient_end: "Fin del degradado"
-              size: "Tamaño"
+              size: "Tamaño del texto"
               spacing_size: "Tamaño del espaciado"
               title: "Título"
               center_text: "Centrar texto"
@@ -306,7 +306,7 @@ es:
           contact_split_with_pattern:
             name: "Contacto dividido con patrón"
             settings:
-              size: "Tamaño"
+              size: "Tamaño del texto"
               spacing_size: "Tamaño del espaciado"
               title: "Título"
               subtitle: "Subtítulo"
@@ -329,7 +329,7 @@ es:
             settings:
               gradient_start: "Inicio del degradado"
               gradient_end: "Fin del degradado"
-              size: "Tamaño"
+              size: "Tamaño del texto"
               spacing_size: "Tamaño del espaciado"
               title: "Título"
               subtitle: "Subtítulo"
@@ -363,7 +363,7 @@ es:
               with_large_padding: "Con espacio interno amplio"
               gradient_start: "Inicio del degradado"
               gradient_end: "Fin del degradado"
-              size: "Tamaño"
+              size: "Tamaño del texto"
               spacing_size: "Tamaño del espaciado"
               show_primary_cta: "Mostrar CTA principal"
               show_secondary_cta: "Mostrar CTA secundaria"
@@ -380,7 +380,7 @@ es:
               with_large_padding: "Con espacio interno amplio"
               gradient_start: "Inicio del degradado"
               gradient_end: "Fin del degradado"
-              size: "Tamaño"
+              size: "Tamaño del texto"
               spacing_size: "Tamaño del espaciado"
               show_primary_cta: "Mostrar CTA principal"
               show_secondary_cta: "Mostrar CTA secundaria"
@@ -397,7 +397,7 @@ es:
               with_large_padding: "Con espacio interno amplio"
               gradient_start: "Inicio del degradado"
               gradient_end: "Fin del degradado"
-              size: "Tamaño"
+              size: "Tamaño del texto"
               spacing_size: "Tamaño del espaciado"
               title: "Título"
               title_color: "Color del título"
@@ -411,7 +411,7 @@ es:
               with_large_padding: "Con espacio interno amplio"
               gradient_start: "Inicio del degradado"
               gradient_end: "Fin del degradado"
-              size: "Tamaño"
+              size: "Tamaño del texto"
               spacing_size: "Tamaño del espaciado"
               show_primary_cta: "Mostrar CTA principal"
               show_secondary_cta: "Mostrar CTA secundaria"
@@ -436,7 +436,7 @@ es:
             settings:
               gradient_start: "Inicio del degradado"
               gradient_end: "Fin del degradado"
-              size: "Tamaño"
+              size: "Tamaño del texto"
               spacing_size: "Tamaño del espaciado"
               title: "Título"
               subtitle: "Subtítulo"
@@ -457,7 +457,7 @@ es:
             settings:
               gradient_start: "Inicio del degradado"
               gradient_end: "Fin del degradado"
-              size: "Tamaño"
+              size: "Tamaño del texto"
               spacing_size: "Tamaño del espaciado"
               gradient_opacity: "Opacidad del degradado"
               title_color: "Color del título"
@@ -506,7 +506,7 @@ es:
               with_large_padding: "Con espacio interno amplio"
               gradient_start: "Inicio del degradado"
               gradient_end: "Fin del degradado"
-              size: "Tamaño"
+              size: "Tamaño del texto"
               spacing_size: "Tamaño del espaciado"
               with_title: "Mostrar título"
               title: "Título"
@@ -553,7 +553,7 @@ es:
             settings:
               gradient_start: "Inicio del degradado"
               gradient_end: "Fin del degradado"
-              size: "Tamaño"
+              size: "Tamaño del texto"
               spacing_size: "Tamaño del espaciado"
             blocks:
               label: "Estadística"
@@ -567,7 +567,7 @@ es:
           testimonial_side_by_side:
             name: "Testimonio uno al lado del otro"
             settings:
-              size: "Tamaño"
+              size: "Tamaño del texto"
               spacing_size: "Tamaño del espaciado"
             blocks:
               label: "Testimonio"
@@ -585,7 +585,7 @@ es:
           testimonial_with_large_avatar:
             name: "Testimonio con avatar grande"
             settings:
-              size: "Tamaño"
+              size: "Tamaño del texto"
               spacing_size: "Tamaño del espaciado"
               content: "Contenido"
               avatar: "Avatar"
@@ -600,7 +600,7 @@ es:
               gradient_start: "Inicio del degradado"
               gradient_end: "Fin del degradado"
               layout: "Diseño"
-              size: "Tamaño"
+              size: "Tamaño del texto"
               spacing_size: "Tamaño del espaciado"
               title_color: "Color del título"
               description_color: "Color de la descripción"
