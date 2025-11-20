@@ -85,13 +85,13 @@ gem 'hubspot-api-client'
 
 
 gem 'maglevcms', branch: 'feat-translate-page-service', git: 'https://github.com/maglevhq/maglev-core.git', require: false
-# gem 'maglevcms-pro', branch: 'feat-translate-page-service',
-#                      git: "https://#{ENV['GITHUB_TOKEN']}:x-oauth-basic@github.com/maglevhq/maglev-pro.git",
-#                      require: 'maglev/pro'
-# gem 'maglevcms-cli', branch: 'master',
-#                      git: "https://#{ENV['GITHUB_TOKEN']}:x-oauth-basic@github.com/maglevhq/maglev-cli.git",
-#                      require: 'maglev/pro',
-#                      group: :development
+gem 'maglevcms-pro', branch: 'feat-translate-page-service',
+                     git: "https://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:x-oauth-basic@github.com/maglevhq/maglev-pro.git",
+                     require: 'maglev/pro'
+gem 'maglevcms-cli', branch: 'master',
+                     git: "https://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:x-oauth-basic@github.com/maglevhq/maglev-cli.git",
+                     require: 'maglev/pro',
+                     group: :development
 
 
 group :review do
