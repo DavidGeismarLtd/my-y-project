@@ -73,7 +73,7 @@ GIT
       vite_ruby (>= 3.5)
 
 GIT
-  remote: https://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:x-oauth-basic@github.com/maglevhq/maglev-cli.git
+  remote: https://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:x-oauth-basic@github.com/maglevhq/maglev-cli.git
   revision: c8450acea0646d970affdb737070bc037da831e0
   branch: master
   specs:
@@ -82,7 +82,7 @@ GIT
       tty-prompt (~> 0.23.1)
 
 GIT
-  remote: https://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:x-oauth-basic@github.com/maglevhq/maglev-pro.git
+  remote: https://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:x-oauth-basic@github.com/maglevhq/maglev-pro.git
   revision: 88a423aa8393fb1a46896bc0cb242fc19e1ddd95
   branch: feat-translate-page-service
   specs:
@@ -388,7 +388,7 @@ GEM
       addressable (~> 2.8)
     letter_opener (1.8.1)
       launchy (>= 2.2, < 3)
-    liquid (5.8.7)
+    liquid (5.11.0)
       bigdecimal
       strscan (>= 3.1.1)
     listen (3.7.1)
