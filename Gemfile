@@ -88,16 +88,16 @@ gem 'hubspot-api-client'
 # gem 'maglevcms', '~> 1.3.0', require: false
 # gem 'maglevcms', path: '../../Maglev/maglev-core', require: false
 # gem 'maglevcms', '~> 1.3.0', require: false
-gem 'maglevcms', branch: 'feat-translate-page-service', git: 'https://github.com/maglevhq/maglev-core.git', require: false
-# gem 'maglevcms-pro', path: '../../Maglev/maglev-pro', require: 'maglev/pro'
-gem 'maglevcms-pro', branch: 'feat-translate-page-service',
-                     git: "https://#{ENV['GITHUB_TOKEN']}:x-oauth-basic@github.com/maglevhq/maglev-pro.git",
-                     require: 'maglev/pro'
- # gem 'maglevcms-cli', path: '../../Maglev/maglev-cli', group: :development
-gem 'maglevcms-cli', branch: 'master',
-                     git: "https://#{ENV['GITHUB_TOKEN']}:x-oauth-basic@github.com/maglevhq/maglev-cli.git",
-                     require: 'maglev/pro',
-                     group: :development
+# gem 'maglevcms', branch: 'feat-translate-page-service', git: 'https://github.com/maglevhq/maglev-core.git', require: false
+# # gem 'maglevcms-pro', path: '../../Maglev/maglev-pro', require: 'maglev/pro'
+# gem 'maglevcms-pro', branch: 'feat-translate-page-service',
+#                      git: "https://#{ENV['GITHUB_TOKEN']}:x-oauth-basic@github.com/maglevhq/maglev-pro.git",
+#                      require: 'maglev/pro'
+#  # gem 'maglevcms-cli', path: '../../Maglev/maglev-cli', group: :development
+# gem 'maglevcms-cli', branch: 'master',
+#                      git: "https://#{ENV['GITHUB_TOKEN']}:x-oauth-basic@github.com/maglevhq/maglev-cli.git",
+#                      require: 'maglev/pro',
+#                      group: :development
 
 
 group :review do
