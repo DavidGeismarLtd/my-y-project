@@ -19,7 +19,7 @@ module SingleSignOn
           when 'RiseUp::TrainingPath'
             "#{lms_base_url}/Training/trainingpaths?jwttoken=#{token}"
           when 'RiseUp::Group'
-            "#{lms_base_url}Homepage"
+            "#{lms_base_url}/Homepage?jwttoken=#{token}"
           end
         else
           "#{lms_base_url}?jwttoken=#{token}"
