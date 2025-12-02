@@ -96,7 +96,7 @@ class GlobalConfig < ApplicationRecord
   include Tenantable
   include EmailRecipientsSupport
 
-  after_initialize :generate_moodle_jwt_keys, if: -> { moodle_jwt_private_key_pem.blank? && account.lms_type_moodle? }
+  after_initialize :generate_moodle_jwt_keys, if: -> { moodle_jwt_private_key_pem.blank? && account&.lms_type_moodle? }
   # INSERT_NEW_LMS_SECRETS
   has_encrypted :canvas_api_access_token
   has_encrypted :three_sixty_learning_company_id, key_attribute: 'learning_company_id_ciphertext'

@@ -2,7 +2,7 @@ FactoryBot.define do
   factory :global_config do
     association :account
     three_sixty_learning_company_id { 'company_id' }
-    email_recipient { FFaker::Internet.email }
+    email_recipients { FFaker::Internet.email }
     three_sixty_learning_base_url { 'https://ecommerce-premium.360learning.com/' }
     moodle_lms_base_url { 'https://yunoo.moodle.com/' }
     rise_up_base_url { 'https://yunoo.riseup.ai/' }
@@ -24,7 +24,7 @@ FactoryBot.define do
     billing_details_invoice_prefix { nil }
     stripe_account do
       {
-        'id' => 'acct_1Lc8s1AR2BXLFdw0',
+        'id' => ENV.fetch('STRIPE_PLATFORM_ACCOUNT_ID', 'acct_test_default'),
         'type' => 'standard',
         'email' => 'nisofiv877@irahada.com',
         'object' => 'account',
@@ -122,7 +122,7 @@ FactoryBot.define do
         'default_currency' => 'eur',
         'details_submitted' => false,
         'external_accounts' => {
-          'url' => '/v1/accounts/acct_1IaKGiH5kQnfrFrG/external_accounts',
+          'url' => "/v1/accounts/#{ENV.fetch('STRIPE_PLATFORM_ACCOUNT_ID', 'acct_test_default')}/external_accounts",
           'data' => [],
           'object' => 'list',
           'has_more' => false,
@@ -132,8 +132,15 @@ FactoryBot.define do
     end
     stripe_account_link { 'premium' }
 
-    test_stripe_account_api_key { 'sk_test_4eC39HqLyjWDarjtT1zdp7dc' }
-    live_stripe_account_api_key { 'sk_test_4eC39HqLyjWDarjtT1zdp7dc' }
+    # Use your own test connected account secret key
+    test_stripe_account_api_key do
+      ENV.fetch('STRIPE_PLATFORM_TEST_SECRET_KEY', 'sk_test_placeholder')
+    end
+
+    # For tests we can just reuse the same test key for "live" to avoid using real live keys
+    live_stripe_account_api_key do
+      ENV.fetch('STRIPE_PLATFORM_TEST_SECRET_KEY', 'sk_test_placeholder')
+    end
 
     trait :rise_up_access_token_details do
       rise_up_access_token_details do
