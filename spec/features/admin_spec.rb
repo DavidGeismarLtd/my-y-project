@@ -79,7 +79,7 @@ RSpec.feature 'admin functionality' do
       fill_in 'user[password]', with: 'password'
       find('input[type="submit"]').click
 
-      expect(current_path).to eq('/admin')
+      expect(page).to have_current_path('/admin', wait: 5)
     end
 
     def admin_visits_page_and_performs_checks(resource, resource_config)
