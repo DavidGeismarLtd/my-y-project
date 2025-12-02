@@ -32,7 +32,7 @@ end
 RSpec.configure do |config|
 
   config.before(:suite) do
-    system("RAILS_ENV=test bin/webpacker compile")
+    system("RAILS_ENV=test bin/webpack")
   end
   # the order of inclusion is important here ! especially with before blocks..
   config.include_context 'learning_management_systems/rise_up', :rise_up
