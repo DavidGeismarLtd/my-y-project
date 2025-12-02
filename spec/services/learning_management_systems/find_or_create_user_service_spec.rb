@@ -30,10 +30,11 @@ RSpec.describe LearningManagementSystems::FindOrCreateUserService, type: :servic
 
     context 'when lms_type is rise_up' do
       let(:account) { create(:account, lms_type: 'rise_up') }
+      let(:user_activation_date) { nil }
 
       it 'calls the RiseUp FindOrCreateUserService with groups' do
         expect(LearningManagementSystems::RiseUp::FindOrCreateUserService).to receive(:call).with(user:,
-                                                                                                  groups:)
+                                                                                                  groups:, user_activation_date:)
         service.call
       end
     end

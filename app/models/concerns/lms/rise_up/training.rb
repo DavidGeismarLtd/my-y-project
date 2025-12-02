@@ -9,7 +9,7 @@ module Lms
       class_methods do
         # TODO: check if this is actually doing what we want
         # if yest all LMSs should implement that ahah
-         def upsert_from_rise_up(lms_training, account)
+        def upsert_from_rise_up(lms_training, account)
           attrs = {
             lms_id:   lms_training.id.to_s,           # normalize as String
             lms_name: lms_training.title,
@@ -33,8 +33,17 @@ module Lms
         # - yunoo_title_<code> comes from translation['title'] (or top-level title as a last resort)
         # - description_<code> comes from translation['description'] (or top-level description if available)
         def rise_up_translatable_attributes(lms_training, account)
-          translations = Array(lms_training.translations)
-          top_lang     = normalize_locale(lms_training.language)
+          # Some Rise Up module payloads (or test doubles) might not expose
+          # `translations` or `language`. Be defensive and fall back to the
+          # top‑level attributes so we don't explode on NoMethodError.
+          translations = []
+          translations = Array(lms_training.translations) if lms_training.respond_to?(:translations)
+
+          if lms_training.respond_to?(:language)
+            top_lang = normalize_locale(lms_training.language)
+          else
+            top_lang = normalize_locale(I18n.locale)
+          end
 
           Rails.logger.info("[RiseUp::Training] Building translatable attributes " \
                             "for training=#{lms_training.id} default_lang=#{top_lang} " \
@@ -62,6 +71,8 @@ module Lms
         # Choose the best translation for the requested language code.
         # Assumes `translations` is an array of hashes with string keys.
         def pick_translation_for(want, translations, top_lang)
+          return nil if translations.blank?
+
           # 1) exact locale match
           exact = translations.find { |t| normalize_locale(t['language']) == want }
           if exact

@@ -18,8 +18,8 @@ module Lms
         AccountMailer.with(
           email: email,
           human_name: human_name,
-          subdomain: @account.subdomain,
-          lms_type: @account.lms_type
+          subdomain: subdomain,
+          lms_type: lms_type
         ).failure_lms_account_sync.deliver_later
         update(lms_sync_status: 'failed')
         raise e
