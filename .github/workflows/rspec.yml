@@ -119,3 +119,29 @@ jobs:
       - name: test views
         working-directory: ${{env.app-dir}}
         run: bundle exec rspec spec/views
+      - name: Notify Zoom when CI passes
+        if: success()
+        run: |
+          MESSAGE="CI PASSED ✅
+          Triggered by: ${GITHUB_ACTOR}
+          Project: ${GITHUB_REPOSITORY}
+          Branch: ${GITHUB_REF_NAME}
+          View run: ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}"
+          curl '${{ secrets.ZOOM_WEBHOOK_URL }}?format=message' \
+            -X POST \
+            -H 'Authorization: Basic ${{ secrets.ZOOM_WEBHOOK_TOKEN }}' \
+            -H 'Content-Type: application/json' \
+            -d "$MESSAGE"
+      - name: Notify Zoom when CI fails
+        if: failure()
+        run: |
+          MESSAGE="CI FAILED 🚨
+          Triggered by: ${GITHUB_ACTOR}
+          Project: ${GITHUB_REPOSITORY}
+          Branch: ${GITHUB_REF_NAME}
+          View run: ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}"
+          curl '${{ secrets.ZOOM_WEBHOOK_URL }}?format=message' \
+            -X POST \
+            -H 'Authorization: Basic ${{ secrets.ZOOM_WEBHOOK_TOKEN }}' \
+            -H 'Content-Type: application/json' \
+            -d "$MESSAGE"
