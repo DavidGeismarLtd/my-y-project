@@ -74,21 +74,19 @@ jobs:
         uses: actions/setup-node@v3
         with:
           node-version: '18'
-      - run: |
+      - name: Install JS dependencies (with retry)
+        run: |
           npm install -g yarn
-          yarn install
+          # Retry yarn install up to 3 times to mitigate transient registry errors
+          for i in 1 2 3; do
+            yarn install --frozen-lockfile && break
+            echo "yarn install failed (attempt $i), retrying in 10s..."
+            sleep 10
+          done
       - name: Remove Bundler Deployment Config
         run: bundle config unset deployment
-      - name: Setup Node.js 16 and Compile Webpacker
-        uses: actions/setup-node@v3
-        with:
-          node-version: '16.13.1'
-      - run: |
-          bundle exec rails webpacker:compile
-      - name: Setup Node.js 18 and Precompile Assets
-        uses: actions/setup-node@v3
-        with:
-          node-version: '18'
+      - name: Compile Webpacker
+        run: bundle exec rails webpacker:compile
       - name: Precompile Assets
         run: bundle exec rails assets:precompile
       - name: Setup Database
