@@ -1,6 +1,10 @@
 name: CI RSpec Tests
 
-on: [push]
+on:
+  push:
+    branches:
+      - master
+      - staging
 
 jobs:
   build:
@@ -41,10 +45,13 @@ jobs:
       AWS_ACCESS_KEY_ID: test_access_key_id
       APP_DOMAIN: lvh.me
       AWS_SECRET_ACCESS_KEY: test_secret_access_key
-      STRIPE_PLATFORM_PUBLIC_KEY: pk_live_51IKTU0FtDFJcpi8quGjKHkyA1ZGANm1zk2NywgnowuMj7vPslGsxVXtDpXlELXkPpd9OoElV6Wx4ErZ53qwrf2KZ00dytDJs1x
-      STRIPE_PLATFORM_SECRET_KEY: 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
-      STRIPE_PLATFORM_TEST_SECRET_KEY: sk_test_51IswTfJY46QUBV72TkEO6Rb0CEViQ1zIjl7Gr9LSJPsHZwJMETMOujIVRi9jtMrhGZyfRJcQquGG9yYqzqaW2PgU00JhKvzxAm
-      STRIPE_PLATFORM_TEST_PUBLIC_KEY: pk_test_51IswTfJY46QUBV72QZvGQwRmxS8DvfWc7InHpBeLbGNqgHI7pxTYZjzbp0wZh7vaUICvbvHdYHK90nOR01nXiwRL00Q57Z8jYM
+      STRIPE_PLATFORM_ACCOUNT_ID: ${{ vars.STRIPE_PLATFORM_ACCOUNT_ID }}
+      STRIPE_PLATFORM_TEST_PUBLIC_KEY: ${{ secrets.STRIPE_PLATFORM_TEST_PUBLIC_KEY }}
+      STRIPE_PLATFORM_TEST_SECRET_KEY: ${{ secrets.STRIPE_PLATFORM_TEST_SECRET_KEY }}
+      STRIPE_TEST_PRODUCT_ID: ${{ vars.STRIPE_TEST_PRODUCT_ID }}
+      STRIPE_TEST_PRICE_ID: ${{ vars.STRIPE_TEST_PRICE_ID }}
+      STRIPE_TEST_SUBSCRIPTION_PRODUCT_ID: ${{ vars.STRIPE_TEST_SUBSCRIPTION_PRODUCT_ID }}
+      STRIPE_TEST_SUBSCRIPTION_PRICE_ID: ${{ vars.STRIPE_TEST_SUBSCRIPTION_PRICE_ID }}
       SECRET_KEY_BASE: secret_key_base
       LOCKBOX_MASTER_KEY: 847f8756bad420dbeb1fc17f114d3615d0a073c0be564593ae04f3c9bcee0778
       FACEBOOK_APP_ID: keybase
@@ -65,7 +72,7 @@ jobs:
         uses: actions/setup-node@v3
         with:
           node-version: '18'
-      - run: |  
+      - run: |
           npm install -g yarn
           yarn install
       - name: Remove Bundler Deployment Config
