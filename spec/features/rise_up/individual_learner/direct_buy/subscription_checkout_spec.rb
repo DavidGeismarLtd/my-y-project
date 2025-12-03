@@ -10,8 +10,10 @@ RSpec.describe(
   rise_up_direct_buy_context: true
 ) do
   context 'subscription product' do
-    let(:stripe_price_id) { 'price_1M9Qm0AR2BXLFdw0utlCUVyt' }
-    let(:stripe_product_id) { 'prod_MtDCFHQ22jG2mV' }
+    # On Stripe test environment, create a product with subscription and a 0.99€ price without taxes.
+    # Product should have "Abonnement Formations Gold" as description.
+    let(:stripe_price_id) { ENV['STRIPE_TEST_SUBSCRIPTION_PRICE_ID'] }
+    let(:stripe_product_id) { ENV['STRIPE_TEST_SUBSCRIPTION_PRODUCT_ID'] }
     let(:acquisition_mode) { 'subscription' }
     context 'when learning item is a training' do
       let(:learning_item) { create(:rise_up_training, :with_future_start_date_session_groups, account:) }

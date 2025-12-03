@@ -24,7 +24,7 @@ RSpec.describe(
       visit organization_path(I18n.locale, organization)
     end
     it 'shows the registrations for a learning_item' do
-      click_on 'Vos formations'
+      click_on 'Vos contenus'
       first(:css, 'table > tbody').click
       expect(page).to have_content('Inscriptions liées à')
       expect(page).to have_selector('.modal table tr td', text: 'David Geismar', count: 1)
