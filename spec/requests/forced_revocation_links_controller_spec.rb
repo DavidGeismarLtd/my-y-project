@@ -36,6 +36,7 @@ RSpec.describe ForcedRevocationLinksController, type: :request do
       end
 
       it 'updates the forced_revocation_link and redirects to organization' do
+        allow_any_instance_of(Registration).to receive(:remove_from_learning_item).and_return(true)
         put forced_revocation_link_path(forced_revocation_link, locale: 'fr'),
             params: { forced_revocation_link: { registrations: [registration.id], id: forced_revocation_link.id } }
         forced_revocation_link.reload

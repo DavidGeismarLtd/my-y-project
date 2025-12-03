@@ -46,7 +46,7 @@ RSpec.describe DirectCheckoutsController, type: :request do
   end
 
   let(:direct_checkout_url) { direct_checkouts_url(I18n.locale, subdomain: 'subdomain', domain: 'lvh.me', port: 3000) }
-
+  let(:current_user) { build_stubbed(:user, account:) }
   # context 'when current step is sign up' do
   #   before do
   #     allow_any_instance_of(CheckoutService).to receive(:current_step).and_return(:sign_up)
@@ -98,6 +98,7 @@ RSpec.describe DirectCheckoutsController, type: :request do
     before do
       allow_any_instance_of(DirectCheckoutsController).to receive(:subscribe_user_to_free_product).and_return(nil)
       allow_any_instance_of(CheckoutService).to receive(:current_step).and_return(:ready_to_checkout)
+      allow_any_instance_of(DirectCheckoutsController).to receive(:current_user).and_return(current_user)
       post direct_checkout_url, params: {
         checkout: checkout_params
       }
