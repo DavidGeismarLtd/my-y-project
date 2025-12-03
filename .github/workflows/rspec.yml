@@ -86,6 +86,8 @@ jobs:
       - name: Remove Bundler Deployment Config
         run: bundle config unset deployment
       - name: Compile Webpacker
+        env:
+          NODE_OPTIONS: --openssl-legacy-provider
         run: bundle exec rails webpacker:compile
       - name: Precompile Assets
         run: bundle exec rails assets:precompile
