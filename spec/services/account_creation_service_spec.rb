@@ -79,14 +79,17 @@ RSpec.describe AccountCreationService do
       end
 
       context 'Given we want a Maglev site along with a Yunoo account' do
-        let(:theme) { 'simple' }
+        let(:theme) { 'classic' }
 
         it 'should create a Maglev site' do
           expect(Account.first.maglev_site.name).to eq "test's site"
-          expect(Maglev::Page.pluck(:title_translations)).to eq([
-                                                                  { 'en' => 'Home page' },
-                                                                  { 'en' => 'Products' }
-                                                                ])
+          expect(Maglev::Page.pluck(:title_translations)).to eq([{"en"=>"Home"},
+                                                                  {"en"=>"Contact Us"},
+                                                                  {"en"=>"Select an account"},
+                                                                  {"en"=>"New Organization"},
+                                                                  {"en"=>"Authors"},
+                                                                  {"en"=>"Privacy Policy"},
+                                                                  {"en"=>"Terms and Conditions"}])
         end
 
         context 'Given the locale is FR' do
@@ -94,10 +97,13 @@ RSpec.describe AccountCreationService do
 
           it 'should create a Maglev site' do
             expect(Account.first.maglev_site.name).to eq "test's site"
-            expect(Maglev::Page.pluck(:title_translations)).to eq([
-                                                                    { 'fr' => 'Home page' },
-                                                                    { 'fr' => 'Products' }
-                                                                  ])
+            expect(Maglev::Page.pluck(:title_translations)).to eq([{"fr"=>"Accueil"},
+                                                                  {"fr"=>"Nous contacter"},
+                                                                  {"fr"=>"Auteurs"},
+                                                                  {"fr"=>"Sélectionner un compte"},
+                                                                  {"fr"=>"Nouvelle organisation"},
+                                                                  {"fr"=>"Politique de confidentialité"},
+                                                                  {"fr"=>"Conditions générales"}])
           end
         end
       end
