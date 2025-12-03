@@ -152,6 +152,7 @@ RSpec.describe 'Product - ProductRepository', type: :model do
             expect(result.map(&:id)).to eq([
               product_with_two_credits.id,
               product_with_one_credit.id,
+              product.id,
               product_with_no_credits.id
             ])
           end

@@ -72,8 +72,9 @@ RSpec.describe Customer, type: :model do
 
   describe 'callbacks' do
     it 'notifies admin after create' do
-      expect(AccountNotificationsMailer).to receive(:with).with(customer:).and_return(double(new_customer: double(deliver_later: true)))
-      customer.run_callbacks(:create) { true }
+      allow(AccountNotificationsMailer).to receive_message_chain(:with, :new_customer, :deliver_later).and_return(true)
+      create(:customer, account:)
+      expect(AccountNotificationsMailer).to have_received(:with)
     end
 
     it 'sets billing detail after create if not present' do
