@@ -115,9 +115,16 @@ jobs:
       - name: test policies
         working-directory: ${{env.app-dir}}
         run: bundle exec rspec spec/policies
+        # Scopes are colliding when running all features tests together
+      - name: test moodle features
+        working-directory: ${{env.app-dir}}
+        run: bundle exec rspec spec/features/moodle
+      - name: test riseup features
+        working-directory: ${{env.app-dir}}
+        run: bundle exec rspec spec/features/riseup
       - name: test features
         working-directory: ${{env.app-dir}}
-        run: bundle exec rspec spec/features
+        run: bundle exec rspec spec/features  --tag '~moodle' --tag '~rise_up'
       - name: test views
         working-directory: ${{env.app-dir}}
         run: bundle exec rspec spec/views
