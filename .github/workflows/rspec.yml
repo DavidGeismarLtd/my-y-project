@@ -121,7 +121,7 @@ jobs:
         run: bundle exec rspec spec/features/moodle
       - name: test riseup features
         working-directory: ${{env.app-dir}}
-        run: bundle exec rspec spec/features/riseup
+        run: bundle exec rspec spec/features/rise_up
       - name: test features
         working-directory: ${{env.app-dir}}
         run: bundle exec rspec spec/features  --tag '~moodle' --tag '~rise_up'
