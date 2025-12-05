@@ -24,16 +24,6 @@ module LearningManagementSystems
 
       def find_rise_up_user
         find_by_lms_id_on_riseup if user.lms_id
-
-        find_by_email_on_rise_up if @rise_up_user.nil?
-      end
-
-      def find_by_email_on_rise_up
-        if user.lms_email.nil?
-          user.lms_email = user.email
-          user.save(validate: false)
-        end
-        @rise_up_user = account.lms_client.retrieve_users(email: user.lms_email).first
       end
 
       def find_by_lms_id_on_riseup
