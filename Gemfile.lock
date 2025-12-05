@@ -24,10 +24,10 @@ GIT
 
 GIT
   remote: https://github.com/DavidGeismarLtd/riseup.git
-  revision: e0a9ce63d617d1dcd5b85961b6c0fe9855ca5e2d
+  revision: 6a35becc2d0f2edd7ac25110cd0dc07591aeac9a
   branch: master
   specs:
-    rise_up (1.0.0)
+    rise_up (1.0.1)
       httparty
 
 GIT
