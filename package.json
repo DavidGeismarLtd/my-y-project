@@ -54,7 +54,9 @@
   "scripts": {
     "lint-commit": "commitlint --from=HEAD",
     "postinstall": "node ./node_modules/husky/lib/installer/bin install",
-    "pre-commit": "lint-staged"
+    "pre-commit": "lint-staged",
+    "webpack": "webpack",
+    "webpack-dev-server": "webpack-dev-server"
   },
   "lint-staged": {
     "{app,spec}/**/*.rb": [
