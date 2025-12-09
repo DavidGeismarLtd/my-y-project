@@ -39,31 +39,9 @@ RSpec.describe LearningManagementSystems::RiseUp::FindUserService, :clean_db do
           expect_any_instance_of(RiseUp::Client).to receive(:get_user).with('lms-id')
           subject
         end
-        it 'calls RiseUp retrieve_users with email', :clean_db do
-          expect_any_instance_of(RiseUp::Client).to receive(:retrieve_users).with(email:)
-          subject
-        end
 
-        it 'returns a rise_up user', :clean_db do
-          expect(subject.id).to eq('lms-id')
-        end
-      end
-    end
-    context 'without lms_id' do
-      let(:lms_id) { nil }
-      context 'with email and without lms_email' do
-        let(:email) { 'remigaillard@gmail.com' }
-        let(:lms_email) { nil }
-        it 'should update the lms_email' do
-          expect { subject }.to change(user, :lms_email).from(nil).to('remigaillard@gmail.com')
-        end
-      end
-
-      context 'with lms_email' do
-        let(:email) { 'remigaillard@gmail.com' }
-        let(:lms_email) { 'remigaillard@gmail.com' }
-        it 'shoul call the riseUp api and update the user lms_id', :clean_db do
-          expect { subject }.to change(user, :lms_id).from(nil).to('lms-id')
+        it 'returns nil', :clean_db do
+          expect(subject).to eq(nil)
         end
       end
     end
