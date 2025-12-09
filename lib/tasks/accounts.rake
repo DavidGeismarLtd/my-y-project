@@ -101,7 +101,6 @@ namespace :accounts do
     end
   end
 
-  desc 'Add Languags'
   task :add_languages, %i[languages account_name] => [:environment] do |_task, args|
     account = Account.find_by_name(args[:account_name])
     language_codes = args[:languages].split ' '

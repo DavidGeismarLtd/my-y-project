@@ -3,6 +3,8 @@ module LangSwitchDropdownHelper
       language_flag = case language.code.downcase
       when "en"
          "gb"
+      when "ar"
+        "sa"
       else
         language.code.downcase
       end

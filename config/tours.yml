@@ -1,128 +1,121 @@
 tours:
   onboarding_organization_owner:
-    buttons: 
-      next: 
+    buttons:
+      next:
         fr: Suivant
         en: Next
         classes: "tour tour-next"
-      back: 
+      back:
         fr: Précédent
         next: Back
         classes: "tour tour-back"
-      done: 
+      done:
         fr: Terminer
         en: Done
         classes: "tour tour-done"
     steps:
-      - title: 
+      - title:
           fr: Bienvenue dans votre espace entreprise
           en: Welcome to your organization space
-        description: 
+        description:
           fr: "Nous allons vous aider à prendre en main votre espace. A tout moment, vous pouvez cliquer sur le bouton Terminer pour arrêter le tutoriel"
           en: "We will guide you to configure your platform. At any time, you can click on the Done button to stop the tutorial"
         id: welcome
-      - title: 
+      - title:
           fr: Ajouter vos collaborateurs
           en: Add your colaborators
         description:
           fr: "Cliquer ici pour ajouter vos collaborateurs"
           en: "Click here to ad your colloaborators"
         id: add-collaborators
-      - title: 
+      - title:
           fr: Rechercher des formations
           en: Search for trainings
-        description: 
+        description:
           fr: "Vous pouvez assigner vos collaborateurs aux formations auxquelles vous avez accès"
           en: "You can assign your collaborators to the trainings you have access to"
         id: search-trainings
   onboarding:
-    buttons: 
-      next: 
+    buttons:
+      next:
         fr: Suivant
         en: Next
         classes: "tour tour-next"
-      back: 
+      back:
         fr: Précédent
         next: Back
         classes: "tour tour-back"
-      done: 
+      done:
         fr: Terminer
         en: Done
         classes: "tour tour-done"
     steps:
-      - title: 
+      - title:
           fr: Bienvenue sur Yunoo
           en: Welcome to Yunoo
-        description: 
+        description:
           fr: "Nous allons vous guider pour configurer votre plateforme"
           en: "We will guide you to configure your platform"
         id: welcome
-      - title: 
+      - title:
           fr: Logo
           en: Logo
         description:
           fr: "Ajoutez votre logo et vos couleurs pour personnaliser votre plateforme. Pour cela rendez-vous dans la section <a style=\"font-weight: bold; text-decoration: underline\" href=\"/admin/app_styles\">Styles</a>"
           en: "Add your logo and colors to customize your platform. To do this, go to the <a style=\"font-weight: bold; text-decoration: underline\" href=\"/admin/app_styles/edit\">Styles</a> section"
         id: logo-header
-      - title: 
+      - title:
           fr: Recherche
           en: Search
-        description: 
+        description:
           fr: "Activez la recherche pour permettre à vos utilisateurs de trouver facilement les formations qui les intéressent. Pour cela rendez-vous dans la section <a style=\"font-weight: bold; text-decoration: underline\" href=\"/admin/global_configs/edit\">Configuration</a>"
           en: "Activate the search to allow your users to easily find the training courses that interest them. To do this, go to the <a style=\"font-weight: bold; text-decoration: underline\" href=\"/admin/global_configs/edit\">Configuration</a> section"
         id: search-products-desktop
       - title: Textes
-        description: 
-          fr: Modifiez les textes de votre plateforme pour qu ils correspondent à votre marque. Pour cela, vous avez simplement à survoler et cliquer sur les textes que vous souhaitez modifier.
-          en: "Modify the texts of your platform so that they match your brand. To do this, you simply have to hover over and click on the texts you want to modify."
+        description:
+          fr: Modifiez les textes de votre plateforme pour qu ils correspondent à votre marque dans la <a style=\"font-weight: bold; text-decoration: underline\" href=\"/admin\">config catalogue</a>.
+          en: "Modify this text to make to align it with your company message in the <a style=\"font-weight: bold; text-decoration: underline\" href=\"/admin\">Catalog config</a>"
         id: editables-texts-catalog-page
       - title: Produits
-        description: 
+        description:
           fr: "Créez vos premiers produits de formation. Ils apparaitront ici. Pour cela rendez-vous dans la section <a style=\"font-weight: bold; text-decoration: underline\" href=\"/admin/products/new\">Produits</a>"
           en: "Create your first training products. They will appear here. To do this, go to the <a style=\"font-weight: bold; text-decoration: underline\" href=\"/admin/products/new\">Products</a> section"
         id: products
         position: left
-      - title: 
+      - title:
           fr: Filtres
           en: Filters
-        description: 
+        description:
           fr: "Activez les filtres que vous souhaitez afficher sur votre page d accueil. Pour cela rendez-vous dans la section <a style=\"font-weight: bold; text-decoration: underline\" href=\"/admin/global_configs\">Configuration</a>"
           en: "Activate the filters you want to display on your home page. To do this, go to the <a style=\"font-weight: bold; text-decoration: underline\" href=\"/admin/global_configs\">Configuration</a> section"
         id: filters
         position: right-start
-      - title: 
-          fr: Espace Admin
-          en: Admin
-        description: 
-          fr: "Vous pouvez accéder à votre espace admin en cliquant sur le bouton ci-dessous"
-          en: "You can access your admin area by clicking on the button below"
-        id: admin-space
-      - title: 
+      - title:
           fr: C est fini !
           en: Its over!
-        description: 
+        description:
           fr: "Vous pouvez maintenant utiliser votre plateforme"
           en: "You can now use your platform"
         id: done
   onboarding_with_cms:
-    buttons: 
-      next: 
+    buttons:
+      next:
         fr: Suivant
         en: Next
         classes: "tour tour-next"
-      back: 
+      back:
         fr: Précédent
         next: Back
         classes: "tour tour-back"
-      done: 
+      done:
         fr: Terminer
         en: Done
         classes: "tour tour-done"
     steps:
-      - title: 
+      - title:
           fr: Bienvenue sur Yunoo
           en: Welcome to Yunoo
-        description: 
+        description:
           fr: "Nous allons vous guider pour configurer votre plateforme, vous pouvez cliquer sur le bouton Terminer pour arrêter le tutoriel"
           en: "We will guide you to configure your platform, you can click on the Done button to stop the tutorial"
         id: welcome
@@ -133,74 +126,65 @@ tours:
           fr: "Ajoutez votre logo et vos couleurs pour personnaliser votre plateforme. Pour cela rendez-vous dans la section CMS de votre espace admin <a style=\"font-weight: bold; text-decoration: underline\" href=\"/admin\">CMS</a>"
           en: "Add your logo and colors to customize your platform. To do this, go to the CMS section of your admin space<a style=\"font-weight: bold; text-decoration: underline\" href=\"/admin\">CMS</a> section"
         id: logo-header
-      - title: 
+      - title:
           fr: Recherche
           en: Search
-        description: 
+        description:
           fr: "La barre de recherche permet à vos clients de rechercher à travers tous vos produits. Pour l activer/désactiver, rendez-vous dans la section CMS de votre espace admin <a style=\"font-weight: bold; text-decoration: underline\" href=\"/admin\">CMS</a>"
           en: "The search bar allows your customers to search through all your products. To activate/deactivate it, go to the CMS section of your admin space <a style=\"font-weight: bold; text-decoration: underline\" href=\"/admin\">CMS</a>"
         id: search-products-desktop
       - title: Textes
-        description: 
+        description:
           fr: "Modifiez les textes de votre plateforme et ajoutter des pages pour qu ils correspondent à votre marque. Pour cela, rdv dans la section CMS de votre espace admin <a style=\"font-weight: bold; text-decoration: underline\" href=\"/admin\">CMS</a>"
           en: "Modify the texts of your platform and add pages so that they match your brand. To do this, go to the CMS section of your admin space <a style=\"font-weight: bold; text-decoration: underline\" href=\"/admin\">CMS</a>"
         id: editables-texts-catalog-page
       - title: Produits
-        description: 
+        description:
           fr: "Créez vos premiers produits de formation. Ils apparaitront ici. Pour cela rendez-vous dans la section <a style=\"font-weight: bold; text-decoration: underline\" href=\"/admin/products/new\">Produits</a>"
           en: "Create your first training products. They will appear here. To do this, go to the <a style=\"font-weight: bold; text-decoration: underline\" href=\"/admin/products/new\">Products</a> section"
         id: products
         position: left
-      - title: 
+      - title:
           fr: Filtres
           en: Filters
-        description: 
+        description:
           fr: "Activez les filtres que vous souhaitez afficher sur votre page d accueil. Pour cela rendez-vous dans la section <a style=\"font-weight: bold; text-decoration: underline\" href=\"/admin/global_configs\">Configuration</a>"
           en: "Activate the filters you want to display on your home page. To do this, go to the <a style=\"font-weight: bold; text-decoration: underline\" href=\"/admin/global_configs\">Configuration</a> section"
         id: filters
         position: right-start
-      - title: 
-          fr: Espace Admin
-          en: Admin Space
-        description: 
-          fr: "Vous pouvez accéder à votre espace admin en cliquant sur le bouton ci-dessous"
-          en: "You can access your admin area by clicking on the button below"
-        id: admin-space
-      - title: 
+      - title:
           fr: C est fini !
           en: Its over!
-        description: 
+        description:
           fr: "Vous pouvez maintenant utiliser votre plateforme"
           en: "You can now use your platform"
         id: done
   onboarding_admin:
-    buttons: 
-      next: 
+    buttons:
+      next:
         fr: Suivant
         en: Next
         classes: "tour tour-next"
-      back: 
+      back:
         fr: Précédent
         next: Back
         classes: "tour tour-back"
-      done: 
+      done:
         fr: Terminer
         en: Done
         classes: "tour tour-done"
     steps:
-    - title: 
+    - title:
         fr: Bienvenue sur votre espace admin
         en: Welcome to your admin space
-      description: 
+      description:
         fr: "Cliquer ici pour configurer votre plateforme et ajouter vos clefs API LMS par exemple"
         en: "Click here to configure your platform and add your LMS API keys for example"
       id: nav-global-configs
-    - title: 
+    - title:
         fr: Produits
         en: Products
-      description: 
+      description:
         fr: "Cette section vous permet de gérer vos produits de formation"
         en: "Click here to configure your platform and add your LMS API keys for example"
       id: nav-global-configs
-    
-
