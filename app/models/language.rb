@@ -18,7 +18,7 @@
 
 class Language < ApplicationRecord
   # constants
-  SUPPORTED = %w[fr fr-FR en en-GB en-US de de-DE es es-ES it it-IT pl pl-PL]
+  SUPPORTED = %w[fr fr-FR en en-GB en-US ar ar-SA de de-DE es es-ES it it-IT pl pl-PL]
 
   RISE_UP_LOCALE_CODES = [
     'en-US',
@@ -36,7 +36,8 @@ class Language < ApplicationRecord
     'pt-BR',
     'nl-NL',
     'uk-UA',
-    'ru-RU'
+    'ru-RU',
+    'ar-SA'
   ].freeze
 
   ASSOCIATED_COUNTRIES = {
@@ -58,7 +59,9 @@ class Language < ApplicationRecord
     'ja' => 'jp',
     'ko' => 'kr',
     'tr' => 'tr',
-    'zh-CN' => 'cn'
+    'zh-CN' => 'cn',
+    'ar' => 'sa',
+    'ar-SA' => 'sa'
   }
 
   extend FriendlyId

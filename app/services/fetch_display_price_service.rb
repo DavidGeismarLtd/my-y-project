@@ -38,7 +38,11 @@ class FetchDisplayPriceService < ApplicationService
       # it would be a challenge with the effemeral filesystem of heroku
       # and we would need to restart the app daily to update Money.bank in the initializer
       product.default_display_price.bank.update_rates
-      product.default_display_price.exchange_to(selected_currency_code).cents
+      begin
+        product.default_display_price.exchange_to(selected_currency_code).cents
+      rescue CurrencyUnavailable
+        product.default_display_price_cents
+      end
     end
   end
 
