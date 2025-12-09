@@ -1,7 +1,10 @@
 require 'rails_helper'
 RSpec.shared_context 'direct_buy_context', shared_context: :metadata do
-  let(:stripe_price_id) { 'price_1M9QlxAR2BXLFdw0iCX3ubNU' }
-  let(:stripe_product_id) { 'prod_MtDCZaKFGS4Erv' }
+  # On Stripe test environment, create a product with a 20€ price without taxes.
+  # Product should have "Formation 1" as title.
+  # Product should have "Mon parcours de formation programmation" as description.
+  let(:stripe_price_id) { ENV['STRIPE_TEST_PRICE_ID'] }
+  let(:stripe_product_id) { ENV['STRIPE_TEST_PRODUCT_ID'] }
   let(:acquisition_mode) { 'payment' }
   let(:price_recurring_interval) { 'month' }
   let(:sessions_selection_mode) { nil }

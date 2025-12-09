@@ -1,6 +1,10 @@
 name: CI RSpec Tests
 
-on: [push]
+on:
+  push:
+    branches:
+      - master
+      - staging
 
 jobs:
   build:
@@ -36,15 +40,20 @@ jobs:
       DB_PORT: 5432
       DB_PASSWORD: password
       TYPEFORM_SECRET: secret
+      RECAPTCHA_SITE_KEY: dummy_site_key
+      RECAPTCHA_SECRET_KEY: dummy_secret_key
       GITHUB_TOKEN: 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
       MAGLEV_GITHUB_TOKEN: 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
       AWS_ACCESS_KEY_ID: test_access_key_id
       APP_DOMAIN: lvh.me
       AWS_SECRET_ACCESS_KEY: test_secret_access_key
-      STRIPE_PLATFORM_PUBLIC_KEY: pk_live_51IKTU0FtDFJcpi8quGjKHkyA1ZGANm1zk2NywgnowuMj7vPslGsxVXtDpXlELXkPpd9OoElV6Wx4ErZ53qwrf2KZ00dytDJs1x
-      STRIPE_PLATFORM_SECRET_KEY: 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
-      STRIPE_PLATFORM_TEST_SECRET_KEY: sk_test_51IswTfJY46QUBV72TkEO6Rb0CEViQ1zIjl7Gr9LSJPsHZwJMETMOujIVRi9jtMrhGZyfRJcQquGG9yYqzqaW2PgU00JhKvzxAm
-      STRIPE_PLATFORM_TEST_PUBLIC_KEY: pk_test_51IswTfJY46QUBV72QZvGQwRmxS8DvfWc7InHpBeLbGNqgHI7pxTYZjzbp0wZh7vaUICvbvHdYHK90nOR01nXiwRL00Q57Z8jYM
+      STRIPE_PLATFORM_ACCOUNT_ID: ${{ vars.STRIPE_PLATFORM_ACCOUNT_ID }}
+      STRIPE_PLATFORM_TEST_PUBLIC_KEY: ${{ secrets.STRIPE_PLATFORM_TEST_PUBLIC_KEY }}
+      STRIPE_PLATFORM_TEST_SECRET_KEY: ${{ secrets.STRIPE_PLATFORM_TEST_SECRET_KEY }}
+      STRIPE_TEST_PRODUCT_ID: ${{ vars.STRIPE_TEST_PRODUCT_ID }}
+      STRIPE_TEST_PRICE_ID: ${{ vars.STRIPE_TEST_PRICE_ID }}
+      STRIPE_TEST_SUBSCRIPTION_PRODUCT_ID: ${{ vars.STRIPE_TEST_SUBSCRIPTION_PRODUCT_ID }}
+      STRIPE_TEST_SUBSCRIPTION_PRICE_ID: ${{ vars.STRIPE_TEST_SUBSCRIPTION_PRICE_ID }}
       SECRET_KEY_BASE: secret_key_base
       LOCKBOX_MASTER_KEY: 847f8756bad420dbeb1fc17f114d3615d0a073c0be564593ae04f3c9bcee0778
       FACEBOOK_APP_ID: keybase
@@ -65,21 +74,21 @@ jobs:
         uses: actions/setup-node@v3
         with:
           node-version: '18'
-      - run: |  
+      - name: Install JS dependencies (with retry)
+        run: |
           npm install -g yarn
-          yarn install
+          # Retry yarn install up to 3 times to mitigate transient registry errors
+          for i in 1 2 3; do
+            yarn install --frozen-lockfile && break
+            echo "yarn install failed (attempt $i), retrying in 10s..."
+            sleep 10
+          done
       - name: Remove Bundler Deployment Config
         run: bundle config unset deployment
-      - name: Setup Node.js 16 and Compile Webpacker
-        uses: actions/setup-node@v3
-        with:
-          node-version: '16.13.1'
-      - run: |
-          bundle exec rails webpacker:compile
-      - name: Setup Node.js 18 and Precompile Assets
-        uses: actions/setup-node@v3
-        with:
-          node-version: '18'
+      - name: Compile Webpacker
+        env:
+          NODE_OPTIONS: --openssl-legacy-provider
+        run: bundle exec rails webpacker:compile
       - name: Precompile Assets
         run: bundle exec rails assets:precompile
       - name: Setup Database
@@ -106,9 +115,42 @@ jobs:
       - name: test policies
         working-directory: ${{env.app-dir}}
         run: bundle exec rspec spec/policies
+        # Scopes are colliding when running all features tests together
+      - name: test moodle features
+        working-directory: ${{env.app-dir}}
+        run: bundle exec rspec spec/features/moodle
+      - name: test riseup features
+        working-directory: ${{env.app-dir}}
+        run: bundle exec rspec spec/features/rise_up
       - name: test features
         working-directory: ${{env.app-dir}}
-        run: bundle exec rspec spec/features
+        run: bundle exec rspec spec/features  --tag '~moodle' --tag '~rise_up'
       - name: test views
         working-directory: ${{env.app-dir}}
         run: bundle exec rspec spec/views
+      - name: Notify Zoom when CI passes
+        if: success()
+        run: |
+          MESSAGE="CI PASSED ✅
+          Triggered by: ${GITHUB_ACTOR}
+          Project: ${GITHUB_REPOSITORY}
+          Branch: ${GITHUB_REF_NAME}
+          View run: ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}"
+          curl '${{ secrets.ZOOM_WEBHOOK_URL }}?format=message' \
+            -X POST \
+            -H 'Authorization: Basic ${{ secrets.ZOOM_WEBHOOK_TOKEN }}' \
+            -H 'Content-Type: application/json' \
+            -d "$MESSAGE"
+      - name: Notify Zoom when CI fails
+        if: failure()
+        run: |
+          MESSAGE="CI FAILED 🚨
+          Triggered by: ${GITHUB_ACTOR}
+          Project: ${GITHUB_REPOSITORY}
+          Branch: ${GITHUB_REF_NAME}
+          View run: ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}"
+          curl '${{ secrets.ZOOM_WEBHOOK_URL }}?format=message' \
+            -X POST \
+            -H 'Authorization: Basic ${{ secrets.ZOOM_WEBHOOK_TOKEN }}' \
+            -H 'Content-Type: application/json' \
+            -d "$MESSAGE"

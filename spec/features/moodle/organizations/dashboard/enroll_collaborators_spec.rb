@@ -18,7 +18,7 @@ RSpec.describe(
         visit organization_path(I18n.locale, organization)
       end
       it 'enrolls a collaborator' do
-        click_on 'Vos formations'
+        click_on 'Vos contenus'
         find_link('Inscrire', match: :first).click
         check 'collaborator_ids[]', match: :first
         click_on 'Valider'

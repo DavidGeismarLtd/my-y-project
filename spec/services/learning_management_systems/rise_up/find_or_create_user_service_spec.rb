@@ -29,13 +29,15 @@ RSpec.describe LearningManagementSystems::RiseUp::FindOrCreateUserService do
 
     context 'user doesnt exist on RiseUp', :clean_db do
       let(:lms_id) { nil }
+      let(:user_activation_date) { nil }
       before do
         allow(LearningManagementSystems::RiseUp::FindUserService).to receive(:call).and_return(nil)
       end
 
       it 'should call CreateUserService', :clean_db do
         expect(LearningManagementSystems::RiseUp::CreateUserService).to receive(:call).with(
-          user:
+          user:,
+          user_activation_date:
         )
         subject
       end

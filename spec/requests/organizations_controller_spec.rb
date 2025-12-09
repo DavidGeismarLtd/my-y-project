@@ -44,6 +44,6 @@ RSpec.describe 'OrganizationsController', type: :request do
 
     expect(response).to redirect_to(root_path)
     follow_redirect!
-    expect(response.body).to include('Vous pouvez acheter dès maintenant acheter des formations pour vos équipes')
+    expect(response.body).to include('Vous pouvez acheter dès maintenant des contenus pour vos équipes')
   end
 end

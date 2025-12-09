@@ -120,7 +120,8 @@ RSpec.describe IndividualLearners::CreateAndRegisterLearnerToLearningItemsServic
     it 'calls ThreeSixtyLearning::FindOrCreateUserService' do
       expect(LearningManagementSystems::RiseUp::FindOrCreateUserService).to receive(:call).with({
                                                                                                   user: learner,
-                                                                                                  groups: []
+                                                                                                  groups: [],
+                                                                                                  user_activation_date: nil
                                                                                                 }).and_return(nil)
       subject
     end

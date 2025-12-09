@@ -129,6 +129,7 @@ RSpec.describe Registration, type: :model do
     let(:registration) { create(:registration, access_status: 'revoked', account:, last_granted_at: nil) }
     let!(:organization_credit) { create(:organization_credit, status: 'valid', account:, registration:) }
     it 'changes access_status to granted and updates other related attributes' do
+      expect(registration).to receive(:add_user_to_learning_item_on_lms)
       expect { registration.swap_from_revoked_to_granted! }
         .to change { registration.reload.access_status }.from('revoked').to('granted')
         .and change { registration.reload.last_granted_at }.from(nil).to(a_kind_of(Time))
@@ -142,6 +143,7 @@ RSpec.describe Registration, type: :model do
       create(:organization_credit, status: 'used', account:, registration: another_registration)
     end
     it 'changes access_status to revoked and updates other related attributes' do
+      expect(another_registration).to receive(:remove_from_learning_item)
       expect { another_registration.swap_from_granted_to_revoke! }
         .to change { another_registration.reload.access_status }.from('granted').to('revoked')
         .and change { another_registration.reload.last_revoked_at }.from(nil).to(a_kind_of(Time))

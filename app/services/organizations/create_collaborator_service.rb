@@ -83,7 +83,7 @@ module Organizations
     end
 
     def find_or_create_user_on_lms
-      ::LearningManagementSystems::FindOrCreateUserService.call(user: collaborator)
+      ::LearningManagementSystems::FindOrCreateUserService.call(user: collaborator, groups: all_groups || [])
     end
 
     def all_groups

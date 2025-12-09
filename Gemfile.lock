@@ -24,10 +24,10 @@ GIT
 
 GIT
   remote: https://github.com/DavidGeismarLtd/riseup.git
-  revision: e0a9ce63d617d1dcd5b85961b6c0fe9855ca5e2d
+  revision: 6a35becc2d0f2edd7ac25110cd0dc07591aeac9a
   branch: master
   specs:
-    rise_up (1.0.0)
+    rise_up (1.0.1)
       httparty
 
 GIT
@@ -267,9 +267,9 @@ GEM
     country_select (9.0.0)
       countries (> 5.0, < 7.0)
     crass (1.0.6)
-    database_cleaner-active_record (2.0.1)
+    database_cleaner-active_record (2.2.2)
       activerecord (>= 5.a)
-      database_cleaner-core (~> 2.0.0)
+      database_cleaner-core (~> 2.0)
     database_cleaner-core (2.0.1)
     database_consistency (1.7.23)
       activerecord (>= 3.2)
@@ -455,7 +455,7 @@ GEM
     net-smtp (0.5.1)
       net-protocol
     netrc (0.11.0)
-    nio4r (2.7.4)
+    nio4r (2.7.5)
     nokogiri (1.14.5-aarch64-linux)
       racc (~> 1.4)
     nokogiri (1.14.5-arm64-darwin)
@@ -527,7 +527,7 @@ GEM
       date
       stringio
     public_suffix (6.0.0)
-    puma (6.4.2)
+    puma (7.1.0)
       nio4r (~> 2.0)
     pundit (2.2.0)
       activesupport (>= 3.0.0)
@@ -812,6 +812,7 @@ GEM
 
 PLATFORMS
   aarch64-linux
+  arm64-darwin-22
   arm64-darwin-24
   x86_64-darwin-21
   x86_64-linux
@@ -840,7 +841,7 @@ DEPENDENCIES
   concurrent-ruby
   countries (~> 5.2.0)
   country_select
-  database_cleaner-active_record (~> 2.0.1)
+  database_cleaner-active_record (~> 2.2.0)
   database_consistency
   devise!
   devise_invitable (~> 2.0.6)
@@ -884,7 +885,7 @@ DEPENDENCIES
   pg_search
   platform-api
   pry-byebug (~> 3.10.1)
-  puma (~> 6)
+  puma (~> 7.1.0)
   pundit (~> 2.2.0)
   rack-cors
   rails (~> 7.2.0)

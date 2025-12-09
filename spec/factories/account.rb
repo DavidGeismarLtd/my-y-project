@@ -3,7 +3,7 @@ FactoryBot.define do
     name { FFaker::Company.bs }
     payment_mode { 'test' }
     payment_processor { 'stripe' }
-    stripe_account_mode { 'live' }
+    stripe_account_mode { 'test' }
     subdomain { 'subdomain' }
     yunoo_subscription_model { 'tokens' }
     auto_sync { true }

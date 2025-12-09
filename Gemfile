@@ -7,7 +7,7 @@ gem 'wicked'
 gem 'hotwire-rails'
 gem 'sass-rails', '>= 6'
 gem 'pg', '~> 1.4.5', '< 2.0'
-gem 'puma', '~> 6'
+gem 'puma', '~> 7.1.0'
 gem 'webpacker', '~> 5.4.3'
 gem 'tailwindcss-rails', '~> 2.0'
 # potentially remove if unused
@@ -100,7 +100,7 @@ group :review do
 end
 
 group :development, :test do
-  gem 'database_cleaner-active_record', "~> 2.0.1"
+  gem 'database_cleaner-active_record', "~> 2.2.0"
   gem 'selenium-webdriver', '~> 4.14'
   gem 'dotenv-rails', "~> 2.8.1"
   gem 'pry-byebug', "~> 3.10.1"
