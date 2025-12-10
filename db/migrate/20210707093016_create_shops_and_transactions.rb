@@ -16,17 +16,6 @@ class CreateShopsAndTransactions < ActiveRecord::Migration[6.0]
       t.timestamps
     end
 
-    # Account.find_each do |account|
-    #   Shop.create(
-    #     account: account,
-    #     currency: account.global_config&.shop_currency || 'EUR',
-    #     current_month_revenue: account.current_month_revenue,
-    #     total_revenue: account.total_revenue,
-    #     payment_config: account.payment_config,
-    #     locale: account.global_config&.locale || 'fr',
-    #   )
-    # end
-
     create_table :payment_transactions do |t|
       t.references :account, null: false, foreign_key: true
       t.references :shop, null: false, foreign_key: true

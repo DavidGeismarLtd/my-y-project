@@ -41,9 +41,6 @@ class CreateInvoices < ActiveRecord::Migration[6.0]
       t.references :account, null: false, foreign_key: true
       t.timestamps
     end
-    Account.find_each do |account|
-      account.create_billing_detail unless account.billing_detail
-    end
     add_reference :payment_transactions, :user, index: true
   end
 end

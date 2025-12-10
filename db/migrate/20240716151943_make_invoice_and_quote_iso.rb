@@ -32,7 +32,7 @@ class MakeInvoiceAndQuoteIso < ActiveRecord::Migration[7.0]
 #  account_id           :bigint           not null
 #  billable_id          :bigint           not null
 #  stripe_quote_id      :string
-#  user_id     
+#  user_id
 
 #
 #  id                                   :bigint           not null, primary key
@@ -118,12 +118,6 @@ class MakeInvoiceAndQuoteIso < ActiveRecord::Migration[7.0]
 
     # add_polymorphic line_itemable to invoice_items
     add_reference :invoice_items, :line_itemable, polymorphic: true, index: { name: 'index_invoice_items_on_line_itemable' }
-
-    InvoiceItem.find_each do |invoice_item|
-      invoice_item.line_itemable_type = "Invoice"
-      invoice_item.line_itemable_id = invoice_item.invoice_id
-      invoice_item.save(validate: false)
-    end
     drop_table :line_items
     rename_table :invoice_items, :line_items
   end

@@ -27,24 +27,7 @@ class AddLmsDataToAuthors < ActiveRecord::Migration[7.0]
     add_column :authors, :lifecycle, :string, default: 'live'
     add_column :authors, :order, :integer
     add_index :authors, %i[lms_id account_id], unique: true
-    
-    # Identify duplicates by email within the same account
-    duplicates = Author.select(:email, :account_id)
-    .group(:email, :account_id)
-    .having("count(*) > 1")
-    .pluck(:email, :account_id)
-
-    # Process each set of duplicates
-    duplicates.each do |email, account_id|
-    # Fetch all authors with this email and account_id, ordered by a criteria like `created_at`
-    authors_with_duplicate_emails = Author.where(email: email, account_id: account_id).order(created_at: :desc)
-
-    # Keep the first one based on the order and delete the others
-    authors_with_duplicate_emails.offset(1).destroy_all
-    end
     change_column_default :authors, :email, from: 'pedagogie@ecommerce-premium.com', to: nil
-    Author.where(email: nil).destroy_all
     add_index :authors, %i[email account_id], unique: true
-
   end
 end

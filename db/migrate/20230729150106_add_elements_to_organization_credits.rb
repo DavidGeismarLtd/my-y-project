@@ -5,6 +5,5 @@ class AddElementsToOrganizationCredits < ActiveRecord::Migration[7.0]
     add_column :organization_credits, :kind, :string
     add_column :organization_credits, :swappable, :boolean, default: false
     add_column :organization_credits, :expired_at, :datetime
-    OrganizationCredit.update_all(kind: 'product', swappable: false)
   end
 end

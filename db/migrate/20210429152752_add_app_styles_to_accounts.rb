@@ -13,20 +13,6 @@ class AddAppStylesToAccounts < ActiveRecord::Migration[6.0]
       t.timestamps
     end
 
-    ::Account.find_each do |account|
-      ::AppStyle.create!(
-        account_id: account.id,
-        btn_background_color: account.global_config&.btn_background_color,
-        btn_text_color: account.global_config&.btn_text_color,
-        base_text_color: account.global_config&.base_text_color,
-        brand_color: account.global_config&.brand_color,
-        background_gradient_start: account.global_config&.background_gradient_start,
-        background_gradient_end: account.global_config&.background_gradient_end,
-        font_href: account.global_config&.font_href,
-        font_css_rule: account.global_config&.font_css_rule,
-      )
-    end
-
     remove_column :global_configs, :btn_background_color, :string
     remove_column :global_configs, :btn_text_color, :string
     remove_column :global_configs, :base_text_color, :string

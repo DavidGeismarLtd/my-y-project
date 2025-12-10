@@ -24,21 +24,5 @@ class CreateCatalogs < ActiveRecord::Migration[7.0]
       t.belongs_to :product, index: true
       t.belongs_to :account, index: true
     end
-
-    Account.find_each do |account|
-      catalog = account.catalogs.create!(
-        name: 'Default Public Catalog',
-        description: 'This is the default public catalog.',
-        active_checkout_types_filter: true,
-        active_fundings_filter: false,
-        active_languages_filter: true,
-        active_skills_filter: true,
-        is_default: true
-      )
-    
-      account.products.find_each do |product|
-        CatalogsProduct.create!(catalog: catalog, product: product, account: account)
-      end
-    end
   end
 end
