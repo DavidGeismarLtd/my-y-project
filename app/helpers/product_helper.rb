@@ -1,20 +1,22 @@
 module ProductHelper
   include ActionView::Helpers::DateHelper
 
-  def format_price(product, price_cents)
+  def format_price(product, price_cents, currency_code = nil)
     return I18n.t('views.products.show.price_free') if product.acquisition_mode_free?
 
-    return humanized_price(price_cents) unless product.subscription_pricing?
+    currency_code ||= current_currency.code
+    return humanized_price(price_cents, currency_code) unless product.subscription_pricing?
 
-    return price_format_for_subscription(product, humanized_price(price_cents)) if product.subscription_pricing?
+    return price_format_for_subscription(product, humanized_price(price_cents, currency_code)) if product.subscription_pricing?
   end
 
   def currency_symbol(currency)
     Money::Currency.new(currency.code).symbol
   end
 
-  def humanized_price(price_cents)
-    Money.from_cents(price_cents, current_currency.code).format
+  def humanized_price(price_cents, currency_code = nil)
+    currency_code ||= current_currency.code
+    Money.from_cents(price_cents, currency_code).format
   end
 
   def price_format_for_subscription(product, humanized_price)

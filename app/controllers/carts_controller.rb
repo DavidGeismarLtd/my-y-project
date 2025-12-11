@@ -31,10 +31,27 @@ class CartsController < ApplicationController
   end
 
   def reset
-    cart = Cart.new(
+    # First create a temporary cart to determine the actual display currency
+    temp_cart = Cart.new(
       cart_items_attributes: cart_params[:cart_items_attributes],
       currency: session["tenant_#{current_tenant.id}_currency"]
     )
+
+    # Use the display currency from the cart (which includes fallback logic)
+    display_currency = temp_cart.display_currency || current_tenant.default_currency_code
+
+    # Update cart item currencies to use the display currency
+    # Convert ActionController::Parameters to array of values, then map
+    cart_items_with_correct_currency = cart_params[:cart_items_attributes].values.map do |cart_item_attrs|
+      cart_item_attrs.merge(currency: display_currency)
+    end
+
+    # Create the final cart with the correct display currency
+    cart = Cart.new(
+      cart_items_attributes: cart_items_with_correct_currency,
+      currency: display_currency
+    )
+
     session["cart_#{current_tenant.id}"] = cart.serialize
     render json: cart.serialize_with_total_without_tax
   end
@@ -62,7 +79,7 @@ class CartsController < ApplicationController
     if current_tenant.name == "riseupcontent"
       @opportunity = Opportunity.new
     end
-    
+
     @cart = Cart.new(session_cart_params)
   end
 

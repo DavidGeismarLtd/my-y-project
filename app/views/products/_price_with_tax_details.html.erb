@@ -1,8 +1,10 @@
-<% local_price = FetchDisplayPriceService.call(product, current_currency.code) %>
+<% price_result = FetchDisplayPriceService.call(product, current_currency.code) %>
+<% local_price = price_result[:price_cents] %>
+<% display_currency = price_result[:currency_code] %>
 <% if product.tiered_pricing? %>
   <%= render 'products/tiered_prices', product: product %>
 <% elsif product.acquisition_mode %>
-  <%= format_price(product, local_price) %>
+  <%= format_price(product, local_price, display_currency) %>
   <% unless product.acquisition_mode_free? %>
     <span class='text-sm mt-2 font-normal'><%= I18n.t("views.products.price.#{product.display_price_kind.gsub('price_', '')}") %></span>
   <% end %>
