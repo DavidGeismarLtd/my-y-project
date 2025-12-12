@@ -46,16 +46,16 @@ RSpec.describe RtlHelper, type: :helper do
     context 'when current language is Arabic' do
       before { I18n.locale = :ar }
 
-      it 'returns correct hash for RTL' do
-        expect(helper.html_dir_attribute).to eq({ dir: 'rtl' })
+      it 'returns correct HTML attribute for RTL' do
+        expect(helper.html_dir_attribute).to eq('dir="rtl"')
       end
     end
 
     context 'when current language is English' do
       before { I18n.locale = :en }
 
-      it 'returns correct hash for LTR' do
-        expect(helper.html_dir_attribute).to eq({ dir: 'ltr' })
+      it 'returns correct HTML attribute for LTR' do
+        expect(helper.html_dir_attribute).to eq('dir="ltr"')
       end
     end
   end
