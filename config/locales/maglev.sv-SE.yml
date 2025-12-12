@@ -1,0 +1,616 @@
+sv:
+  maglev:
+    prompts:
+      translate_page:
+        translate_text: "Översätt följande text till %{language_code}: #{text}"
+    themes:
+      classic:
+        categories:
+          accounts:
+            name: "Konton"
+          authors:
+            name: "Författare"
+          categories:
+            name: "Kategorier"
+          contacts:
+            name: "Kontakter"
+          contents:
+            name: "Innehåll"
+          ctas:
+            name: "Uppmaningar till handling"
+          features:
+            name: "Funktioner"
+          footers:
+            name: "Sidfot"
+          headers:
+            name: "Rubriker"
+          heroes:
+            name: "Hjältar"
+          highlights:
+            name: "Höjdpunkter"
+          logo_clouds:
+            name: "Logotypmoln"
+          navbars:
+            name: "Navigeringsfält"
+          news:
+            name: "Nyheter"
+          shop:
+            name: "Butik"
+          stats:
+            name: "Statistik"
+          testimonials:
+            name: "Kundutlåtanden"
+        style:
+          settings:
+            primary_font: "Primärt teckensnitt"
+            tag_background_color: "Taggbakgrundsfärg (kommer snart)"
+            tag_text_color: "Taggtextens färg (kommer snart)"
+            callback_modal_divider: "Modal"
+            base_text_color: "Grundläggande textfärg"
+            btn_primary_divider: "Primär knapp"
+            btn_primary_hint: "Exempel på primära knappar: Upptäck, köp nu"
+            btn_primary_background_color: "Bakgrundsfärg"
+            btn_primary_text_color: "Textfärg"
+            btn_secondary_divider: "Sekundär knapp"
+            btn_secondary_hint: "Exempel på sekundär knapp: Lägg i varukorgen"
+            btn_secondary_background_color: "Bakgrundsfärg"
+            btn_secondary_text_color: "Textfärg"
+            btn_tertiary_divider: "Tertiär knapp"
+            btn_tertiary_hint: "Exempel på tertiär knapp: Gå till varukorgen"
+            btn_tertiary_background_color: "Bakgrundsfärg"
+            btn_tertiary_text_color: "Textfärg"
+            background_gradient_divider: "Gradient"
+            background_gradient_hint: "Exempel på sidor: hemsida, kort med utbildningsmål"
+            background_gradient_start: "Startfärg"
+            background_gradient_end: "Slutfärg"
+            text_color_on_gradient: "Textfärg på gradient"
+        sections:
+          navbar_simple:
+            name: "Rubrik"
+            settings:
+              with_cart: "Med vagn"
+              logo: "Logotyp"
+              mobile_logo: "Mobil logotyp"
+              display_search: "Visningssökning"
+              hide_login: "Dölj inloggning"
+              sticky_navbar: "Fast navigeringsfält"
+            blocks:
+              label: "Meny"
+              menu_link:
+                label: "Etikett"
+                link: "Länk"
+              child_link:
+                label: "Etikett"
+                link: "Länk"
+                icon: "Ikon"
+          navbar_constrained:
+            name: "Navbar begränsad"
+            settings:
+              with_cart: "Med vagn"
+              logo: "Logotyp"
+              mobile_logo: "Mobil logotyp"
+              display_search: "Visningssökning"
+              with_currency: "Med valuta"
+              login_link: "Inloggningslänk"
+              hide_login: "Dölj inloggning"
+              sticky_navbar: "Fast navigeringsfält"
+            blocks:
+              label: "Meny"
+              menu_link:
+                label: "Etikett"
+                link: "Länk"
+              child_link:
+                label: "Etikett"
+                link: "Länk"
+                icon: "Ikon"
+              side_link:
+                label: "Etikett"
+                link: "Länk"
+              side_child_link:
+                label: "Etikett"
+                link: "Länk"
+                icon: "Ikon"
+          shop_all_products:
+            name: "Alla produkter"
+            settings:
+              header_gradient_start: "Huvudgradientstart"
+              header_gradient_end: "Huvudgradientens slut"
+              title_color: "Titelens färg"
+              subtitle_color: "Undertextfärg"
+              with_text: "Med text"
+              title: "Titel"
+              subtitle: "Undertext"
+              display_filters: "Visa filter?"
+            blocks:
+              label: "Produkter"
+              list_item:
+                settings:
+                  product: "Produkt"
+          content_text_left:
+            name: "Enkel text"
+            settings:
+              with_large_padding: "Med stor stoppning"
+              gradient_start: "Gradient start"
+              gradient_end: "Gradientens slut"
+              size: "Storlek"
+              title: "Titel"
+              background_image: "Bakgrundsbild"
+              gradient_opacity: "Gradientopacitet"
+              title_color: "Titelens färg"
+              body: "Kropp"
+              body_color: "Karossfärg"
+          select_account:
+            name: "Välj konto"
+            settings:
+              title: "Titel"
+              individual_account_divider: "Individuellt konto"
+              individual_account_title: "Individuell kontotitel"
+              individual_account_body: "Individuellt kontoorgan"
+              team_account_divider: "Teamkonto"
+              team_account_title: "Teamkontots titel"
+              team_account_body: "Teamkontots organ"
+              existing_account_divider: "Befintligt konto"
+              existing_account_title: "Befintlig kontotitel"
+              existing_account_body: "Befintlig kontoorganisation"
+          contact_simple:
+            name: "Kontakta oss"
+            settings:
+              title: "Titel"
+              body: "Kropp"
+              form_title: "Formulärens titel"
+          footer_01:
+            name: "Sidfot"
+            settings:
+              text_color: "Textfärg"
+              catch_phrase: "Slogan"
+              logo: "Logotyp"
+            blocks:
+              menu_link: "Menylänk"
+              social_media: "Sociala medier"
+              menu_link_settings:
+                label: "Etikett"
+                link: "URL"
+              social_media_settings:
+                icon: "Ikon"
+                url: "URL"
+          hero_split_with_image:
+            name: "Dela med bild"
+            settings:
+              spacing_size: "Avståndsstorlek"
+              gradient_start: "Gradientstart"
+              gradient_end: "Gradientens slut"
+              size: "Storlek"
+              show_primary_cta: "Visa primär CTA"
+              show_secondary_cta: "Visa sekundär CTA"
+              primary_cta_link: "Primär CTA-länk"
+              secondary_cta_link: "Sekundär CTA-länk"
+              image: "Bild"
+              image_contained: "Bild ingår"
+              title: "Titel"
+              subtitle: "Undertext"
+              body: "Kropp"
+              title_color: "Titelens färg"
+              subtitle_color: "Undertextfärg"
+              body_color: "Karossfärg"
+            accessibility:
+              section_label: "Hjälteavsnitt"
+              buttons_group_label: "Åtgärdsknappar"
+              image_alt: "Hjälteillustration"
+          author_simple:
+            name: "Författare nr 1"
+            settings:
+              gradient_start: "Gradientstart"
+              gradient_end: "Gradientens slut"
+              size: "Storlek"
+              title_color: "Titelens färg"
+              subtitle_color: "Undertextfärg"
+              title: "Titel"
+              subtitle: "Undertext"
+          all_categories:
+            name: "Alla kategorier"
+            settings:
+              with_text: "Med text"
+              title: "Titel"
+              subtitle: "Undertext"
+          shop_featured_products:
+            name: "Utvalda produkter"
+            settings:
+              gradient_start: "Gradientstart"
+              gradient_end: "Gradientens slut"
+              size: "Storlek"
+              header_gradient_start: "Huvudgradientstart"
+              header_gradient_end: "Huvudgradientens slut"
+              with_text: "Med text"
+              title: "Titel"
+              title_color: "Titel färg"
+              subtitle: "Undertext"
+              subtitle_color: "Undertextfärg"
+          content_text_centered:
+            name: "Centrerad text"
+            settings:
+              spacing_size: "Avståndsstorlek"
+              gradient_start: "Gradientstart"
+              gradient_end: "Gradientens slut"
+              size: "Storlek"
+              background_image: "Bakgrundsbild"
+              gradient_opacity: "Gradientopacitet"
+              title: "Titel"
+              body: "Kropp"
+              title_color: "Titelens färg"
+              body_color: "Karossfärg"
+          content_video:
+            name: "Innehållsvideo"
+            settings:
+              spacing_size: "Avståndsstorlek"
+              gradient_start: "Gradientstart"
+              gradient_end: "Gradientens slut"
+              size: "Storlek"
+              gradient_opacity: "Gradientopacitet"
+              video_url: "Video-URL"
+          text_and_image:
+            name: "Text och media"
+            settings:
+              gradient_start: "Gradientstart"
+              gradient_end: "Gradientens slut"
+              size: "Textstorlek"
+              layout: "Layout"
+              spacing_size: "Avståndsstorlek"
+              title: "Titel"
+              subtitle: "Undertext"
+              text: "Beskrivning"
+              image: "Bild"
+              video_url: "Video-URL"
+              video_autoplay: "Automatisk uppspelning av video"
+              video_loop: "Videoloop"
+              show_primary_cta: "Visa primär CTA"
+              primary_cta_link: "Primär CTA-länk"
+              title_color: "Titelens färg"
+              subtitle_color: "Undertextfärg"
+              text_color: "Textfärg"
+            select_options:
+              layout:
+                image-right: "Bild(er) till höger"
+                image-left: "Bild(er) till vänster"
+            accessibility:
+              section_label: "Innehållsavsnitt"
+              image_alt: "Innehållsillustration"
+              video_title: "Innehållsvideo"
+          title_and_paragraph:
+            name: "Titel och stycke"
+            settings:
+              gradient_start: "Gradientstart"
+              gradient_end: "Gradientens slut"
+              size: "Textstorlek"
+              spacing_size: "Avståndsstorlek"
+              title: "Titel"
+              center_text: "Centrera text"
+              text: "Text"
+              title_color: "Titelens färg"
+              text_color: "Textfärg"
+            accessibility:
+              section_label: "Innehållsavsnitt"
+          full_width_image:
+            name: "Bild i full bredd"
+            settings:
+              gradient_start: "Gradientstart"
+              gradient_end: "Gradientens slut"
+              size: "Storlek"
+              image: "Bild"
+              image_fit: "Bildanpassning"
+              image_alignment: "Bildjustering"
+          new_organization:
+            name: "Ny organisation"
+            settings:
+              title: "Titel"
+              body: "Kropp"
+          contact_split_with_pattern:
+            name: "Kontaktdelning med mönster"
+            settings:
+              size: "Textstorlek"
+              spacing_size: "Avståndsstorlek"
+              title: "Titel"
+              subtitle: "Undertext"
+              address: "Adress"
+              email: "E-post"
+              phone: "Telefon"
+              button_text: "Knapptext"
+            form:
+              first_name: "Förnamn"
+              last_name: "Efternamn"
+              email: "E-post"
+              phone_number: "Telefonnummer"
+              message: "Meddelande"
+            accessibility:
+              section_label: "Kontaktsektion"
+              contact_info_label: "Kontaktuppgifter"
+              form_label: "Kontaktformulär"
+          contact_with_image:
+            name: "Kontakt med bild"
+            settings:
+              gradient_start: "Gradientstart"
+              gradient_end: "Gradientens slut"
+              size: "Textstorlek"
+              spacing_size: "Avståndsstorlek"
+              title: "Titel"
+              subtitle: "Undertext"
+              layout: "Layout"
+              image: "Bild"
+              button_text: "Knapptext"
+              title_color: "Titelens färg"
+              subtitle_color: "Undertextfärg"
+              text_color: "Textfärg"
+            form:
+              first_name: "Förnamn"
+              last_name: "Efternamn"
+              email: "E-post"
+              phone_number: "Telefonnummer"
+              message: "Meddelande"
+              send_message: "Skicka meddelande"
+            accessibility:
+              section_label: "Kontaktsektion"
+              form_label: "Kontaktformulär"
+              image_alt: "Kontaktillustration"
+          footer_02:
+            name: "Fotnot #2"
+            settings:
+              caption: "Bildtext"
+              gradient_start: "Gradientstart"
+              gradient_end: "Gradientens slut"
+              size: "Storlek"
+          cta_simple_centered:
+            name: "CTA enkel centrerad"
+            settings:
+              with_large_padding: "Med stor stoppning"
+              gradient_start: "Gradientstart"
+              gradient_end: "Gradientens slut"
+              size: "Textstorlek"
+              spacing_size: "Avståndsstorlek"
+              show_primary_cta: "Visa primär CTA"
+              show_secondary_cta: "Visa sekundär CTA"
+              title: "Titel"
+              title_color: "Titel färg"
+              subtitle_color: "Undertextfärg"
+              subtitle: "Undertext"
+            accessibility:
+              section_label: "Uppmaning till handling"
+              buttons_group_label: "Åtgärdsknappar"
+          cta_simple_centered_on_light_brand:
+            name: "CTA enkel centrerad på lätt varumärke"
+            settings:
+              with_large_padding: "Med stor stoppning"
+              gradient_start: "Gradientstart"
+              gradient_end: "Gradientens slut"
+              size: "Textstorlek"
+              spacing_size: "Avståndsstorlek"
+              show_primary_cta: "Visa primär CTA"
+              show_secondary_cta: "Visa sekundär CTA"
+              title: "Titel"
+              title_color: "Titelens färg"
+              subtitle_color: "Undertextfärg"
+              subtitle: "Undertext"
+            accessibility:
+              section_label: "Uppmaning till handling"
+              buttons_group_label: "Åtgärdsknappar"
+          cta_simple_justified_on_light_brand:
+            name: "CTA enkel motiverad på lätt varumärke"
+            settings:
+              with_large_padding: "Med stor stoppning"
+              gradient_start: "Gradientstart"
+              gradient_end: "Gradientens slut"
+              size: "Textstorlek"
+              spacing_size: "Avståndsstorlek"
+              title: "Titel"
+              title_color: "Titelens färg"
+              secondary_cta: "Sekundär CTA"
+            accessibility:
+              section_label: "Uppmaning till handling"
+              buttons_group_label: "Åtgärdsknappar"
+          cta_split_with_image:
+            name: "CTA delad med bild"
+            settings:
+              with_large_padding: "Med stor stoppning"
+              gradient_start: "Gradientstart"
+              gradient_end: "Gradientens slut"
+              size: "Textstorlek"
+              spacing_size: "Avståndsstorlek"
+              show_primary_cta: "Visa primär CTA"
+              show_secondary_cta: "Visa sekundär CTA"
+              title_color: "Titelens färg"
+              title: "Titel"
+            accessibility:
+              section_label: "Uppmaning till handling"
+              buttons_group_label: "Åtgärdsknappar"
+              image_alt: "Illustration av uppmaning till handling"
+          underline_cta:
+            name: "Understryk CTA"
+            settings:
+              spacing_size: "Avståndsstorlek"
+            blocks:
+              label: "CTA-block"
+              list_item:
+                title: "Titel"
+                description: "Beskrivning"
+                link: "Länk"
+          feature_simple:
+            name: "Funktion enkel"
+            settings:
+              gradient_start: "Gradientstart"
+              gradient_end: "Gradientens slut"
+              size: "Textstorlek"
+              spacing_size: "Avståndsstorlek"
+              title: "Titel"
+              subtitle: "Undertext"
+              title_color: "Titelens färg"
+              subtitle_color: "Undertextfärg"
+            blocks:
+              label: "Funktion"
+              feature:
+                title: "Titel"
+                title_color: "Titelens färg"
+                description: "Beskrivning"
+                description_color: "Beskrivning färg"
+            accessibility:
+              section_label: "Funktionsavsnitt"
+              features_list_label: "Lista över funktioner"
+          header_simple:
+            name: "Enkel rubrik"
+            settings:
+              gradient_start: "Gradientstart"
+              gradient_end: "Gradientens slut"
+              size: "Textstorlek"
+              spacing_size: "Avståndsstorlek"
+              gradient_opacity: "Gradientopacitet"
+              title_color: "Titelens färg"
+              subtitle_color: "Undertextfärg"
+              background_image: "Bakgrundsbild"
+              title: "Titel"
+              with_large_padding: "Med stor stoppning"
+              subtitle: "Undertext"
+            accessibility:
+              section_label: "Sidhuvud"
+          header_with_stats:
+            name: "Rubrik med statistik"
+            settings:
+              title: "Titel"
+              subtitle: "Undertext"
+              background_image: "Bakgrundsbild"
+              gradient_start: "Gradientstart"
+              gradient_end: "Gradientens slut"
+              size: "Storlek"
+              gradient_opacity: "Gradientopacitet"
+              title_color: "Titelens färg"
+              subtitle_color: "Undertextfärg"
+            blocks:
+              links:
+                link: "Länk"
+              stat:
+                title: "Titel"
+          highlight_simple:
+            name: "Markera enkelt"
+            settings:
+              spacing_size: "Avståndsstorlek"
+              gradient_start: "Gradientstart"
+              gradient_end: "Gradientens slut"
+              size: "Storlek"
+              title: "Titel"
+              title_color: "Titelens färg"
+            blocks:
+              label: "Markera"
+              highlight:
+                title: "Titel"
+                title_color: "Titelens färg"
+                background_color: "Bakgrundsfärg"
+          logo_cloud_simple_with_heading:
+            name: "Enkel logotyp med rubrik"
+            settings:
+              with_large_padding: "Med stor stoppning"
+              gradient_start: "Gradientstart"
+              gradient_end: "Gradientens slut"
+              size: "Textstorlek"
+              spacing_size: "Avståndsstorlek"
+              with_title: "Visa titel"
+              title: "Titel"
+              title_color: "Titelens färg"
+            blocks:
+              label: "Logotyp"
+              logo:
+                image: "Bild"
+                link: "Länk"
+            accessibility:
+              section_label: "Avsnitt om partnerlogotyper"
+              logos_list_label: "Lista över partnerlogotyper"
+              logo_alt: "Partnerlogotyp"
+          new_latest:
+            name: "Senaste nyheter"
+            settings:
+              title: "Titel"
+            blocks:
+              label: "Nyheter"
+              news:
+                image: "Bild"
+                title: "Titel"
+                category: "Kategori"
+                date: "Datum"
+                title_color: "Titelens färg"
+                link: "Länk"
+          our_latest_news:
+            name: "Våra senaste nyheter"
+            settings:
+              title: "Titel"
+            blocks:
+              label: "Nyheter"
+              list_item:
+                image: "Bild"
+                date: "Datum"
+                tag: "Tagg"
+                title: "Titel"
+                description: "Beskrivning"
+                profile_picture: "Profilbild"
+                author_name: "Författarens namn"
+                author_function: "Författarfunktion"
+          stat_simple:
+            name: "Statistik enkelt"
+            settings:
+              gradient_start: "Gradientstart"
+              gradient_end: "Gradientens slut"
+              size: "Textstorlek"
+              spacing_size: "Avståndsstorlek"
+            blocks:
+              label: "Stat"
+              stat:
+                title_color: "Titelens färg"
+                description_color: "Beskrivning färg"
+                icon_color: "Ikonfärg"
+                icon: "Ikon"
+                title: "Titel"
+                description: "Beskrivning"
+          testimonial_side_by_side:
+            name: "Testimonial sida vid sida"
+            settings:
+              size: "Textstorlek"
+              spacing_size: "Avståndsstorlek"
+            blocks:
+              label: "Vittnesmål"
+              testimonial:
+                content: "Innehåll"
+                avatar: "Avatar"
+                company_logo: "Företagslogotyp"
+                full_name: "Fullständigt namn"
+                job_title: "Jobbets titel"
+            accessibility:
+              section_label: "Avsnittet Vittnesmål"
+              testimonials_list_label: "Kundutlåtanden"
+              company_logo_alt: "Företagslogotyp"
+              avatar_alt: "Kundfoto"
+          testimonial_with_large_avatar:
+            name: "Vittnesmål med stor avatar"
+            settings:
+              size: "Textstorlek"
+              spacing_size: "Avståndsstorlek"
+              content: "Innehåll"
+              avatar: "Avatar"
+              full_name: "Fullständigt namn"
+              job_title: "Jobbets titel"
+            accessibility:
+              section_label: "Omdömessektion"
+              avatar_alt: "Kundfoto"
+          text_and_image_text_right_image_left:
+            name: "Text och bild Enkel"
+            settings:
+              gradient_start: "Gradientstart"
+              gradient_end: "Gradientens slut"
+              layout: "Layout"
+              size: "Textstorlek"
+              spacing_size: "Avståndsstorlek"
+              title_color: "Titelens färg"
+              description_color: "Beskrivning färg"
+              image: "Bild"
+              video_url: "Video-URL"
+              video_autoplay: "Automatisk uppspelning av video"
+              video_loop: "Videoloop"
+              title: "Titel"
+              description: "Beskrivning"
+            accessibility:
+              section_label: "Innehållsavsnitt"
+              image_alt: "Innehållsillustration"
+              video_title: "Innehållsvideo"

@@ -46,6 +46,56 @@ export default {
         }
       }
       addUtilities(newUtilities, ['responsive'])
+    },
+    function({ addUtilities }) {
+      const rtlUtilities = {
+        // Text alignment - swap left/right in RTL
+        'html[dir="rtl"] .text-left': {
+          'text-align': 'right',
+        },
+        'html[dir="rtl"] .text-right': {
+          'text-align': 'left',
+        },
+
+        // Float - swap left/right in RTL
+        'html[dir="rtl"] .float-left': {
+          float: 'right',
+        },
+        'html[dir="rtl"] .float-right': {
+          float: 'left',
+        },
+
+        // Common margins - swap left/right in RTL
+        'html[dir="rtl"] .ml-1': { 'margin-left': '0', 'margin-right': '0.25rem' },
+        'html[dir="rtl"] .mr-1': { 'margin-right': '0', 'margin-left': '0.25rem' },
+        'html[dir="rtl"] .ml-2': { 'margin-left': '0', 'margin-right': '0.5rem' },
+        'html[dir="rtl"] .mr-2': { 'margin-right': '0', 'margin-left': '0.5rem' },
+        'html[dir="rtl"] .ml-3': { 'margin-left': '0', 'margin-right': '0.75rem' },
+        'html[dir="rtl"] .mr-3': { 'margin-right': '0', 'margin-left': '0.75rem' },
+        'html[dir="rtl"] .ml-4': { 'margin-left': '0', 'margin-right': '1rem' },
+        'html[dir="rtl"] .mr-4': { 'margin-right': '0', 'margin-left': '1rem' },
+        'html[dir="rtl"] .ml-6': { 'margin-left': '0', 'margin-right': '1.5rem' },
+        'html[dir="rtl"] .mr-6': { 'margin-right': '0', 'margin-left': '1.5rem' },
+
+        // Common padding - swap left/right in RTL
+        'html[dir="rtl"] .pl-1': { 'padding-left': '0', 'padding-right': '0.25rem' },
+        'html[dir="rtl"] .pr-1': { 'padding-right': '0', 'padding-left': '0.25rem' },
+        'html[dir="rtl"] .pl-2': { 'padding-left': '0', 'padding-right': '0.5rem' },
+        'html[dir="rtl"] .pr-2': { 'padding-right': '0', 'padding-left': '0.5rem' },
+        'html[dir="rtl"] .pl-3': { 'padding-left': '0', 'padding-right': '0.75rem' },
+        'html[dir="rtl"] .pr-3': { 'padding-right': '0', 'padding-left': '0.75rem' },
+        'html[dir="rtl"] .pl-4': { 'padding-left': '0', 'padding-right': '1rem' },
+        'html[dir="rtl"] .pr-4': { 'padding-right': '0', 'padding-left': '1rem' },
+        'html[dir="rtl"] .pl-6': { 'padding-left': '0', 'padding-right': '1.5rem' },
+        'html[dir="rtl"] .pr-6': { 'padding-right': '0', 'padding-left': '1.5rem' },
+
+        // Positioning - swap left/right in RTL
+        'html[dir="rtl"] .left-0': { left: 'auto', right: '0' },
+        'html[dir="rtl"] .right-0': { right: 'auto', left: '0' },
+        'html[dir="rtl"] .left-4': { left: 'auto', right: '1rem' },
+        'html[dir="rtl"] .right-4': { right: 'auto', left: '1rem' },
+      }
+      addUtilities(rtlUtilities)
     }
   ],
   variants: {
@@ -319,5 +369,3 @@ export default {
     }
   },
 }
-
-

@@ -130,6 +130,7 @@ nl:
     ja: 'Japans'
     ko: 'Koreaans'
     tr: 'Turks'
+    ar: 'Arabisch'
     zh-CN: 'Chinees (vereenvoudigd)'
     available_in: Beschikbaar in het
     self_translated:
@@ -4001,7 +4002,7 @@ nl:
         subject: "Uw aanvraag is goedgekeurd onder voorbehoud van betaling"
         title: "Uw aanvraag is goedgekeurd onder voorbehoud van betaling"
         greeting: "Hallo %{customer_name},"
-        message: "Uw aanvraag voor de training %{learning_items_titles} is goedgekeurd. U kunt nu verder gaan met de betaling om toegang tot uw training te krijgen"
+        message: "Uw aanvraag voor de training %{learning_items_titles} is goedgekeurd. U kunt nu doorgaan naar de betaling"
         button_text: "Nu betalen"
       request_approved:
         subject: "Uw aanvraag is goedgekeurd"

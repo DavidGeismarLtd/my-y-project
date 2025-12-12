@@ -130,6 +130,7 @@ it:
     ja: 'Giapponese'
     ko: 'Coreano'
     tr: 'Turco'
+    ar: 'Arabo'
     zh-CN: 'Cinese (semplificato)'
     available_in: Disponibile in
     self_translated:
@@ -4001,7 +4002,7 @@ it:
         subject: "La tua richiesta è stata approvata con riserva di pagamento"
         title: "La tua richiesta è stata approvata con riserva di pagamento"
         greeting: "Ciao %{customer_name},"
-        message: "La tua richiesta per la formazione %{learning_items_titles} è stata approvata. Ora puoi procedere al pagamento per accedere alla tua formazione"
+        message: "La tua richiesta per la formazione %{learning_items_titles} è stata approvata. Ora puoi procedere al pagamento"
         button_text: "Paga ora"
       request_approved:
         subject: "La tua richiesta è stata approvata"

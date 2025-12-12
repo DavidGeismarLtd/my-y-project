@@ -1,0 +1,616 @@
+ms:
+  maglev:
+    prompts:
+      translate_page:
+        translate_text: "Terjemahkan teks berikut ke %{language_code}: #{text}"
+    themes:
+      classic:
+        categories:
+          accounts:
+            name: "Akaun"
+          authors:
+            name: "Pengarang"
+          categories:
+            name: "Kategori"
+          contacts:
+            name: "Kenalan"
+          contents:
+            name: "Kandungan"
+          ctas:
+            name: "Seruan Tindakan"
+          features:
+            name: "Ciri"
+          footers:
+            name: "Pengaki"
+          headers:
+            name: "Pengepala"
+          heroes:
+            name: "Wira"
+          highlights:
+            name: "Sorotan"
+          logo_clouds:
+            name: "Awan Logo"
+          navbars:
+            name: "Bar Navigasi"
+          news:
+            name: "Berita"
+          shop:
+            name: "Kedai"
+          stats:
+            name: "Statistik"
+          testimonials:
+            name: "Testimoni"
+        style:
+          settings:
+            primary_font: "Fon Utama"
+            tag_background_color: "Warna latar belakang teg (akan datang)"
+            tag_text_color: "Warna teks teg (akan datang)"
+            callback_modal_divider: "Modal"
+            base_text_color: "Warna teks asas"
+            btn_primary_divider: "Butang Utama"
+            btn_primary_hint: "Contoh butang utama: Temui, beli sekarang"
+            btn_primary_background_color: "Warna latar belakang"
+            btn_primary_text_color: "Warna teks"
+            btn_secondary_divider: "Butang Sekunder"
+            btn_secondary_hint: "Contoh butang sekunder: Tambah ke dalam troli"
+            btn_secondary_background_color: "Warna latar belakang"
+            btn_secondary_text_color: "Warna teks"
+            btn_tertiary_divider: "Butang Tertier"
+            btn_tertiary_hint: "Contoh butang tertier: Pergi ke troli"
+            btn_tertiary_background_color: "Warna latar belakang"
+            btn_tertiary_text_color: "Warna teks"
+            background_gradient_divider: "Kecerunan"
+            background_gradient_hint: "Contoh halaman: halaman utama, kad objektif latihan"
+            background_gradient_start: "Warna mula"
+            background_gradient_end: "Warna akhir"
+            text_color_on_gradient: "Warna teks pada kecerunan"
+        sections:
+          navbar_simple:
+            name: "Pengepala"
+            settings:
+              with_cart: "Dengan troli"
+              logo: "Logo"
+              mobile_logo: "Logo mudah alih"
+              display_search: "Paparkan carian"
+              hide_login: "Sembunyikan log masuk"
+              sticky_navbar: "Bar navigasi melekit"
+            blocks:
+              label: "Menu"
+              menu_link:
+                label: "Label"
+                link: "Pautan"
+              child_link:
+                label: "Label"
+                link: "Pautan"
+                icon: "Ikon"
+          navbar_constrained:
+            name: "Bar Nav Terhad"
+            settings:
+              with_cart: "Dengan troli"
+              logo: "Logo"
+              mobile_logo: "Logo mudah alih"
+              display_search: "Paparkan carian"
+              with_currency: "Dengan mata wang"
+              login_link: "Pautan Log Masuk"
+              hide_login: "Sembunyikan log masuk"
+              sticky_navbar: "Bar navigasi melekit"
+            blocks:
+              label: "Menu"
+              menu_link:
+                label: "Label"
+                link: "Pautan"
+              child_link:
+                label: "Label"
+                link: "Pautan"
+                icon: "Ikon"
+              side_link:
+                label: "Label"
+                link: "Pautan"
+              side_child_link:
+                label: "Label"
+                link: "Pautan"
+                icon: "Ikon"
+          shop_all_products:
+            name: "Semua produk"
+            settings:
+              header_gradient_start: "Mula kecerunan pengepala"
+              header_gradient_end: "Tamat kecerunan pengepala"
+              title_color: "Warna tajuk"
+              subtitle_color: "Warna sari kata"
+              with_text: "Dengan teks"
+              title: "Tajuk"
+              subtitle: "Sarikata"
+              display_filters: "Paparkan penapis?"
+            blocks:
+              label: "Produk"
+              list_item:
+                settings:
+                  product: "Produk"
+          content_text_left:
+            name: "Teks ringkas"
+            settings:
+              with_large_padding: "Dengan padding besar"
+              gradient_start: "Gradient start"
+              gradient_end: "Tamat kecerunan"
+              size: "Saiz"
+              title: "Tajuk"
+              background_image: "imej latar belakang"
+              gradient_opacity: "Kelegapan kecerunan"
+              title_color: "Warna tajuk"
+              body: "Badan"
+              body_color: "Warna badan"
+          select_account:
+            name: "Pilih akaun"
+            settings:
+              title: "Tajuk"
+              individual_account_divider: "Akaun individu"
+              individual_account_title: "Tajuk akaun individu"
+              individual_account_body: "Badan akaun individu"
+              team_account_divider: "Akaun pasukan"
+              team_account_title: "Tajuk akaun pasukan"
+              team_account_body: "Badan akaun pasukan"
+              existing_account_divider: "Akaun sedia ada"
+              existing_account_title: "Tajuk akaun sedia ada"
+              existing_account_body: "Badan akaun sedia ada"
+          contact_simple:
+            name: "Hubungi kami"
+            settings:
+              title: "Tajuk"
+              body: "Badan"
+              form_title: "Tajuk borang"
+          footer_01:
+            name: "Pengaki"
+            settings:
+              text_color: "Warna teks"
+              catch_phrase: "Frasa menarik"
+              logo: "Logo"
+            blocks:
+              menu_link: "Pautan Menu"
+              social_media: "Media Sosial"
+              menu_link_settings:
+                label: "Label"
+                link: "URL"
+              social_media_settings:
+                icon: "Ikon"
+                url: "URL"
+          hero_split_with_image:
+            name: "Pisah dengan imej"
+            settings:
+              spacing_size: "Saiz ruang"
+              gradient_start: "Mula kecerunan"
+              gradient_end: "Tamat kecerunan"
+              size: "Saiz"
+              show_primary_cta: "Tunjukkan CTA utama"
+              show_secondary_cta: "Tunjukkan CTA sekunder"
+              primary_cta_link: "Pautan CTA utama"
+              secondary_cta_link: "Pautan CTA sekunder"
+              image: "Imej"
+              image_contained: "Imej terkandung"
+              title: "Tajuk"
+              subtitle: "Sari kata"
+              body: "Badan"
+              title_color: "Warna tajuk"
+              subtitle_color: "Warna sari kata"
+              body_color: "Warna badan"
+            accessibility:
+              section_label: "Bahagian Hero"
+              buttons_group_label: "Butang tindakan"
+              image_alt: "Ilustrasi Hero"
+          author_simple:
+            name: "Pengarang #1"
+            settings:
+              gradient_start: "Mula kecerunan"
+              gradient_end: "Tamat kecerunan"
+              size: "Saiz"
+              title_color: "Warna tajuk"
+              subtitle_color: "Warna sari kata"
+              title: "Tajuk"
+              subtitle: "Sari kata"
+          all_categories:
+            name: "Semua kategori"
+            settings:
+              with_text: "Dengan teks"
+              title: "Tajuk"
+              subtitle: "Sari kata"
+          shop_featured_products:
+            name: "Produk ditampilkan"
+            settings:
+              gradient_start: "Mula kecerunan"
+              gradient_end: "Tamat kecerunan"
+              size: "Saiz"
+              header_gradient_start: "Mula kecerunan pengepala"
+              header_gradient_end: "Tamat kecerunan pengepala"
+              with_text: "Dengan teks"
+              title: "Tajuk"
+              title_color: "Warna tajuk"
+              subtitle: "Sari kata"
+              subtitle_color: "Warna sari kata"
+          content_text_centered:
+            name: "Teks berpusat"
+            settings:
+              spacing_size: "Saiz ruang"
+              gradient_start: "Mula kecerunan"
+              gradient_end: "Tamat kecerunan"
+              size: "Saiz"
+              background_image: "imej latar belakang"
+              gradient_opacity: "Kelegapan kecerunan"
+              title: "Tajuk"
+              body: "Badan"
+              title_color: "Warna tajuk"
+              body_color: "Warna badan"
+          content_video:
+            name: "Video kandungan"
+            settings:
+              spacing_size: "Saiz ruang"
+              gradient_start: "Mula kecerunan"
+              gradient_end: "Tamat kecerunan"
+              size: "Saiz"
+              gradient_opacity: "Kelegapan kecerunan"
+              video_url: "URL Video"
+          text_and_image:
+            name: "Teks Dan Media"
+            settings:
+              gradient_start: "Permulaan kecerunan"
+              gradient_end: "Tamat kecerunan"
+              size: "Saiz teks"
+              layout: "Tataletak"
+              spacing_size: "Saiz ruang"
+              title: "Tajuk"
+              subtitle: "Sari kata"
+              text: "Penerangan"
+              image: "Imej"
+              video_url: "URL Video"
+              video_autoplay: "Automatik Main Video"
+              video_loop: "Gelung Video"
+              show_primary_cta: "Tunjukkan CTA utama"
+              primary_cta_link: "Pautan CTA utama"
+              title_color: "Warna tajuk"
+              subtitle_color: "Warna sari kata"
+              text_color: "Warna teks"
+            select_options:
+              layout:
+                image-right: "Imej di Sebelah Kanan"
+                image-left: "Imej di Sebelah Kiri"
+            accessibility:
+              section_label: "Bahagian Kandungan"
+              image_alt: "Ilustrasi Kandungan"
+              video_title: "Video Kandungan"
+          title_and_paragraph:
+            name: "Tajuk dan perenggan"
+            settings:
+              gradient_start: "Mula gradien"
+              gradient_end: "Tamat gradien"
+              size: "Saiz teks"
+              spacing_size: "Saiz ruang"
+              title: "Tajuk"
+              center_text: "Pusatkan teks"
+              text: "Teks"
+              title_color: "Warna tajuk"
+              text_color: "Warna teks"
+            accessibility:
+              section_label: "Bahagian Kandungan"
+          full_width_image:
+            name: "Imej lebar penuh"
+            settings:
+              gradient_start: "Mula gradien"
+              gradient_end: "Tamat gradien"
+              size: "Saiz"
+              image: "Imej"
+              image_fit: "Muat imej"
+              image_alignment: "Penjajaran imej"
+          new_organization:
+            name: "Pertubuhan baharu"
+            settings:
+              title: "Tajuk"
+              body: "Badan"
+          contact_split_with_pattern:
+            name: "Pisahan kenalan dengan corak"
+            settings:
+              size: "Saiz teks"
+              spacing_size: "Saiz ruang"
+              title: "Tajuk"
+              subtitle: "Sari kata"
+              address: "Alamat"
+              email: "E-mel"
+              phone: "Telefon"
+              button_text: "Teks butang"
+            form:
+              first_name: "Nama pertama"
+              last_name: "Nama keluarga"
+              email: "E-mel"
+              phone_number: "Nombor telefon"
+              message: "Mesej"
+            accessibility:
+              section_label: "Bahagian Hubungi"
+              contact_info_label: "Maklumat perhubungan"
+              form_label: "Borang hubungan"
+          contact_with_image:
+            name: "Kenalan dengan imej"
+            settings:
+              gradient_start: "Mula gradien"
+              gradient_end: "Tamat gradien"
+              size: "Saiz teks"
+              spacing_size: "Saiz ruang"
+              title: "Tajuk"
+              subtitle: "Sari kata"
+              layout: "Tataletak"
+              image: "Imej"
+              button_text: "Teks butang"
+              title_color: "Warna tajuk"
+              subtitle_color: "Warna sari kata"
+              text_color: "Warna teks"
+            form:
+              first_name: "Nama pertama"
+              last_name: "Nama keluarga"
+              email: "E-mel"
+              phone_number: "Nombor telefon"
+              message: "Mesej"
+              send_message: "Hantar mesej"
+            accessibility:
+              section_label: "Bahagian Hubungi"
+              form_label: "Borang hubungan"
+              image_alt: "Ilustrasi hubungan"
+          footer_02:
+            name: "Pengaki #2"
+            settings:
+              caption: "Kapsyen"
+              gradient_start: "Permulaan kecerunan"
+              gradient_end: "Tamat kecerunan"
+              size: "Saiz"
+          cta_simple_centered:
+            name: "CTA ringkas berpusat"
+            settings:
+              with_large_padding: "Dengan padding besar"
+              gradient_start: "Permulaan kecerunan"
+              gradient_end: "Tamat kecerunan"
+              size: "Saiz teks"
+              spacing_size: "Saiz ruang"
+              show_primary_cta: "Tunjukkan CTA utama"
+              show_secondary_cta: "Tunjukkan CTA sekunder"
+              title: "Tajuk"
+              title_color: "Warna tajuk"
+              subtitle_color: "Warna sari kata"
+              subtitle: "Sari kata"
+            accessibility:
+              section_label: "Bahagian seruan tindakan"
+              buttons_group_label: "Butang tindakan"
+          cta_simple_centered_on_light_brand:
+            name: "CTA ringkas berpusat pada jenama terang"
+            settings:
+              with_large_padding: "Dengan padding besar"
+              gradient_start: "Permulaan kecerunan"
+              gradient_end: "Tamat kecerunan"
+              size: "Saiz teks"
+              spacing_size: "Saiz ruang"
+              show_primary_cta: "Tunjukkan CTA utama"
+              show_secondary_cta: "Tunjukkan CTA sekunder"
+              title: "Tajuk"
+              title_color: "Warna tajuk"
+              subtitle_color: "Warna sari kata"
+              subtitle: "Sari kata"
+            accessibility:
+              section_label: "Bahagian seruan tindakan"
+              buttons_group_label: "Butang tindakan"
+          cta_simple_justified_on_light_brand:
+            name: "CTA ringkas dijajarkan pada jenama terang"
+            settings:
+              with_large_padding: "Dengan padding besar"
+              gradient_start: "Permulaan kecerunan"
+              gradient_end: "Tamat kecerunan"
+              size: "Saiz teks"
+              spacing_size: "Saiz ruang"
+              title: "Tajuk"
+              title_color: "Warna tajuk"
+              secondary_cta: "CTA Sekunder"
+            accessibility:
+              section_label: "Bahagian seruan tindakan"
+              buttons_group_label: "Butang tindakan"
+          cta_split_with_image:
+            name: "CTA dipisahkan dengan imej"
+            settings:
+              with_large_padding: "Dengan padding besar"
+              gradient_start: "Permulaan kecerunan"
+              gradient_end: "Tamat kecerunan"
+              size: "Saiz teks"
+              spacing_size: "Saiz ruang"
+              show_primary_cta: "Tunjukkan CTA utama"
+              show_secondary_cta: "Tunjukkan CTA sekunder"
+              title_color: "Warna tajuk"
+              title: "Tajuk"
+            accessibility:
+              section_label: "Bahagian seruan tindakan"
+              buttons_group_label: "Butang tindakan"
+              image_alt: "Ilustrasi seruan tindakan"
+          underline_cta:
+            name: "CTA bergaris bawah"
+            settings:
+              spacing_size: "Saiz ruang"
+            blocks:
+              label: "Blok CTA"
+              list_item:
+                title: "Tajuk"
+                description: "Penerangan"
+                link: "Pautan"
+          feature_simple:
+            name: "Ciri ringkas"
+            settings:
+              gradient_start: "Permulaan kecerunan"
+              gradient_end: "Tamat kecerunan"
+              size: "Saiz teks"
+              spacing_size: "Saiz ruang"
+              title: "Tajuk"
+              subtitle: "Sari kata"
+              title_color: "Warna tajuk"
+              subtitle_color: "Warna sari kata"
+            blocks:
+              label: "Ciri"
+              feature:
+                title: "Tajuk"
+                title_color: "Warna tajuk"
+                description: "Penerangan"
+                description_color: "Warna penerangan"
+            accessibility:
+              section_label: "Bahagian ciri"
+              features_list_label: "Senarai ciri"
+          header_simple:
+            name: "Tajuk ringkas"
+            settings:
+              gradient_start: "Permulaan kecerunan"
+              gradient_end: "Tamat kecerunan"
+              size: "Saiz teks"
+              spacing_size: "Saiz ruang"
+              gradient_opacity: "Kelegapan kecerunan"
+              title_color: "Warna tajuk"
+              subtitle_color: "Warna sari kata"
+              background_image: "Imej latar belakang"
+              title: "Tajuk"
+              with_large_padding: "Dengan pelapik besar"
+              subtitle: "Sari kata"
+            accessibility:
+              section_label: "Tajuk halaman"
+          header_with_stats:
+            name: "Tajuk dengan statistik"
+            settings:
+              title: "Tajuk"
+              subtitle: "Sari kata"
+              background_image: "Imej latar belakang"
+              gradient_start: "Permulaan kecerunan"
+              gradient_end: "Tamat kecerunan"
+              size: "Saiz"
+              gradient_opacity: "Kelegapan kecerunan"
+              title_color: "Warna tajuk"
+              subtitle_color: "Warna sari kata"
+            blocks:
+              links:
+                link: "Pautan"
+              stat:
+                title: "Tajuk"
+          highlight_simple:
+            name: "Serlahan ringkas"
+            settings:
+              spacing_size: "Saiz ruang"
+              gradient_start: "Permulaan kecerunan"
+              gradient_end: "Tamat kecerunan"
+              size: "Saiz"
+              title: "Tajuk"
+              title_color: "Warna tajuk"
+            blocks:
+              label: "Serlahkan"
+              highlight:
+                title: "Tajuk"
+                title_color: "Warna tajuk"
+                background_color: "Warna latar belakang"
+          logo_cloud_simple_with_heading:
+            name: "Awan logo ringkas dengan kepala"
+            settings:
+              with_large_padding: "Dengan pelapik besar"
+              gradient_start: "Permulaan kecerunan"
+              gradient_end: "Tamat kecerunan"
+              size: "Saiz teks"
+              spacing_size: "Saiz ruang"
+              with_title: "Tunjukkan tajuk"
+              title: "Tajuk"
+              title_color: "Warna tajuk"
+            blocks:
+              label: "Logo"
+              logo:
+                image: "Imej"
+                link: "Pautan"
+            accessibility:
+              section_label: "Bahagian logo rakan kongsi"
+              logos_list_label: "Senarai logo rakan kongsi"
+              logo_alt: "Logo rakan kongsi"
+          new_latest:
+            name: "Berita terkini"
+            settings:
+              title: "Tajuk"
+            blocks:
+              label: "Berita"
+              news:
+                image: "Imej"
+                title: "Tajuk"
+                category: "Kategori"
+                date: "Tarikh"
+                title_color: "Warna tajuk"
+                link: "Pautan"
+          our_latest_news:
+            name: "Berita terkini kami"
+            settings:
+              title: "Tajuk"
+            blocks:
+              label: "Item berita"
+              list_item:
+                image: "Imej"
+                date: "Tarikh"
+                tag: "Tag"
+                title: "Tajuk"
+                description: "Penerangan"
+                profile_picture: "Gambar profil"
+                author_name: "Nama pengarang"
+                author_function: "Fungsi pengarang"
+          stat_simple:
+            name: "Stat ringkas"
+            settings:
+              gradient_start: "Permulaan kecerunan"
+              gradient_end: "Tamat kecerunan"
+              size: "Saiz teks"
+              spacing_size: "Saiz ruang"
+            blocks:
+              label: "Stat"
+              stat:
+                title_color: "Warna tajuk"
+                description_color: "Warna penerangan"
+                icon_color: "Warna ikon"
+                icon: "Ikon"
+                title: "Tajuk"
+                description: "Penerangan"
+          testimonial_side_by_side:
+            name: "Testimoni bersebelahan"
+            settings:
+              size: "Saiz teks"
+              spacing_size: "Saiz ruang"
+            blocks:
+              label: "Testimoni"
+              testimonial:
+                content: "Kandungan"
+                avatar: "Avatar"
+                company_logo: "Logo syarikat"
+                full_name: "Nama penuh"
+                job_title: "Jawatan"
+            accessibility:
+              section_label: "Bahagian testimoni"
+              testimonials_list_label: "Testimoni pelanggan"
+              company_logo_alt: "Logo syarikat"
+              avatar_alt: "Foto pelanggan"
+          testimonial_with_large_avatar:
+            name: "Testimoni dengan avatar besar"
+            settings:
+              size: "Saiz teks"
+              spacing_size: "Saiz ruang"
+              content: "Kandungan"
+              avatar: "Avatar"
+              full_name: "Nama penuh"
+              job_title: "Jawatan"
+            accessibility:
+              section_label: "Bahagian testimoni"
+              avatar_alt: "Foto pelanggan"
+          text_and_image_text_right_image_left:
+            name: "Teks dan imej Ringkas"
+            settings:
+              gradient_start: "Permulaan kecerunan"
+              gradient_end: "Tamat kecerunan"
+              layout: "Tataletak"
+              size: "Saiz teks"
+              spacing_size: "Saiz ruang"
+              title_color: "Warna tajuk"
+              description_color: "Warna penerangan"
+              image: "Imej"
+              video_url: "URL Video"
+              video_autoplay: "Automatik Main Video"
+              video_loop: "Gelung Video"
+              title: "Tajuk"
+              description: "Penerangan"
+            accessibility:
+              section_label: "Bahagian kandungan"
+              image_alt: "Ilustrasi kandungan"
+              video_title: "Video kandungan"
