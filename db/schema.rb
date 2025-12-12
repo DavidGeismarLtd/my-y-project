@@ -37,9 +37,9 @@ ActiveRecord::Schema[7.2].define(version: 2025_10_16_121121) do
     t.string "subdomain"
     t.integer "account_owner_id"
     t.string "email"
-    t.string "domain", default: "yunoo.io"
+    t.string "domain", default: "lvh.me"
     t.string "status", default: "created"
-    t.string "payment_mode", default: "test", null: false
+    t.string "payment_mode", default: "test"
     t.string "stripe_account_mode", default: "live"
     t.string "yunoo_google_analytics_measurement_id"
     t.string "sitemap_url"
@@ -149,7 +149,7 @@ ActiveRecord::Schema[7.2].define(version: 2025_10_16_121121) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.integer "price_cents", default: 0, null: false
-    t.string "price_currency", default: "EUR", null: false
+    t.string "price_currency", default: "USD", null: false
   end
 
   create_table "app_options_subscriptions", force: :cascade do |t|
@@ -338,7 +338,6 @@ ActiveRecord::Schema[7.2].define(version: 2025_10_16_121121) do
     t.boolean "is_default", default: false, null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
-    t.boolean "public", default: true
     t.string "access_type", default: "public", null: false
     t.boolean "allow_user_signin", default: true, null: false
     t.boolean "allow_user_signup", default: true, null: false
@@ -398,7 +397,7 @@ ActiveRecord::Schema[7.2].define(version: 2025_10_16_121121) do
     t.string "label", null: false
     t.string "kind", null: false
     t.text "value"
-    t.bigint "page_id", null: false
+    t.bigint "page_id"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.bigint "account_id", null: false
@@ -588,7 +587,7 @@ ActiveRecord::Schema[7.2].define(version: 2025_10_16_121121) do
     t.string "from_company_number"
     t.integer "total_discount_cents"
     t.integer "total_with_tax_and_discount_cents", default: 0, null: false
-    t.string "total_with_tax_and_discount_currency", default: "EUR", null: false
+    t.string "total_with_tax_and_discount_currency", default: "USD", null: false
     t.jsonb "stripe_data", default: {}
     t.bigint "quote_id"
     t.string "stripe_invoice_id"
@@ -610,7 +609,7 @@ ActiveRecord::Schema[7.2].define(version: 2025_10_16_121121) do
     t.string "purchase_order_number"
     t.index ["account_id"], name: "index_invoices_on_account_id"
     t.index ["billable_type", "billable_id"], name: "index_invoices_on_billable"
-    t.index ["originator_id", "originator_type"], name: "index_invoices_on_originator_id_and_originator_type", unique: true, where: "((originator_type)::text = ANY (ARRAY[('PaymentTransaction'::character varying)::text, ('Quote'::character varying)::text]))"
+    t.index ["originator_id", "originator_type"], name: "index_invoices_on_originator_id_and_originator_type", unique: true, where: "((originator_type)::text = ANY ((ARRAY['PaymentTransaction'::character varying, 'Quote'::character varying])::text[]))"
     t.index ["originator_type", "originator_id"], name: "index_invoices_on_originator_type_and_originator_id"
     t.index ["payment_transaction_id"], name: "index_invoices_on_payment_transaction_id", unique: true
     t.index ["quote_id"], name: "index_invoices_on_quote_id"
@@ -1753,7 +1752,7 @@ ActiveRecord::Schema[7.2].define(version: 2025_10_16_121121) do
     t.bigint "organization_id", null: false
     t.bigint "payment_transaction_id"
     t.integer "total_cents", default: 0, null: false
-    t.string "total_currency", default: "EUR", null: false
+    t.string "total_currency", default: "USD", null: false
     t.index ["account_id"], name: "index_training_budget_transactions_on_account_id"
     t.index ["organization_id"], name: "index_training_budget_transactions_on_organization_id"
     t.index ["payment_transaction_id"], name: "index_training_budget_transactions_on_payment_transaction_id"
@@ -1950,9 +1949,6 @@ ActiveRecord::Schema[7.2].define(version: 2025_10_16_121121) do
   add_foreign_key "payment_links", "organizations"
   add_foreign_key "payment_links", "registration_requests"
   add_foreign_key "payment_links", "users"
-  add_foreign_key "payment_links_products", "accounts"
-  add_foreign_key "payment_links_products", "payment_links"
-  add_foreign_key "payment_links_products", "products"
   add_foreign_key "payment_transactions", "accounts"
   add_foreign_key "payment_transactions", "organizations"
   add_foreign_key "payment_transactions", "payment_links"
@@ -1984,6 +1980,7 @@ ActiveRecord::Schema[7.2].define(version: 2025_10_16_121121) do
   add_foreign_key "registrations", "payment_transactions"
   add_foreign_key "registrations", "products"
   add_foreign_key "registrations", "registration_requests"
+  add_foreign_key "registrations", "stripe_events", column: "stripe_revocation_event_id"
   add_foreign_key "registrations", "subscriptions"
   add_foreign_key "registrations", "users"
   add_foreign_key "rise_up_custom_fields", "accounts"
