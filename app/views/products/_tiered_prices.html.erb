@@ -17,17 +17,19 @@
     <tbody class="divide-y divide-white">
 
       <% product.ordered_price_tiers.each do |tier| %>
-        <tr> 
+        <tr>
           <td class="text-center"> <%= tier.min%></td>
 
           <td class="text-center"> <%= tier.max %></td>
 
-          <% if product.display_price_kind == 'price_without_tax' %>
-           <td class="text-center">  <%= format_price(product, tier.price_without_tax_cents)%>
-           </td>
-          <% else %>
-            <td class="text-center"> <%= format_price(product, tier.price_with_tax_cents)  %></td>
-          <% end%>
+          <%
+            # Use the service to get the correct price and currency for this tier
+            # This ensures proper currency conversion and fallback handling
+            tier_price_result = FetchDisplayPriceService.call(product, current_currency.code, tier.min)
+          %>
+          <td class="text-center">
+            <%= format_price(product, tier_price_result[:price_cents], tier_price_result[:currency_code]) %>
+          </td>
         </tr>
       <% end %>
     </tbody>

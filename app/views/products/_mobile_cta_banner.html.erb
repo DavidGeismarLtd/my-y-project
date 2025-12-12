@@ -4,7 +4,8 @@
   data-target='product-mobile-banner.banner'
   class="callback-modal-background-color h-24 w-full bottom-0 flex justify-around items-center lg:hidden fixed z-50 opacity-0 transition-opacity duration-500 ease-in" id="buy-me-mobile">
   <div class="text-color-gradient-bg text-2xl px-4">
-    <%= format_price(product, product.price_in_currency(current_currency.code)) %>
+    <% price_result = FetchDisplayPriceService.call(product, current_currency.code) %>
+    <%= format_price(product, price_result[:price_cents], price_result[:currency_code]) %>
   </div>
   <div class='grow'>
     <%= render 'products/product_ctas', cart_has_product: cart_has_product, mobile: true, product: product %>
