@@ -1,0 +1,171 @@
+lb:
+  maglev_preset:
+    pages:
+      new_organization:
+        title: "Nei Organisatioun"
+        sections:
+          new_organization:
+            body: "Erstellt Är Organisatioun fir d'Léierreese vun Ärem Team ze managen."
+      authors:
+        title: "Auteuren"
+        sections:
+          author_simple:
+            title: "Eis Auteuren"
+            subtitle: "Léiert d'Experten hannert eisen Inhalter kennen"
+      index:
+        title: "Doheem"
+        sections:
+          shop_all_products:
+            title: "All Produkter"
+            subtitle: "Entdeckt eise komplette Courskatalog"
+          hero_header_title:
+            image: "https://res.cloudinary.com/dockcyr0z/image/upload/v1742209280/samples/maglev/rise%20up%20content/Holding_Note_with_Elements_EN_whcpgk.png"
+            title: "Rise Up Inhalt <b>Playlist</b> Äre Best-of E-Learning an enger Offer!"
+            subtitle: "Mat der Rise Up Inhalt Abonnement Offer, verbessert d\\'Léiererfahrung vun Ären Apprenanten duerch geziilte an interaktiv Online-Formatioun."
+            cta: "Méi iwwer eis"
+            cta_primary: "Kuckt eis Coursen un"
+          content_image_description_list:
+            list_item_1:
+              title: "Wat ass dat?"
+              description: "Eng exklusiv Rise Up Offer, déi Iech Är ideal Playlist erstellen léisst, andeems Dir dee beschten Inhalt vu verschiddene Fournisseuren auswielt – <b>alles an enger eenzeger Offer!</b>"
+            list_item_2:
+              title: "Fir wien ass et?"
+              description: "Fir Rise Up Clienten, déi hir Mataarbechter intern trainéieren a no enger flexibeler, engagéierter an optiméierter E-Léier-Léisung sichen."
+          feature_process_list:
+            title: "Playlist"
+            subtitle: "Wéi Playlists funktionéieren?"
+            description: "Bitt Inhalt un, deen un d'Sprooch, den Niveau an den Léier-Tempo vun Äre Mataarbechter ugepasst ass."
+            list_item_1:
+              title: "Wielt Ären Inhalt aus"
+              description: "Sicht a wielt e Minimum vu 5 Inhalter aus, déi am Beschten Äre Besoinen entspriechen."
+            list_item_2:
+              title: "Test Är Auswiel"
+              description: "Erlieft den ausgewielten Inhalt ouni Obligatioun a kuckt wéi en Äre Besoinen entsprécht."
+            list_item_3:
+              title: "Validéiert Är Playlist"
+              description: "Confirméiert Är Auswiel a kritt en personaliséierten Devis. Consultéiert Iech bei Bedarf mat eisem Expert, fir Är Playlist ze verfeineren."
+            list_item_4:
+              title: "Integratioun"
+              description: "Wann d'Playlist bestätegt ass, integréiert Rise Up Är Playlist direkt an Är Plattform fir direkt Notzung."
+          content_logos_list:
+            title: "Eis Partner"
+            subtitle: "Eis bescht Inhalts-Fournisseuren"
+            cta: "Kuckt all Partner"
+          content_logos_list_2:
+            title: "Eis Clienten"
+            subtitle: "Vertraut vun"
+          feature_key_points:
+            title: "Eis Kärwäerter"
+            subtitle: "Entdeckt all eis digital Presentatiounsservicer"
+            list_item_1:
+              title: "Universal a geziilt"
+              description: "Bitt Inhalter un, déi un d\\'Sprooch, den Niveau an den Léiertempo vun Äre Mataarbechter ugepasst sinn."
+            list_item_2:
+              title: "Plug-and-Play"
+              description: "Profitéiert vun Inhalter, déi séier an einfach an Ärem Rise Up LMS/LXP integréiert sinn."
+            list_item_3:
+              title: "Expert"
+              description: "Profitéiert vun der Expertise vun eisen Instructional Designer an Inhaltersteller."
+          feature_inline_details:
+            title: "Playlist"
+            subtitle: "Wéi Playlists funktionéieren?"
+            description: "Bitt Inhalter un, déi un d\\'Sprooch, den Niveau an den Léiertempo vun Äre Mataarbechter ugepasst sinn.Bitt Inhalter un, déi un d\\'Sprooch, den Niveau an den Léiertempo vun Äre Mataarbechter ugepasst sinn.Bitt Inhalter un, déi un d\\'Sprooch, den Niveau an den Léiertempo vun Äre Mataarbechter ugepasst sinn.Bitt Inhalter un, déi un d\\'Sprooch, den Niveau an den Léiertempo vun Äre Mataarbechter ugepasst sinn.Bitt Inhalter un, déi un d\\'Sprooch, den Niveau an den Léiertempo vun Äre Mataarbechter ugepasst sinn.Bitt Inhalter un, déi un d\\'Sprooch, den Niveau an den Léiertempo vun Äre Mataarbechter ugepasst sinn."
+          shop_spotlight_courses:
+            title: "Coursen am Spotlight"
+            subtitle: "Entdeckt méi iwwer d\\'populärsten Inhalter vun eise Benotzer vum Mount."
+            cta:
+              text: "All Coursen uweisen"
+              href: "#"
+            list_title: "Konformitéit"
+            list_title_2: "Management & Leadership"
+            list_title_3: "Technesch"
+          shop_categories:
+            title: "Eis Kategorien"
+            subtitle: "Léiert all Kategorien kennen"
+          feature_featured_course:
+            title: "Luucht op e(n) <b>Top Cours</b>"
+            description: "Entdeckt a praktizéiert Nolauschtertechniken, fir Äert verbalt an nonverbalt Verhalen ze verbesseren. Eng ultra-transversal Kompetenz, déi an all interpersoneller Kommunikatiounssituatioun nëtzlech ass."
+            cta:
+              text: "Liest méi"
+              href: "#"
+          content_video_and_description:
+            title: "Besser Kommunikatioun duerch <b>aktivt Nolauschteren</b>"
+            description: "Entdeckt a praktizéiert Nolauschtertechnike fir Äert verbalt an non-verbalt Verhalen ze verbesseren. Eng ultra-transversal Kompetenz, nëtzlech an all interpersoneller Kommunikatiounssituatioun."
+            cta:
+              text: "Liest méi"
+              href: "#"
+          all_products:
+            title: "Cloud Academy"
+            subtitle: "Mir trainéieren Iech zanter 30 Joer am Cloud Computing!"
+          testimonial_slider:
+            title: "Referenzen"
+            subtitle: "Wat d\\'Leit iwwer eis soen"
+          contact_content_image:
+            title: "Fannt de richtege Cours fir Iech"
+            body: "Fannt einfach de perfekte Cours fir Är Besoinen oder loosst eis intelligent Empfehlungen Iech op déi bescht Léiererfahrung féieren."
+            cta_primary:
+              text: "Probéiert eisen Inhalt"
+              href: "#"
+            cta_secondary:
+              text: "Kontaktéiert eis"
+              href: "#"
+            contact_function: "Versécherungsberoder"
+            contact_us_title: "Kontaktéiert eis"
+            skill_1:
+              title: "Soft Skills"
+            skill_2:
+              title: "Hard Skills"
+            skill_3:
+              title: "Reguléierungscoursen"
+          navbar_constrained:
+            blocks:
+              product: "Produkt"
+              product_1: "Produkt 1"
+              product_2: "Produkt 2"
+              team: "Team"
+          footer_01:
+            catch_phrase: "Mataarbechter duerch Upskilling op Carrièrewiessel virbereeden"
+            blocks:
+              ressources: "Ressourcen"
+              conditions_generales: "Konditioune"
+              politique_confidentialite: "Dateschutzbestëmmungen"
+              compte: "Kont"
+              deconnexion: "Ausloggen"
+      contact:
+        title: "Kontaktéiert eis"
+        sections:
+          contact_simple:
+            title: "Kontaktéiert eis"
+            body: "Lorem ipsum..."
+            form_title: "Schéckt e Message"
+      select_account:
+        title: "Wielt e Kont aus"
+        sections:
+          select_account:
+            title: "Wielt w.e.g. d'Zort vu Kont deen Dir wëllt erstellen"
+            individual_account_title: "Erstellt en individuellt Konto"
+            individual_account_body: "Den individuellt Konto erlaabt Iech de Katalog ze consultéieren an Formatiounscoursen ze kafen fir Iech selwer ze trainéieren."
+            team_account_title: "Erstellt e Business-Account"
+            team_account_body: "<strong>Firwat e Business-Account erstellen?</strong>E Business-Account erlaabt Iech als Team Leader e puer Formatiounscoursen ze kafen an all eenzel vun hinnen de betraffene Mataarbechter zouzeweisen. <br> <strong>Wéi registréiert Dir Äert Team?</strong> All kaaft Formatiounscoursen sinn op Ärem Kont opgelëscht. Wann Dir d\\'Informatioune vun Ären Teammemberen (Numm, Virnumm, E-Mail-Adress) aginn hutt, kréie se en E-Mail, fir datt si d\\'Formatiounscoursen verfollegen kënnen, déi Dir hinnen zougewisen hutt"
+            existing_account_title: "Hutt Dir schonn e Kont? Umellen"
+            existing_account_body: ""
+          account_01:
+            title: "Wielt w.e.g. d\\'Zort vu Kont aus, déi Dir wëllt erstellen"
+            individual_account_title: "Erstellt en individuellt Konto"
+            individual_account_body: ""
+            team_account_title: "Erstellt e Business-Account"
+            team_account_body: ""
+            existing_account_title: "Hutt Dir schonn e Kont? Aloggen"
+            existing_account_body: ""
+      terms:
+        title: "Konditiounen"
+        sections:
+          text_left:
+            title: "Konditiounen"
+            body: "Lorem ipsum..."
+      privacy_policy:
+        title: "Dateschutzpolitik"
+        sections:
+          text_left:
+            title: "Dateschutzpolitik"
+            body: "Lorem ipsum..."

@@ -1,0 +1,171 @@
+da:
+  maglev_preset:
+    pages:
+      new_organization:
+        title: "Ny organisation"
+        sections:
+          new_organization:
+            body: "Opret din organisation for at administrere dit teams læringsforløb."
+      authors:
+        title: "Forfattere"
+        sections:
+          author_simple:
+            title: "Vores forfattere"
+            subtitle: "Mød eksperterne bag vores indhold"
+      index:
+        title: "Hjem"
+        sections:
+          shop_all_products:
+            title: "Alle produkter"
+            subtitle: "Se vores komplette kursuskatalog"
+          hero_header_title:
+            image: "https://res.cloudinary.com/dockcyr0z/image/upload/v1742209280/samples/maglev/rise%20up%20content/Holding_Note_with_Elements_EN_whcpgk.png"
+            title: "Rise Up <b>-indholdsplejliste</b> Det bedste inden for e-læring i ét tilbud!"
+            subtitle: "Med Rise Up Content-abonnementet kan du forbedre dine elevers læringsoplevelse gennem målrettet og interaktiv onlineundervisning."
+            cta: "Mere om os"
+            cta_primary: "Se vores kurser"
+          content_image_description_list:
+            list_item_1:
+              title: "Hvad er det?"
+              description: "Et eksklusivt Rise Up-tilbud, der giver dig mulighed for at oprette din ideelle playliste ved at vælge det bedste indhold fra flere udbydere –<b>alt sammen i ét enkelt tilbud!</b>"
+            list_item_2:
+              title: "Hvem er det beregnet til?"
+              description: "Til Rise Up-kunder, der uddanner deres medarbejdere internt og søger en fleksibel, engagerende og optimeret e-læringsløsning."
+          feature_process_list:
+            title: "Afspilningsliste"
+            subtitle: "Hvordan fungerer playlister?"
+            description: "Tilbyd indhold, der er tilpasset dine medarbejderes sprog, niveau og læringshastighed."
+            list_item_1:
+              title: "Vælg dit indhold"
+              description: "Gennemse og vælg mindst 5 stykker indhold, der bedst passer til dine behov."
+            list_item_2:
+              title: "Test dine valg"
+              description: "Prøv det udvalgte indhold uden forpligtelser og se, om det passer til dine behov."
+            list_item_3:
+              title: "Bekræft din afspilningsliste"
+              description: "Bekræft dine valg og modtag et personligt tilbud. Hvis det er nødvendigt, kan du rådføre dig med vores ekspert for at finjustere din playliste."
+            list_item_4:
+              title: "Integration"
+              description: "Når det er bekræftet, integrerer Rise Up din playliste direkte i din platform, så den kan bruges med det samme."
+          content_logos_list:
+            title: "Vores partnere"
+            subtitle: "Vores bedste indholdsudbydere"
+            cta: "Se alle partnere"
+          content_logos_list_2:
+            title: "Vores kunder"
+            subtitle: "Betroet af"
+          feature_key_points:
+            title: "Vores kerneværdier"
+            subtitle: "Udforsk alle vores digitale præsentationstjenester"
+            list_item_1:
+              title: "Universel og målrettet"
+              description: "Tilbyd indhold, der er tilpasset dine medarbejderes sprog, niveau og læringshastighed."
+            list_item_2:
+              title: "Plug-and-play"
+              description: "Drag fordel af indhold, der hurtigt og nemt integreres i dit Rise Up LMS/LXP."
+            list_item_3:
+              title: "Ekspert"
+              description: "Drag fordel af vores instruktionsdesigneres og indholdsskabers ekspertise."
+          feature_inline_details:
+            title: "Afspilningsliste"
+            subtitle: "Hvordan fungerer playlister?"
+            description: "Tilbyd indhold, der er tilpasset dine medarbejderes sprog, niveau og læringshastighed.Tilbyd indhold, der er tilpasset dine medarbejderes sprog, niveau og læringshastighed.Tilbyd indhold, der er tilpasset dine medarbejderes sprog, niveau og læringshastighed.Tilbyd indhold, der er tilpasset dine medarbejderes sprog, niveau og læringshastighed.Tilbyd indhold, der er tilpasset dine medarbejderes sprog, niveau og læringshastighed.Tilbyd indhold, der er tilpasset dine medarbejderes sprog, niveau og læringshastighed."
+          shop_spotlight_courses:
+            title: "Kurser i rampelyset"
+            subtitle: "Få mere at vide om vores brugeres mest populære indhold i denne måned."
+            cta:
+              text: "Se alle kurser"
+              href: "#"
+            list_title: "Overholdelse"
+            list_title_2: "Ledelse og lederskab"
+            list_title_3: "Teknisk"
+          shop_categories:
+            title: "Vores kategorier"
+            subtitle: "Lær alle kategorierne at kende"
+          feature_featured_course:
+            title: "Spotlight på et <b>topkursus</b>"
+            description: "Opdag og øv dig i lytteteknikker for at forbedre din verbale og nonverbale adfærd. En ultra-tværgående færdighed, der er nyttig i enhver interpersonel kommunikationssituation."
+            cta:
+              text: "Læs mere"
+              href: "#"
+          content_video_and_description:
+            title: "Bedre kommunikation gennem <b>aktiv lytning</b>"
+            description: "Opdag og øv dig i lytteteknikker for at forbedre din verbale og nonverbale adfærd. En ultra-tværgående færdighed, der er nyttig i enhver interpersonel kommunikationssituation."
+            cta:
+              text: "Læs mere"
+              href: "#"
+          all_products:
+            title: "Cloud Academy"
+            subtitle: "Vi har uddannet dig i cloud computing i 30 år!"
+          testimonial_slider:
+            title: "Kundeudtalelser"
+            subtitle: "Hvad folk siger om os"
+          contact_content_image:
+            title: "Find det rigtige kursus for dig"
+            body: "Find nemt det perfekte kursus til dine behov, eller lad vores smarte anbefalinger guide dig til den bedste læringsoplevelse."
+            cta_primary:
+              text: "Prøv vores indhold"
+              href: "#"
+            cta_secondary:
+              text: "Kontakt os"
+              href: "#"
+            contact_function: "Forsikringskonsulent"
+            contact_us_title: "Kontakt os"
+            skill_1:
+              title: "Bløde færdigheder"
+            skill_2:
+              title: "Hårde færdigheder"
+            skill_3:
+              title: "Reguleringskurser"
+          navbar_constrained:
+            blocks:
+              product: "Produkt"
+              product_1: "Produkt 1"
+              product_2: "Produkt 2"
+              team: "Team"
+          footer_01:
+            catch_phrase: "Forberedelse af medarbejdere til karriereændringer gennem opkvalificering"
+            blocks:
+              ressources: "Ressourcer"
+              conditions_generales: "Vilkår og betingelser"
+              politique_confidentialite: "Fortrolighedspolitik"
+              compte: "Konto"
+              deconnexion: "Log ud"
+      contact:
+        title: "Kontakt os"
+        sections:
+          contact_simple:
+            title: "Kontakt os"
+            body: "Lorem ipsum..."
+            form_title: "Send en besked"
+      select_account:
+        title: "Vælg en konto"
+        sections:
+          select_account:
+            title: "Vælg den kontotype, du ønsker at oprette"
+            individual_account_title: "Opret en individuel konto"
+            individual_account_body: "Den individuelle konto giver dig mulighed for at se kataloget og købe kurser, så du kan uddanne dig selv."
+            team_account_title: "Opret en virksomhedskonto"
+            team_account_body: "<strong>Hvorfor oprette en virksomhedskonto?</strong>En virksomhedskonto giver dig som teamleder mulighed for at købe flere kurser og tildele dem til de relevante medarbejdere. <br> <strong>Hvordan registrerer du dit team?</strong> Alle købte kurser vises på din konto. Når du har indtastet dine teammedlemmers oplysninger (efternavn, fornavn, e-mailadresse), modtager de en e-mail, så de kan følge de kurser, du har tildelt dem."
+            existing_account_title: "Har du allerede en konto? Log ind"
+            existing_account_body: ""
+          account_01:
+            title: "Vælg den kontotype, du ønsker at oprette"
+            individual_account_title: "Opret en individuel konto"
+            individual_account_body: ""
+            team_account_title: "Opret en virksomhedskonto"
+            team_account_body: ""
+            existing_account_title: "Har du allerede en konto? Log ind"
+            existing_account_body: ""
+      terms:
+        title: "Vilkår og betingelser"
+        sections:
+          text_left:
+            title: "Vilkår og betingelser"
+            body: "Lorem ipsum..."
+      privacy_policy:
+        title: "Fortrolighedspolitik"
+        sections:
+          text_left:
+            title: "Fortrolighedspolitik"
+            body: "Lorem ipsum..."

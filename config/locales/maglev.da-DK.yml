@@ -1,0 +1,616 @@
+da:
+  maglev:
+    prompts:
+      translate_page:
+        translate_text: "Oversæt følgende tekst til %{language_code}: #{text}"
+    themes:
+      classic:
+        categories:
+          accounts:
+            name: "Konti"
+          authors:
+            name: "Forfattere"
+          categories:
+            name: "Kategorier"
+          contacts:
+            name: "Kontakter"
+          contents:
+            name: "Indhold"
+          ctas:
+            name: "Opfordring til handling"
+          features:
+            name: "Funktioner"
+          footers:
+            name: "Sidefødder"
+          headers:
+            name: "Overskrifter"
+          heroes:
+            name: "Helte"
+          highlights:
+            name: "Højdepunkter"
+          logo_clouds:
+            name: "Logo-skyer"
+          navbars:
+            name: "Navigationsbjælker"
+          news:
+            name: "Nyheder"
+          shop:
+            name: "Butik"
+          stats:
+            name: "Statistik"
+          testimonials:
+            name: "Kundeudtalelser"
+        style:
+          settings:
+            primary_font: "Primær skrifttype"
+            tag_background_color: "Tag-baggrundsfarve (kommer snart)"
+            tag_text_color: "Tagtekstfarve (kommer snart)"
+            callback_modal_divider: "Modal"
+            base_text_color: "Grundlæggende tekstfarve"
+            btn_primary_divider: "Primær knap"
+            btn_primary_hint: "Eksempler på primære knapper: Opdag, køb nu"
+            btn_primary_background_color: "Baggrundsfarve"
+            btn_primary_text_color: "Tekstfarve"
+            btn_secondary_divider: "Sekundær knap"
+            btn_secondary_hint: "Eksempel på sekundær knap: Tilføj til kurv"
+            btn_secondary_background_color: "Baggrundsfarve"
+            btn_secondary_text_color: "Tekstfarve"
+            btn_tertiary_divider: "Tertiær knap"
+            btn_tertiary_hint: "Eksempel på tertiær knap: Gå til kurv"
+            btn_tertiary_background_color: "Baggrundsfarve"
+            btn_tertiary_text_color: "Tekstfarve"
+            background_gradient_divider: "Hældning"
+            background_gradient_hint: "Eksempelsider: hjemmeside, kort med træningsmål"
+            background_gradient_start: "Startfarve"
+            background_gradient_end: "Slutfarve"
+            text_color_on_gradient: "Tekstfarve på gradient"
+        sections:
+          navbar_simple:
+            name: "Overskrift"
+            settings:
+              with_cart: "Med indkøbsvogn"
+              logo: "Logo"
+              mobile_logo: "Mobil logo"
+              display_search: "Vis søgning"
+              hide_login: "Skjul login"
+              sticky_navbar: "Fast navigeringsbjælke"
+            blocks:
+              label: "Menu"
+              menu_link:
+                label: "Etikette"
+                link: "Link"
+              child_link:
+                label: "Etikette"
+                link: "Link"
+                icon: "Ikon"
+          navbar_constrained:
+            name: "Navbar begrænset"
+            settings:
+              with_cart: "Med indkøbsvogn"
+              logo: "Logo"
+              mobile_logo: "Mobil logo"
+              display_search: "Vis søgning"
+              with_currency: "Med valuta"
+              login_link: "Login-link"
+              hide_login: "Skjul login"
+              sticky_navbar: "Fast navigeringsbjælke"
+            blocks:
+              label: "Menu"
+              menu_link:
+                label: "Etikette"
+                link: "Link"
+              child_link:
+                label: "Etikette"
+                link: "Link"
+                icon: "Ikon"
+              side_link:
+                label: "Etikette"
+                link: "Link"
+              side_child_link:
+                label: "Etikette"
+                link: "Link"
+                icon: "Ikon"
+          shop_all_products:
+            name: "Alle produkter"
+            settings:
+              header_gradient_start: "Hovedgradientstart"
+              header_gradient_end: "Hovedgradient slutning"
+              title_color: "Titel farve"
+              subtitle_color: "Undertekstfarve"
+              with_text: "Med tekst"
+              title: "Titel"
+              subtitle: "Undertekst"
+              display_filters: "Vis filter?"
+            blocks:
+              label: "Produkter"
+              list_item:
+                settings:
+                  product: "Produkt"
+          content_text_left:
+            name: "Enkel tekst"
+            settings:
+              with_large_padding: "Med stor polstring"
+              gradient_start: "Gradient start"
+              gradient_end: "Gradientende"
+              size: "Størrelse"
+              title: "Titel"
+              background_image: "Baggrundsbillede"
+              gradient_opacity: "Gradientopacitet"
+              title_color: "Titel farve"
+              body: "Krop"
+              body_color: "Karosserifarve"
+          select_account:
+            name: "Vælg konto"
+            settings:
+              title: "Titel"
+              individual_account_divider: "Individuel konto"
+              individual_account_title: "Individuel kontotitel"
+              individual_account_body: "Individuel konto"
+              team_account_divider: "Teamkonto"
+              team_account_title: "Teamkontotitel"
+              team_account_body: "Teamkonto-organ"
+              existing_account_divider: "Eksisterende konto"
+              existing_account_title: "Eksisterende kontotitel"
+              existing_account_body: "Eksisterende kontolegeme"
+          contact_simple:
+            name: "Kontakt os"
+            settings:
+              title: "Titel"
+              body: "Krop"
+              form_title: "Formularens titel"
+          footer_01:
+            name: "Fodnote"
+            settings:
+              text_color: "Tekstfarve"
+              catch_phrase: "Slogan"
+              logo: "Logo"
+            blocks:
+              menu_link: "Menulink"
+              social_media: "Sociale medier"
+              menu_link_settings:
+                label: "Etikette"
+                link: "URL"
+              social_media_settings:
+                icon: "Ikon"
+                url: "URL"
+          hero_split_with_image:
+            name: "Opdel med billede"
+            settings:
+              spacing_size: "Afstandsstørrelse"
+              gradient_start: "Gradientstart"
+              gradient_end: "Gradientende"
+              size: "Størrelse"
+              show_primary_cta: "Vis primær CTA"
+              show_secondary_cta: "Vis sekundær CTA"
+              primary_cta_link: "Primært CTA-link"
+              secondary_cta_link: "Sekundært CTA-link"
+              image: "Billede"
+              image_contained: "Indholdet af billedet"
+              title: "Titel"
+              subtitle: "Undertekst"
+              body: "Krop"
+              title_color: "Titel farve"
+              subtitle_color: "Undertekstfarve"
+              body_color: "Karosserifarve"
+            accessibility:
+              section_label: "Helt-sektion"
+              buttons_group_label: "Handlingsknapper"
+              image_alt: "Heltillustration"
+          author_simple:
+            name: "Forfattere #1"
+            settings:
+              gradient_start: "Gradientstart"
+              gradient_end: "Gradientende"
+              size: "Størrelse"
+              title_color: "Titel farve"
+              subtitle_color: "Undertekstfarve"
+              title: "Titel"
+              subtitle: "Undertekst"
+          all_categories:
+            name: "Alle kategorier"
+            settings:
+              with_text: "Med tekst"
+              title: "Titel"
+              subtitle: "Undertekst"
+          shop_featured_products:
+            name: "Udvalgte produkter"
+            settings:
+              gradient_start: "Gradientstart"
+              gradient_end: "Gradientende"
+              size: "Størrelse"
+              header_gradient_start: "Hovedgradientstart"
+              header_gradient_end: "Hovedgradient slutning"
+              with_text: "Med tekst"
+              title: "Titel"
+              title_color: "Titel farve"
+              subtitle: "Undertekst"
+              subtitle_color: "Undertekstfarve"
+          content_text_centered:
+            name: "Tekst centreret"
+            settings:
+              spacing_size: "Afstandsstørrelse"
+              gradient_start: "Gradientstart"
+              gradient_end: "Gradientende"
+              size: "Størrelse"
+              background_image: "Baggrundsbillede"
+              gradient_opacity: "Gradientopacitet"
+              title: "Titel"
+              body: "Krop"
+              title_color: "Titel farve"
+              body_color: "Karosserifarve"
+          content_video:
+            name: "Indholdsvideo"
+            settings:
+              spacing_size: "Afstandsstørrelse"
+              gradient_start: "Gradientstart"
+              gradient_end: "Gradientende"
+              size: "Størrelse"
+              gradient_opacity: "Gradientopacitet"
+              video_url: "Video-URL"
+          text_and_image:
+            name: "Tekst og medier"
+            settings:
+              gradient_start: "Gradientstart"
+              gradient_end: "Gradientende"
+              size: "Tekststørrelse"
+              layout: "Layout"
+              spacing_size: "Afstandsstørrelse"
+              title: "Titel"
+              subtitle: "Undertekst"
+              text: "Beskrivelse"
+              image: "Billede"
+              video_url: "Video-URL"
+              video_autoplay: "Automatisk afspilning af video"
+              video_loop: "Videosløjfe"
+              show_primary_cta: "Vis primær CTA"
+              primary_cta_link: "Primært CTA-link"
+              title_color: "Titel farve"
+              subtitle_color: "Undertekstfarve"
+              text_color: "Tekstfarve"
+            select_options:
+              layout:
+                image-right: "Billede(r) til højre"
+                image-left: "Billede(r) til venstre"
+            accessibility:
+              section_label: "Indholdssektion"
+              image_alt: "Indhold illustration"
+              video_title: "Indholdsvideo"
+          title_and_paragraph:
+            name: "Titel og afsnit"
+            settings:
+              gradient_start: "Gradientstart"
+              gradient_end: "Gradientende"
+              size: "Tekststørrelse"
+              spacing_size: "Afstandsstørrelse"
+              title: "Titel"
+              center_text: "Centrer tekst"
+              text: "Tekst"
+              title_color: "Titel farve"
+              text_color: "Tekstfarve"
+            accessibility:
+              section_label: "Indholdssektion"
+          full_width_image:
+            name: "Billede i fuld bredde"
+            settings:
+              gradient_start: "Gradientstart"
+              gradient_end: "Gradientende"
+              size: "Størrelse"
+              image: "Billede"
+              image_fit: "Billedtilpasning"
+              image_alignment: "Billedjustering"
+          new_organization:
+            name: "Ny organisation"
+            settings:
+              title: "Titel"
+              body: "Krop"
+          contact_split_with_pattern:
+            name: "Kontaktopdeling med mønster"
+            settings:
+              size: "Tekststørrelse"
+              spacing_size: "Afstandsstørrelse"
+              title: "Titel"
+              subtitle: "Undertekst"
+              address: "Adresse"
+              email: "E-mail"
+              phone: "Telefon"
+              button_text: "Knaptekst"
+            form:
+              first_name: "Fornavn"
+              last_name: "Efternavn"
+              email: "E-mail"
+              phone_number: "Telefonnummer"
+              message: "Besked"
+            accessibility:
+              section_label: "Kontaktsektion"
+              contact_info_label: "Kontaktoplysninger"
+              form_label: "Kontaktformular"
+          contact_with_image:
+            name: "Kontakt med billede"
+            settings:
+              gradient_start: "Gradientstart"
+              gradient_end: "Gradientende"
+              size: "Tekststørrelse"
+              spacing_size: "Afstandsstørrelse"
+              title: "Titel"
+              subtitle: "Undertekst"
+              layout: "Layout"
+              image: "Billede"
+              button_text: "Knaptekst"
+              title_color: "Titel farve"
+              subtitle_color: "Undertekstfarve"
+              text_color: "Tekstfarve"
+            form:
+              first_name: "Fornavn"
+              last_name: "Efternavn"
+              email: "E-mail"
+              phone_number: "Telefonnummer"
+              message: "Besked"
+              send_message: "Send besked"
+            accessibility:
+              section_label: "Kontaktsektion"
+              form_label: "Kontaktformular"
+              image_alt: "Kontaktillustration"
+          footer_02:
+            name: "Fodnote nr. 2"
+            settings:
+              caption: "Billedtekst"
+              gradient_start: "Gradientstart"
+              gradient_end: "Gradientende"
+              size: "Størrelse"
+          cta_simple_centered:
+            name: "CTA enkel centreret"
+            settings:
+              with_large_padding: "Med stor polstring"
+              gradient_start: "Gradientstart"
+              gradient_end: "Gradientende"
+              size: "Tekststørrelse"
+              spacing_size: "Afstandsstørrelse"
+              show_primary_cta: "Vis primær CTA"
+              show_secondary_cta: "Vis sekundær CTA"
+              title: "Titel"
+              title_color: "Titel farve"
+              subtitle_color: "Undertekstfarve"
+              subtitle: "Undertekst"
+            accessibility:
+              section_label: "Opfordring til handling"
+              buttons_group_label: "Handlingsknapper"
+          cta_simple_centered_on_light_brand:
+            name: "CTA enkel centreret om let brand"
+            settings:
+              with_large_padding: "Med stor polstring"
+              gradient_start: "Gradientstart"
+              gradient_end: "Gradientende"
+              size: "Tekststørrelse"
+              spacing_size: "Afstandsstørrelse"
+              show_primary_cta: "Vis primær CTA"
+              show_secondary_cta: "Vis sekundær CTA"
+              title: "Titel"
+              title_color: "Titel farve"
+              subtitle_color: "Undertekstfarve"
+              subtitle: "Undertekst"
+            accessibility:
+              section_label: "Opfordring til handling"
+              buttons_group_label: "Handlingsknapper"
+          cta_simple_justified_on_light_brand:
+            name: "CTA enkel begrundet på let mærke"
+            settings:
+              with_large_padding: "Med stor polstring"
+              gradient_start: "Gradientstart"
+              gradient_end: "Gradientende"
+              size: "Tekststørrelse"
+              spacing_size: "Afstandsstørrelse"
+              title: "Titel"
+              title_color: "Titel farve"
+              secondary_cta: "Sekundær CTA"
+            accessibility:
+              section_label: "Opfordring til handling"
+              buttons_group_label: "Handlingsknapper"
+          cta_split_with_image:
+            name: "CTA opdelt med billede"
+            settings:
+              with_large_padding: "Med stor polstring"
+              gradient_start: "Gradientstart"
+              gradient_end: "Gradientende"
+              size: "Tekststørrelse"
+              spacing_size: "Afstandsstørrelse"
+              show_primary_cta: "Vis primær CTA"
+              show_secondary_cta: "Vis sekundær CTA"
+              title_color: "Titel farve"
+              title: "Titel"
+            accessibility:
+              section_label: "Opfordring til handling"
+              buttons_group_label: "Handlingsknapper"
+              image_alt: "Illustration af opfordring til handling"
+          underline_cta:
+            name: "Understreg CTA"
+            settings:
+              spacing_size: "Afstandsstørrelse"
+            blocks:
+              label: "CTA-blokke"
+              list_item:
+                title: "Titel"
+                description: "Beskrivelse"
+                link: "Link"
+          feature_simple:
+            name: "Funktion enkel"
+            settings:
+              gradient_start: "Gradientstart"
+              gradient_end: "Gradientende"
+              size: "Tekststørrelse"
+              spacing_size: "Afstandsstørrelse"
+              title: "Titel"
+              subtitle: "Undertekst"
+              title_color: "Titel farve"
+              subtitle_color: "Undertekstfarve"
+            blocks:
+              label: "Funktion"
+              feature:
+                title: "Titel"
+                title_color: "Titel farve"
+                description: "Beskrivelse"
+                description_color: "Beskrivelse farve"
+            accessibility:
+              section_label: "Funktionssektion"
+              features_list_label: "Liste over funktioner"
+          header_simple:
+            name: "Enkel overskrift"
+            settings:
+              gradient_start: "Gradientstart"
+              gradient_end: "Gradientende"
+              size: "Tekststørrelse"
+              spacing_size: "Afstandsstørrelse"
+              gradient_opacity: "Gradientopacitet"
+              title_color: "Titel farve"
+              subtitle_color: "Undertekstfarve"
+              background_image: "Baggrundsbillede"
+              title: "Titel"
+              with_large_padding: "Med stor polstring"
+              subtitle: "Undertekst"
+            accessibility:
+              section_label: "Sidehoved"
+          header_with_stats:
+            name: "Overskrift med statistik"
+            settings:
+              title: "Titel"
+              subtitle: "Undertekst"
+              background_image: "Baggrundsbillede"
+              gradient_start: "Gradientstart"
+              gradient_end: "Gradientende"
+              size: "Størrelse"
+              gradient_opacity: "Gradientopacitet"
+              title_color: "Titel farve"
+              subtitle_color: "Undertekstfarve"
+            blocks:
+              links:
+                link: "Link"
+              stat:
+                title: "Titel"
+          highlight_simple:
+            name: "Fremhæv enkelt"
+            settings:
+              spacing_size: "Afstandsstørrelse"
+              gradient_start: "Gradientstart"
+              gradient_end: "Gradientende"
+              size: "Størrelse"
+              title: "Titel"
+              title_color: "Titel farve"
+            blocks:
+              label: "Fremhæv"
+              highlight:
+                title: "Titel"
+                title_color: "Titel farve"
+                background_color: "Baggrundsfarve"
+          logo_cloud_simple_with_heading:
+            name: "Logo-sky, enkel med overskrift"
+            settings:
+              with_large_padding: "Med stor polstring"
+              gradient_start: "Gradientstart"
+              gradient_end: "Gradientende"
+              size: "Tekststørrelse"
+              spacing_size: "Afstandsstørrelse"
+              with_title: "Vis titel"
+              title: "Titel"
+              title_color: "Titel farve"
+            blocks:
+              label: "Logo"
+              logo:
+                image: "Billede"
+                link: "Link"
+            accessibility:
+              section_label: "Afsnit om partnerlogoer"
+              logos_list_label: "Liste over partnerlogoer"
+              logo_alt: "Partnerlogo"
+          new_latest:
+            name: "Seneste nyheder"
+            settings:
+              title: "Titel"
+            blocks:
+              label: "Nyheder"
+              news:
+                image: "Billede"
+                title: "Titel"
+                category: "Kategori"
+                date: "Dato"
+                title_color: "Titel farve"
+                link: "Link"
+          our_latest_news:
+            name: "Vores seneste nyheder"
+            settings:
+              title: "Titel"
+            blocks:
+              label: "Nyheder"
+              list_item:
+                image: "Billede"
+                date: "Dato"
+                tag: "Tag"
+                title: "Titel"
+                description: "Beskrivelse"
+                profile_picture: "Profilbillede"
+                author_name: "Forfatternavn"
+                author_function: "Forfatterfunktion"
+          stat_simple:
+            name: "Statistik, enkelt"
+            settings:
+              gradient_start: "Gradientstart"
+              gradient_end: "Gradientende"
+              size: "Tekststørrelse"
+              spacing_size: "Afstandsstørrelse"
+            blocks:
+              label: "Stat"
+              stat:
+                title_color: "Titel farve"
+                description_color: "Beskrivelse farve"
+                icon_color: "Ikonfarve"
+                icon: "Ikon"
+                title: "Titel"
+                description: "Beskrivelse"
+          testimonial_side_by_side:
+            name: "Testimonial side om side"
+            settings:
+              size: "Tekststørrelse"
+              spacing_size: "Afstandsstørrelse"
+            blocks:
+              label: "Udtalelse"
+              testimonial:
+                content: "Indhold"
+                avatar: "Avatar"
+                company_logo: "Firmalogo"
+                full_name: "Fulde navn"
+                job_title: "Jobtitel"
+            accessibility:
+              section_label: "Afsnit med kundevurderinger"
+              testimonials_list_label: "Kundeudtalelser"
+              company_logo_alt: "Firmalogo"
+              avatar_alt: "Kundebillede"
+          testimonial_with_large_avatar:
+            name: "Udtalelse med stor avatar"
+            settings:
+              size: "Tekststørrelse"
+              spacing_size: "Afstandsstørrelse"
+              content: "Indhold"
+              avatar: "Avatar"
+              full_name: "Fulde navn"
+              job_title: "Jobtitel"
+            accessibility:
+              section_label: "Afsnit med kundevurderinger"
+              avatar_alt: "Kundebillede"
+          text_and_image_text_right_image_left:
+            name: "Tekst og billede Enkel"
+            settings:
+              gradient_start: "Gradientstart"
+              gradient_end: "Gradientende"
+              layout: "Layout"
+              size: "Tekststørrelse"
+              spacing_size: "Afstandsstørrelse"
+              title_color: "Titel farve"
+              description_color: "Beskrivelse farve"
+              image: "Billede"
+              video_url: "Video-URL"
+              video_autoplay: "Automatisk afspilning af video"
+              video_loop: "Videosløjfe"
+              title: "Titel"
+              description: "Beskrivelse"
+            accessibility:
+              section_label: "Indholdssektion"
+              image_alt: "Indhold illustration"
+              video_title: "Indholdsvideo"

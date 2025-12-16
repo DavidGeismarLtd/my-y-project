@@ -130,6 +130,7 @@ fr:
     ja: 'Japonais'
     ko: 'Coréen'
     tr: 'Turc'
+    ar: 'Arabe'
     zh-CN: 'Chinois (Simplifié)'
     available_in: Disponible en
     self_translated:
@@ -4001,7 +4002,7 @@ fr:
         subject: "Votre demande a été approuvée sous réserve de paiement"
         title: "Votre demande a été approuvée sous réserve de paiement"
         greeting: "Bonjour %{customer_name},"
-        message: "Votre demande pour le contenu %{learning_items_titles} a été approuvée. Vous pouvez maintenant procéder au paiement pour y accéder"
+        message: "Votre demande pour le contenu %{learning_items_titles} a été approuvée. Vous pouvez maintenant procéder au paiement"
         button_text: "Payer maintenant"
       request_approved:
         subject: "Votre demande a été approuvée"

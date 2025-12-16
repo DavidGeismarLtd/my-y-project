@@ -5,6 +5,7 @@
 #  id         :bigint           not null, primary key
 #  code       :string           not null
 #  name       :string           not null
+#  rtl        :boolean          default(FALSE), not null
 #  slug       :string
 #  created_at :datetime         not null
 #  updated_at :datetime         not null
@@ -89,6 +90,18 @@ class Language < ApplicationRecord
 
   def associated_country_code
     ASSOCIATED_COUNTRIES[code]
+  end
+
+  def rtl?
+    rtl
+  end
+
+  def text_direction
+    rtl? ? 'rtl' : 'ltr'
+  end
+
+  def self.rtl_languages
+    where(rtl: true)
   end
 
   private

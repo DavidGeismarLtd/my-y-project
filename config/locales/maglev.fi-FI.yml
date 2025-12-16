@@ -1,0 +1,616 @@
+fi:
+  maglev:
+    prompts:
+      translate_page:
+        translate_text: "Käännä seuraava teksti kielelle %{language_code}: #{text}"
+    themes:
+      classic:
+        categories:
+          accounts:
+            name: "Tilit"
+          authors:
+            name: "Tekijät"
+          categories:
+            name: "Kategoriat"
+          contacts:
+            name: "Yhteystiedot"
+          contents:
+            name: "Sisältö"
+          ctas:
+            name: "Toimintakehotteet"
+          features:
+            name: "Ominaisuudet"
+          footers:
+            name: "Alatunnisteet"
+          headers:
+            name: "Ylätunnisteet"
+          heroes:
+            name: "Pääosiot"
+          highlights:
+            name: "Korostukset"
+          logo_clouds:
+            name: "Logopilvet"
+          navbars:
+            name: "Navigointipalkit"
+          news:
+            name: "Uutiset"
+          shop:
+            name: "Kauppa"
+          stats:
+            name: "Tilastot"
+          testimonials:
+            name: "Suosittelut"
+        style:
+          settings:
+            primary_font: "Ensisijainen kirjasin"
+            tag_background_color: "Tunnisteen taustaväri (tulossa pian)"
+            tag_text_color: "Tunnisteen tekstin väri (tulossa pian)"
+            callback_modal_divider: "Modaalinen"
+            base_text_color: "Tekstin perusväri"
+            btn_primary_divider: "Ensisijainen painike"
+            btn_primary_hint: "Esimerkkejä ensisijaisista painikkeista: Löydä, osta nyt"
+            btn_primary_background_color: "Taustaväri"
+            btn_primary_text_color: "Tekstin väri"
+            btn_secondary_divider: "Toissijainen painike"
+            btn_secondary_hint: "Esimerkki toissijaisesta painikkeesta: Lisää ostoskoriin"
+            btn_secondary_background_color: "Taustaväri"
+            btn_secondary_text_color: "Tekstin väri"
+            btn_tertiary_divider: "Kolmannen tason painike"
+            btn_tertiary_hint: "Esimerkki kolmannen tason painikkeesta: Siirry ostoskoriin"
+            btn_tertiary_background_color: "Taustaväri"
+            btn_tertiary_text_color: "Tekstin väri"
+            background_gradient_divider: "Liukuväri"
+            background_gradient_hint: "Esimerkkisivut: aloitussivu, koulutustavoitteiden kortti"
+            background_gradient_start: "Aloitusväri"
+            background_gradient_end: "Lopetusväri"
+            text_color_on_gradient: "Tekstin väri liukuvärissä"
+        sections:
+          navbar_simple:
+            name: "Ylätunniste"
+            settings:
+              with_cart: "Ostoskorilla"
+              logo: "Logo"
+              mobile_logo: "Mobiililogo"
+              display_search: "Näytä haku"
+              hide_login: "Piilota sisäänkirjautuminen"
+              sticky_navbar: "Kiinteä navigointipalkki"
+            blocks:
+              label: "Valikko"
+              menu_link:
+                label: "Nimiö"
+                link: "Linkki"
+              child_link:
+                label: "Nimiö"
+                link: "Linkki"
+                icon: "Kuvake"
+          navbar_constrained:
+            name: "Rajoitettu navigointipalkki"
+            settings:
+              with_cart: "Ostoskorin kanssa"
+              logo: "Logo"
+              mobile_logo: "Mobiililogo"
+              display_search: "Näytä haku"
+              with_currency: "Valuutan kanssa"
+              login_link: "Kirjautumislinkki"
+              hide_login: "Piilota sisäänkirjautuminen"
+              sticky_navbar: "Kiinteä navigointipalkki"
+            blocks:
+              label: "Valikko"
+              menu_link:
+                label: "Otsikko"
+                link: "Linkki"
+              child_link:
+                label: "Otsikko"
+                link: "Linkki"
+                icon: "Kuvake"
+              side_link:
+                label: "Otsikko"
+                link: "Linkki"
+              side_child_link:
+                label: "Otsikko"
+                link: "Linkki"
+                icon: "Kuvake"
+          shop_all_products:
+            name: "Kaikki tuotteet"
+            settings:
+              header_gradient_start: "Ylätunnisteen liukuvärin alku"
+              header_gradient_end: "Ylätunnisteen liukuvärin loppu"
+              title_color: "Otsikon väri"
+              subtitle_color: "Tekstityksen väri"
+              with_text: "Tekstillä"
+              title: "Otsikko"
+              subtitle: "Tekstitys"
+              display_filters: "Näytetäänkö suodatin?"
+            blocks:
+              label: "Tuotteet"
+              list_item:
+                settings:
+                  product: "Tuote"
+          content_text_left:
+            name: "Yksinkertainen teksti"
+            settings:
+              with_large_padding: "Suurella täytteellä"
+              gradient_start: "Gradient start"
+              gradient_end: "Liukuvärin loppu"
+              size: "Koko"
+              title: "Otsikko"
+              background_image: "Taustakuva"
+              gradient_opacity: "Liukuvärin peittävyys"
+              title_color: "Otsikon väri"
+              body: "Leipäteksti"
+              body_color: "Leipätekstin väri"
+          select_account:
+            name: "Valitse tili"
+            settings:
+              title: "Otsikko"
+              individual_account_divider: "Yksittäinen tili"
+              individual_account_title: "Yksittäisen tilin otsikko"
+              individual_account_body: "Yksittäisen tilin leipäteksti"
+              team_account_divider: "Tiimin tili"
+              team_account_title: "Tiimin tilin otsikko"
+              team_account_body: "Tiimin tilin leipäteksti"
+              existing_account_divider: "Olemassa oleva tili"
+              existing_account_title: "Olemassa olevan tilin otsikko"
+              existing_account_body: "Olemassa olevan tilin leipäteksti"
+          contact_simple:
+            name: "Ota yhteyttä"
+            settings:
+              title: "Otsikko"
+              body: "Leipäteksti"
+              form_title: "Lomakkeen otsikko"
+          footer_01:
+            name: "Alatunniste"
+            settings:
+              text_color: "Tekstin väri"
+              catch_phrase: "Iskulause"
+              logo: "Logo"
+            blocks:
+              menu_link: "Valikkolinkki"
+              social_media: "Sosiaalinen media"
+              menu_link_settings:
+                label: "Nimiö"
+                link: "URL-osoite"
+              social_media_settings:
+                icon: "Kuvake"
+                url: "URL-osoite"
+          hero_split_with_image:
+            name: "Jaettu kuvan kanssa"
+            settings:
+              spacing_size: "Välistyskoko"
+              gradient_start: "Liukuvärin alku"
+              gradient_end: "Liukuvärin loppu"
+              size: "Koko"
+              show_primary_cta: "Näytä ensisijainen CTA"
+              show_secondary_cta: "Näytä toissijainen CTA"
+              primary_cta_link: "Ensisijainen CTA-linkki"
+              secondary_cta_link: "Toissijainen CTA-linkki"
+              image: "Kuva"
+              image_contained: "Kuva sisältyy"
+              title: "Otsikko"
+              subtitle: "Tekstitys"
+              body: "Leipäteksti"
+              title_color: "Otsikon väri"
+              subtitle_color: "Tekstityksen väri"
+              body_color: "Leipätekstin väri"
+            accessibility:
+              section_label: "Pääosio"
+              buttons_group_label: "Toimintopainikkeet"
+              image_alt: "Pääkuva"
+          author_simple:
+            name: "Tekijät #1"
+            settings:
+              gradient_start: "Liukuvärin alku"
+              gradient_end: "Liukuvärin loppu"
+              size: "Koko"
+              title_color: "Otsikon väri"
+              subtitle_color: "Tekstityksen väri"
+              title: "Otsikko"
+              subtitle: "Tekstitys"
+          all_categories:
+            name: "Kaikki kategoriat"
+            settings:
+              with_text: "Tekstillä"
+              title: "Otsikko"
+              subtitle: "Tekstitys"
+          shop_featured_products:
+            name: "Esittelyssä olevat tuotteet"
+            settings:
+              gradient_start: "Liukuvärin alku"
+              gradient_end: "Liukuvärin loppu"
+              size: "Koko"
+              header_gradient_start: "Ylätunnisteen liukuvärin alku"
+              header_gradient_end: "Ylätunnisteen liukuvärin loppu"
+              with_text: "Tekstillä"
+              title: "Otsikko"
+              title_color: "Otsikon väri"
+              subtitle: "Tekstitys"
+              subtitle_color: "Tekstityksen väri"
+          content_text_centered:
+            name: "Teksti keskitetty"
+            settings:
+              spacing_size: "Välistyskoko"
+              gradient_start: "Liukuvärin alku"
+              gradient_end: "Liukuvärin loppu"
+              size: "Koko"
+              background_image: "Taustakuva"
+              gradient_opacity: "Liukuvärin peittävyys"
+              title: "Otsikko"
+              body: "Leipäteksti"
+              title_color: "Otsikon väri"
+              body_color: "Leipätekstin väri"
+          content_video:
+            name: "Sisältövideo"
+            settings:
+              spacing_size: "Välistyskoko"
+              gradient_start: "Liukuvärin alku"
+              gradient_end: "Liukuvärin loppu"
+              size: "Koko"
+              gradient_opacity: "Liukuvärin peittävyys"
+              video_url: "Videon URL-osoite"
+          text_and_image:
+            name: "Teksti ja media"
+            settings:
+              gradient_start: "Liukuvärin alku"
+              gradient_end: "Liukuvärin loppu"
+              size: "Tekstin koko"
+              layout: "Asettelu"
+              spacing_size: "Välistyskoko"
+              title: "Otsikko"
+              subtitle: "Tekstitys"
+              text: "Kuvaus"
+              image: "Kuva"
+              video_url: "Videon URL"
+              video_autoplay: "Videon automaattinen toisto"
+              video_loop: "Videon silmukka"
+              show_primary_cta: "Näytä ensisijainen CTA"
+              primary_cta_link: "Ensisijainen CTA-linkki"
+              title_color: "Otsikon väri"
+              subtitle_color: "Alaotsikon väri"
+              text_color: "Tekstin väri"
+            select_options:
+              layout:
+                image-right: "Kuva(t) oikealla"
+                image-left: "Kuva(t) vasemmalla"
+            accessibility:
+              section_label: "Sisältöosio"
+              image_alt: "Sisältökuva"
+              video_title: "Sisältövideo"
+          title_and_paragraph:
+            name: "Otsikko ja kappale"
+            settings:
+              gradient_start: "Liukuvärin alku"
+              gradient_end: "Liukuvärin loppu"
+              size: "Tekstin koko"
+              spacing_size: "Välistyskoko"
+              title: "Otsikko"
+              center_text: "Keskitä teksti"
+              text: "Teksti"
+              title_color: "Otsikon väri"
+              text_color: "Tekstin väri"
+            accessibility:
+              section_label: "Sisältöosio"
+          full_width_image:
+            name: "Koko levyinen kuva"
+            settings:
+              gradient_start: "Liukuvärin alku"
+              gradient_end: "Liukuvärin loppu"
+              size: "Koko"
+              image: "Kuva"
+              image_fit: "Kuvan sovitus"
+              image_alignment: "Kuvan tasaus"
+          new_organization:
+            name: "Uusi organisaatio"
+            settings:
+              title: "Otsikko"
+              body: "Leipäteksti"
+          contact_split_with_pattern:
+            name: "Yhteystiedot jaettu kuvio"
+            settings:
+              size: "Tekstin koko"
+              spacing_size: "Välistyskoko"
+              title: "Otsikko"
+              subtitle: "Tekstitys"
+              address: "Osoite"
+              email: "Sähköposti"
+              phone: "Puhelin"
+              button_text: "Painikkeen teksti"
+            form:
+              first_name: "Etunimi"
+              last_name: "Sukunimi"
+              email: "Sähköposti"
+              phone_number: "Puhelinnumero"
+              message: "Viesti"
+            accessibility:
+              section_label: "Yhteystieto-osio"
+              contact_info_label: "Yhteystiedot"
+              form_label: "Yhteydenottolomake"
+          contact_with_image:
+            name: "Yhteystiedot ja kuva"
+            settings:
+              gradient_start: "Liukuvärin alku"
+              gradient_end: "Liukuvärin loppu"
+              size: "Tekstin koko"
+              spacing_size: "Välistyskoko"
+              title: "Otsikko"
+              subtitle: "Tekstitys"
+              layout: "Asettelu"
+              image: "Kuva"
+              button_text: "Painikkeen teksti"
+              title_color: "Otsikon väri"
+              subtitle_color: "Alaotsikon väri"
+              text_color: "Tekstin väri"
+            form:
+              first_name: "Etunimi"
+              last_name: "Sukunimi"
+              email: "Sähköposti"
+              phone_number: "Puhelinnumero"
+              message: "Viesti"
+              send_message: "Lähetä viesti"
+            accessibility:
+              section_label: "Yhteystieto-osio"
+              form_label: "Yhteydenottolomake"
+              image_alt: "Yhteystietojen kuvitus"
+          footer_02:
+            name: "Alatunniste #2"
+            settings:
+              caption: "Kuvateksti"
+              gradient_start: "Liukuvärin alku"
+              gradient_end: "Liukuvärin loppu"
+              size: "Koko"
+          cta_simple_centered:
+            name: "CTA yksinkertainen keskitetty"
+            settings:
+              with_large_padding: "Suurella täytteellä"
+              gradient_start: "Liukuvärin alku"
+              gradient_end: "Liukuvärin loppu"
+              size: "Tekstin koko"
+              spacing_size: "Välistyskoko"
+              show_primary_cta: "Näytä ensisijainen CTA"
+              show_secondary_cta: "Näytä toissijainen CTA"
+              title: "Otsikko"
+              title_color: "Otsikon väri"
+              subtitle_color: "Tekstityksen väri"
+              subtitle: "Tekstitys"
+            accessibility:
+              section_label: "Toimintakehotusosio"
+              buttons_group_label: "Toimintopainikkeet"
+          cta_simple_centered_on_light_brand:
+            name: "CTA yksinkertainen keskitetty vaalealla tuotemerkillä"
+            settings:
+              with_large_padding: "Suurella täytteellä"
+              gradient_start: "Liukuvärin alku"
+              gradient_end: "Liukuvärin loppu"
+              size: "Tekstin koko"
+              spacing_size: "Välistyskoko"
+              show_primary_cta: "Näytä ensisijainen CTA"
+              show_secondary_cta: "Näytä toissijainen CTA"
+              title: "Otsikko"
+              title_color: "Otsikon väri"
+              subtitle_color: "Tekstityksen väri"
+              subtitle: "Tekstitys"
+            accessibility:
+              section_label: "Toimintakehotusosio"
+              buttons_group_label: "Toimintopainikkeet"
+          cta_simple_justified_on_light_brand:
+            name: "CTA yksinkertainen tasattu vaalealla teemalla"
+            settings:
+              with_large_padding: "Suurella täytteellä"
+              gradient_start: "Liukuvärin alku"
+              gradient_end: "Liukuvärin loppu"
+              size: "Tekstin koko"
+              spacing_size: "Välistyskoko"
+              title: "Otsikko"
+              title_color: "Otsikon väri"
+              secondary_cta: "Toissijainen CTA"
+            accessibility:
+              section_label: "Toimintakehotusosio"
+              buttons_group_label: "Toimintopainikkeet"
+          cta_split_with_image:
+            name: "CTA jaettu kuvan kanssa"
+            settings:
+              with_large_padding: "Suurella täytteellä"
+              gradient_start: "Liukuvärin alku"
+              gradient_end: "Liukuvärin loppu"
+              size: "Tekstin koko"
+              spacing_size: "Välistyskoko"
+              show_primary_cta: "Näytä ensisijainen CTA"
+              show_secondary_cta: "Näytä toissijainen CTA"
+              title_color: "Otsikon väri"
+              title: "Otsikko"
+            accessibility:
+              section_label: "Toimintakehotusosio"
+              buttons_group_label: "Toimintopainikkeet"
+              image_alt: "Toimintakehotuksen kuvitus"
+          underline_cta:
+            name: "Alleviivattu CTA"
+            settings:
+              spacing_size: "Välistyskoko"
+            blocks:
+              label: "CTA-lohkot"
+              list_item:
+                title: "Otsikko"
+                description: "Kuvaus"
+                link: "Linkki"
+          feature_simple:
+            name: "Yksinkertainen ominaisuus"
+            settings:
+              gradient_start: "Liukuvärin alku"
+              gradient_end: "Liukuvärin loppu"
+              size: "Tekstin koko"
+              spacing_size: "Välistyskoko"
+              title: "Otsikko"
+              subtitle: "Tekstitys"
+              title_color: "Otsikon väri"
+              subtitle_color: "Tekstityksen väri"
+            blocks:
+              label: "Ominaisuus"
+              feature:
+                title: "Otsikko"
+                title_color: "Otsikon väri"
+                description: "Kuvaus"
+                description_color: "Kuvauksen väri"
+            accessibility:
+              section_label: "Ominaisuudet-osio"
+              features_list_label: "Ominaisuuksien luettelo"
+          header_simple:
+            name: "Yksinkertainen otsikko"
+            settings:
+              gradient_start: "Liukuvärin alku"
+              gradient_end: "Liukuvärin loppu"
+              size: "Tekstin koko"
+              spacing_size: "Välistyskoko"
+              gradient_opacity: "Liukuvärin peittävyys"
+              title_color: "Otsikon väri"
+              subtitle_color: "Tekstityksen väri"
+              background_image: "Taustakuva"
+              title: "Otsikko"
+              with_large_padding: "Suurella täytteellä"
+              subtitle: "Tekstitys"
+            accessibility:
+              section_label: "Sivun ylätunniste"
+          header_with_stats:
+            name: "Otsikko ja tilastot"
+            settings:
+              title: "Otsikko"
+              subtitle: "Tekstitys"
+              background_image: "Taustakuva"
+              gradient_start: "Liukuvärin alku"
+              gradient_end: "Liukuvärin loppu"
+              size: "Koko"
+              gradient_opacity: "Liukuvärin peittävyys"
+              title_color: "Otsikon väri"
+              subtitle_color: "Tekstityksen väri"
+            blocks:
+              links:
+                link: "Linkki"
+              stat:
+                title: "Otsikko"
+          highlight_simple:
+            name: "Yksinkertainen korostus"
+            settings:
+              spacing_size: "Välistyskoko"
+              gradient_start: "Liukuvärin alku"
+              gradient_end: "Liukuvärin loppu"
+              size: "Koko"
+              title: "Otsikko"
+              title_color: "Otsikon väri"
+            blocks:
+              label: "Korosta"
+              highlight:
+                title: "Otsikko"
+                title_color: "Otsikon väri"
+                background_color: "Taustaväri"
+          logo_cloud_simple_with_heading:
+            name: "Yksinkertainen logopilvi ja otsikko"
+            settings:
+              with_large_padding: "Suurella täytteellä"
+              gradient_start: "Liukuvärin alku"
+              gradient_end: "Liukuvärin loppu"
+              size: "Tekstin koko"
+              spacing_size: "Välistyskoko"
+              with_title: "Näytä otsikko"
+              title: "Otsikko"
+              title_color: "Otsikon väri"
+            blocks:
+              label: "Logo"
+              logo:
+                image: "Kuva"
+                link: "Linkki"
+            accessibility:
+              section_label: "Kumppanilogo-osio"
+              logos_list_label: "Kumppanilogojen luettelo"
+              logo_alt: "Kumppanin logo"
+          new_latest:
+            name: "Uusimmat uutiset"
+            settings:
+              title: "Otsikko"
+            blocks:
+              label: "Uutiset"
+              news:
+                image: "Kuva"
+                title: "Otsikko"
+                category: "Kategoria"
+                date: "Päivämäärä"
+                title_color: "Otsikon väri"
+                link: "Linkki"
+          our_latest_news:
+            name: "Uusimmat uutisemme"
+            settings:
+              title: "Otsikko"
+            blocks:
+              label: "Uutisartikkelit"
+              list_item:
+                image: "Kuva"
+                date: "Päivämäärä"
+                tag: "Tunniste"
+                title: "Otsikko"
+                description: "Kuvaus"
+                profile_picture: "Profiilikuva"
+                author_name: "Tekijän nimi"
+                author_function: "Tekijän toiminto"
+          stat_simple:
+            name: "Yksinkertainen tilasto"
+            settings:
+              gradient_start: "Liukuvärin alku"
+              gradient_end: "Liukuvärin loppu"
+              size: "Tekstin koko"
+              spacing_size: "Välistyskoko"
+            blocks:
+              label: "Tilasto"
+              stat:
+                title_color: "Otsikon väri"
+                description_color: "Kuvauksen väri"
+                icon_color: "Kuvakkeen väri"
+                icon: "Kuvake"
+                title: "Otsikko"
+                description: "Kuvaus"
+          testimonial_side_by_side:
+            name: "Suosittelu rinnakkain"
+            settings:
+              size: "Tekstin koko"
+              spacing_size: "Välistyskoko"
+            blocks:
+              label: "Suosittelu"
+              testimonial:
+                content: "Sisältö"
+                avatar: "Avatar"
+                company_logo: "Yrityksen logo"
+                full_name: "Koko nimi"
+                job_title: "Titteli"
+            accessibility:
+              section_label: "Suositukset-osio"
+              testimonials_list_label: "Asiakkaiden suositukset"
+              company_logo_alt: "Yrityksen logo"
+              avatar_alt: "Asiakkaan kuva"
+          testimonial_with_large_avatar:
+            name: "Suosittelu suurella avatarilla"
+            settings:
+              size: "Tekstin koko"
+              spacing_size: "Välistyskoko"
+              content: "Sisältö"
+              avatar: "Avatar"
+              full_name: "Koko nimi"
+              job_title: "Titteli"
+            accessibility:
+              section_label: "Suositusosio"
+              avatar_alt: "Asiakkaan kuva"
+          text_and_image_text_right_image_left:
+            name: "Teksti ja kuva Yksinkertainen"
+            settings:
+              gradient_start: "Liukuvärin alku"
+              gradient_end: "Liukuvärin loppu"
+              layout: "Asettelu"
+              size: "Tekstin koko"
+              spacing_size: "Välistyskoko"
+              title_color: "Otsikon väri"
+              description_color: "Kuvauksen väri"
+              image: "Kuva"
+              video_url: "Videon URL"
+              video_autoplay: "Videon automaattinen toisto"
+              video_loop: "Videon silmukka"
+              title: "Otsikko"
+              description: "Kuvaus"
+            accessibility:
+              section_label: "Sisältöosio"
+              image_alt: "Sisällön kuvitus"
+              video_title: "Sisältövideo"

@@ -130,6 +130,7 @@ tr:
     ja: 'Japonca'
     ko: 'Korece'
     tr: 'Türkçe'
+    ar: 'Arapça'
     zh-CN: 'Çince (Basitleştirilmiş)'
     available_in: 'Şu dilde mevcut:'
     self_translated:

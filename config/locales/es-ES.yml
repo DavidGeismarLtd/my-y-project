@@ -130,6 +130,7 @@ es:
     ja: 'Japonés'
     ko: 'Coreano'
     tr: 'Turco'
+    ar: 'Árabe'
     zh-CN: 'Chino (simplificado)'
     available_in: Disponible en
     self_translated:
@@ -4001,7 +4002,7 @@ es:
         subject: "Su solicitud ha sido aprobada sujeta a pago"
         title: "Su solicitud ha sido aprobada sujeta a pago"
         greeting: "Hola, %{customer_name}:"
-        message: "Su solicitud para la formación %{learning_items_titles} ha sido aprobada. Ahora puede proceder al pago para obtener acceso a su formación"
+        message: "Se ha aprobado su solicitud para la formación %{learning_items_titles}. Ya puede proceder al pago."
         button_text: "Pagar ahora"
       request_approved:
         subject: "Su solicitud se ha aprobado"

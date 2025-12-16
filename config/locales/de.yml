@@ -130,6 +130,7 @@ de:
     ja: 'Japanisch'
     ko: 'Koreanisch'
     tr: 'Türkisch'
+    ar: 'Arabisch'
     zh-CN: 'Chinesisch (vereinfacht)'
     available_in: Verfügbar in
     self_translated:
@@ -4001,7 +4002,7 @@ de:
         subject: "Ihre Anfrage wurde unter Vorbehalt der Zahlung genehmigt"
         title: "Ihre Anfrage wurde unter Vorbehalt der Zahlung genehmigt"
         greeting: "Hallo %{customer_name},"
-        message: "Ihre Anfrage für das Training%{learning_items_titles} wurde genehmigt. Sie können nun mit der Zahlung fortfahren, um Zugang zu Ihrem Training zu erhalten"
+        message: "Ihre Anfrage für das Training %{learning_items_titles} wurde genehmigt. Sie können nun mit der Zahlung fortfahren"
         button_text: "Jetzt bezahlen"
       request_approved:
         subject: "Ihre Anfrage wurde genehmigt"
