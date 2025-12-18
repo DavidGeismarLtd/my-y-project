@@ -217,6 +217,7 @@ ru:
     messages:
       blank_in_locale: "не может быть пустым"
       conflict_with_subscription_pricing: "Нельзя активировать, если включена опция «Разрешить онлайн-платежи»"
+      invalid_slug_format: "должно содержать только строчные буквы, цифры и дефисы"
       conflict_with_registration_request: "Нельзя активировать, если включена опция «Разрешить регистрационные запросы через форму»"
       not_saved: Нам не удалось зарегистрировать ваш аккаунт
   stripe_account_created:
@@ -242,6 +243,7 @@ ru:
       organization:
         multilingual: "Если этот параметр включен, менеджер организации сможет устанавливать язык сотрудника при его создании. В противном случае будет использоваться язык платформы по умолчанию."
       product:
+        slug: URL страницы продукта. Он должен быть уникальным.
         product_access_period_in_days: Количество дней, в течение которых у пользователя будет доступ к продукту.
         activation_date: "Дата, когда пользователь будет активирован в Riseup. Пользователь, который не активирован, не потребляет лицензию. Работает только для пользователей, которые еще не активированы."
         main_video: "Видео на YouTube или Vimeo, которое будет отображаться в верхней части страницы продукта. Скопируйте URL-адрес из YouTube -> Поделиться -> Встроить (только URL-адрес)."
@@ -1094,6 +1096,7 @@ ru:
         price_with_tax_cents: Цена с НДС
       fundings:
         cpf: Профессиональная подготовка с использованием персонального счета обучения (CPF)
+      slug: "URL unique identifier"
       seo_title: SEO Заглавие
       og_title: OG Заглавие
       arguments: Конкурентные преимущества
@@ -1924,6 +1927,7 @@ ru:
           price_with_tax_cents: Цена с учетом налогов
         fundings:
           cpf: CPF
+        slug: URL unique identifier
         seo_title: SEO Заглавие
         og_title: OG Заглавие
         arguments: Аргументы для продажи
@@ -2760,6 +2764,7 @@ ru:
           price_with_tax_cents: Цена с учетом НДС
         fundings:
           cpf: CPF
+        slug: URL unique identifier
         seo_title: SEO Заглавие
         og_title: OG Заглавие
         arguments: Аргументы продаж
@@ -3928,6 +3933,7 @@ ru:
           price_with_tax_cents: Price with tax
         fundings:
           cpf: CPF
+        slug: URL unique identifier
         seo_title: SEO Заглавие
         og_title: OG Заглавие
         arguments: Аргументы продаж

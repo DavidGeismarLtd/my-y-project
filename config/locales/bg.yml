@@ -217,6 +217,7 @@ bg:
     messages:
       blank_in_locale: "не може да бъде празно"
       conflict_with_subscription_pricing: "Не може да се активира, ако е активирано \"Разрешаване на онлайн плащане\""
+      invalid_slug_format: "Трябва да съдържа само малки букви, цифри и тирета"
       conflict_with_registration_request: "Не може да се активира, ако е активирано \"Разрешаване на заявка за регистрация чрез формуляр\""
       not_saved: Не можахме да регистрираме вашия профил
   stripe_account_created:
@@ -242,6 +243,7 @@ bg:
       organization:
         multilingual: "Ако е активирана, организацията ще може да зададе езика на сътрудника при създаването му. В противен случай ще се използва езикът по подразбиране на платформата."
       product:
+        slug: Slug е URL адресът на продуктовата страница. Той трябва да бъде уникален.
         product_access_period_in_days: Броят дни, през които потребителят ще има достъп до продукта.
         activation_date: "Датата, на която потребителят ще бъде активиран в Riseup. Потребител, който не е активиран, не използва лиценз. Работи само за потребители, които все още не са активирани."
         main_video: "Видеоклип в YouTube или Vimeo, който ще се показва в горната част на продуктовата страница - вземете URL адреса от YouTube -> Споделяне -> Вграждане (само URL адрес)."
@@ -1094,6 +1096,7 @@ bg:
         price_with_tax_cents: Цена с ДДС
       fundings:
         cpf: Програма за професионално сертифициране
+      slug: "URL unique identifier"
       seo_title: SEO заглавие
       og_title: OG заглавие
       arguments: Продажни точки
@@ -1924,6 +1927,7 @@ bg:
           price_with_tax_cents: Цена с ДДС
         fundings:
           cpf: CPF
+        slug: URL unique identifier
         seo_title: SEO заглавие
         og_title: OG заглавие
         arguments: Продажни точки
@@ -2760,6 +2764,7 @@ bg:
           price_with_tax_cents: Цена с ДДС
         fundings:
           cpf: Фонд за финансиране на професионално обучение
+        slug: URL unique identifier
         seo_title: SEO заглавие
         og_title: OG заглавие
         arguments: Продажни аргументи
@@ -3812,6 +3817,7 @@ bg:
           price_with_tax_cents: Цена с ДДС
         fundings:
           cpf: CPF
+        slug: URL unique identifier
         seo_title: SEO Заглавие
         og_title: OG Заглавие
         arguments: Продажни точки

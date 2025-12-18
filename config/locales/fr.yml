@@ -217,8 +217,8 @@ fr:
     messages:
       blank_in_locale: "ne peut pas être vide"
       conflict_with_subscription_pricing: "Ne peut pas être activé avec un prix de type abonnement"
+      invalid_slug_format: "doit contenir uniquement des lettres minuscules, des chiffres et des traits d'union"
       conflict_with_registration_request: "Ne peut pas être actié si 'Autoriser les demandes d'inscription par formulaire' est activé"
-      invalid_slug_format: "ne doit contenir que des lettres minuscules, des chiffres et des tirets"
       not_saved: Nous n'avons pas pu enregistrer votre compte
   stripe_account_created:
     success: Votre compte stripe a été connecté à votre plateforme Yunoo avec succès.
@@ -243,6 +243,7 @@ fr:
       organization:
         multilingual: "Si activé, le gestionnaire de l'organisation pourra définir la langue du collaborateur lors de sa création. Sinon, la langue par défaut de la plateforme sera utilisée."
       product:
+        slug: Le slug est l'URL de la page du produit. Il doit être unique.
         product_access_period_in_days: Le nombre de jours pendant lesquels l'utilisateur aura accès au produit.
         activation_date: "La date à laquelle l'utilisateur sera activé sur Riseup. Un utilisateur qui n'est pas activé ne consomme pas de licence. Fonctionne uniquement pour les utilisateurs qui ne sont pas déjà activés."
         main_video: "Une vidéo youtube ou viméo qui sera affiché en haut de la page produit - récupérer l'url dans youtube -> partager -> intégrer (seulement url)"
@@ -1095,7 +1096,7 @@ fr:
         price_with_tax_cents: Prix TTC
       fundings:
         cpf: CPF
-      slug: "Identifiant URL"
+      slug: "Identifiant unique de l’URL"
       seo_title: Titre SEO
       og_title: Titre OG
       arguments: Arguments de vente
@@ -1926,6 +1927,7 @@ fr:
           price_with_tax_cents: Prix TTC
         fundings:
           cpf: CPF
+        slug: Identifiant unique de l’URL
         seo_title: Titre SEO
         og_title: Titre OG
         arguments: Arguments de vente
@@ -2762,6 +2764,7 @@ fr:
           price_with_tax_cents: Prix TTC
         fundings:
           cpf: CPF
+        slug: Identifiant unique de l’URL
         seo_title: Titre SEO
         og_title: Titre OG
         arguments: Arguments de vente
@@ -3814,6 +3817,7 @@ fr:
           price_with_tax_cents: Prix TTC
         fundings:
           cpf: CPF
+        slug: Identifiant unique de l’URL
         seo_title: Titre SEO
         og_title: Titre OG
         arguments: Arguments de vente
@@ -4003,7 +4007,7 @@ fr:
         subject: "Votre demande a été approuvée sous réserve de paiement"
         title: "Votre demande a été approuvée sous réserve de paiement"
         greeting: "Bonjour %{customer_name},"
-        message: "Votre demande pour le contenu %{learning_items_titles} a été approuvée. Vous pouvez maintenant procéder au paiement pour y accéder"
+        message: "Votre demande pour le contenu %{learning_items_titles} a été approuvée. Vous pouvez maintenant procéder au paiement"
         button_text: "Payer maintenant"
       request_approved:
         subject: "Votre demande a été approuvée"

@@ -1,0 +1,171 @@
+fi:
+  maglev_preset:
+    pages:
+      new_organization:
+        title: "Uusi organisaatio"
+        sections:
+          new_organization:
+            body: "Luo organisaatio hallitaksesi tiimisi oppimismatkaa."
+      authors:
+        title: "Tekijät"
+        sections:
+          author_simple:
+            title: "Kirjailijamme"
+            subtitle: "Tapaa sisältömme asiantuntijat"
+      index:
+        title: "Etusivu"
+        sections:
+          shop_all_products:
+            title: "Kaikki tuotteet"
+            subtitle: "Tutustu koko kurssiluetteloomme"
+          hero_header_title:
+            image: "https://res.cloudinary.com/dockcyr0z/image/upload/v1742209280/samples/maglev/rise%20up%20content/Holding_Note_with_Elements_EN_whcpgk.png"
+            title: "Rise Up Content <b>Playlist</b> Parhaat verkkokoulutuskurssit yhdessä tarjouksessa!"
+            subtitle: "Rise Up Content -tilaustarjonnan avulla voit parantaa opiskelijoidesi oppimiskokemusta kohdennetun ja vuorovaikutteisen verkkokoulutuksen avulla."
+            cta: "Lisää tietoa meistä"
+            cta_primary: "Tutustu kursseihimme"
+          content_image_description_list:
+            list_item_1:
+              title: "Mikä se on?"
+              description: "Ainutlaatuinen Rise Up -tarjous, jonka avulla voit luoda ihanteellisen soittolistasi valitsemalla parhaan sisällön useilta tarjoajilta – <b>kaikki yhdessä tarjouksessa!</b>"
+            list_item_2:
+              title: "Kenelle se on tarkoitettu?"
+              description: "Rise Up -asiakkaille, jotka kouluttavat työntekijöitään sisäisesti ja etsivät joustavaa, kiinnostavaa ja optimoitua verkkokoulutusratkaisua."
+          feature_process_list:
+            title: "Playlist"
+            subtitle: "Miten soittolistat toimivat?"
+            description: "Tarjoa työntekijöidesi kieleen, tasoon ja oppimistahtiin mukautettua sisältöä."
+            list_item_1:
+              title: "Valitse sisältösi"
+              description: "Selaa ja valitse vähintään 5 sisältöä, jotka sopivat parhaiten tarpeisiisi."
+            list_item_2:
+              title: "Testaa valintojasi"
+              description: "Koe valittu sisältö ilman sitoumuksia ja katso, miten se sopii tarpeisiisi."
+            list_item_3:
+              title: "Vahvista soittolistasi"
+              description: "Vahvista valintasi ja vastaanota henkilökohtainen tarjous. Tarvittaessa voit hienosäätää soittolistaasi asiantuntijamme kanssa."
+            list_item_4:
+              title: "Integrointi"
+              description: "Kun se on vahvistettu, Rise Up integroi soittolistasi suoraan sinun alustaasi välitöntä käyttöä varten."
+          content_logos_list:
+            title: "Kumppanimme"
+            subtitle: "Parhaat sisällöntarjoajamme"
+            cta: "Katso kaikki kumppanit"
+          content_logos_list_2:
+            title: "Asiakkaamme"
+            subtitle: "Luotettu"
+          feature_key_points:
+            title: "Ydin arvomme"
+            subtitle: "Tutustu kaikkiin esittelydigitaalisiin palveluihimme"
+            list_item_1:
+              title: "Yleismaailmallinen ja kohdennettu"
+              description: "Tarjoa työntekijöidesi kieleen, tasoon ja oppimistahtiin mukautettua sisältöä."
+            list_item_2:
+              title: "Plug-and-Play"
+              description: "Hyödynnä nopeasti ja helposti Rise Up LMS/LXP:hen integroitua sisältöä."
+            list_item_3:
+              title: "Asiantuntija"
+              description: "Hyödynnä opetusalan suunnittelijoidemme ja sisällöntuottajiemme asiantuntemusta."
+          feature_inline_details:
+            title: "Playlist"
+            subtitle: "Miten soittolistat toimivat?"
+            description: "Tarjoa työntekijöidesi kieleen, tasoon ja oppimistahtiin mukautettua sisältöä.Tarjoa työntekijöidesi kieleen, tasoon ja oppimistahtiin mukautettua sisältöä.Tarjoa työntekijöidesi kieleen, tasoon ja oppimistahtiin mukautettua sisältöä.Tarjoa työntekijöidesi kieleen, tasoon ja oppimistahtiin mukautettua sisältöä.Tarjoa työntekijöidesi kieleen, tasoon ja oppimistahtiin mukautettua sisältöä.Tarjoa työntekijöidesi kieleen, tasoon ja oppimistahtiin mukautettua sisältöä."
+          shop_spotlight_courses:
+            title: "Kohdevalossa olevat kurssit"
+            subtitle: "Lue lisää käyttäjiemme kuukauden suosituimmasta sisällöstä."
+            cta:
+              text: "Katso kaikki kurssit"
+              href: "#"
+            list_title: "Vaatimustenmukaisuus"
+            list_title_2: "Johtaminen ja johtajuus"
+            list_title_3: "Tekninen"
+          shop_categories:
+            title: "Luokkamme"
+            subtitle: "Tutustu kaikkiin luokkiin"
+          feature_featured_course:
+            title: "Valokeilassa <b>Paras kurssi</b>"
+            description: "Tutustu ja harjoittele kuuntelutekniikoita parantaaksesi sanallista ja sanatonta käyttäytymistäsi. Erittäin monipuolinen taito, joka on hyödyllinen kaikissa ihmisten välisissä viestintätilanteissa."
+            cta:
+              text: "Lue lisää"
+              href: "#"
+          content_video_and_description:
+            title: "Parempi viestintä <b>aktiivisen kuuntelun</b> avulla"
+            description: "Tutustu ja harjoittele kuuntelutekniikoita parantaaksesi sanallista ja sanatonta käyttäytymistäsi. Erittäin poikkitieteellinen taito, joka on hyödyllinen kaikissa ihmissuhdeviestintätilanteissa."
+            cta:
+              text: "Lue lisää"
+              href: "#"
+          all_products:
+            title: "Cloud Academy"
+            subtitle: "Olemme kouluttaneet sinua pilvipalveluissa 30 vuoden ajan!"
+          testimonial_slider:
+            title: "Suositukset"
+            subtitle: "Mitä ihmiset sanovat meistä"
+          contact_content_image:
+            title: "Etsi oikea kurssi sinulle"
+            body: "Löydä helposti tarpeisiisi täydellinen kurssi tai anna älykkäiden suositustemme ohjata sinut parhaaseen oppimiskokemukseen."
+            cta_primary:
+              text: "Kokeile sisältöämme"
+              href: "#"
+            cta_secondary:
+              text: "Ota yhteyttä"
+              href: "#"
+            contact_function: "Vakuutuskonsultti"
+            contact_us_title: "Ota yhteyttä"
+            skill_1:
+              title: "Pehmeät taidot"
+            skill_2:
+              title: "Kovat taidot"
+            skill_3:
+              title: "Sääntömääräiset kurssit"
+          navbar_constrained:
+            blocks:
+              product: "Tuote"
+              product_1: "Tuote 1"
+              product_2: "Tuote 2"
+              team: "Tiimi"
+          footer_01:
+            catch_phrase: "Työntekijöiden valmistaminen uramuutoksiin täydennyskoulutuksen avulla"
+            blocks:
+              ressources: "Resurssit"
+              conditions_generales: "Käyttöehdot"
+              politique_confidentialite: "Tietosuojakäytäntö"
+              compte: "Tili"
+              deconnexion: "Kirjaudu ulos"
+      contact:
+        title: "Ota yhteyttä"
+        sections:
+          contact_simple:
+            title: "Ota yhteyttä"
+            body: "Lorem ipsum..."
+            form_title: "Lähetä viesti"
+      select_account:
+        title: "Valitse tili"
+        sections:
+          select_account:
+            title: "Valitse luotavan tilin tyyppi"
+            individual_account_title: "Luo henkilökohtainen tili"
+            individual_account_body: "Henkilökohtaisen tilin avulla voit tutustua luetteloon ja ostaa koulutuskursseja itsesi kouluttamiseksi."
+            team_account_title: "Luo yritystili"
+            team_account_body: "<strong>Miksi luoda yritystili?</strong>Yritystilin avulla voit tiiminvetäjänä ostaa useita koulutuskursseja ja määrittää ne kullekin asianomaiselle työntekijälle. <br> <strong>Miten tiimisi rekisteröidään?</strong> Kaikki ostetut koulutuskurssit on lueteltu tililläsi. Kun olet syöttänyt tiimisi jäsenten tiedot (sukunimi, etunimi, sähköpostiosoite), he saavat sähköpostin, jotta he voivat seurata heille määrittämiäsi koulutuskursseja"
+            existing_account_title: "Onko sinulla jo tili? Kirjaudu sisään"
+            existing_account_body: ""
+          account_01:
+            title: "Valitse luotavan tilin tyyppi"
+            individual_account_title: "Luo henkilökohtainen tili"
+            individual_account_body: ""
+            team_account_title: "Luo yritystili"
+            team_account_body: ""
+            existing_account_title: "Onko sinulla jo tili? Kirjaudu sisään"
+            existing_account_body: ""
+      terms:
+        title: "Ehdot"
+        sections:
+          text_left:
+            title: "Käyttöehdot"
+            body: "Lorem ipsum..."
+      privacy_policy:
+        title: "Tietosuojakäytäntö"
+        sections:
+          text_left:
+            title: "Tietosuojakäytäntö"
+            body: "Lorem ipsum..."

@@ -535,8 +535,8 @@ class Product < ApplicationRecord
   end
 
   def to_param
-    # the expression (id && id.to_s) is the original active record implementation
-    ::FriendlyId::Disabler.disabled? ? id&.to_s : super
+    #  in the context of admin
+    ::FriendlyId::Disabler.disabled? ? id&.to_s : slug
   end
 
 

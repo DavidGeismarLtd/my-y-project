@@ -7,20 +7,13 @@ module SeoSupport
     translates :meta_description, :og_description, type: :text, ransack: false
     translates :seo_title, :og_title, :og_image, type: :string, ransack: false
 
-    extend FriendlyId
-    friendly_id :slug, use: [:scoped], scope: :account_id
-
+    # Manual slug handling - no FriendlyId auto-generation
     validates :slug, presence: true, if: :published_in_any_locale?
     validates :slug, uniqueness: { scope: :account_id }, allow_blank: true
     validates :slug, format: { with: /\A[a-z0-9\-]+\z/, message: :invalid_slug_format }, allow_blank: true
     validates :slug, length: { maximum: 100 }, allow_blank: true
 
     before_validation :normalize_slug, if: :slug_changed?
-  end
-
-  def should_generate_new_friendly_id?
-    # Never auto-generate - we want manual control
-    false
   end
 
     # SEO defaults chosen based on https://www.thoughtshift.co.uk/pimp-my-serp-are-open-graph-og-tags-more-important-than-meta-data/

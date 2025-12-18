@@ -217,6 +217,7 @@ cs:
     messages:
       blank_in_locale: "nemůže být prázdné"
       conflict_with_subscription_pricing: "Nelze aktivovat, pokud je povolena možnost \"povolit online platbu\""
+      invalid_slug_format: "musí obsahovat pouze malá písmena, číslice a pomlčky"
       conflict_with_registration_request: "Nelze aktivovat, pokud je povolena možnost \"povolit žádosti o registraci prostřednictvím formuláře\""
       not_saved: Nepodařilo se nám zaregistrovat váš účet
   stripe_account_created:
@@ -242,6 +243,7 @@ cs:
       organization:
         multilingual: "Pokud je tato možnost povolena, správce organizace bude moci nastavit jazyk spolupracovníka při jeho vytváření. V opačném případě bude použit výchozí jazyk platformy."
       product:
+        slug: Slug je URL adresa stránky produktu. Musí být jedinečný.
         product_access_period_in_days: Počet dnů, během kterých bude mít uživatel přístup k produktu.
         activation_date: "Datum, kdy bude uživatel aktivován v Riseup. Uživatel, který není aktivován, nespotřebovává licenci. Funguje pouze pro uživatele, kteří ještě nejsou aktivováni."
         main_video: "Video YouTube nebo Vimeo, které se zobrazí v horní části stránky produktu - URL adresu získáte na YouTube -> Sdílet -> Vložit (pouze URL adresu)."
@@ -1094,6 +1096,7 @@ cs:
         price_with_tax_cents: Cena s daní
       fundings:
         cpf: CPF
+      slug: "URL unique identifier"
       seo_title: SEO Název
       og_title: OG Název
       arguments: Prodejní argumenty
@@ -1924,6 +1927,7 @@ cs:
           price_with_tax_cents: Cena s DPH
         fundings:
           cpf: CPF
+        slug: URL unique identifier
         seo_title: SEO Název
         og_title: OG Název
         arguments: Prodejní argumenty
@@ -2760,6 +2764,7 @@ cs:
           price_with_tax_cents: Cena s DPH
         fundings:
           cpf: CPF
+        slug: URL unique identifier
         seo_title: SEO název
         og_title: OG název
         arguments: Prodejní argumenty
@@ -3928,6 +3933,7 @@ cs:
           price_with_tax_cents: Cena s daní
         fundings:
           cpf: CPF
+        slug: URL unique identifier
         seo_title: SEO Název
         og_title: OG Název
         arguments: Prodejní argumenty

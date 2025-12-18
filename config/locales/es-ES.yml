@@ -217,6 +217,7 @@ es:
     messages:
       blank_in_locale: "no puede estar vacío"
       conflict_with_subscription_pricing: "No se puede activar si «Permitir pago en línea» está habilitado"
+      invalid_slug_format: "debe contener solo letras minúsculas, números y guiones"
       conflict_with_registration_request: "No se puede activar si «Permitir solicitud de registro a través del formulario» está habilitado"
       not_saved: No hemos podido registrar su cuenta
   stripe_account_created:
@@ -242,6 +243,7 @@ es:
       organization:
         multilingual: "Si está habilitado, el administrador de la organización podrá establecer el idioma del colaborador al crearlo. De lo contrario, se utilizará el idioma predeterminado de la plataforma."
       product:
+        slug: El slug es la URL de la página del producto. Debe ser único.
         product_access_period_in_days: Número de días durante los cuales el usuario tendrá acceso al producto.
         activation_date: "La fecha en la que el usuario será activado en Riseup. Un usuario que no está activado no consume una licencia. Solo funciona en usuarios que aún no están activados."
         main_video: "Un vídeo de YouTube o Vimeo que se mostrará en la parte superior de la página del producto - recupere la URL de YouTube -> Compartir -> Insertar (solo URL)."
@@ -1094,6 +1096,7 @@ es:
         price_with_tax_cents: Precio con impuestos
       fundings:
         cpf: CPF
+      slug: "Identificador único de la URL"
       seo_title: Título de SEO
       og_title: Título de OG
       arguments: Argumentos de venta
@@ -1924,6 +1927,7 @@ es:
           price_with_tax_cents: Precio con impuestos
         fundings:
           cpf: CPF
+        slug: Identificador único de la URL
         seo_title: Título de SEO
         og_title: Título de OG
         arguments: Argumentos de venta
@@ -2760,6 +2764,7 @@ es:
           price_with_tax_cents: Precio con impuestos
         fundings:
           cpf: CPF
+        slug: Identificador único de URL
         seo_title: Título de SEO
         og_title: Título de OG
         arguments: Argumentos de venta
@@ -3812,6 +3817,7 @@ es:
           price_with_tax_cents: Precio con impuestos
         fundings:
           cpf: CPF
+        slug: Identificador único de URL
         seo_title: Título de SEO
         og_title: Título de OG
         arguments: Argumentos de venta
@@ -4001,7 +4007,7 @@ es:
         subject: "Su solicitud ha sido aprobada sujeta a pago"
         title: "Su solicitud ha sido aprobada sujeta a pago"
         greeting: "Hola, %{customer_name}:"
-        message: "Su solicitud para la formación %{learning_items_titles} ha sido aprobada. Ahora puede proceder al pago para obtener acceso a su formación"
+        message: "Se ha aprobado su solicitud para la formación %{learning_items_titles}. Ya puede proceder al pago."
         button_text: "Pagar ahora"
       request_approved:
         subject: "Su solicitud se ha aprobado"

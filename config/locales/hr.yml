@@ -217,6 +217,7 @@ hr:
     messages:
       blank_in_locale: "ne može biti prazno"
       conflict_with_subscription_pricing: "Ne može se aktivirati ako je omogućeno \"dopusti online plaćanje\""
+      invalid_slug_format: "mora sadržavati samo mala slova, brojeve i crtice"
       conflict_with_registration_request: "Ne može se aktivirati ako je omogućeno \"dopusti zahtjev za registraciju putem obrasca\""
       not_saved: Nismo uspjeli registrirati vaš račun
   stripe_account_created:
@@ -242,6 +243,7 @@ hr:
       organization:
         multilingual: "Ako je omogućeno, upravitelj organizacije moći će postaviti jezik suradnika prilikom njihovog stvaranja. Inače će se koristiti zadani jezik platforme."
       product:
+        slug: Slug je URL stranice proizvoda. Mora biti jedinstven.
         product_access_period_in_days: Broj dana tijekom kojih će korisnik imati pristup proizvodu.
         activation_date: "Datum na koji će korisnik biti aktiviran na Riseupu. Korisnik koji nije aktiviran ne troši licencu. Radi samo za korisnike koji još nisu aktivirani."
         main_video: "YouTube ili Vimeo videozapis koji će se prikazati na vrhu stranice proizvoda - preuzmite URL s YouTubea -> Dijeli -> Ugradi (samo URL)."
@@ -1094,6 +1096,7 @@ hr:
         price_with_tax_cents: Cijena s porezom
       fundings:
         cpf: CPF
+      slug: "URL unique identifier"
       seo_title: SEO naslov
       og_title: OG naslov
       arguments: Prodajne točke
@@ -1924,6 +1927,7 @@ hr:
           price_with_tax_cents: Cijena s porezom
         fundings:
           cpf: CPF
+        slug: URL unique identifier
         seo_title: SEO naslov
         og_title: OG naslov
         arguments: Prednosti prodaje
@@ -2760,6 +2764,7 @@ hr:
           price_with_tax_cents: Cijena s porezom
         fundings:
           cpf: CPF
+        slug: URL unique identifier
         seo_title: SEO naslov
         og_title: OG naslov
         arguments: Prodajne točke
@@ -3870,6 +3875,7 @@ hr:
           price_with_tax_cents: Cijena s porezom
         fundings:
           cpf: CPF
+        slug: URL unique identifier
         seo_title: SEO naslov
         og_title: OG naslov
         arguments: Prodajne točke

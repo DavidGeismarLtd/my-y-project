@@ -217,6 +217,7 @@ zh-CN:
     messages:
       blank_in_locale: "不能为空"
       conflict_with_subscription_pricing: "如果启用了“允许在线支付”则无法激活"
+      invalid_slug_format: "必须仅包含小写字母、数字和连字符"
       conflict_with_registration_request: "如果启用了“通过表单允许注册请求”则无法激活"
       not_saved: 我们无法注册您的账户
   stripe_account_created:
@@ -242,6 +243,7 @@ zh-CN:
       organization:
         multilingual: "如果启用，组织管理者在创建合作者时将能够设置其语言。否则，将使用平台的默认语言。"
       product:
+        slug: 该标识符是产品页面的 URL，必须唯一。
         product_access_period_in_days: 用户将可以访问产品的天数。
         activation_date: "用户将在此日期已激活于Riseup。未激活的用户不会占用许可。仅适用于未激活的用户。"
         main_video: "YouTube 或 Vimeo 的视频将在产品页面顶部显示 - 从 YouTube -> 分享 -> 嵌入中检索 URL（仅限 URL）。"
@@ -1094,6 +1096,7 @@ zh-CN:
         price_with_tax_cents: 含税价格
       fundings:
         cpf: CPF
+      slug: "URL 唯一标识符"
       seo_title: SEO 标题
       og_title: OG 标题
       arguments: 卖点
@@ -1924,6 +1927,7 @@ zh-CN:
           price_with_tax_cents: 含税价格
         fundings:
           cpf: CPF
+        slug: URL 唯一标识符
         seo_title: SEO 标题
         og_title: OG 标题
         arguments: 卖点
@@ -2760,6 +2764,7 @@ zh-CN:
           price_with_tax_cents: 税后价格
         fundings:
           cpf: CPF
+        slug: URL 唯一标识符
         seo_title: SEO 标题
         og_title: OG 标题
         arguments: 卖点
@@ -3754,6 +3759,7 @@ zh-CN:
           price_with_tax_cents: 含税价格
         fundings:
           cpf: CPF
+        slug: URL 唯一标识符
         seo_title: SEO 标题
         og_title: OG 标题
         arguments: 销售亮点

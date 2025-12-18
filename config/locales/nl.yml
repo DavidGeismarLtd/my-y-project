@@ -217,6 +217,7 @@ nl:
     messages:
       blank_in_locale: "mag niet leeg zijn"
       conflict_with_subscription_pricing: "Kan niet worden geactiveerd als 'online betaling toestaan' is ingeschakeld"
+      invalid_slug_format: "mag alleen kleine letters, cijfers en koppeltekens bevatten"
       conflict_with_registration_request: "Kan niet worden geactiveerd als 'registratieverzoek via formulier toestaan' is ingeschakeld"
       not_saved: We konden uw account niet registreren
   stripe_account_created:
@@ -242,6 +243,7 @@ nl:
       organization:
         multilingual: "Als deze functie is ingeschakeld, kan de organisatiebeheerder bij het aanmaken van een medewerker de taal instellen. Anders wordt de standaardtaal van het platform gebruikt."
       product:
+        slug: De slug is de URL van de productpagina. Deze moet uniek zijn.
         product_access_period_in_days: Het aantal dagen dat de gebruiker toegang heeft tot het product.
         activation_date: "De datum waarop de gebruiker geactiveerd wordt op Rise Up. Voor een niet geactiveerde gebruiker wordt geen licentie gebruikt. Werkt alleen voor gebruikers die nog niet geactiveerd zijn."
         main_video: "Een YouTube- of Vimeo-video die bovenaan de productpagina wordt weergegeven - haal de URL op van YouTube -> Delen -> Insluiten (alleen URL)."
@@ -1094,6 +1096,7 @@ nl:
         price_with_tax_cents: Prijs inclusief belasting
       fundings:
         cpf: CPF
+      slug: "Unieke URL-identificatie"
       seo_title: SEO-titel
       og_title: OG-titel
       arguments: Verkoopargumenten
@@ -1924,6 +1927,7 @@ nl:
           price_with_tax_cents: Prijs inclusief belasting
         fundings:
           cpf: CPF
+        slug: Unieke URL-identificatie
         seo_title: SEO-titel
         og_title: OG-titel
         arguments: Verkoopargumenten
@@ -2760,6 +2764,7 @@ nl:
           price_with_tax_cents: Prijs inclusief belasting
         fundings:
           cpf: CPF
+        slug: Unieke URL-identificatie
         seo_title: SEO-titel
         og_title: OG-titel
         arguments: Verkoopargumenten
@@ -3812,6 +3817,7 @@ nl:
           price_with_tax_cents: Prijs inclusief belasting
         fundings:
           cpf: CPF
+        slug: Unieke URL-identificatie
         seo_title: SEO-titel
         og_title: OG-titel
         arguments: Verkoopargumenten
@@ -4001,7 +4007,7 @@ nl:
         subject: "Uw aanvraag is goedgekeurd onder voorbehoud van betaling"
         title: "Uw aanvraag is goedgekeurd onder voorbehoud van betaling"
         greeting: "Hallo %{customer_name},"
-        message: "Uw aanvraag voor de training %{learning_items_titles} is goedgekeurd. U kunt nu verder gaan met de betaling om toegang tot uw training te krijgen"
+        message: "Uw aanvraag voor de training %{learning_items_titles} is goedgekeurd. U kunt nu doorgaan naar de betaling"
         button_text: "Nu betalen"
       request_approved:
         subject: "Uw aanvraag is goedgekeurd"

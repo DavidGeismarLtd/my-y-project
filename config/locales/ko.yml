@@ -217,6 +217,7 @@ ko:
     messages:
       blank_in_locale: "비워 둘 수 없습니다."
       conflict_with_subscription_pricing: "'온라인 결제 허용'이 활성화된 경우 활성화할 수 없습니다."
+      invalid_slug_format: "소문자, 숫자, 하이픈만 포함해야 합니다."
       conflict_with_registration_request: "'양식을 통한 등록 요청 허용'이 활성화된 경우 활성화할 수 없습니다."
       not_saved: 계정을 등록할 수 없습니다.
   stripe_account_created:
@@ -242,6 +243,7 @@ ko:
       organization:
         multilingual: "활성화하면 조직 관리자는 협력자를 생성할 때 협력자의 언어를 설정할 수 있습니다. 그렇지 않으면 플랫폼의 기본 언어가 사용됩니다."
       product:
+        slug: 슬러그는 제품 페이지의 URL입니다. 고유해야 합니다.
         product_access_period_in_days: 사용자가 제품에 액세스할 수 있는 일 수입니다.
         activation_date: "Riseup에서 사용자가 활성화됨으로 전환되는 날짜입니다. 활성화됨으로 전환되지 않은 사용자는 라이선스를 사용하지 않습니다. 이미 활성화됨으로 전환된 사용자에게는 작동하지 않습니다."
         main_video: "제품 페이지 상단에 표시될 YouTube 또는 Vimeo 비디오 - YouTube -> 공유 -> 퍼가기(URL만)에서 URL을 검색합니다."
@@ -1094,6 +1096,7 @@ ko:
         price_with_tax_cents: 세금 포함 가격
       fundings:
         cpf: CPF
+      slug: "URL unique identifier"
       seo_title: SEO 제목
       og_title: OG 제목
       arguments: 판매 포인트
@@ -1924,6 +1927,7 @@ ko:
           price_with_tax_cents: 세금 포함 가격
         fundings:
           cpf: CPF
+        slug: URL unique identifier
         seo_title: SEO 제목
         og_title: OG 제목
         arguments: 셀링 포인트
@@ -2760,6 +2764,7 @@ ko:
           price_with_tax_cents: 세후 가격
         fundings:
           cpf: CPF
+        slug: URL unique identifier
         seo_title: SEO 제목
         og_title: OG 제목
         arguments: 판매 포인트
@@ -3754,6 +3759,7 @@ ko:
           price_with_tax_cents: 세금 포함 가격
         fundings:
           cpf: CPF
+        slug: URL unique identifier
         seo_title: SEO 제목
         og_title: OG 제목
         arguments: 판매 포인트

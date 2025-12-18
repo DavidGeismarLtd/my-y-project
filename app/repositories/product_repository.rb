@@ -44,14 +44,6 @@ module ProductRepository
       end
     }
 
-    scope :filter_by_skill_slugs_or_ids, lambda { |slug_or_ids|
-      if slug_or_ids.first.friendly_id?
-        filter_by_skill_slugs(slug_or_ids)
-      else
-        filter_by_skill_ids(slug_or_ids)
-      end
-    }
-    
     scope :filter_by_skill_slug, lambda { |slug|
       joins(:skills)
         .where('skills.slug IN (?)', slug)

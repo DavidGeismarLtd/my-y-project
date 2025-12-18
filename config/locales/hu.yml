@@ -217,6 +217,7 @@ hu:
     messages:
       blank_in_locale: "nem lehet üres"
       conflict_with_subscription_pricing: "Nem aktiválható, ha engedélyezve van az \"online fizetés engedélyezése\""
+      invalid_slug_format: "csak kisbetűket, számokat és kötőjeleket tartalmazhat"
       conflict_with_registration_request: "Nem aktiválható, ha engedélyezve van a \"regisztrációs kérés űrlapon keresztül\""
       not_saved: Fiókját nem sikerült regisztrálni
   stripe_account_created:
@@ -242,6 +243,7 @@ hu:
       organization:
         multilingual: "Ha engedélyezve van, a szervezeti menedzser beállíthatja a közreműködő nyelvét a létrehozásakor. Egyébként a platform alapértelmezett nyelve lesz használva."
       product:
+        slug: A slug a termékoldal URL-je. Egyedinek kell lennie.
         product_access_period_in_days: A napok száma, ameddig a felhasználó hozzáfér a termékhez.
         activation_date: "A dátum, amikor a felhasználó aktiválva lesz a Riseup-on. A nem aktivált felhasználó nem használ fel licencet. Csak olyan felhasználóknál működik, akik még nincsenek aktiválva."
         main_video: "Egy YouTube vagy Vimeo videó, amely megjelenik a termékoldal tetején - a YouTube-on keresztül érheti el a URL-t a Megosztás -> Beágyazás (csak URL) menüben."
@@ -1094,6 +1096,7 @@ hu:
         price_with_tax_cents: Ár adóval
       fundings:
         cpf: CPF
+      slug: "URL unique identifier"
       seo_title: SEO cím
       og_title: OG cím
       arguments: Értékesítési pontok
@@ -1924,6 +1927,7 @@ hu:
           price_with_tax_cents: Ár adóval
         fundings:
           cpf: CPF
+        slug: URL unique identifier
         seo_title: SEO cím
         og_title: OG cím
         arguments: Eladási pontok
@@ -2760,6 +2764,7 @@ hu:
           price_with_tax_cents: Ár adóval
         fundings:
           cpf: CPF
+        slug: URL unique identifier
         seo_title: SEO cím
         og_title: OG cím
         arguments: Értékesítési pontok
@@ -3812,6 +3817,7 @@ hu:
           price_with_tax_cents: Ár adóval
         fundings:
           cpf: CPF
+        slug: URL unique identifier
         seo_title: SEO cím
         og_title: OG cím
         arguments: Eladási pontok

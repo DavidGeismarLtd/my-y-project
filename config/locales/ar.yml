@@ -217,6 +217,7 @@ ar:
     messages:
       blank_in_locale: "لا يمكن تركه فارغًا"
       conflict_with_subscription_pricing: "لا يمكن تفعيله إذا تم تمكين \"السماح بالدفع عبر الإنترنت\""
+      invalid_slug_format: "يجب أن يحتوي فقط على أحرف صغيرة وأرقام وواصلات"
       conflict_with_registration_request: "لا يمكن التفعيل في حالة تمكين \"السماح بطلب التسجيل من خلال النموذج\""
       not_saved: تعذّر علينا تسجيل حسابك
   stripe_account_created:
@@ -242,6 +243,7 @@ ar:
       organization:
         multilingual: "في حال التفعيل، سيتمكّن مدير المؤسسة من تحديد لغة المتعاون عند إنشائه. بخلاف ذلك، سيتم استخدام اللغة الافتراضية للمنصة."
       product:
+        slug: الاسم اللطيف هو عنوان URL لصفحة المنتج. يجب أن يكون فريدًا.
         product_access_period_in_days: عدد الأيام التي سيتمكن فيها المستخدم من الوصول إلى المنتج.
         activation_date: "التاريخ الذي سيتم فيه تنشيط المستخدم على Riseup. لا يستهلك المستخدم غير النشط ترخيصًا. يعمل فقط مع المستخدمين غير النشطين بالفعل."
         main_video: "فيديو على YouTube أو Vimeo سيتم عرضه أعلى صفحة المنتج - استرجع عنوان URL من YouTube -> مشاركة -> تضمين (عنوان URL فقط)."
@@ -1094,6 +1096,7 @@ ar:
         price_with_tax_cents: السعر مع الضريبة
       fundings:
         cpf: صندوق تمويل التدريب المهني
+      slug: "URL unique identifier"
       seo_title: عنوان SEO
       og_title: عنوان OG
       arguments: نقاط البيع
@@ -1924,6 +1927,7 @@ ar:
           price_with_tax_cents: السعر مع الضريبة
         fundings:
           cpf: صندوق الادخار المركزي
+        slug: URL unique identifier
         seo_title: عنوان SEO
         og_title: عنوان OG
         arguments: نقاط البيع
@@ -2760,6 +2764,7 @@ ar:
           price_with_tax_cents: السعر مع الضريبة
         fundings:
           cpf: صندوق تمويل التدريب المهني
+        slug: URL unique identifier
         seo_title: عنوان تحسين محركات البحث
         og_title: عنوان OG
         arguments: نقاط البيع
@@ -4044,6 +4049,7 @@ ar:
           price_with_tax_cents: السعر مع الضريبة
         fundings:
           cpf: CPF
+        slug: URL unique identifier
         seo_title: عنوان SEO
         og_title: عنوان OG
         arguments: نقاط البيع

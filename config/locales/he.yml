@@ -217,6 +217,7 @@ he:
     messages:
       blank_in_locale: "אי אפשר להשאיר ריק"
       conflict_with_subscription_pricing: "אי אפשר להפעיל אם האפשרות \"אפשר תשלום מקוון\" מופעלת"
+      invalid_slug_format: "חייב לכלול אותיות קטנות בלבד, ספרות ומקפים"
       conflict_with_registration_request: "אי אפשר להפעיל אם האפשרות \"אפשר בקשת רישום באמצעות טופס\" מופעלת"
       not_saved: לא הצלחנו לרשום את החשבון שלך
   stripe_account_created:
@@ -242,6 +243,7 @@ he:
       organization:
         multilingual: "אם מופעל, מנהל הארגון יוכל להגדיר את שפת המשתף פעולה בעת יצירתו. אחרת, תשתמש השפה המוגדרת כברירת מחדל בפלטפורמה."
       product:
+        slug: הסלאג הוא כתובת ה-URL של דף המוצר. הוא חייב להיות ייחודי.
         product_access_period_in_days: מספר הימים שבהם המשתמש יקבל גישה למוצר.
         activation_date: "התאריך שבו המשתמש יופעל ב-Riseup. משתמש שאינו מופעל אינו צורך רישיון. פועל רק למשתמשים שאינם מופעלים כבר."
         main_video: "סרטון YouTube או Vimeo שיוצג בחלק העליון של דף המוצר - קבל את כתובת ה-URL מ-YouTube -> שיתוף -> הטמעה (URL בלבד)."
@@ -1094,6 +1096,7 @@ he:
         price_with_tax_cents: מחיר כולל מס
       fundings:
         cpf: CPF
+      slug: "מזהה ייחודי של URL"
       seo_title: כותרת SEO
       og_title: כותרת OG
       arguments: נקודות מכירה
@@ -1924,6 +1927,7 @@ he:
           price_with_tax_cents: מחיר כולל מס
         fundings:
           cpf: CPF
+        slug: מזהה ייחודי של URL
         seo_title: כותרת SEO
         og_title: כותרת OG
         arguments: נקודות מכירה
@@ -2760,6 +2764,7 @@ he:
           price_with_tax_cents: מחיר עם מס
         fundings:
           cpf: CPF
+        slug: מזהה ייחודי של URL
         seo_title: כותרת SEO
         og_title: כותרת OG
         arguments: נקודות מכירה
@@ -3928,6 +3933,7 @@ he:
           price_with_tax_cents: מחיר כולל מע"מ
         fundings:
           cpf: CPF
+        slug: מזהה ייחודי של URL
         seo_title: כותרת SEO
         og_title: כותרת OG
         arguments: נקודות מכירה
