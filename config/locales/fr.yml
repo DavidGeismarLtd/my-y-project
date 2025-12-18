@@ -218,6 +218,7 @@ fr:
       blank_in_locale: "ne peut pas être vide"
       conflict_with_subscription_pricing: "Ne peut pas être activé avec un prix de type abonnement"
       conflict_with_registration_request: "Ne peut pas être actié si 'Autoriser les demandes d'inscription par formulaire' est activé"
+      invalid_slug_format: "ne doit contenir que des lettres minuscules, des chiffres et des tirets"
       not_saved: Nous n'avons pas pu enregistrer votre compte
   stripe_account_created:
     success: Votre compte stripe a été connecté à votre plateforme Yunoo avec succès.
@@ -1094,6 +1095,7 @@ fr:
         price_with_tax_cents: Prix TTC
       fundings:
         cpf: CPF
+      slug: "Identifiant URL"
       seo_title: Titre SEO
       og_title: Titre OG
       arguments: Arguments de vente

@@ -5,6 +5,7 @@ export default class extends Controller {
   static targets = [
     "yunooTitle",
     "description",
+    "slug",
     "sessionsSelectionMode",
     "funding",
     "cpfTrainingUrl",
@@ -39,9 +40,9 @@ export default class extends Controller {
     invoicingService: String,
     translations: Object,
     defaultLocale: String,
-    availableLocales: Array 
+    availableLocales: Array
   }
-  
+
   connect() {
     // shows or hide cpf link based on the type of product funding selected
     // if the current url path is /admin/products/new
@@ -75,7 +76,7 @@ export default class extends Controller {
   handleStripeUI(){
     if (!this.hasAllowOnlinePaymentTarget) {
       return
-    }    
+    }
     this.handleDisplayFieldsStripe()
     this.allowOnlinePaymentCheckbox.addEventListener('change', () => this.handleDisplayFieldsStripe())
   }
@@ -158,9 +159,28 @@ export default class extends Controller {
     return 249
   }
 
+  normalizeSlug(text) {
+    if (!text) return '';
+    return text
+      .trim()
+      .toLowerCase()
+      .replace(/[^a-z0-9\-]/g, '-')
+      .replace(/-+/g, '-')
+      .replace(/^-|-$/g, '');
+  }
+
 
 
   prefillInputs(data){
+    // Generate slug from the default locale title first
+    const defaultTitleKey = `yunoo_title_${this.defaultLocaleValue}`;
+    if (data[defaultTitleKey]) {
+      const slugInput = document.getElementById('product_slug');
+      if (slugInput && (!slugInput.value || slugInput.value.trim() === '')) { // Only fill if slug is empty
+        slugInput.value = this.normalizeSlug(data[defaultTitleKey]);
+      }
+    }
+
    // Loop over each locale from the availableLocalesValue.
     this.availableLocalesValue.forEach(locale => {
       const titleKey = `yunoo_title_${locale}`;
@@ -182,7 +202,7 @@ export default class extends Controller {
           if (ogTitle) { ogTitle.value = data[titleKey].substring(0, this.yunooTitleMaxLength()); }
         }
       }
-      
+
       // Prefill description if available.
       if (data[descriptionKey]) {
         const descriptionInput = document.getElementById(`product_description_${locale}`);
@@ -198,7 +218,7 @@ export default class extends Controller {
           if (ogDesc) { ogDesc.value = data[descriptionKey].substring(0, 249); }
         }
       }
-      
+
       // Prefill goals if available.
       if (data[goalsKey]) {
         const goalsInput = document.getElementById(`product_goals_${locale}`);
@@ -209,7 +229,7 @@ export default class extends Controller {
     if (data['author_id']) {
       // selectize the author automatically
       document.getElementById('product_author_id').selectize.setValue(data['author_id'])
-    } else { 
+    } else {
       // reset the author
       document.getElementById('product_author_id').selectize.setValue([])
     }
@@ -353,7 +373,7 @@ export default class extends Controller {
   shouldDisplayAllowRegistrationOnRiseUpWaitingList() {
     // if sessionSelectionMode is not nil && learningItemSelector is a RiseUp::Training && lms is riseup
     // then display allowRegistrationOnRiseUpWaitingListTarget
-    return this.learningItemSelector.value.includes('RiseUp::Training') 
+    return this.learningItemSelector.value.includes('RiseUp::Training')
       && this.lmsTypeValue == 'RiseUp'
       && this.sessionSelectionMode.value != null
   }
@@ -373,7 +393,7 @@ export default class extends Controller {
       } else if (this.hasRiseUpSessionsTarget) {
         this.riseUpSessionsTarget.classList.remove('hidden')
       }
-    } 
+    }
     else if (this.canvasInstructureCourseCustomSelectionSessions()) {
       this.canvasInstructureSectionsTarget.classList.remove('hidden')
     }
@@ -533,10 +553,10 @@ export default class extends Controller {
     }
     return fields;
   }
-  
+
   subscriptionFields() {
     let fields = [];
-    
+
     if (this.hasPriceRecurringIntervalTarget) {
       fields.push(this.priceRecurringIntervalTarget);
     }
@@ -556,7 +576,7 @@ export default class extends Controller {
     if (this.hasDisplayPriceKindTarget) {
       fields.push(this.displayPriceKindTarget);
     }
-    
+
     if (this.hasPriceCentsCurrenciesTarget) {
       fields.push(this.priceCentsCurrenciesTarget);
     }
@@ -572,7 +592,7 @@ export default class extends Controller {
     if (this.hasAllowOnlinePaymentTarget) {
       fields.push(this.allowOnlinePaymentTarget);
     }
-    
+
     return fields;
   }
 

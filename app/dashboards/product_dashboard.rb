@@ -28,7 +28,10 @@ class ProductDashboard < Administrate::BaseDashboard
     ),
     categories_products: Field::HasMany.with_options(export: false),
     categories: Field::HasMany.with_options(export: false),
-    slug: Field::String.with_options(searchable: true),
+    slug: Field::String.with_options(
+      searchable: true,
+      help: "URL-friendly identifier for this product. Use only lowercase letters, numbers, and hyphens. Required when product is published."
+    ),
     # cannot be made searchable ...
     learning_item: Field::Polymorphic.with_options(
       export: false,
@@ -389,6 +392,7 @@ class ProductDashboard < Administrate::BaseDashboard
       goals
     ],
     seo_configuration: %i[
+      slug
       seo_title
       og_title
       meta_description
