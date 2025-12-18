@@ -218,6 +218,7 @@ sr-Latn:
     messages:
       blank_in_locale: "ne može biti prazno"
       conflict_with_subscription_pricing: "Ne može biti aktivirano ako je 'dozvoljeno online plaćanje' omogućeno"
+      invalid_slug_format: "mora sadržavati samo mala slova, brojeve i crtice"
       conflict_with_registration_request: "Ne može biti aktivirano ako je 'dozvoljen zahtev za registraciju putem obrasca' omogućeno"
       not_saved: Nismo uspeli da registrujemo vaš nalog
   stripe_account_created:
@@ -243,6 +244,7 @@ sr-Latn:
       organization:
         multilingual: "Ako je omogućeno, menadžer organizacije će moći da postavi jezik saradnika prilikom njegovog kreiranja. U suprotnom, koristiće se podrazumevani jezik platforme."
       product:
+        slug: Slug je URL stranice proizvoda. Mora biti jedinstven.
         product_access_period_in_days: Broj dana tokom kojih korisnik ima pristup proizvodu.
         activation_date: "Datum kada će korisnik biti aktiviran na Riseup. Korisnik koji nije aktiviran ne troši licencu. Radi samo za korisnike koji već nisu aktivirani."
         main_video: "YouTube ili Vimeo video koji će biti prikazan na vrhu stranice proizvoda - preuzmite URL sa YouTube -> Deljenje -> Ugrađivanje (samo URL)."
@@ -1095,6 +1097,7 @@ sr-Latn:
         price_with_tax_cents: Cena sa porezom
       fundings:
         cpf: CPF
+      slug: "Jedinstveni identifikator URL-a"
       seo_title: SEO Naslov
       og_title: OG Naslov
       arguments: Prodajni argumenti
@@ -1925,6 +1928,7 @@ sr-Latn:
           price_with_tax_cents: Cena sa porezom
         fundings:
           cpf: CPF
+        slug: Jedinstveni identifikator URL-a
         seo_title: SEO naslov
         og_title: OG naslov
         arguments: Prodajne tačke
@@ -2761,6 +2765,7 @@ sr-Latn:
           price_with_tax_cents: Cena sa porezom
         fundings:
           cpf: CPF
+        slug: Jedinstveni identifikator URL-a
         seo_title: Naslov za SEO
         og_title: Naslov za OG
         arguments: Prodajna mesta
@@ -3871,6 +3876,7 @@ sr-Latn:
           price_with_tax_cents: Cena sa porezom
         fundings:
           cpf: CPF
+        slug: Jedinstveni identifikator URL-a
         seo_title: SEO Naslov
         og_title: OG Naslov
         arguments: Prodajni argumenti

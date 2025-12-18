@@ -130,7 +130,6 @@ fi:
     ja: 'Japani'
     ko: 'Korea'
     tr: 'Turkki'
-    ar: 'Arabia'
     zh-CN: 'Kiina (yksinkertaistettu)'
     available_in: Saatavilla kielillä
     self_translated:
@@ -218,6 +217,7 @@ fi:
     messages:
       blank_in_locale: "ei voi olla tyhjä"
       conflict_with_subscription_pricing: "Ei voida aktivoida, jos \"salli verkkomaksu\" on käytössä"
+      invalid_slug_format: "saa sisältää vain pieniä kirjaimia, numeroita ja yhdysmerkkejä"
       conflict_with_registration_request: "Ei voida aktivoida, jos \"salli rekisteröintipyyntö lomakkeen kautta\" on käytössä"
       not_saved: Emme voineet rekisteröidä tiliäsi
   stripe_account_created:
@@ -243,6 +243,7 @@ fi:
       organization:
         multilingual: "Jos käytössä, organisaation hallinnoija voi määrittää yhteiskäyttäjän kielen heitä luodessaan. Muuten käytetään alustan oletuskieltä."
       product:
+        slug: Verkkotunnus on tuotesivun URL-osoite. Sen on oltava yksilöllinen.
         product_access_period_in_days: Päivien lukumäärä, joiden aikana käyttäjällä on pääsy tuotteeseen.
         activation_date: "Päivämäärä, jolloin käyttäjä aktivoidaan Rise Up -palvelussa. Käyttäjä, jota ei ole aktivoitu, ei kuluta lisenssiä. Toimii vain käyttäjille, joita ei ole vielä aktivoitu."
         main_video: "YouTube- tai Vimeo-video, joka näytetään tuotesivun yläosassa – hae URL-osoite YouTubesta -> Jaa -> Upota (vain URL)."
@@ -1095,6 +1096,7 @@ fi:
         price_with_tax_cents: Hinta veron kanssa
       fundings:
         cpf: CPF
+      slug: "URL unique identifier"
       seo_title: SEO-otsikko
       og_title: OG-otsikko
       arguments: Myyntivaltit
@@ -1925,6 +1927,7 @@ fi:
           price_with_tax_cents: Hinta veron kanssa
         fundings:
           cpf: CPF
+        slug: URL unique identifier
         seo_title: SEO-otsikko
         og_title: OG-otsikko
         arguments: Myyntivaltit
@@ -2761,6 +2764,7 @@ fi:
           price_with_tax_cents: Hinta veron kanssa
         fundings:
           cpf: CPF
+        slug: URL unique identifier
         seo_title: SEO-otsikko
         og_title: OG-otsikko
         arguments: Myyntivaltit
@@ -3813,6 +3817,7 @@ fi:
           price_with_tax_cents: Hinta veron kanssa
         fundings:
           cpf: CPF
+        slug: URL unique identifier
         seo_title: SEO-otsikko
         og_title: OG-otsikko
         arguments: Myyntivaltit

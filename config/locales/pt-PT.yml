@@ -218,6 +218,7 @@ pt:
     messages:
       blank_in_locale: "não pode estar em branco"
       conflict_with_subscription_pricing: "Não pode ser ativado se a opção \"permitir pagamento online\" estiver ativada"
+      invalid_slug_format: "deve conter apenas letras minúsculas, números e hífens"
       conflict_with_registration_request: "Não pode ser ativado se a opção \"permitir pedido de inscrição através de formulário\" estiver ativada"
       not_saved: Não foi possível registar a sua conta
   stripe_account_created:
@@ -243,6 +244,7 @@ pt:
       organization:
         multilingual: "Se ativado, o gestor da organização poderá definir o idioma do colaborador ao criá-lo. Caso contrário, será usado o idioma padrão da plataforma."
       product:
+        slug: O slug é o URL da página do produto. Ele deve ser único.
         product_access_period_in_days: O número de dias durante os quais o utilizador terá acesso ao produto.
         activation_date: "A data em que o utilizador será Ativo no Riseup. Um utilizador que não esteja Ativo não consome uma licença. Só funciona para utilizadores que ainda não estejam Ativos."
         main_video: "Um vídeo do YouTube ou Vimeo que será exibido no topo da página do produto - recupere o URL em YouTube -> Compartilhar -> Incorporar (somente URL)."
@@ -1095,6 +1097,7 @@ pt:
         price_with_tax_cents: Preço com IVA
       fundings:
         cpf: Fundo de Financiamento da Formação Profissional
+      slug: "URL unique identifier"
       seo_title: Título SEO
       og_title: Título OG
       arguments: Pontos fortes da venda
@@ -1925,6 +1928,7 @@ pt:
           price_with_tax_cents: Preço com impostos
         fundings:
           cpf: Cadastro de Pessoa Física
+        slug: URL unique identifier
         seo_title: Título SEO
         og_title: Título OG
         arguments: Pontos fortes
@@ -2761,6 +2765,7 @@ pt:
           price_with_tax_cents: Preço com IVA
         fundings:
           cpf: Fundo de Financiamento da Formação Profissional
+        slug: URL unique identifier
         seo_title: Título SEO
         og_title: Título OG
         arguments: Pontos fortes
@@ -3813,6 +3818,7 @@ pt:
           price_with_tax_cents: Preço com impostos
         fundings:
           cpf: CPF
+        slug: URL unique identifier
         seo_title: Título SEO
         og_title: Título OG
         arguments: Argumentos de venda

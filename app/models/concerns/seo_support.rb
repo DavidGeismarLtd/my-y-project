@@ -7,12 +7,16 @@ module SeoSupport
     translates :meta_description, :og_description, type: :text, ransack: false
     translates :seo_title, :og_title, :og_image, type: :string, ransack: false
 
-    extend FriendlyId
+    # Manual slug handling - no FriendlyId auto-generation
+    validates :slug, presence: true, if: :published_in_any_locale?
+    validates :slug, uniqueness: { scope: :account_id }, allow_blank: true
+    validates :slug, format: { with: /\A[a-z0-9\-]+\z/, message: :invalid_slug_format }, allow_blank: true
+    validates :slug, length: { maximum: 100 }, allow_blank: true
 
-    friendly_id :yunoo_title, use: :scoped, scope: :account_id
-    validates :slug, uniqueness: { scope: :account_id }
+    before_validation :normalize_slug, if: :slug_changed?
   end
-  # SEO defaults chosen based on https://www.thoughtshift.co.uk/pimp-my-serp-are-open-graph-og-tags-more-important-than-meta-data/
+
+    # SEO defaults chosen based on https://www.thoughtshift.co.uk/pimp-my-serp-are-open-graph-og-tags-more-important-than-meta-data/
   def seo_title_with_default
     return seo_title if seo_title.present?
 
@@ -20,6 +24,7 @@ module SeoSupport
 
     ActionController::Base.helpers.strip_tags(yunoo_title[0..SEO_TITLE_RECOMMENDED_CHAR_LIMIT])
   end
+
 
   def meta_description_with_default
     return meta_description if meta_description.present?
@@ -65,4 +70,20 @@ module SeoSupport
     end
     Product::DEFAULT_IMG_COVER
   end
+
+  private
+
+  def normalize_slug
+    return if slug.blank?
+
+    self.slug = slug.strip.downcase.gsub(/[^a-z0-9\-]/, '-').gsub(/-+/, '-').gsub(/^-|-$/, '')
+  end
+
+  def published_in_any_locale?
+    return false unless respond_to?(:publication_status)
+
+    publication_status.present? && publication_status.values.any? { |status| status == true || status == 'true' }
+  end
+
+
 end

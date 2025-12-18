@@ -218,6 +218,7 @@ sk:
     messages:
       blank_in_locale: "nemôže byť prázdne"
       conflict_with_subscription_pricing: "Nedá sa aktivovať, ak je povolená možnosť \"povoliť online platbu\""
+      invalid_slug_format: "musí obsahovať len malé písmená, číslice a pomlčky"
       conflict_with_registration_request: "Nedá sa aktivovať, ak je povolená možnosť \"povoliť žiadosť o registráciu prostredníctvom formulára\""
       not_saved: Nepodarilo sa nám zaregistrovať váš účet
   stripe_account_created:
@@ -243,6 +244,7 @@ sk:
       organization:
         multilingual: "Ak je táto možnosť povolená, správca organizácie bude môcť pri vytváraní spolupracovníka nastaviť jeho jazyk. V opačnom prípade sa použije predvolený jazyk platformy."
       product:
+        slug: Slug je URL adresa stránky produktu. Musí byť jedinečný.
         product_access_period_in_days: Počet dní, počas ktorých bude mať používateľ prístup k produktu.
         activation_date: "Dátum, kedy bude používateľ aktivovaný na Riseup. Používateľ, ktorý nie je aktivovaný, nekonzumuje licenciu. Funguje len pre používateľov, ktorí ešte nie sú aktivovaní."
         main_video: "Video z YouTube alebo Vimeo, ktoré sa zobrazí v hornej časti stránky produktu - získajte URL z YouTube -> Zdieľať -> Vložiť (iba URL)."
@@ -1095,6 +1097,7 @@ sk:
         price_with_tax_cents: Cena s daňou
       fundings:
         cpf: CPF
+      slug: "URL unique identifier"
       seo_title: SEO Názov
       og_title: OG Názov
       arguments: Predajné body
@@ -1925,6 +1928,7 @@ sk:
           price_with_tax_cents: Cena s daňou
         fundings:
           cpf: CPF
+        slug: URL unique identifier
         seo_title: SEO Názov
         og_title: OG Názov
         arguments: Predajné body
@@ -2761,6 +2765,7 @@ sk:
           price_with_tax_cents: Cena s DPH
         fundings:
           cpf: CPF
+        slug: URL unique identifier
         seo_title: SEO Názov
         og_title: OG Názov
         arguments: Predajné výhody
@@ -3929,6 +3934,7 @@ sk:
           price_with_tax_cents: Cena s daňou
         fundings:
           cpf: CPF
+        slug: URL unique identifier
         seo_title: SEO názov
         og_title: OG názov
         arguments: Predajné body

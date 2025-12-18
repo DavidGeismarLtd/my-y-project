@@ -218,6 +218,7 @@ de:
     messages:
       blank_in_locale: "darf nicht leer sein"
       conflict_with_subscription_pricing: "Kann nicht aktiviert werden, wenn \"Onlinezahlung zulassen\" aktiviert ist"
+      invalid_slug_format: "Darf nur Kleinbuchstaben, Zahlen und Bindestriche enthalten"
       conflict_with_registration_request: "Kann nicht aktiviert werden, wenn \"Anmeldeanfrage per Formular zulassen\" aktiviert ist"
       not_saved: Wir konnten Ihr Konto nicht registrieren
   stripe_account_created:
@@ -243,6 +244,7 @@ de:
       organization:
         multilingual: "Wenn diese Option aktiviert ist, kann der Organisationsmanager die Sprache des Mitarbeiters bei der Erstellung festlegen. Andernfalls wird die Standardsprache der Plattform verwendet."
       product:
+        slug: Der Slug ist die URL der Produktseite. Er muss eindeutig sein.
         product_access_period_in_days: Die Anzahl der Tage, an denen der Benutzer Zugriff auf das Produkt hat.
         activation_date: "Das Datum, an dem der Benutzer auf Riseup aktiviert wird. Ein Benutzer, der nicht aktiviert ist, verbraucht keine Lizenz. Funktioniert nur für Benutzer, die noch nicht aktiviert sind."
         main_video: "Ein YouTube- oder Vimeo-Video, das oben auf der Produktseite angezeigt wird – rufen Sie die URL ab über YouTube -> Teilen -> Einbetten (nur URL)."
@@ -1095,6 +1097,7 @@ de:
         price_with_tax_cents: Preis mit Steuer
       fundings:
         cpf: CPF
+      slug: "Eindeutiger URL-Identifier"
       seo_title: SEO-Titel
       og_title: OG-Titel
       arguments: Verkaufsargumente
@@ -1925,6 +1928,7 @@ de:
           price_with_tax_cents: Preis mit Steuern
         fundings:
           cpf: CPF
+        slug: Eindeutiger URL-Identifier
         seo_title: SEO-Titel
         og_title: OG-Titel
         arguments: Verkaufsargumente
@@ -2761,6 +2765,7 @@ de:
           price_with_tax_cents: Preis mit Steuern
         fundings:
           cpf: CPF
+        slug: Eindeutige URL-Kennung
         seo_title: SEO-Titel
         og_title: OG-Titel
         arguments: Verkaufsargumente
@@ -3813,6 +3818,7 @@ de:
           price_with_tax_cents: Preis mit Steuern
         fundings:
           cpf: CPF
+        slug: Eindeutige URL-Kennung
         seo_title: SEO-Titel
         og_title: OG-Titel
         arguments: Verkaufsargumente

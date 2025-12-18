@@ -218,6 +218,7 @@ pl:
     messages:
       blank_in_locale: "nie może być puste"
       conflict_with_subscription_pricing: "Nie może być aktywowane, jeśli opcja „zezwalaj na płatność online” jest włączona"
+      invalid_slug_format: "musi zawierać wyłącznie małe litery, cyfry i myślniki"
       conflict_with_registration_request: "Nie może być aktywowane, jeśli opcja „zezwalaj na żądanie rejestracji przez formularz” jest włączona"
       not_saved: Nie mogliśmy zarejestrować Twojego konta
   stripe_account_created:
@@ -243,6 +244,7 @@ pl:
       organization:
         multilingual: "Jeśli ta opcja jest włączona, kierownik organizacji będzie mógł ustawić język współpracownika podczas jego tworzenia. W przeciwnym razie zostanie użyty domyślny język platformy."
       product:
+        slug: Alias (slug) to adres URL strony produktu. Musi być unikalny.
         product_access_period_in_days: Liczba dni, przez które użytkownik będzie miał dostęp do produktu.
         activation_date: "Data, na którą użytkownik zostanie aktywny w Riseup. Użytkownik, który nie jest aktywny, nie zużywa licencji. Dotyczy tylko użytkowników, którzy jeszcze nie są aktywni."
         main_video: "Film z YouTube lub Vimeo, który będzie wyświetlany na górze strony produktu – pobierz URL z YouTube -> Udostępnij -> Osadź (tylko URL)."
@@ -1095,6 +1097,7 @@ pl:
         price_with_tax_cents: Domyślna cena z podatkiem (centów)
       fundings:
         cpf: CPF
+      slug: "Unikalny identyfikator URL"
       seo_title: Tytuł SEO
       og_title: Tytuł OG
       arguments: Punkty sprzedaży
@@ -1925,6 +1928,7 @@ pl:
           price_with_tax_cents: Cena z podatkiem
         fundings:
           cpf: CPF
+        slug: Unikalny identyfikator URL
         seo_title: SEO Title
         og_title: OG Title
         arguments: Argumenty sprzedażowe
@@ -2761,6 +2765,7 @@ pl:
           price_with_tax_cents: Cena z podatkiem
         fundings:
           cpf: CPF
+        slug: Unikalny identyfikator URL
         seo_title: Tytuł SEO
         og_title: Tytuł OG
         arguments: Argumenty sprzedażowe
@@ -3929,6 +3934,7 @@ pl:
           price_with_tax_cents: Cena z podatkiem
         fundings:
           cpf: CPF
+        slug: Unikalny identyfikator URL
         seo_title: Tytuł SEO
         og_title: Tytuł OG
         arguments: Punkty sprzedaży

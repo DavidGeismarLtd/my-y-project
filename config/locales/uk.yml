@@ -218,6 +218,7 @@ uk:
     messages:
       blank_in_locale: "не може бути порожнім"
       conflict_with_subscription_pricing: "Неможливо активувати, якщо ввімкнено параметр «Дозволити онлайн-оплату»"
+      invalid_slug_format: "має містити лише літери нижнього регістру, цифри та дефіси"
       conflict_with_registration_request: "Неможливо активувати, якщо ввімкнено параметр «Дозволити реєстрацію через форму»"
       not_saved: Нам не вдалося зареєструвати ваш обліковий запис
   stripe_account_created:
@@ -243,6 +244,7 @@ uk:
       organization:
         multilingual: "Якщо ввімкнено, менеджер організації зможе встановлювати мову для співробітника під час його створення. В іншому випадку буде використано мову платформи за замовчуванням."
       product:
+        slug: Slug – це URL-адреса сторінки продукту. Він має бути унікальним.
         product_access_period_in_days: Кількість днів, протягом яких користувач матиме доступ до продукту.
         activation_date: "Дата, коли користувач буде активовано на Riseup. Користувач, який не активований, не використовує ліцензію. Працює лише для користувачів, які ще не активовані."
         main_video: "Відео YouTube або Vimeo, яке відображатиметься у верхній частині сторінки продукту - отримайте URL-адресу з YouTube -> Поділитися -> Вбудувати (лише URL-адресу)."
@@ -1095,6 +1097,7 @@ uk:
         price_with_tax_cents: Ціна з податком
       fundings:
         cpf: CPF
+      slug: "URL unique identifier"
       seo_title: SEO Заголовок
       og_title: OG Заголовок
       arguments: Конкурентні переваги
@@ -1925,6 +1928,7 @@ uk:
           price_with_tax_cents: Ціна з ПДВ
         fundings:
           cpf: CPF
+        slug: URL unique identifier
         seo_title: SEO Заголовок
         og_title: Заголовок OG
         arguments: Аргументи для продажу
@@ -2761,6 +2765,7 @@ uk:
           price_with_tax_cents: Ціна з ПДВ
         fundings:
           cpf: Фонд фінансування професійної підготовки
+        slug: URL unique identifier
         seo_title: SEO Заголовок
         og_title: OG Заголовок
         arguments: Продаж балів
@@ -3929,6 +3934,7 @@ uk:
           price_with_tax_cents: Ціна з ПДВ
         fundings:
           cpf: CPF
+        slug: URL unique identifier
         seo_title: SEO Заголовок
         og_title: OG Заголовок
         arguments: Аргументи продажу

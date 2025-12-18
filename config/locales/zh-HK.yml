@@ -218,6 +218,7 @@ zh:
     messages:
       blank_in_locale: "不能留空"
       conflict_with_subscription_pricing: "如果啟用了「允許線上付款」，則無法啟用"
+      invalid_slug_format: "必須僅包含小寫字母、數字和連字符"
       conflict_with_registration_request: "如果啟用了「允許透過表單請求註冊」，則無法啟用"
       not_saved: 我們無法註冊您的帳戶
   stripe_account_created:
@@ -243,6 +244,7 @@ zh:
       organization:
         multilingual: "如果啟用此設定，機構管理員可以在建立協作者時設定其語言。否則，將使用平台的預設語言。"
       product:
+        slug: Slug 是產品頁面的 URL。它必須是唯一的。
         product_access_period_in_days: 用戶可以存取產品的天數。
         activation_date: "用戶將在 Riseup 上啟用的日期。未啟用的用戶不會消耗許可證。僅適用於尚未啟用的用戶。"
         main_video: "將顯示在產品頁面頂部的 YouTube 或 Vimeo 影片 - 從 YouTube -> 分享 -> 嵌入（僅限網址）取得網址。"
@@ -1095,6 +1097,7 @@ zh:
         price_with_tax_cents: 含稅價
       fundings:
         cpf: CPF
+      slug: "URL unique identifier"
       seo_title: SEO 標題
       og_title: OG 標題
       arguments: 銷售亮點
@@ -1925,6 +1928,7 @@ zh:
           price_with_tax_cents: 含稅價格
         fundings:
           cpf: CPF
+        slug: URL unique identifier
         seo_title: SEO 標題
         og_title: OG 標題
         arguments: 賣點
@@ -2761,6 +2765,7 @@ zh:
           price_with_tax_cents: 含稅價格
         fundings:
           cpf: 中央公積金
+        slug: URL unique identifier
         seo_title: SEO 標題
         og_title: OG 標題
         arguments: 賣點
@@ -3755,6 +3760,7 @@ zh:
           price_with_tax_cents: 含稅價格
         fundings:
           cpf: CPF
+        slug: URL unique identifier
         seo_title: SEO 標題
         og_title: OG 標題
         arguments: 賣點

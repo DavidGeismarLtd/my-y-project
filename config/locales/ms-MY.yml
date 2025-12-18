@@ -130,7 +130,6 @@ ms:
     ja: 'Jepun'
     ko: 'Korea'
     tr: 'Turki'
-    ar: 'Bahasa Arab'
     zh-CN: 'Cina (Ringkas)'
     available_in: Tersedia dalam
     self_translated:
@@ -218,6 +217,7 @@ ms:
     messages:
       blank_in_locale: "tidak boleh kosong"
       conflict_with_subscription_pricing: "Tidak boleh diaktifkan jika 'benarkan pembayaran dalam talian' didayakan"
+      invalid_slug_format: "mesti mengandungi huruf kecil, nombor dan tanda sempang sahaja"
       conflict_with_registration_request: "Tidak boleh diaktifkan jika 'benarkan permintaan pendaftaran melalui borang' didayakan"
       not_saved: Kami tidak dapat mendaftarkan akaun anda
   stripe_account_created:
@@ -243,6 +243,7 @@ ms:
       organization:
         multilingual: "Jika didayakan, pengurus organisasi akan dapat menetapkan bahasa kolaborator semasa menciptanya. Jika tidak, bahasa lalai platform akan digunakan."
       product:
+        slug: Slug ialah URL halaman produk. Ia mestilah unik.
         product_access_period_in_days: Bilangan hari pengguna akan mempunyai akses kepada produk.
         activation_date: "Tarikh pengguna akan diaktifkan di RiseUp. Pengguna yang tidak diaktifkan tidak menggunakan lesen. Hanya berfungsi untuk pengguna yang belum diaktifkan."
         main_video: "Video YouTube atau Vimeo yang akan dipaparkan di bahagian atas halaman produk - dapatkan URL daripada YouTube -> Kongsi -> Benamkan (URL sahaja)."
@@ -1095,6 +1096,7 @@ ms:
         price_with_tax_cents: Harga dengan cukai
       fundings:
         cpf: CPF
+      slug: "URL unique identifier"
       seo_title: Tajuk SEO
       og_title: Tajuk OG
       arguments: Mata jualan
@@ -1925,6 +1927,7 @@ ms:
           price_with_tax_cents: Harga dengan cukai
         fundings:
           cpf: CPF
+        slug: URL unique identifier
         seo_title: Tajuk SEO
         og_title: Tajuk OG
         arguments: Mata jualan
@@ -2761,6 +2764,7 @@ ms:
           price_with_tax_cents: Harga dengan cukai
         fundings:
           cpf: CPF
+        slug: URL unique identifier
         seo_title: Tajuk SEO
         og_title: Tajuk OG
         arguments: Perkara jualan
@@ -3755,6 +3759,7 @@ ms:
           price_with_tax_cents: Harga dengan cukai
         fundings:
           cpf: CPF
+        slug: URL unique identifier
         seo_title: Tajuk SEO
         og_title: Tajuk OG
         arguments: Perkara penting jualan

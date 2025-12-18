@@ -218,6 +218,7 @@ da:
     messages:
       blank_in_locale: "kan ikke være tom"
       conflict_with_subscription_pricing: "Kan ikke aktiveres, hvis 'tillad onlinebetaling' er aktiveret"
+      invalid_slug_format: "må kun indeholde små bogstaver, tal og bindestreger"
       conflict_with_registration_request: "Kan ikke aktiveres, hvis 'tillad registreringsanmodning via formular' er aktiveret."
       not_saved: Vi kunne ikke registrere din konto
   stripe_account_created:
@@ -243,6 +244,7 @@ da:
       organization:
         multilingual: "Hvis denne funktion er aktiveret, kan organisationslederen indstille samarbejdspartnerens sprog, når vedkommende oprettes. Ellers vil platformens standardsprog blive brugt."
       product:
+        slug: Slug er URL'en til produktsiden. Den skal være unik.
         product_access_period_in_days: Antallet af dage, hvor brugeren har adgang til produktet.
         activation_date: "Den dato, hvor brugeren bliver aktiveret på Riseup. En bruger, der ikke er aktiveret, bruger ikke en licens. Fungerer kun for brugere, der ikke allerede er aktiveret."
         main_video: "En YouTube- eller Vimeo-video, der vises øverst på produktsiden – hent URL'en fra YouTube -> Del -> Indsæt (kun URL)."
@@ -1095,6 +1097,7 @@ da:
         price_with_tax_cents: Pris med moms
       fundings:
         cpf: CPF
+      slug: "URL-unik identifikator"
       seo_title: SEO-titel
       og_title: OG-titel
       arguments: Salgsargumenter
@@ -1925,6 +1928,7 @@ da:
           price_with_tax_cents: Pris med moms
         fundings:
           cpf: CPF
+        slug: URL-unik identifikator
         seo_title: SEO-titel
         og_title: OG-titel
         arguments: Salgsargumenter
@@ -2761,6 +2765,7 @@ da:
           price_with_tax_cents: Pris med moms
         fundings:
           cpf: CPF
+        slug: URL-unik identifikator
         seo_title: SEO-titel
         og_title: OG-titel
         arguments: Salgsargumenter
@@ -3813,6 +3818,7 @@ da:
           price_with_tax_cents: Pris med moms
         fundings:
           cpf: CPF
+        slug: URL-unik identifikator
         seo_title: SEO-titel
         og_title: OG-titel
         arguments: Salgsargumenter

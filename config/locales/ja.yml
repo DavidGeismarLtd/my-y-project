@@ -218,6 +218,7 @@ ja:
     messages:
       blank_in_locale: "空白のままにすることはできません"
       conflict_with_subscription_pricing: "「オンライン支払いを許可する」が有効になっている場合は、有効にできません。"
+      invalid_slug_format: "小文字、数字、ハイフンのみを含める必要があります"
       conflict_with_registration_request: "「フォームから登録リクエストを許可する」が有効になっている場合は、有効にできません。"
       not_saved: アカウントを登録できませんでした
   stripe_account_created:
@@ -243,6 +244,7 @@ ja:
       organization:
         multilingual: "有効にすると、組織管理者は協力者を作成するときに協力者の言語を設定できるようになります。それ以外の場合は、プラットフォームのデフォルト言語が使用されます。"
       product:
+        slug: スラッグは、製品ページのURLです。一意である必要があります。
         product_access_period_in_days: ユーザーが製品にアクセスできる日数。
         activation_date: "Riseup でユーザーが有効化済みになる日付。有効化済みでないユーザーは、ライセンスを消費しません。まだ有効化済みでないユーザーに対してのみ機能します。"
         main_video: "製品ページの上部に表示されるYouTubeまたはVimeoビデオ-URLはYouTube-&gt;共有-&gt;埋め込み（URLのみ）から取得します。"
@@ -1095,6 +1097,7 @@ ja:
         price_with_tax_cents: 税込価格
       fundings:
         cpf: CPF
+      slug: "URL unique identifier"
       seo_title: SEO タイトル
       og_title: OG タイトル
       arguments: セールスポイント
@@ -1925,6 +1928,7 @@ ja:
           price_with_tax_cents: 税込み価格
         fundings:
           cpf: CPF
+        slug: URL unique identifier
         seo_title: SEOタイトル
         og_title: OGタイトル
         arguments: セールスポイント
@@ -2761,6 +2765,7 @@ ja:
           price_with_tax_cents: 税込価格
         fundings:
           cpf: CPF
+        slug: URL unique identifier
         seo_title: SEO タイトル
         og_title: OG タイトル
         arguments: セールスポイント
@@ -3755,6 +3760,7 @@ ja:
           price_with_tax_cents: 税込価格
         fundings:
           cpf: CPF
+        slug: URL unique identifier
         seo_title: SEO タイトル
         og_title: OG タイトル
         arguments: セールスポイント

@@ -218,6 +218,7 @@ th:
     messages:
       blank_in_locale: "ต้องไม่เว้นว่าง"
       conflict_with_subscription_pricing: "ไม่สามารถเปิดใช้งานได้ หากเปิดใช้งาน 'อนุญาตการชำระเงินออนไลน์'"
+      invalid_slug_format: "ต้องมีเฉพาะตัวอักษรพิมพ์เล็ก ตัวเลข และยัติภังค์เท่านั้น"
       conflict_with_registration_request: "ไม่สามารถเปิดใช้งานได้ หากเปิดใช้งาน 'อนุญาตคำขอลงทะเบียนผ่านแบบฟอร์ม'"
       not_saved: เราไม่สามารถลงทะเบียนบัญชีของคุณได้
   stripe_account_created:
@@ -243,6 +244,7 @@ th:
       organization:
         multilingual: "หากเปิดใช้งาน ผู้จัดการองค์กรจะสามารถตั้งค่าภาษาของผู้ร่วมมือเมื่อสร้างได้ มิเช่นนั้น จะใช้ภาษาเริ่มต้นของแพลตฟอร์ม"
       product:
+        slug: Slug คือ URL ของหน้าผลิตภัณฑ์ ต้องไม่ซ้ำกัน
         product_access_period_in_days: จำนวนวันซึ่งผู้ใช้จะสามารถเข้าถึงผลิตภัณฑ์ได้
         activation_date: "วันที่เปิดใช้งานผู้ใช้ใน Riseup ผู้ใช้ที่ยังไม่ได้เปิดใช้งานจะไม่นำใบอนุญาตไปใช้ มีเฉพาะผู้ใช้ที่ยังไม่ได้เปิดใช้งานเท่านั้น"
         main_video: "วิดีโอ YouTube หรือ Vimeo ที่จะแสดงที่ด้านบนของหน้าผลิตภัณฑ์ - ดึง URL จาก YouTube -> แชร์ -> ฝัง (URL เท่านั้น)"
@@ -1095,6 +1097,7 @@ th:
         price_with_tax_cents: ราคาพร้อมภาษี
       fundings:
         cpf: กองทุน CPF
+      slug: "URL unique identifier"
       seo_title: SEO Title
       og_title: OG Title
       arguments: จุดขาย
@@ -1925,6 +1928,7 @@ th:
           price_with_tax_cents: ราคารวมภาษี
         fundings:
           cpf: กองทุน CPF
+        slug: URL unique identifier
         seo_title: SEO Title
         og_title: OG Title
         arguments: จุดขาย
@@ -2761,6 +2765,7 @@ th:
           price_with_tax_cents: ราคารวมภาษี
         fundings:
           cpf: CPF
+        slug: URL unique identifier
         seo_title: ชื่อ SEO
         og_title: ชื่อ OG
         arguments: จุดขาย
@@ -3755,6 +3760,7 @@ th:
           price_with_tax_cents: ราคาพร้อมภาษี
         fundings:
           cpf: กองทุน CPF
+        slug: URL unique identifier
         seo_title: SEO Title
         og_title: OG Title
         arguments: จุดขาย

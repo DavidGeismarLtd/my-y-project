@@ -130,7 +130,6 @@ lb:
     ja: 'Japanesch'
     ko: 'Koreanesch'
     tr: 'Tierkesch'
-    ar: 'Arabesch'
     zh-CN: 'Chinesesch (Vereinfacht)'
     available_in: Verfügbar an
     self_translated:
@@ -218,6 +217,7 @@ lb:
     messages:
       blank_in_locale: "Kann net eidel sinn"
       conflict_with_subscription_pricing: "Kann net aktivéiert ginn, wann \"Online-Bezuelung erlaaben\" aktivéiert ass"
+      invalid_slug_format: "muss just kleng Buschtawen, Zuelen an Bindestrécher enthalen"
       conflict_with_registration_request: "Kann net aktivéiert ginn, wann \"Umeldungsufro iwwer de Formulaire erlaaben\" aktivéiert ass"
       not_saved: Mir konnten Ären Account net umellen
   stripe_account_created:
@@ -243,6 +243,7 @@ lb:
       organization:
         multilingual: "Wa se aktivéiert ass, kann den Organisatiounsmanager d'Sprooch vum Mataarbechter festleeën, wa se erstallt ginn. Soss gëtt d'Standardsprooch vun der Plattform benotzt."
       product:
+        slug: De Slug ass d'URL vun der Produktsäit. E muss eenzegaarteg sinn.
         product_access_period_in_days: D'Zuel vun den Deeg, während deenen de Benotzer Zougang zum Produkt huet.
         activation_date: "Den Datum, op deem de Benotzer op Riseup aktivéiert gëtt. E Benotzer, deen net aktivéiert ass, verbraucht keng Lizenz. Funktionéiert nëmme fir Benotzer, déi nach net aktivéiert sinn."
         main_video: "E YouTube- oder Vimeo-Video, deen uewen op der Produktsäit ugewise gëtt - recuperéiert d'URL vu YouTube -> Deelen -> Embed (nëmmen URL)."
@@ -1095,6 +1096,7 @@ lb:
         price_with_tax_cents: Präis mat Steier
       fundings:
         cpf: CPF
+      slug: "URL unique identifier"
       seo_title: SEO Titel
       og_title: OG Titel
       arguments: Verkaafspunkte
@@ -1925,6 +1927,7 @@ lb:
           price_with_tax_cents: Präis mat Steier
         fundings:
           cpf: CPF
+        slug: URL unique identifier
         seo_title: SEO Titel
         og_title: OG Titel
         arguments: Verkafspunkte
@@ -2761,6 +2764,7 @@ lb:
           price_with_tax_cents: Präis mat Steier
         fundings:
           cpf: CPF
+        slug: URL unique identifier
         seo_title: SEO Titel
         og_title: OG Titel
         arguments: Verkafsargumenter
@@ -3813,6 +3817,7 @@ lb:
           price_with_tax_cents: Präis mat Steier
         fundings:
           cpf: CPF
+        slug: URL unique identifier
         seo_title: SEO Titel
         og_title: OG Titel
         arguments: Verkafsargumenter

@@ -218,6 +218,7 @@ vi:
     messages:
       blank_in_locale: "không thể bỏ trống"
       conflict_with_subscription_pricing: "Không thể được kích hoạt nếu 'cho phép thanh toán trực tuyến' được bật"
+      invalid_slug_format: "chỉ được chứa các chữ cái thường, số và dấu gạch ngang"
       conflict_with_registration_request: "Không thể được kích hoạt nếu 'cho phép yêu cầu đăng ký qua biểu mẫu' được bật"
       not_saved: Chúng tôi không thể đăng ký tài khoản của bạn
   stripe_account_created:
@@ -243,6 +244,7 @@ vi:
       organization:
         multilingual: "Nếu được bật, người quản lý tổ chức sẽ có thể thiết lập ngôn ngữ cho cộng tác viên khi tạo mới họ. Nếu không, ngôn ngữ mặc định của nền tảng sẽ được sử dụng."
       product:
+        slug: Slug là URL của trang sản phẩm. Nó phải là duy nhất.
         product_access_period_in_days: Số ngày mà người dùng sẽ có quyền truy cập vào sản phẩm.
         activation_date: "Ngày mà người dùng sẽ được kích hoạt trên Riseup. Người dùng chưa được kích hoạt không tiêu tốn giấy phép. Chỉ áp dụng cho người dùng chưa được kích hoạt."
         main_video: "Một video YouTube hoặc Vimeo sẽ được hiển thị ở đầu trang sản phẩm - lấy URL từ YouTube -> Chia sẻ -> Nhúng (chỉ URL)."
@@ -1095,6 +1097,7 @@ vi:
         price_with_tax_cents: Giá bao gồm thuế
       fundings:
         cpf: CPF
+      slug: "Định danh duy nhất URL"
       seo_title: Tiêu đề SEO
       og_title: Tiêu đề OG
       arguments: Điểm bán hàng
@@ -1925,6 +1928,7 @@ vi:
           price_with_tax_cents: Giá bao gồm thuế
         fundings:
           cpf: CPF
+        slug: Định danh duy nhất URL
         seo_title: Tiêu đề SEO
         og_title: Tiêu đề OG
         arguments: Điểm bán hàng
@@ -2761,6 +2765,7 @@ vi:
           price_with_tax_cents: Giá đã bao gồm thuế
         fundings:
           cpf: CPF
+        slug: Định danh duy nhất URL
         seo_title: Tiêu đề SEO
         og_title: Tiêu đề OG
         arguments: Điểm bán hàng
@@ -3755,6 +3760,7 @@ vi:
           price_with_tax_cents: Giá sau thuế
         fundings:
           cpf: CPF
+        slug: Định danh duy nhất URL
         seo_title: Tiêu đề SEO
         og_title: Tiêu đề OG
         arguments: Điểm bán hàng

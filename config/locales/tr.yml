@@ -218,6 +218,7 @@ tr:
     messages:
       blank_in_locale: "boş olamaz"
       conflict_with_subscription_pricing: "'Çevrimiçi ödemeye izin ver' etkinleştirilmişse etkinleştirilemez"
+      invalid_slug_format: "yalnızca küçük harfler, sayılar ve tireler içermelidir"
       conflict_with_registration_request: "'Form aracılığıyla kayıt isteğine izin ver' etkinleştirilmişse etkinleştirilemez"
       not_saved: Hesabınızı kaydedemedik
   stripe_account_created:
@@ -243,6 +244,7 @@ tr:
       organization:
         multilingual: "Etkinleştirilirse, organizasyon yöneticisi, i̇ş birliği yapan kişiyi oluştururken dilini ayarlayabilecektir. Aksi takdirde platformun varsayılan dili kullanılacaktır."
       product:
+        slug: Kısa ad, ürün sayfasının URL'sidir. Benzersiz olmalıdır.
         product_access_period_in_days: Kullanıcının ürüne erişebileceği gün sayısı.
         activation_date: "Kullanıcının Riseup'ta etkinleştirileceği tarih. Etkinleştirilmemiş bir kullanıcı lisans tüketmez. Yalnızca henüz etkinleştirilmemiş kullanıcılar için geçerlidir."
         main_video: "Ürün sayfasının en üstünde görüntülenecek bir YouTube veya Vimeo videosu - URL'yi YouTube'dan al -> Paylaş -> Yerleştir (yalnızca URL)."
@@ -1095,6 +1097,7 @@ tr:
         price_with_tax_cents: Vergi dahil fiyat
       fundings:
         cpf: CPF
+      slug: "URL unique identifier"
       seo_title: SEO Başlığı
       og_title: OG Başlığı
       arguments: Satış Noktaları
@@ -1925,6 +1928,7 @@ tr:
           price_with_tax_cents: KDV Dahil Fiyat
         fundings:
           cpf: Merkezi Provident Fonu
+        slug: URL unique identifier
         seo_title: SEO Başlığı
         og_title: OG Başlığı
         arguments: Satış noktaları
@@ -2761,6 +2765,7 @@ tr:
           price_with_tax_cents: Vergi dahil fiyat
         fundings:
           cpf: CPF
+        slug: URL unique identifier
         seo_title: SEO Başlığı
         og_title: OG Başlığı
         arguments: Satış Noktaları
@@ -3813,6 +3818,7 @@ tr:
           price_with_tax_cents: Vergi dahil fiyat
         fundings:
           cpf: CPF
+        slug: URL unique identifier
         seo_title: SEO Başlığı
         og_title: OG Başlığı
         arguments: Satış noktaları

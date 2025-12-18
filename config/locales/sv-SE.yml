@@ -130,7 +130,6 @@ sv:
     ja: 'Japanska'
     ko: 'koreanska'
     tr: 'Turkisk'
-    ar: 'arabiska'
     zh-CN: 'Kinesiska (förenklad)'
     available_in: Finns i
     self_translated:
@@ -218,6 +217,7 @@ sv:
     messages:
       blank_in_locale: "kan inte vara tomt"
       conflict_with_subscription_pricing: "Kan inte aktiveras om \"tillåt onlinebetalning\" är aktiverat."
+      invalid_slug_format: "får endast innehålla små bokstäver, siffror och bindestreck"
       conflict_with_registration_request: "Kan inte aktiveras om \"tillåt registreringsbegäran via formulär\" är aktiverat."
       not_saved: Vi kunde inte registrera ditt konto
   stripe_account_created:
@@ -243,6 +243,7 @@ sv:
       organization:
         multilingual: "Om denna funktion är aktiverad kan organisationschefen ställa in språket för medarbetaren när denne skapas. I annat fall används plattformens standardspråk."
       product:
+        slug: Sluggen är produktsidans URL. Den måste vara unik.
         product_access_period_in_days: Antalet dagar under vilka användaren kommer att ha tillgång till produkten.
         activation_date: "Det datum då användaren kommer att aktiveras på Riseup. En användare som inte är aktiverad förbrukar ingen licens. Fungerar endast för användare som inte redan är aktiverade."
         main_video: "En YouTube- eller Vimeo-video som kommer att visas högst upp på produktsidan – hämta URL:en från YouTube -> Dela -> Bädda in (endast URL)."
@@ -1095,6 +1096,7 @@ sv:
         price_with_tax_cents: Pris inklusive skatt
       fundings:
         cpf: CPF
+      slug: "URL:s unika identifierare"
       seo_title: SEO-titel
       og_title: OG-titel
       arguments: Försäljningsargument
@@ -1925,6 +1927,7 @@ sv:
           price_with_tax_cents: Pris inklusive skatt
         fundings:
           cpf: CPF
+        slug: URL:s unika identifierare
         seo_title: SEO-titel
         og_title: OG-titel
         arguments: Försäljningsargument
@@ -2761,6 +2764,7 @@ sv:
           price_with_tax_cents: Pris inklusive skatt
         fundings:
           cpf: CPF
+        slug: URL:s unika identifierare
         seo_title: SEO-titel
         og_title: OG-titel
         arguments: Försäljningsargument
@@ -3813,6 +3817,7 @@ sv:
           price_with_tax_cents: Pris inklusive skatt
         fundings:
           cpf: CPF
+        slug: URL:s unika identifierare
         seo_title: SEO-titel
         og_title: OG-titel
         arguments: Försäljningsargument
