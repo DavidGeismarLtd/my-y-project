@@ -54,7 +54,7 @@ RSpec.describe Cart, type: :model do
       cart_item2 = CartItem.new(product_id: product_2.id, quantity: 3, currency: 'USD')
       cart.cart_items = [cart_item1, cart_item2]
 
-      allow(FetchDisplayPriceService).to receive(:call).and_return(500)
+      allow(FetchDisplayPriceService).to receive(:call).and_return({ price_cents: 500, currency_code: 'USD' })
 
       expect(cart.total_without_tax_cents).to eq(2500)
     end
@@ -65,7 +65,7 @@ RSpec.describe Cart, type: :model do
       cart_item = CartItem.new(product_id: product_1.id, quantity: 2, currency: 'USD')
       cart.cart_items = [cart_item]
 
-      allow(FetchDisplayPriceService).to receive(:call).and_return(500)
+      allow(FetchDisplayPriceService).to receive(:call).and_return({ price_cents: 500, currency_code: 'USD' })
 
       expect(cart.total_without_tax).to eq(10.0)
     end
@@ -77,14 +77,14 @@ RSpec.describe Cart, type: :model do
       cart_item = CartItem.new(product_id: product.id)
       cart.cart_items = [cart_item]
 
-      allow(FetchDisplayPriceService).to receive(:call).and_return(500)
+      allow(FetchDisplayPriceService).to receive(:call).and_return({ price_cents: 500, currency_code: 'USD' })
 
       items_for_gtm = cart.items_for_gtm
 
       expect(items_for_gtm.length).to eq(1)
       expect(items_for_gtm[0][:item_id]).to eq(product.id)
       expect(items_for_gtm[0][:item_name]).to eq(product.yunoo_title)
-      expect(items_for_gtm[0][:currency]).to eq(cart.currency)
+      expect(items_for_gtm[0][:currency]).to eq('USD')  # Should match the service response
       expect(items_for_gtm[0][:price]).to eq(500)
       expect(items_for_gtm[0][:quantity]).to eq(1)
     end

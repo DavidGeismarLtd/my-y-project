@@ -1,7 +1,10 @@
-  <div class="px-6" 
-    data-controller="select-quantity" 
-    data-select-quantity-currency-value="<%= current_currency.code %>" 
-    data-select-quantity-unit-price-value="<%= @local_price %>" 
+<% price_result = FetchDisplayPriceService.call(product, current_currency.code) %>
+<% @local_price = price_result[:price_cents] %>
+<% @display_currency = price_result[:currency_code] %>
+  <div class="px-6"
+    data-controller="select-quantity"
+    data-select-quantity-currency-value="<%= @display_currency %>"
+    data-select-quantity-unit-price-value="<%= @local_price %>"
     data-select-quantity-billing-interval-value="<%= product.price_recurring_interval %>"
     data-select-quantity-price-tiers-value="<%= product.tiered_pricing? ? product.price_tiers.to_json : [] %>">
     <div class="w-full">
@@ -25,13 +28,13 @@
                       </div>
                       <div class="mt-1 field-unit__field">
                         <div class="custom-number-input">
-                            <input 
+                            <input
                               name="checkout[quantity]"
-                              type="number" 
-                              class="no-spinner" 
-                              name="custom-input-number" 
-                              size="5" 
-                              value="1" 
+                              type="number"
+                              class="no-spinner"
+                              name="custom-input-number"
+                              size="5"
+                              value="1"
                               data-select-quantity-target="number"
                                 data-action="input->select-quantity#handleDirectInput"
                               max="<%=  product.max_quantity %>"
@@ -70,7 +73,7 @@
                 </div>
                 <b class="flex items-center text-sm text-black ml-auto">
                   <span data-select-quantity-target="total">
-                   &nbsp; <%= humanized_price(@local_price) %> 
+                   &nbsp; <%= humanized_price(@local_price, @display_currency) %>
                   </span>
                   <% if product.subscription_pricing? %>
                     <span>

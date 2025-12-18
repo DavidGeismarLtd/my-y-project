@@ -1,6 +1,7 @@
 <% unless product.acquisition_mode_free? || product.acquisition_mode_no_payment? %>
   <div class='mb-2 flex items-center text-sm'>
     <i class="fa-fw fa-solid fa-tag mr-1 w-4 h-4"></i>
-    <span class="truncate" title="<%= format_price(product,  product.price_in_currency(current_currency.code)) %>"><%= format_price(product,  product.price_in_currency(current_currency.code)) %></span>
+    <% price_result = FetchDisplayPriceService.call(product, current_currency.code) %>
+    <span class="truncate" title="<%= format_price(product, price_result[:price_cents], price_result[:currency_code]) %>"><%= format_price(product, price_result[:price_cents], price_result[:currency_code]) %></span>
   </div>
 <% end %>

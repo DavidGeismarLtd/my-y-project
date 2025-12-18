@@ -130,6 +130,7 @@ sl:
     ja: 'Japonščina'
     ko: 'Korejščina'
     tr: 'Turščina'
+    ar: 'Arabščina'
     zh-CN: 'Kitajščina (poenostavljena)'
     available_in: Na voljo v
     self_translated:

@@ -130,6 +130,7 @@ pl:
     ja: 'japoński'
     ko: 'koreański'
     tr: 'turecki'
+    ar: 'arabski'
     zh-CN: 'Chiński (uproszczony)'
     available_in: Dostępne w
     self_translated:

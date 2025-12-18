@@ -28,7 +28,8 @@ class CartItem
       quantity:,
       unit_price:,
       total_without_tax_cents:,
-      currency:
+      currency:,
+      display_currency:
     }
   end
 
@@ -37,7 +38,17 @@ class CartItem
   # end
 
   def unit_price
-    @unit_price ||= FetchDisplayPriceService.call(product, currency, quantity)
+    @unit_price ||= begin
+      price_result = FetchDisplayPriceService.call(product, currency, quantity)
+      price_result[:price_cents]
+    end
+  end
+
+  def display_currency
+    @display_currency ||= begin
+      price_result = FetchDisplayPriceService.call(product, currency, quantity)
+      price_result[:currency_code]
+    end
   end
 
   def total_without_tax_cents

@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.2].define(version: 2025_10_16_121121) do
+ActiveRecord::Schema[7.2].define(version: 2025_12_18_093239) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_stat_statements"
   enable_extension "plpgsql"
@@ -37,9 +37,9 @@ ActiveRecord::Schema[7.2].define(version: 2025_10_16_121121) do
     t.string "subdomain"
     t.integer "account_owner_id"
     t.string "email"
-    t.string "domain", default: "yunoo.io"
+    t.string "domain", default: "lvh.me"
     t.string "status", default: "created"
-    t.string "payment_mode", default: "test", null: false
+    t.string "payment_mode", default: "test"
     t.string "stripe_account_mode", default: "live"
     t.string "yunoo_google_analytics_measurement_id"
     t.string "sitemap_url"
@@ -144,27 +144,12 @@ ActiveRecord::Schema[7.2].define(version: 2025_10_16_121121) do
     t.index ["blob_id", "variation_digest"], name: "index_active_storage_variant_records_uniqueness", unique: true
   end
 
-  create_table "addresses", force: :cascade do |t|
-    t.bigint "user_id", null: false
-    t.string "first_name"
-    t.string "last_name"
-    t.string "company_name"
-    t.string "line_1"
-    t.string "line_2"
-    t.string "zipcode"
-    t.string "city"
-    t.datetime "created_at", null: false
-    t.datetime "updated_at", null: false
-    t.string "country"
-    t.index ["user_id"], name: "index_addresses_on_user_id"
-  end
-
   create_table "app_options", force: :cascade do |t|
     t.string "name", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.integer "price_cents", default: 0, null: false
-    t.string "price_currency", default: "EUR", null: false
+    t.string "price_currency", default: "USD", null: false
   end
 
   create_table "app_options_subscriptions", force: :cascade do |t|
@@ -213,12 +198,6 @@ ActiveRecord::Schema[7.2].define(version: 2025_10_16_121121) do
     t.string "argumentable_type", null: false
     t.bigint "argumentable_id", null: false
     t.index ["argumentable_type", "argumentable_id"], name: "index_arguments_programs_on_argumentable"
-  end
-
-  create_table "arguments_programs", id: false, force: :cascade do |t|
-    t.bigint "argument_id", null: false
-    t.bigint "program_id", null: false
-    t.index ["argument_id", "program_id"], name: "index_arguments_programs_on_argument_id_and_program_id"
   end
 
   create_table "authors", force: :cascade do |t|
@@ -359,7 +338,6 @@ ActiveRecord::Schema[7.2].define(version: 2025_10_16_121121) do
     t.boolean "is_default", default: false, null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
-    t.boolean "public", default: true
     t.string "access_type", default: "public", null: false
     t.boolean "allow_user_signin", default: true, null: false
     t.boolean "allow_user_signup", default: true, null: false
@@ -419,20 +397,13 @@ ActiveRecord::Schema[7.2].define(version: 2025_10_16_121121) do
     t.string "label", null: false
     t.string "kind", null: false
     t.text "value"
-    t.bigint "page_id", null: false
+    t.bigint "page_id"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.bigint "account_id", null: false
     t.index ["account_id"], name: "index_editable_fields_on_account_id"
     t.index ["label", "page_id"], name: "index_editable_fields_on_label_and_page_id", unique: true
     t.index ["page_id"], name: "index_editable_fields_on_page_id"
-  end
-
-  create_table "email_signatures", force: :cascade do |t|
-    t.string "singleton_key"
-    t.datetime "created_at", null: false
-    t.datetime "updated_at", null: false
-    t.index ["singleton_key"], name: "index_email_signatures_on_singleton_key", unique: true
   end
 
   create_table "entities", force: :cascade do |t|
@@ -458,28 +429,6 @@ ActiveRecord::Schema[7.2].define(version: 2025_10_16_121121) do
     t.index ["entity_id", "product_id"], name: "index_entities_products_on_entity_id_and_product_id", unique: true
     t.index ["entity_id"], name: "index_entities_products_on_entity_id"
     t.index ["product_id"], name: "index_entities_products_on_product_id"
-  end
-
-  create_table "faq_items", force: :cascade do |t|
-    t.string "question"
-    t.text "answer"
-    t.integer "position"
-  end
-
-  create_table "flipper_features", force: :cascade do |t|
-    t.string "key", null: false
-    t.datetime "created_at", null: false
-    t.datetime "updated_at", null: false
-    t.index ["key"], name: "index_flipper_features_on_key", unique: true
-  end
-
-  create_table "flipper_gates", force: :cascade do |t|
-    t.string "feature_key", null: false
-    t.string "key", null: false
-    t.string "value"
-    t.datetime "created_at", null: false
-    t.datetime "updated_at", null: false
-    t.index ["feature_key", "key", "value"], name: "index_flipper_gates_on_feature_key_and_key_and_value", unique: true
   end
 
   create_table "forced_revocation_links", force: :cascade do |t|
@@ -524,8 +473,8 @@ ActiveRecord::Schema[7.2].define(version: 2025_10_16_121121) do
     t.text "three_sixty_learning_company_id_ciphertext"
     t.text "three_sixty_learning_sso_secret_ciphertext"
     t.string "three_sixty_learning_base_url"
-    t.boolean "maintenance_mode", default: false, null: false
     t.string "backoffice_language", default: "fr"
+    t.boolean "maintenance_mode", default: false, null: false
     t.boolean "send_customer_confirmation_email", default: false, null: false
     t.string "google_tag_manager_container_id"
     t.boolean "active_languages_filter", default: false, null: false
@@ -566,19 +515,19 @@ ActiveRecord::Schema[7.2].define(version: 2025_10_16_121121) do
     t.boolean "active_google_login", default: false, null: false
     t.boolean "active_facebook_login", default: false, null: false
     t.text "google_map_api_key_ciphertext"
-    t.string "timezone", default: "UTC", null: false
     t.string "iban"
     t.string "bic"
     t.string "bank_account_name"
+    t.string "timezone", default: "UTC", null: false
     t.string "canvas_instructure_base_url"
     t.string "default_canvas_instructure_account_id"
     t.text "canvas_api_access_token_ciphertext"
     t.boolean "email_notifications_activated", default: false
-    t.string "admin_primary_color", default: "#2E3463"
     t.text "live_paystack_public_key_ciphertext"
     t.text "live_paystack_private_key_ciphertext"
     t.text "test_paystack_public_key_ciphertext"
     t.text "test_paystack_private_key_ciphertext"
+    t.string "admin_primary_color", default: "#2E3463"
     t.string "root_redirect_url"
     t.boolean "enable_contact_page", default: true, null: false
     t.datetime "created_at", default: -> { "CURRENT_TIMESTAMP" }, null: false
@@ -594,13 +543,6 @@ ActiveRecord::Schema[7.2].define(version: 2025_10_16_121121) do
     t.index ["account_id"], name: "index_global_configs_on_account_id"
     t.index ["stripe_account"], name: "index_global_configs_on_stripe_account", using: :gin
     t.index ["stripe_account_link"], name: "index_global_configs_on_stripe_account_link", using: :gin
-  end
-
-  create_table "groups", force: :cascade do |t|
-    t.jsonb "lms_data", default: "{}", null: false
-    t.datetime "created_at", null: false
-    t.datetime "updated_at", null: false
-    t.index ["lms_data"], name: "index_groups_on_lms_data", using: :gin
   end
 
   create_table "import_jobs", force: :cascade do |t|
@@ -645,7 +587,7 @@ ActiveRecord::Schema[7.2].define(version: 2025_10_16_121121) do
     t.string "from_company_number"
     t.integer "total_discount_cents"
     t.integer "total_with_tax_and_discount_cents", default: 0, null: false
-    t.string "total_with_tax_and_discount_currency", default: "EUR", null: false
+    t.string "total_with_tax_and_discount_currency", default: "USD", null: false
     t.jsonb "stripe_data", default: {}
     t.bigint "quote_id"
     t.string "stripe_invoice_id"
@@ -687,6 +629,7 @@ ActiveRecord::Schema[7.2].define(version: 2025_10_16_121121) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.string "slug"
+    t.boolean "rtl", default: false, null: false
     t.index ["code"], name: "index_languages_on_code", unique: true
     t.index ["name"], name: "index_languages_on_name", unique: true
     t.index ["slug"], name: "index_languages_on_slug", unique: true
@@ -721,13 +664,6 @@ ActiveRecord::Schema[7.2].define(version: 2025_10_16_121121) do
     t.index ["learning_item_type", "learning_item_id"], name: "index_programs_skills_on_learning_item"
     t.index ["skill_id", "learning_item_id", "learning_item_type"], name: "index_learning_items_skills_on_skill_id_item_id_type", unique: true
     t.index ["skill_id"], name: "index_learning_items_skills_on_skill_id"
-  end
-
-  create_table "legal_notice_acceptances", force: :cascade do |t|
-    t.bigint "user_id", null: false
-    t.datetime "created_at", null: false
-    t.datetime "updated_at", null: false
-    t.index ["user_id"], name: "index_legal_notice_acceptances_on_user_id"
   end
 
   create_table "line_items", force: :cascade do |t|
@@ -1022,17 +958,6 @@ ActiveRecord::Schema[7.2].define(version: 2025_10_16_121121) do
     t.index ["user_id"], name: "index_payment_links_on_user_id"
   end
 
-  create_table "payment_links_products", force: :cascade do |t|
-    t.bigint "account_id", null: false
-    t.bigint "payment_link_id", null: false
-    t.bigint "product_id", null: false
-    t.datetime "created_at", null: false
-    t.datetime "updated_at", null: false
-    t.index ["account_id"], name: "index_payment_links_products_on_account_id"
-    t.index ["payment_link_id"], name: "index_payment_links_products_on_payment_link_id"
-    t.index ["product_id"], name: "index_payment_links_products_on_product_id"
-  end
-
   create_table "payment_transactions", force: :cascade do |t|
     t.bigint "account_id", null: false
     t.bigint "shop_id", null: false
@@ -1097,9 +1022,9 @@ ActiveRecord::Schema[7.2].define(version: 2025_10_16_121121) do
     t.string "stripe_product_name"
     t.string "stripe_product_description"
     t.integer "ranking_percentage"
+    t.string "display_price_kind", default: "price_without_tax"
     t.integer "default_price_without_tax_cents", default: 0
     t.string "payment_mode", default: "test"
-    t.string "display_price_kind", default: "price_without_tax"
     t.string "stripe_test_product_id"
     t.string "stripe_test_price_id"
     t.string "cpf_training_url"
@@ -1108,8 +1033,8 @@ ActiveRecord::Schema[7.2].define(version: 2025_10_16_121121) do
     t.integer "duration_in_minutes", default: 0
     t.bigint "author_id"
     t.boolean "display_image", default: true, null: false
-    t.string "slug"
     t.jsonb "price_cents_currencies"
+    t.string "slug"
     t.jsonb "publication_status"
     t.boolean "is_published", default: false, null: false
     t.jsonb "price_tiers"
@@ -1150,37 +1075,6 @@ ActiveRecord::Schema[7.2].define(version: 2025_10_16_121121) do
     t.index ["account_id"], name: "index_products_testimonials_on_account_id"
     t.index ["product_id"], name: "index_products_testimonials_on_product_id"
     t.index ["testimonial_id"], name: "index_products_testimonials_on_testimonial_id"
-  end
-
-  create_table "programs", force: :cascade do |t|
-    t.string "title"
-    t.string "headline"
-    t.text "description"
-    t.integer "duration_in_hours"
-    t.datetime "created_at", null: false
-    t.datetime "updated_at", null: false
-    t.boolean "featured"
-    t.jsonb "lms_data", default: "{}", null: false
-    t.bigint "author_id"
-    t.boolean "published", default: false
-    t.string "dpc_number"
-    t.integer "position"
-    t.text "goals"
-    t.index ["author_id"], name: "index_programs_on_author_id"
-    t.index ["lms_data"], name: "index_programs_on_lms_data", using: :gin
-  end
-
-  create_table "prospects", force: :cascade do |t|
-    t.string "sellsy_prospect_id"
-    t.string "third_name"
-    t.string "third_type"
-    t.string "contact_name"
-    t.string "contact_forename"
-    t.string "contact_email"
-    t.string "contact_mobile"
-    t.datetime "created_at", null: false
-    t.datetime "updated_at", null: false
-    t.string "third_email"
   end
 
   create_table "quotes", force: :cascade do |t|
@@ -1296,7 +1190,7 @@ ActiveRecord::Schema[7.2].define(version: 2025_10_16_121121) do
     t.datetime "last_granted_at", precision: nil
     t.datetime "last_revoked_at", precision: nil
     t.string "access_status"
-    t.bigint "stripe_revokation_event_id"
+    t.bigint "stripe_revocation_event_id"
     t.bigint "organization_credit_id"
     t.bigint "training_budget_transaction_id"
     t.bigint "organization_id"
@@ -1317,7 +1211,7 @@ ActiveRecord::Schema[7.2].define(version: 2025_10_16_121121) do
     t.index ["payment_transaction_id"], name: "index_registrations_on_payment_transaction_id"
     t.index ["product_id"], name: "index_registrations_on_product_id"
     t.index ["registration_request_id"], name: "index_registrations_on_registration_request_id"
-    t.index ["stripe_revokation_event_id"], name: "index_registrations_on_stripe_revokation_event_id"
+    t.index ["stripe_revocation_event_id"], name: "index_registrations_on_stripe_revocation_event_id"
     t.index ["subscription_id"], name: "index_registrations_on_subscription_id"
     t.index ["training_budget_transaction_id"], name: "index_registrations_on_training_budget_transaction_id"
     t.index ["user_id", "learning_item_type", "learning_item_id"], name: "index_registrations_on_user_and_learning_item"
@@ -1859,7 +1753,7 @@ ActiveRecord::Schema[7.2].define(version: 2025_10_16_121121) do
     t.bigint "organization_id", null: false
     t.bigint "payment_transaction_id"
     t.integer "total_cents", default: 0, null: false
-    t.string "total_currency", default: "EUR", null: false
+    t.string "total_currency", default: "USD", null: false
     t.index ["account_id"], name: "index_training_budget_transactions_on_account_id"
     t.index ["organization_id"], name: "index_training_budget_transactions_on_organization_id"
     t.index ["payment_transaction_id"], name: "index_training_budget_transactions_on_payment_transaction_id"
@@ -2056,9 +1950,6 @@ ActiveRecord::Schema[7.2].define(version: 2025_10_16_121121) do
   add_foreign_key "payment_links", "organizations"
   add_foreign_key "payment_links", "registration_requests"
   add_foreign_key "payment_links", "users"
-  add_foreign_key "payment_links_products", "accounts"
-  add_foreign_key "payment_links_products", "payment_links"
-  add_foreign_key "payment_links_products", "products"
   add_foreign_key "payment_transactions", "accounts"
   add_foreign_key "payment_transactions", "organizations"
   add_foreign_key "payment_transactions", "payment_links"
@@ -2090,6 +1981,7 @@ ActiveRecord::Schema[7.2].define(version: 2025_10_16_121121) do
   add_foreign_key "registrations", "payment_transactions"
   add_foreign_key "registrations", "products"
   add_foreign_key "registrations", "registration_requests"
+  add_foreign_key "registrations", "stripe_events", column: "stripe_revocation_event_id"
   add_foreign_key "registrations", "subscriptions"
   add_foreign_key "registrations", "users"
   add_foreign_key "rise_up_custom_fields", "accounts"

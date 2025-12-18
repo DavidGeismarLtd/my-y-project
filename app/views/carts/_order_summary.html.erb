@@ -8,7 +8,7 @@
           <p class="mt-[4px] text-base font-normal text-riseup-text-light-gray"><%= I18n.t('views.cart.show.tax_info') %></p>
         </dt>
         <dd class="text-xl font-semibold text-right flex flex-col" id='cart-total' data-cart-target='total'>
-          <div><%= Money.from_cents(cart.total_without_tax_cents, current_currency.code).format %></div>
+          <div><%= Money.from_cents(cart.total_without_tax_cents, cart.display_currency || current_tenant.default_currency_code).format %></div>
           <span class='text-xs font-normal text-riseup-text-light-gray'><%= I18n.t('views.products.price.without_tax') %></span>
         </dd>
       </div>
@@ -20,7 +20,7 @@
           I18n.t('views.cart.show.checkout'),
           class: 'btn btn-primary w-full',
           data: {
-            turbo: false, 
+            turbo: false,
             controller: 'datalayer',
             action: 'click->datalayer#addEventToDatalayer',
             datalayer_target_url_value: cart_checkouts_path,

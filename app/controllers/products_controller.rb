@@ -45,7 +45,9 @@ class ProductsController < ApplicationController
 
     @current_cart_has_product = current_cart_has_product?
     @recommendations = product.recommended_products
-    @local_price = FetchDisplayPriceService.call(product, helpers.current_currency.code)
+    price_result = FetchDisplayPriceService.call(product, helpers.current_currency.code)
+    @local_price = price_result[:price_cents]
+    @display_currency = price_result[:currency_code]
   end
 
   private

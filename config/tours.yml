@@ -73,7 +73,7 @@ tours:
         id: search-products-desktop
       - title: Textes
         description:
-          fr: Modifiez les textes de votre plateforme pour qu ils correspondent à votre marque dans la <a style=\"font-weight: bold; text-decoration: underline\" href=\"/admin\">config catalogue</a>.
+          fr: "Modifiez les textes de votre plateforme pour qu ils correspondent à votre marque dans la <a style=\"font-weight: bold; text-decoration: underline\" href=\"/admin\">config catalogue</a>."
           en: "Modify this text to make to align it with your company message in the <a style=\"font-weight: bold; text-decoration: underline\" href=\"/admin\">Catalog config</a>"
         id: editables-texts-catalog-page
       - title: Produits
