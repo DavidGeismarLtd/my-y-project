@@ -33,6 +33,9 @@ class CatalogDashboard < Administrate::BaseDashboard
     products: Field::HasMany.with_options(
       display_attribute_if: ->(_resource) { ActsAsTenant.current_tenant.catalog_mode_multi? },
       scope: -> { Product.published_in_any_locale }
+    ),
+    public_url: Field::String.with_options(
+      display_attribute_if: ->(_resource) { ActsAsTenant.current_tenant.catalog_mode_multi? }
     )
   }.freeze
 
@@ -44,6 +47,7 @@ class CatalogDashboard < Administrate::BaseDashboard
   COLLECTION_ATTRIBUTES = %i[
     is_default
     name
+    public_url
     products
   ].freeze
 
@@ -54,6 +58,7 @@ class CatalogDashboard < Administrate::BaseDashboard
     is_default
     title
     subtitle
+    public_url
     allow_user_signin
     allow_user_signup
     catalogs_products

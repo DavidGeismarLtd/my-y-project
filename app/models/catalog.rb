@@ -81,6 +81,19 @@ class Catalog < ApplicationRecord
     ::FriendlyId::Disabler.disabled? ? id&.to_s : super
   end
 
+  def public_url
+    return nil unless slug.present?
+
+    Rails.application.routes.url_helpers.catalog_url(
+      I18n.locale,
+      self.slug,
+      host: account.domain,
+      subdomain: account.subdomain,
+      protocol: Rails.env.production? ? 'https' : 'http',
+      port: Rails.env.production? ? nil : 3000
+    )
+  end
+
   private
 
   def reset_cache

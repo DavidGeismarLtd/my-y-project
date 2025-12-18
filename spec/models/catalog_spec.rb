@@ -61,4 +61,17 @@ RSpec.describe Catalog, type: :model do
       expect(catalog.slug).to eq('test-catalog')
     end
   end
+
+  describe '#public_url' do
+    context 'when catalog has a slug' do
+      let(:catalog) { create(:catalog, name: 'Test Catalog', account:) }
+
+      it 'returns the public URL for the catalog' do
+        expect(catalog.public_url).to include("/catalogs/#{catalog.slug}")
+        expect(catalog.public_url).to include(account.domain)
+        expect(catalog.public_url).to include(account.subdomain)
+        expect(catalog.public_url).to include(I18n.locale.to_s)
+      end
+    end
+  end
 end
