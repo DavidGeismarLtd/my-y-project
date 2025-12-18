@@ -130,6 +130,7 @@ sl:
     ja: 'Japonščina'
     ko: 'Korejščina'
     tr: 'Turščina'
+    ar: 'Arabščina'
     zh-CN: 'Kitajščina (poenostavljena)'
     available_in: Na voljo v
     self_translated:
@@ -217,6 +218,7 @@ sl:
     messages:
       blank_in_locale: "ne sme biti prazno"
       conflict_with_subscription_pricing: "Ni mogoče aktivirati, če je omogočeno \"dovoli spletno plačilo\"."
+      invalid_slug_format: "mora vsebovati samo male črke, številke in vezaje"
       conflict_with_registration_request: "Ni mogoče aktivirati, če je omogočena možnost \"dovoli zahtevo za registracijo prek obrazca\"."
       not_saved: Vašega računa ni bilo mogoče registrirati
   stripe_account_created:
@@ -242,6 +244,7 @@ sl:
       organization:
         multilingual: "Če je omogočeno, bo lahko upravitelj organizacije nastavil jezik sodelavca pri ustvarjanju. V nasprotnem primeru bo uporabljen privzeti jezik platforme."
       product:
+        slug: Slug je URL strani izdelka. Mora biti edinstven.
         product_access_period_in_days: Število dni, v katerih bo uporabnik imel dostop do izdelka.
         activation_date: "Datum, ko bo uporabnik aktiviran na Rise Up. Neaktiviran uporabnik ne uporablja licence. Velja samo za uporabnike, ki še niso aktivirani."
         main_video: "Videoposnetek YouTube ali Vimeo, ki bo prikazan na vrhu strani izdelka - URL pridobite iz YouTube -> Deli -> Vdelaj (samo URL)."
@@ -1094,6 +1097,7 @@ sl:
         price_with_tax_cents: Cena z davkom
       fundings:
         cpf: CPF
+      slug: "URL unique identifier"
       seo_title: SEO naslov
       og_title: OG naslov
       arguments: Prodajne točke
@@ -1924,6 +1928,7 @@ sl:
           price_with_tax_cents: Cena z davkom
         fundings:
           cpf: CPF
+        slug: URL unique identifier
         seo_title: SEO naslov
         og_title: OG naslov
         arguments: Prodajne točke
@@ -2760,6 +2765,7 @@ sl:
           price_with_tax_cents: Cena z davkom
         fundings:
           cpf: CPF
+        slug: URL unique identifier
         seo_title: SEO naslov
         og_title: OG naslov
         arguments: Prodajne točke
@@ -3928,6 +3934,7 @@ sl:
           price_with_tax_cents: Cena z davkom
         fundings:
           cpf: CPF
+        slug: URL unique identifier
         seo_title: SEO naslov
         og_title: OG naslov
         arguments: Prodajne točke

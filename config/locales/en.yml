@@ -130,6 +130,7 @@ en:
     ja: 'Japanese'
     ko: 'Korean'
     tr: 'Turkish'
+    ar: 'Arabic'
     zh-CN: 'Chinese (Simplified)'
     available_in: Available in
     self_translated:
@@ -217,6 +218,7 @@ en:
     messages:
       blank_in_locale: "can't be blank"
       conflict_with_subscription_pricing: "Can't be activated if 'allow online payment' is enabled"
+      invalid_slug_format: "must contain only lowercase letters, numbers, and hyphens"
       conflict_with_registration_request: "Can't be activated if 'allow registration request through form' is enabled"
       not_saved: We were unable to register your account
   stripe_account_created:
@@ -242,6 +244,7 @@ en:
       organization:
         multilingual: "If enabled, the organization manager will be able to set the language of the collaborator when creating them. Otherwise the default language of the platform will be used."
       product:
+        slug: The slug is the URL of the product page. It must be unique.
         product_access_period_in_days: The number of days during which the user will have access to the product.
         activation_date: "The date at which the user will be activated on Riseup. A user that is not activated doesnt consume a licence. Only works for user that are not already activated."
         main_video: "A YouTube or Vimeo video that will be displayed at the top of the product page - retrieve the URL from YouTube -> Share -> Embed (URL only)."
@@ -1102,6 +1105,7 @@ en:
         price_with_tax_cents: Price with tax
       fundings:
         cpf: CPF
+      slug: "URL unique identifier"
       seo_title: SEO Title
       og_title: OG Title
       arguments: Selling points

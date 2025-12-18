@@ -1,0 +1,171 @@
+sv:
+  maglev_preset:
+    pages:
+      new_organization:
+        title: "Ny organisation"
+        sections:
+          new_organization:
+            body: "Skapa din organisation för att hantera ditt teams lärandeprocess."
+      authors:
+        title: "Författare"
+        sections:
+          author_simple:
+            title: "Våra författare"
+            subtitle: "Möt experterna bakom vårt innehåll"
+      index:
+        title: "Hem"
+        sections:
+          shop_all_products:
+            title: "Alla produkter"
+            subtitle: "Upptäck vårt kompletta kursutbud"
+          hero_header_title:
+            image: "https://res.cloudinary.com/dockcyr0z/image/upload/v1742209280/samples/maglev/rise%20up%20content/Holding_Note_with_Elements_EN_whcpgk.png"
+            title: "Rise Up <b>-in</b> nehåll <b>splaylist</b> Det bästa inom e-learning i ett enda erbjudande!"
+            subtitle: "Med prenumerationstjänsten Rise Up Content kan du förbättra dina elevers inlärningsupplevelse genom riktad och interaktiv onlineutbildning."
+            cta: "Mer om oss"
+            cta_primary: "Se våra kurser"
+          content_image_description_list:
+            list_item_1:
+              title: "Vad är det?"
+              description: "Ett exklusivt Rise Up-erbjudande som låter dig skapa din perfekta spellista genom att välja det bästa innehållet från flera leverantörer –<b>allt i ett enda erbjudande!</b>"
+            list_item_2:
+              title: "Vem är den avsedd för?"
+              description: "För Rise Up-kunder som utbildar sina anställda internt och söker en flexibel, engagerande och optimerad e-learninglösning."
+          feature_process_list:
+            title: "Spellista"
+            subtitle: "Hur fungerar spellistor?"
+            description: "Erbjud innehåll som är anpassat till dina anställdas språk, nivå och inlärningstakt."
+            list_item_1:
+              title: "Välj ditt innehåll"
+              description: "Bläddra och välj minst 5 innehåll som bäst passar dina behov."
+            list_item_2:
+              title: "Testa dina val"
+              description: "Upplev det utvalda innehållet utan några förpliktelser och se om det passar dina behov."
+            list_item_3:
+              title: "Validera din spellista"
+              description: "Bekräfta dina val och få en personlig offert. Om det behövs kan du rådfråga vår expert för att finjustera din spellista."
+            list_item_4:
+              title: "Integration"
+              description: "När bekräftelsen har gjorts integrerar Rise Up din spellista direkt i din plattform så att du kan använda den omedelbart."
+          content_logos_list:
+            title: "Våra partners"
+            subtitle: "Våra bästa innehållsleverantörer"
+            cta: "Se alla partners"
+          content_logos_list_2:
+            title: "Våra kunder"
+            subtitle: "Betrodd av"
+          feature_key_points:
+            title: "Våra kärnvärden"
+            subtitle: "Utforska alla våra digitala presentationstjänster"
+            list_item_1:
+              title: "Universell och målinriktad"
+              description: "Erbjud innehåll som är anpassat till dina anställdas språk, nivå och inlärningstakt."
+            list_item_2:
+              title: "Plug-and-Play"
+              description: "Dra nytta av innehåll som snabbt och enkelt integreras i ditt Rise Up LMS/LXP."
+            list_item_3:
+              title: "Expert"
+              description: "Dra nytta av expertisen hos våra instruktionsdesigners och innehållsskapare."
+          feature_inline_details:
+            title: "Spellista"
+            subtitle: "Hur fungerar spellistor?"
+            description: "Erbjud innehåll som är anpassat efter dina anställdas språk, nivå och inlärningstakt. Erbjud innehåll som är anpassat efter dina anställdas språk, nivå och inlärningstakt. Erbjud innehåll som är anpassat efter dina anställdas språk, nivå och inlärningstakt. Erbjud innehåll som är anpassat efter dina anställdas språk, nivå och inlärningstakt. Erbjud innehåll som är anpassat efter dina anställdas språk, nivå och inlärningstakt. Erbjud innehåll som är anpassat efter dina anställdas språk, nivå och inlärningstakt."
+          shop_spotlight_courses:
+            title: "Kurser i fokus"
+            subtitle: "Läs mer om våra användares mest populära innehåll under månaden."
+            cta:
+              text: "Se alla kurser"
+              href: "#"
+            list_title: "Efterlevnad"
+            list_title_2: "Ledning och ledarskap"
+            list_title_3: "Teknisk"
+          shop_categories:
+            title: "Våra kategorier"
+            subtitle: "Lär känna alla kategorier"
+          feature_featured_course:
+            title: "Spotlight på en <b>toppkurs</b>"
+            description: "Upptäck och öva på lyssningstekniker för att förbättra ditt verbala och icke-verbala beteende. En extremt tvärgående färdighet som är användbar i alla situationer där man kommunicerar med andra människor."
+            cta:
+              text: "Läs mer"
+              href: "#"
+          content_video_and_description:
+            title: "Bättre kommunikation genom <b>aktivt lyssnande</b>"
+            description: "Upptäck och öva på lyssningstekniker för att förbättra ditt verbala och icke-verbala beteende. En extremt tvärgående färdighet som är användbar i alla situationer där man kommunicerar med andra människor."
+            cta:
+              text: "Läs mer"
+              href: "#"
+          all_products:
+            title: "Molnakademin"
+            subtitle: "Vi har utbildat dig i molntjänster i 30 år!"
+          testimonial_slider:
+            title: "Kundutlåtanden"
+            subtitle: "Vad folk säger om oss"
+          contact_content_image:
+            title: "Hitta rätt kurs för dig"
+            body: "Hitta enkelt den perfekta kursen för dina behov eller låt våra smarta rekommendationer guida dig till den bästa inlärningsupplevelsen."
+            cta_primary:
+              text: "Prova vårt innehåll"
+              href: "#"
+            cta_secondary:
+              text: "Kontakta oss"
+              href: "#"
+            contact_function: "Försäkringskonsult"
+            contact_us_title: "Kontakta oss"
+            skill_1:
+              title: "Mjuka färdigheter"
+            skill_2:
+              title: "Hårda färdigheter"
+            skill_3:
+              title: "Regleringskurser"
+          navbar_constrained:
+            blocks:
+              product: "Produkt"
+              product_1: "Produkt 1"
+              product_2: "Produkt 2"
+              team: "Team"
+          footer_01:
+            catch_phrase: "Förbereda medarbetare för karriärförändringar genom kompetensutveckling"
+            blocks:
+              ressources: "Resurser"
+              conditions_generales: "Allmänna villkor"
+              politique_confidentialite: "Integritetspolicy"
+              compte: "Konto"
+              deconnexion: "Logga ut"
+      contact:
+        title: "Kontakta oss"
+        sections:
+          contact_simple:
+            title: "Kontakta oss"
+            body: "Lorem ipsum..."
+            form_title: "Skicka ett meddelande"
+      select_account:
+        title: "Välj ett konto"
+        sections:
+          select_account:
+            title: "Välj vilken typ av konto du vill skapa"
+            individual_account_title: "Skapa ett individuellt konto"
+            individual_account_body: "Det individuella kontot gör det möjligt för dig att konsultera katalogen och köpa utbildningskurser för att utbilda dig själv."
+            team_account_title: "Skapa ett företagskonto"
+            team_account_body: "<strong>Varför skapa ett företagskonto?</strong>Ett företagskonto gör det möjligt för dig som teamledare att köpa flera utbildningskurser och tilldela var och en av dem till berörda medarbetare. <br> <strong>Hur registrerar du ditt team?</strong> Alla köpta utbildningskurser listas på ditt konto. När du har angett dina teammedlemmars uppgifter (efternamn, förnamn, e-postadress) får de ett e-postmeddelande så att de kan följa de utbildningskurser du har tilldelat dem."
+            existing_account_title: "Har du redan ett konto? Logga in"
+            existing_account_body: ""
+          account_01:
+            title: "Välj vilken typ av konto du vill skapa"
+            individual_account_title: "Skapa ett individuellt konto"
+            individual_account_body: ""
+            team_account_title: "Skapa ett företagskonto"
+            team_account_body: ""
+            existing_account_title: "Har du redan ett konto? Logga in"
+            existing_account_body: ""
+      terms:
+        title: "Allmänna villkor"
+        sections:
+          text_left:
+            title: "Allmänna villkor"
+            body: "Lorem ipsum..."
+      privacy_policy:
+        title: "Integritetspolicy"
+        sections:
+          text_left:
+            title: "Integritetspolicy"
+            body: "Lorem ipsum..."

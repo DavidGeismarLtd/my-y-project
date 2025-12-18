@@ -1,0 +1,616 @@
+lb:
+  maglev:
+    prompts:
+      translate_page:
+        translate_text: "Iwwersetzt de folgenden Text op %{language_code}: #{text}"
+    themes:
+      classic:
+        categories:
+          accounts:
+            name: "Konten"
+          authors:
+            name: "Auteuren"
+          categories:
+            name: "Kategorien"
+          contacts:
+            name: "Kontakter"
+          contents:
+            name: "Inhalter"
+          ctas:
+            name: "Call to Actions"
+          features:
+            name: "Funktiounen"
+          footers:
+            name: "Fousszeilen"
+          headers:
+            name: "Headeren"
+          heroes:
+            name: "Helden"
+          highlights:
+            name: "Highlights"
+          logo_clouds:
+            name: "Logo Clouds"
+          navbars:
+            name: "Navigatiounsbarren"
+          news:
+            name: "Neiegkeeten"
+          shop:
+            name: "Shop"
+          stats:
+            name: "Statistiken"
+          testimonials:
+            name: "Referenzen"
+        style:
+          settings:
+            primary_font: "Primär Schrëft"
+            tag_background_color: "Tag Hannergrondfaarf (geschwënn)"
+            tag_text_color: "Tag Textfaarf (geschwënn)"
+            callback_modal_divider: "Modal"
+            base_text_color: "Basistextfaarf"
+            btn_primary_divider: "Primäre Knäppchen"
+            btn_primary_hint: "Beispiller vu primäre Knäppercher: Entdecken, elo kafen"
+            btn_primary_background_color: "Hannergrondfaarf"
+            btn_primary_text_color: "Textfaarf"
+            btn_secondary_divider: "Sekundäre Knäppchen"
+            btn_secondary_hint: "Beispill vu sekundäre Knäppchen: An de Won leeën"
+            btn_secondary_background_color: "Hannergrondfaarf"
+            btn_secondary_text_color: "Textfaarf"
+            btn_tertiary_divider: "Tertiäre Knäppchen"
+            btn_tertiary_hint: "Beispill vun tertiäre Knäppchen: An de Won goen"
+            btn_tertiary_background_color: "Hannergrondfaarf"
+            btn_tertiary_text_color: "Textfaarf"
+            background_gradient_divider: "Gradient"
+            background_gradient_hint: "Beispillsäiten: Startsäit, Kaart mat Formatiounsziler"
+            background_gradient_start: "Startfaarf"
+            background_gradient_end: "Ennfaarf"
+            text_color_on_gradient: "Textfaarf op Gradient"
+        sections:
+          navbar_simple:
+            name: "Header"
+            settings:
+              with_cart: "Mam Won"
+              logo: "Logo"
+              mobile_logo: "Mobile Logo"
+              display_search: "Sich uweisen"
+              hide_login: "Login ausblenden"
+              sticky_navbar: "Pappeg Navigatiounsbar"
+            blocks:
+              label: "Menü"
+              menu_link:
+                label: "Etikett"
+                link: "Link"
+              child_link:
+                label: "Etikett"
+                link: "Link"
+                icon: "Ikon"
+          navbar_constrained:
+            name: "Navbar Constrained"
+            settings:
+              with_cart: "Mam Akaafswagen"
+              logo: "Logo"
+              mobile_logo: "Mobile Logo"
+              display_search: "Sich uweisen"
+              with_currency: "Mat Währung"
+              login_link: "Login Link"
+              hide_login: "Login ausblenden"
+              sticky_navbar: "Pappeg Navigatiounsbar"
+            blocks:
+              label: "Menü"
+              menu_link:
+                label: "Etikett"
+                link: "Link"
+              child_link:
+                label: "Etikett"
+                link: "Link"
+                icon: "Ikon"
+              side_link:
+                label: "Etikett"
+                link: "Link"
+              side_child_link:
+                label: "Etikett"
+                link: "Link"
+                icon: "Ikon"
+          shop_all_products:
+            name: "All Produkter"
+            settings:
+              header_gradient_start: "Header Gradient Start"
+              header_gradient_end: "Enn vum Headergradient"
+              title_color: "Titelfaarw"
+              subtitle_color: "Ënnertitelfaarw"
+              with_text: "Mat Text"
+              title: "Titel"
+              subtitle: "Ënnertitel"
+              display_filters: "Filter weisen?"
+            blocks:
+              label: "Produkter"
+              list_item:
+                settings:
+                  product: "Produkt"
+          content_text_left:
+            name: "Einfachen Text"
+            settings:
+              with_large_padding: "Mat groussem Padding"
+              gradient_start: "Gradient start"
+              gradient_end: "Gradient-Enn"
+              size: "Gréisst"
+              title: "Titel"
+              background_image: "Hannergrondbild"
+              gradient_opacity: "Gradient-Opazitéit"
+              title_color: "Titelfaarw"
+              body: "Text"
+              body_color: "Kierperfaarf"
+          select_account:
+            name: "Wielt e Kont"
+            settings:
+              title: "Titel"
+              individual_account_divider: "Individuelle Kont"
+              individual_account_title: "Titel vum individuelle Kont"
+              individual_account_body: "Text vum individuelle Kont"
+              team_account_divider: "Team-Kont"
+              team_account_title: "Titel vum Equipe-Kont"
+              team_account_body: "Text vum Equipe-Kont"
+              existing_account_divider: "Bestehend Kont"
+              existing_account_title: "Titel vum existente Kont"
+              existing_account_body: "Text vum existente Kont"
+          contact_simple:
+            name: "Kontaktéiert eis"
+            settings:
+              title: "Titel"
+              body: "Text"
+              form_title: "Titel vum Formulaire"
+          footer_01:
+            name: "Footer"
+            settings:
+              text_color: "Textfaarf"
+              catch_phrase: "Slogan"
+              logo: "Logo"
+            blocks:
+              menu_link: "Menü Link"
+              social_media: "Sozial Medien"
+              menu_link_settings:
+                label: "Etikett"
+                link: "URL"
+              social_media_settings:
+                icon: "Ikon"
+                url: "URL"
+          hero_split_with_image:
+            name: "Opgedeelt mat Bild"
+            settings:
+              spacing_size: "Ofstandgréisst"
+              gradient_start: "Gradient Start"
+              gradient_end: "Gradient Enn"
+              size: "Gréisst"
+              show_primary_cta: "Primär CTA weisen"
+              show_secondary_cta: "Sekundär CTA weisen"
+              primary_cta_link: "Primäre CTA-Link"
+              secondary_cta_link: "Sekundäre CTA-Link"
+              image: "Bild"
+              image_contained: "Bild enthalen"
+              title: "Titel"
+              subtitle: "Ënnertitel"
+              body: "Textkierper"
+              title_color: "Titelfaarw"
+              subtitle_color: "Ënnertitelfaarw"
+              body_color: "Textkierperfaarf"
+            accessibility:
+              section_label: "Hero Sektioun"
+              buttons_group_label: "Aktiounsknäppercher"
+              image_alt: "Hero Illustratioun"
+          author_simple:
+            name: "Auteuren #1"
+            settings:
+              gradient_start: "Gradient Start"
+              gradient_end: "Gradient Enn"
+              size: "Gréisst"
+              title_color: "Titelfaarw"
+              subtitle_color: "Ënnertitelfaarw"
+              title: "Titel"
+              subtitle: "Ënnertitel"
+          all_categories:
+            name: "All Kategorien"
+            settings:
+              with_text: "Mat Text"
+              title: "Titel"
+              subtitle: "Ënnertitel"
+          shop_featured_products:
+            name: "Ausgewielte Produiten"
+            settings:
+              gradient_start: "Gradient Start"
+              gradient_end: "Gradient Enn"
+              size: "Gréisst"
+              header_gradient_start: "Headergradient Start"
+              header_gradient_end: "Headergradient Enn"
+              with_text: "Mat Text"
+              title: "Titel"
+              title_color: "Titelfaarw"
+              subtitle: "Ënnertitel"
+              subtitle_color: "Ënnertitelfaarw"
+          content_text_centered:
+            name: "Text zentréiert"
+            settings:
+              spacing_size: "Ofstandgréisst"
+              gradient_start: "Gradient Start"
+              gradient_end: "Gradient Enn"
+              size: "Gréisst"
+              background_image: "Hannergrondbild"
+              gradient_opacity: "Gradient-Opazitéit"
+              title: "Titel"
+              body: "Textkierper"
+              title_color: "Titelfaarw"
+              body_color: "Kierperfaarf"
+          content_video:
+            name: "Inhaltsvideo"
+            settings:
+              spacing_size: "Ofstandgréisst"
+              gradient_start: "Gradient Start"
+              gradient_end: "Gradient Enn"
+              size: "Gréisst"
+              gradient_opacity: "Gradient-Opazitéit"
+              video_url: "Video URL"
+          text_and_image:
+            name: "Text a Medien"
+            settings:
+              gradient_start: "Gradient Start"
+              gradient_end: "Gradient Enn"
+              size: "Textgréisst"
+              layout: "Layout"
+              spacing_size: "Ofstandgréisst"
+              title: "Titel"
+              subtitle: "Ënnertitel"
+              text: "Beschreiwung"
+              image: "Bild"
+              video_url: "Video URL"
+              video_autoplay: "Video Autoplay"
+              video_loop: "Video Loop"
+              show_primary_cta: "Primär CTA weisen"
+              primary_cta_link: "Primäre CTA-Link"
+              title_color: "Titelfaarf"
+              subtitle_color: "Ënnertitelfaarf"
+              text_color: "Textfaarf"
+            select_options:
+              layout:
+                image-right: "Bild(er) Riets"
+                image-left: "Bild(er) Lénks"
+            accessibility:
+              section_label: "Inhaltssektioun"
+              image_alt: "Inhaltsillustratioun"
+              video_title: "Inhaltsvideo"
+          title_and_paragraph:
+            name: "Titel a Paragraf"
+            settings:
+              gradient_start: "Gradient Start"
+              gradient_end: "Gradient Enn"
+              size: "Textgréisst"
+              spacing_size: "Ofstandgréisst"
+              title: "Titel"
+              center_text: "Text zentréieren"
+              text: "Text"
+              title_color: "Titelfaarf"
+              text_color: "Textfaarf"
+            accessibility:
+              section_label: "Inhaltssektioun"
+          full_width_image:
+            name: "Bild a voller Breet"
+            settings:
+              gradient_start: "Gradient Start"
+              gradient_end: "Gradient Enn"
+              size: "Gréisst"
+              image: "Bild"
+              image_fit: "Bildupassung"
+              image_alignment: "Bildausriichtung"
+          new_organization:
+            name: "Nei Organisatioun"
+            settings:
+              title: "Titel"
+              body: "Textkierper"
+          contact_split_with_pattern:
+            name: "Kontaktaufdeelung mat Muster"
+            settings:
+              size: "Textgréisst"
+              spacing_size: "Ofstandgréisst"
+              title: "Titel"
+              subtitle: "Ënnertitel"
+              address: "Adress"
+              email: "E-Mail"
+              phone: "Telefonsnummer"
+              button_text: "Knäppchentext"
+            form:
+              first_name: "Virnumm"
+              last_name: "Familljennumm"
+              email: "E-Mail"
+              phone_number: "Telefonsnummer"
+              message: "Message"
+            accessibility:
+              section_label: "Kontaktesektioun"
+              contact_info_label: "Kontaktinformatioun"
+              form_label: "Kontaktformular"
+          contact_with_image:
+            name: "Kontakt mat Bild"
+            settings:
+              gradient_start: "Gradient Start"
+              gradient_end: "Gradient Enn"
+              size: "Textgréisst"
+              spacing_size: "Ofstandgréisst"
+              title: "Titel"
+              subtitle: "Ënnertitel"
+              layout: "Layout"
+              image: "Bild"
+              button_text: "Knäppchen Text"
+              title_color: "Titelfaarf"
+              subtitle_color: "Ënnertitel-Faarf"
+              text_color: "Textfaarf"
+            form:
+              first_name: "Virnumm"
+              last_name: "Familljennumm"
+              email: "E-Mail"
+              phone_number: "Telefonsnummer"
+              message: "Message"
+              send_message: "Message schécken"
+            accessibility:
+              section_label: "Kontaktesektioun"
+              form_label: "Kontaktformular"
+              image_alt: "Kontakt Illustratioun"
+          footer_02:
+            name: "Fousszeil #2"
+            settings:
+              caption: "Ënnerschrëft"
+              gradient_start: "Gradient Start"
+              gradient_end: "Gradient Enn"
+              size: "Gréisst"
+          cta_simple_centered:
+            name: "CTA einfach zentréiert"
+            settings:
+              with_large_padding: "Mat grousser Polsterung"
+              gradient_start: "Gradient Start"
+              gradient_end: "Gradient Enn"
+              size: "Textgréisst"
+              spacing_size: "Ofstandgréisst"
+              show_primary_cta: "Primär CTA weisen"
+              show_secondary_cta: "Sekundär CTA weisen"
+              title: "Titel"
+              title_color: "Titelfaarw"
+              subtitle_color: "Ënnertitelfaarw"
+              subtitle: "Ënnertitel"
+            accessibility:
+              section_label: "Call to action Sektioun"
+              buttons_group_label: "Aktiounsknäppercher"
+          cta_simple_centered_on_light_brand:
+            name: "CTA einfach zentréiert op hell Mark"
+            settings:
+              with_large_padding: "Mat grousser Polsterung"
+              gradient_start: "Gradient Start"
+              gradient_end: "Gradient Enn"
+              size: "Textgréisst"
+              spacing_size: "Ofstandgréisst"
+              show_primary_cta: "Primär CTA weisen"
+              show_secondary_cta: "Sekundär CTA weisen"
+              title: "Titel"
+              title_color: "Titelfaarw"
+              subtitle_color: "Ënnertitelfaarw"
+              subtitle: "Ënnertitel"
+            accessibility:
+              section_label: "Call to action Sektioun"
+              buttons_group_label: "Aktiounsknäppercher"
+          cta_simple_justified_on_light_brand:
+            name: "CTA einfach justifiéiert op hell Mark"
+            settings:
+              with_large_padding: "Mat grousser Polsterung"
+              gradient_start: "Gradient Start"
+              gradient_end: "Gradient Enn"
+              size: "Textgréisst"
+              spacing_size: "Ofstandgréisst"
+              title: "Titel"
+              title_color: "Titelfaarw"
+              secondary_cta: "Sekundär CTA"
+            accessibility:
+              section_label: "Call to action Sektioun"
+              buttons_group_label: "Aktiounsknäppercher"
+          cta_split_with_image:
+            name: "CTA Aufdeelung mat Bild"
+            settings:
+              with_large_padding: "Mat grousser Polsterung"
+              gradient_start: "Gradient Start"
+              gradient_end: "Gradient Enn"
+              size: "Textgréisst"
+              spacing_size: "Ofstandgréisst"
+              show_primary_cta: "Primär CTA weisen"
+              show_secondary_cta: "Sekundär CTA weisen"
+              title_color: "Titelfaarw"
+              title: "Titel"
+            accessibility:
+              section_label: "Call to action Sektioun"
+              buttons_group_label: "Aktiounsknäppercher"
+              image_alt: "Call to action Illustratioun"
+          underline_cta:
+            name: "CTA ënnersträichen"
+            settings:
+              spacing_size: "Ofstandgréisst"
+            blocks:
+              label: "CTA Bléck"
+              list_item:
+                title: "Titel"
+                description: "Beschreiwung"
+                link: "Link"
+          feature_simple:
+            name: "Funktioun einfach"
+            settings:
+              gradient_start: "Gradient Start"
+              gradient_end: "Gradient Enn"
+              size: "Textgréisst"
+              spacing_size: "Ofstandgréisst"
+              title: "Titel"
+              subtitle: "Ënnertitel"
+              title_color: "Titelfaarw"
+              subtitle_color: "Ënnertitelfaarw"
+            blocks:
+              label: "Funktioun"
+              feature:
+                title: "Titel"
+                title_color: "Titelfaarf"
+                description: "Beschreiwung"
+                description_color: "Beschreiwungsfaarf"
+            accessibility:
+              section_label: "Fonctiounssektioun"
+              features_list_label: "Lëscht vun de Funktiounen"
+          header_simple:
+            name: "Header einfach"
+            settings:
+              gradient_start: "Gradient Start"
+              gradient_end: "Gradient Enn"
+              size: "Textgréisst"
+              spacing_size: "Ofstandgréisst"
+              gradient_opacity: "Gradient Opazitéit"
+              title_color: "Titelfaarf"
+              subtitle_color: "Ënnertitelfaarf"
+              background_image: "Hannergrondbild"
+              title: "Titel"
+              with_large_padding: "Mat grousser Polsterung"
+              subtitle: "Ënnertitel"
+            accessibility:
+              section_label: "Säitenheader"
+          header_with_stats:
+            name: "Header mat Statistiken"
+            settings:
+              title: "Titel"
+              subtitle: "Ënnertitel"
+              background_image: "Hannergrondbild"
+              gradient_start: "Gradient Start"
+              gradient_end: "Gradient Enn"
+              size: "Gréisst"
+              gradient_opacity: "Gradient Opazitéit"
+              title_color: "Titelfaarf"
+              subtitle_color: "Ënnertitelfaarf"
+            blocks:
+              links:
+                link: "Link"
+              stat:
+                title: "Titel"
+          highlight_simple:
+            name: "Highlight einfach"
+            settings:
+              spacing_size: "Ofstandgréisst"
+              gradient_start: "Gradient Start"
+              gradient_end: "Gradient Enn"
+              size: "Gréisst"
+              title: "Titel"
+              title_color: "Titelfaarf"
+            blocks:
+              label: "Highlight"
+              highlight:
+                title: "Titel"
+                title_color: "Titelfaarf"
+                background_color: "Hannergrondfaarf"
+          logo_cloud_simple_with_heading:
+            name: "Logo Cloud einfach mat Iwwerschrëft"
+            settings:
+              with_large_padding: "Mat grousser Polsterung"
+              gradient_start: "Gradient Start"
+              gradient_end: "Gradient Enn"
+              size: "Textgréisst"
+              spacing_size: "Ofstandgréisst"
+              with_title: "Titel weisen"
+              title: "Titel"
+              title_color: "Titelfaarf"
+            blocks:
+              label: "Logo"
+              logo:
+                image: "Bild"
+                link: "Link"
+            accessibility:
+              section_label: "Partner Logoen Sektioun"
+              logos_list_label: "Lëscht vu Partnerlogoen"
+              logo_alt: "Partner Logo"
+          new_latest:
+            name: "Neisten Neiegkeeten"
+            settings:
+              title: "Titel"
+            blocks:
+              label: "Neiegkeeten"
+              news:
+                image: "Bild"
+                title: "Titel"
+                category: "Kategorie"
+                date: "Datum"
+                title_color: "Titelfaarw"
+                link: "Link"
+          our_latest_news:
+            name: "Eis lescht Neiegkeeten"
+            settings:
+              title: "Titel"
+            blocks:
+              label: "Neiegkeeten Artikelen"
+              list_item:
+                image: "Bild"
+                date: "Datum"
+                tag: "Tag"
+                title: "Titel"
+                description: "Beschreiwung"
+                profile_picture: "Profilbild"
+                author_name: "Auteuren Numm"
+                author_function: "Auteuren Funktioun"
+          stat_simple:
+            name: "Stat einfach"
+            settings:
+              gradient_start: "Gradient Start"
+              gradient_end: "Gradient Enn"
+              size: "Textgréisst"
+              spacing_size: "Ofstandgréisst"
+            blocks:
+              label: "Statistik"
+              stat:
+                title_color: "Titelfaarw"
+                description_color: "Beschreiwungsfaarf"
+                icon_color: "Ikonfaarf"
+                icon: "Ikon"
+                title: "Titel"
+                description: "Beschreiwung"
+          testimonial_side_by_side:
+            name: "Testimonial Säit un Säit"
+            settings:
+              size: "Textgréisst"
+              spacing_size: "Ofstandgréisst"
+            blocks:
+              label: "Referenz"
+              testimonial:
+                content: "Inhalt"
+                avatar: "Avatar"
+                company_logo: "Firma Logo"
+                full_name: "Vollen Numm"
+                job_title: "Beruffsbezeechnung"
+            accessibility:
+              section_label: "Referenzsektioun"
+              testimonials_list_label: "Clientsberichter"
+              company_logo_alt: "Firma Logo"
+              avatar_alt: "Clientfoto"
+          testimonial_with_large_avatar:
+            name: "Testimonial mat groussem Avatar"
+            settings:
+              size: "Textgréisst"
+              spacing_size: "Ofstandgréisst"
+              content: "Inhalt"
+              avatar: "Avatar"
+              full_name: "Ganzen Numm"
+              job_title: "Beruffstitel"
+            accessibility:
+              section_label: "Testimonial Sektioun"
+              avatar_alt: "Clientfoto"
+          text_and_image_text_right_image_left:
+            name: "Text a Bild Einfach"
+            settings:
+              gradient_start: "Gradient Start"
+              gradient_end: "Gradient Enn"
+              layout: "Layout"
+              size: "Textgréisst"
+              spacing_size: "Ofstandgréisst"
+              title_color: "Titelfaarf"
+              description_color: "Beschreiwungsfaarf"
+              image: "Bild"
+              video_url: "Video URL"
+              video_autoplay: "Video Autoplay"
+              video_loop: "Video Loop"
+              title: "Titel"
+              description: "Beschreiwung"
+            accessibility:
+              section_label: "Inhaltssektioun"
+              image_alt: "Inhaltsillustratioun"
+              video_title: "Inhaltsvideo"

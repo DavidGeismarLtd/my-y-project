@@ -130,6 +130,7 @@ it:
     ja: 'Giapponese'
     ko: 'Coreano'
     tr: 'Turco'
+    ar: 'Arabo'
     zh-CN: 'Cinese (semplificato)'
     available_in: Disponibile in
     self_translated:
@@ -217,6 +218,7 @@ it:
     messages:
       blank_in_locale: "non può essere vuoto"
       conflict_with_subscription_pricing: "Non può essere attivato se è abilitato \"Consenti pagamento online\""
+      invalid_slug_format: "deve contenere solo lettere minuscole, numeri e trattini"
       conflict_with_registration_request: "Non può essere attivato se è abilitato \"Consenti richiesta di registrazione tramite modulo\""
       not_saved: Non siamo riusciti a registrare il tuo account
   stripe_account_created:
@@ -242,6 +244,7 @@ it:
       organization:
         multilingual: "Se abilitato, il responsabile dell'organizzazione potrà impostare la lingua del collaboratore durante la creazione. In caso contrario, verrà utilizzata la lingua predefinita della piattaforma."
       product:
+        slug: Lo slug è l'URL della pagina del prodotto. Deve essere univoco.
         product_access_period_in_days: Il numero di giorni durante i quali l'utente avrà accesso al prodotto.
         activation_date: "La data in cui l'utente verrà attivato su Riseup. Un utente che non è attivato non consuma una licenza. Funziona solo per gli utenti che non sono già attivati."
         main_video: "Un video YouTube o Vimeo che verrà visualizzato nella parte superiore della pagina del prodotto: recupera l'URL da YouTube -> Condividi -> Incorpora (solo URL)."
@@ -1094,6 +1097,7 @@ it:
         price_with_tax_cents: Prezzo con tasse
       fundings:
         cpf: CPF
+      slug: "Identificatore univoco URL"
       seo_title: Titolo SEO
       og_title: Titolo OG
       arguments: Punti vendita
@@ -1924,6 +1928,7 @@ it:
           price_with_tax_cents: Prezzo con tasse
         fundings:
           cpf: CPF
+        slug: Identificatore univoco URL
         seo_title: Titolo SEO
         og_title: Titolo OG
         arguments: Punti vendita
@@ -2760,6 +2765,7 @@ it:
           price_with_tax_cents: Prezzo con tasse
         fundings:
           cpf: CPF
+        slug: Identificatore univoco URL
         seo_title: Titolo SEO
         og_title: Titolo OG
         arguments: Punti vendita
@@ -3812,6 +3818,7 @@ it:
           price_with_tax_cents: Prezzo con tasse
         fundings:
           cpf: CPF
+        slug: Identificatore univoco URL
         seo_title: Titolo SEO
         og_title: Titolo OG
         arguments: Punti vendita
@@ -4001,7 +4008,7 @@ it:
         subject: "La tua richiesta è stata approvata con riserva di pagamento"
         title: "La tua richiesta è stata approvata con riserva di pagamento"
         greeting: "Ciao %{customer_name},"
-        message: "La tua richiesta per la formazione %{learning_items_titles} è stata approvata. Ora puoi procedere al pagamento per accedere alla tua formazione"
+        message: "La tua richiesta per la formazione %{learning_items_titles} è stata approvata. Ora puoi procedere al pagamento"
         button_text: "Paga ora"
       request_approved:
         subject: "La tua richiesta è stata approvata"

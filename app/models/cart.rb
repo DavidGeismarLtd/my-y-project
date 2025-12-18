@@ -36,10 +36,17 @@ class Cart
   end
 
   def total_without_tax_cents
+    return 0 if cart_items.empty?
+
+    # Determine the target currency based on the first item's actual display currency
+    first_item = cart_items.first
+    first_price_result = FetchDisplayPriceService.call(first_item.product, first_item.currency)
+    target_currency = first_price_result[:currency_code]
+
     @total ||= cart_items.reduce(0) do |total, item|
-      total + (
-        FetchDisplayPriceService.call(item.product, item.currency) * item.quantity.to_i
-      )
+      # Use the same currency for all items to ensure consistent calculation
+      price_result = FetchDisplayPriceService.call(item.product, target_currency)
+      total + (price_result[:price_cents] * item.quantity.to_i)
     end
   end
 
@@ -48,12 +55,18 @@ class Cart
   end
 
   def items_for_gtm
+    return [] if cart_items.empty?
+
+    # Use the same currency as the cart display currency for consistency
+    target_currency = display_currency || account.default_currency_code
+
     @items_for_gtm ||= cart_items.map do |item|
+      price_result = FetchDisplayPriceService.call(item.product, target_currency)
       {
         item_id: item.product.id,
         item_name: item.product.yunoo_title,
-        currency:,
-        price: FetchDisplayPriceService.call(item.product, item.currency),
+        currency: price_result[:currency_code],
+        price: price_result[:price_cents],
         quantity: 1
       }
     end
@@ -61,5 +74,14 @@ class Cart
 
   def includes_product(product_id)
     cart_items.map(&:product_id).include?(product_id)
+  end
+
+  def display_currency
+    # Return the currency of the first item after FetchDisplayPriceService fallback logic
+    return account.default_currency_code if cart_items.empty?
+
+    first_item = cart_items.first
+    price_result = FetchDisplayPriceService.call(first_item.product, first_item.currency)
+    price_result[:currency_code]
   end
 end

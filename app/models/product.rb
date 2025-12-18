@@ -63,7 +63,7 @@
 
 # TO DO add validation
 # if stripe invoicing system you are not allowed to request_for_invoice
-# 
+#
 class Product < ApplicationRecord
   include ProductRecommendationsSupport
   include CustomFieldSupport
@@ -123,7 +123,7 @@ class Product < ApplicationRecord
     greater_than_or_equal_to: 1,
     allow_nil: true
   }
-  validate :activation_date_in_future, if: -> { activation_date.present? } 
+  validate :activation_date_in_future, if: -> { activation_date.present? }
   validates :sessions_selection_mode,
             inclusion: { in: [nil, 'automatic_earliest_start_date_with_future_end_date',
                               'automatic_next_earliest_future_start_date', 'display_sessions_with_future_end_date', 'display_sessions_with_future_start_date', 'custom'] }
@@ -145,7 +145,7 @@ class Product < ApplicationRecord
   scope :recent_first, -> {
     order(created_at: :desc)
   }
-  
+
   has_many :tickets, dependent: :nullify
   # TODO: this should be better named to make a distinction
   # between custom product display sessions or path sessions
@@ -535,8 +535,8 @@ class Product < ApplicationRecord
   end
 
   def to_param
-    # the expression (id && id.to_s) is the original active record implementation
-    ::FriendlyId::Disabler.disabled? ? id&.to_s : super
+    #  in the context of admin
+    ::FriendlyId::Disabler.disabled? ? id&.to_s : slug
   end
 
 

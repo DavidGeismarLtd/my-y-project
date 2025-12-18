@@ -130,6 +130,7 @@ lt:
     ja: 'Japonų'
     ko: 'Korėjiečių'
     tr: 'Turkų'
+    ar: 'Arabų'
     zh-CN: 'Kinų (supaprastinta)'
     available_in: Prieinama
     self_translated:
@@ -217,6 +218,7 @@ lt:
     messages:
       blank_in_locale: "negali būti tuščias"
       conflict_with_subscription_pricing: "Negalima aktyvuoti, jei įjungtas \"leisti mokėjimą internetu\""
+      invalid_slug_format: "turi būti tik mažosios raidės, skaičiai ir brūkšneliai"
       conflict_with_registration_request: "Negalima aktyvuoti, jei įjungtas \"leisti registracijos užklausą per formą\""
       not_saved: Nepavyko užregistruoti jūsų paskyros
   stripe_account_created:
@@ -242,6 +244,7 @@ lt:
       organization:
         multilingual: "Jei įgalinta, organizacijos valdytojas galės nustatyti bendradarbio kalbą, kai jį kurs. Kitu atveju bus naudojama numatytoji platformos kalba."
       product:
+        slug: Trumpinys yra produkto puslapio URL. Jis turi būti unikalus.
         product_access_period_in_days: Dienų skaičius, per kurį vartotojas turės prieigą prie produkto.
         activation_date: "Vartotojo aktyvinimo \"Riseup\" platformoje data. Neaktyvintas vartotojas nenaudoja licencijos. Veikia tik su vartotojais, kurie dar nėra aktyvuoti."
         main_video: "\"YouTube\" arba \"Vimeo\" vaizdo įrašas, kuris bus rodomas produkto puslapio viršuje - gaukite URL iš \"YouTube\" -> Bendrinti -> Įterpti (tik URL)."
@@ -1094,6 +1097,7 @@ lt:
         price_with_tax_cents: Kaina su mokesčiais
       fundings:
         cpf: CPF
+      slug: "URL unique identifier"
       seo_title: SEO pavadinimas
       og_title: OG pavadinimas
       arguments: Pardavimo argumentai
@@ -1924,6 +1928,7 @@ lt:
           price_with_tax_cents: Kaina su mokesčiais
         fundings:
           cpf: CPF
+        slug: URL unique identifier
         seo_title: SEO pavadinimas
         og_title: OG pavadinimas
         arguments: Pardavimo argumentai
@@ -2760,6 +2765,7 @@ lt:
           price_with_tax_cents: Kaina su mokesčiais
         fundings:
           cpf: CPF
+        slug: URL unique identifier
         seo_title: SEO pavadinimas
         og_title: OG pavadinimas
         arguments: Pardavimo argumentai
@@ -3928,6 +3934,7 @@ lt:
           price_with_tax_cents: Kaina su mokesčiais
         fundings:
           cpf: CPF
+        slug: URL unique identifier
         seo_title: SEO pavadinimas
         og_title: OG pavadinimas
         arguments: Pardavimo argumentai

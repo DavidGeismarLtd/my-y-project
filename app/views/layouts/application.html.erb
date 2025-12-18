@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="<%= I18n.locale %>">
+<html lang="<%= I18n.locale %>" <%= html_dir_attribute %>>
   <head>
     <title><%= yield(:title).present? ?  yield(:title) : default_title %></title>
 
@@ -11,18 +11,18 @@
     <meta property="og:image" content="<%= yield(:og_image).present? ?  yield(:og_image) : default_image %>" />
     <meta property="og:type" content="<%= yield(:og_type).present? ?  yield(:og_type) : default_og_type %>">
     <meta property="og:locale" content="<%= I18n.locale %>">
-            
+
     <%= render 'shared/head' %>
-    
+
     <%= yield :head %>
   </head>
 
-  <body data-locale="<%= I18n.locale %>" data-env="<%= Rails.env %>" data-controller= 'lazyload'>
+  <body data-locale="<%= I18n.locale %>" data-env="<%= Rails.env %>" data-controller="lazyload">
     <%= render 'layouts/style_config' %>
-    
+
     <% if hybrid_maglev_page? %>
       <%= render 'shared/google_tag_manager_no_script' %>
-  
+
       <main data-maglev-dropzone>
         <%= raw render_maglev_sections %>
       </main>

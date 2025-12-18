@@ -45,7 +45,9 @@ class ProductsController < ApplicationController
 
     @current_cart_has_product = current_cart_has_product?
     @recommendations = product.recommended_products
-    @local_price = FetchDisplayPriceService.call(product, helpers.current_currency.code)
+    price_result = FetchDisplayPriceService.call(product, helpers.current_currency.code)
+    @local_price = price_result[:price_cents]
+    @display_currency = price_result[:currency_code]
   end
 
   private
@@ -57,13 +59,12 @@ class ProductsController < ApplicationController
   def product
     @product ||= Product
                  .includes(show_page_associations)
-                 .friendly
                  .published_in_locale
-                 .find(params[:id])
+                 .find_by(slug: params[:id])
   end
 
   def show_page_associations
-    product = Product.friendly.find(params[:id])
+    product = Product.find_by(slug: params[:id])
     if product.learning_item&.has_course_content?
       return Product.show_page_associations.push(
         { learning_item: product.learning_item.preload_course_content_associations }

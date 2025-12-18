@@ -130,6 +130,7 @@ ro:
     ja: 'Japoneză'
     ko: 'Coreeană'
     tr: 'Turcă'
+    ar: 'Arabă'
     zh-CN: 'Chineză (simplificată)'
     available_in: Disponibil în
     self_translated:
@@ -217,6 +218,7 @@ ro:
     messages:
       blank_in_locale: "nu poate fi necompletat"
       conflict_with_subscription_pricing: "Nu poate fi activat dacă este activată opțiunea „permiteți plata online”"
+      invalid_slug_format: "trebuie să conțină doar litere mici, cifre și cratime"
       conflict_with_registration_request: "Nu poate fi activat dacă este activată opțiunea „permiteți cererea de înregistrare prin formular”"
       not_saved: Nu am putut să vă înregistrăm contul
   stripe_account_created:
@@ -242,6 +244,7 @@ ro:
       organization:
         multilingual: "Dacă este activată, administratorul organizației va putea seta limba colaboratorului atunci când îl creează. În caz contrar, va fi utilizată limba implicită a platformei."
       product:
+        slug: Slug-ul este URL-ul paginii produsului. Trebuie să fie unic.
         product_access_period_in_days: Numărul de zile în care utilizatorul va avea acces la produs.
         activation_date: "Data la care utilizatorul va fi activat pe Riseup. Un utilizator care nu este activat nu consumă o licență. Funcționează doar pentru utilizatorii care nu sunt deja activați."
         main_video: "Un videoclip YouTube sau Vimeo care va fi afișat în partea de sus a paginii produsului - preluați adresa URL din YouTube -> Distribuiți -> Încorporați (numai adresa URL)."
@@ -1094,6 +1097,7 @@ ro:
         price_with_tax_cents: Preț cu TVA
       fundings:
         cpf: CPF
+      slug: "Identificator unic URL"
       seo_title: Titlu SEO
       og_title: Titlu OG
       arguments: Puncte de vânzare
@@ -1924,6 +1928,7 @@ ro:
           price_with_tax_cents: Preț cu TVA
         fundings:
           cpf: CPF
+        slug: Identificator unic URL
         seo_title: Titlu SEO
         og_title: Titlu OG
         arguments: Avantaje
@@ -2760,6 +2765,7 @@ ro:
           price_with_tax_cents: Preț cu TVA
         fundings:
           cpf: CPF
+        slug: Identificator unic URL
         seo_title: Titlu SEO
         og_title: Titlu OG
         arguments: Avantaje
@@ -3870,6 +3876,7 @@ ro:
           price_with_tax_cents: Price with tax
         fundings:
           cpf: CPF
+        slug: Identificator unic URL
         seo_title: Titlu SEO
         og_title: Titlu OG
         arguments: Avantaje de vânzare

@@ -130,6 +130,7 @@
     ja: 'Japansk'
     ko: 'Koreansk'
     tr: 'Tyrkisk'
+    ar: 'Arabisk'
     zh-CN: 'Kinesisk (forenklet)'
     available_in: Tilgjengelig i
     self_translated:
@@ -217,6 +218,7 @@
     messages:
       blank_in_locale: "kan ikke være tomt"
       conflict_with_subscription_pricing: "Kan ikke aktiveres hvis 'tillat online betaling' er aktivert"
+      invalid_slug_format: "må bare inneholde små bokstaver, tall og bindestreker"
       conflict_with_registration_request: "Kan ikke aktiveres hvis \"tillat registrering via skjema\" er aktivert"
       not_saved: Vi kunne ikke registrere kontoen din
   stripe_account_created:
@@ -242,6 +244,7 @@
       organization:
         multilingual: "Hvis aktivert, vil organisasjonsansvarlig kunne angi språket til samarbeidspartneren når de opprettes. Ellers vil standardspråket til plattformen bli brukt."
       product:
+        slug: Slug-en er nettadressen til produktsiden. Den må være unik.
         product_access_period_in_days: Antall dager brukeren skal ha tilgang til produktet for.
         activation_date: "Datoen da brukeren blir aktivert på Riseup. En bruker som ikke er aktivert spiser ikke en lisens. Fungerer bare for brukeren som ikke er aktivert fra før."
         main_video: "En YouTube eller Vimeo-video som vil bli vist på toppen av produktet - hent URL fra YouTube -> Del -> Embed (kun URL)."
@@ -1094,6 +1097,7 @@
         price_with_tax_cents: Pris inkl. mva
       fundings:
         cpf: CPF
+      slug: "URL unique identifier"
       seo_title: SEO Title
       og_title: OG Title
       arguments: Selger punkter
@@ -1924,6 +1928,7 @@
           price_with_tax_cents: Pris inkl. mva
         fundings:
           cpf: CPF
+        slug: URL unique identifier
         seo_title: SEO Title
         og_title: OG Title
         arguments: Selger punkter
@@ -2760,6 +2765,7 @@
           price_with_tax_cents: Pris inkl. mva
         fundings:
           cpf: CPF
+        slug: URL unique identifier
         seo_title: SEO Title
         og_title: OG Title
         arguments: Selger punkter
@@ -3812,6 +3818,7 @@
           price_with_tax_cents: Pris inkl. mva
         fundings:
           cpf: CPF
+        slug: URL unique identifier
         seo_title: SEO Title
         og_title: OG Title
         arguments: Selger punkter

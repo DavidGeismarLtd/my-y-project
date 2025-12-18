@@ -20,7 +20,8 @@
     </div>
   </div>
   <div class="flex flex-col text-right text-sm text-black md:ml-auto pl-3">
-    <span><%=  format_price(product, product.price_in_currency(current_currency.code)) %></span>
+    <% price_result = FetchDisplayPriceService.call(product, current_currency.code) %>
+    <span><%= format_price(product, price_result[:price_cents], price_result[:currency_code]) %></span>
     <span class="md:inline-flex hidden items-center px-2 py-0.5 rounded text-xs font-medium <%=  available_seats_class(section) %>">
       <%=  available_seats_tag(section) %>
     </span>

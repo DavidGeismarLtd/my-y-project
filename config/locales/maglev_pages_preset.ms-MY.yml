@@ -1,0 +1,171 @@
+ms:
+  maglev_preset:
+    pages:
+      new_organization:
+        title: "Organisasi Baharu"
+        sections:
+          new_organization:
+            body: "Cipta organisasi anda untuk mengurus perjalanan pembelajaran pasukan anda."
+      authors:
+        title: "Pengarang"
+        sections:
+          author_simple:
+            title: "Penulis Kami"
+            subtitle: "Temui pakar di sebalik kandungan kami"
+      index:
+        title: "Laman Utama"
+        sections:
+          shop_all_products:
+            title: "Semua Produk"
+            subtitle: "Temui katalog kursus lengkap kami"
+          hero_header_title:
+            image: "https://res.cloudinary.com/dockcyr0z/image/upload/v1742209280/samples/maglev/rise%20up%20content/Holding_Note_with_Elements_EN_whcpgk.png"
+            title: "Rise Up Content <b>Senarai main</b> E-Pembelajaran Terbaik Anda dalam Satu Tawaran!"
+            subtitle: "Dengan tawaran langganan Rise Up Content, tingkatkan pengalaman pembelajaran pelajar anda melalui training dalam talian yang disasarkan dan interaktif."
+            cta: "Lagi tentang kami"
+            cta_primary: "Semak kursus kami"
+          content_image_description_list:
+            list_item_1:
+              title: "Apakah itu?"
+              description: "Tawaran Rise Up eksklusif yang membolehkan anda mencipta senarai main ideal anda dengan memilih kandungan terbaik daripada berbilang pembekal—<b>semuanya dalam satu tawaran!</b>"
+            list_item_2:
+              title: "Untuk siapakah ini?"
+              description: "Untuk pelanggan Rise Up yang melatih pekerja mereka secara dalaman dan mencari penyelesaian e-pembelajaran yang fleksibel, menarik dan dioptimumkan."
+          feature_process_list:
+            title: "Senarai Main"
+            subtitle: "Bagaimanakah senarai main berfungsi?"
+            description: "Tawarkan kandungan yang disesuaikan dengan bahasa, tahap dan rentak pembelajaran pekerja anda."
+            list_item_1:
+              title: "Pilih Kandungan Anda"
+              description: "Semak imbas dan pilih minimum 5 kandungan yang paling sesuai dengan keperluan anda."
+            list_item_2:
+              title: "Uji Pilihan Anda"
+              description: "Alami kandungan yang dipilih tanpa sebarang komitmen dan lihat kesesuaiannya dengan keperluan anda."
+            list_item_3:
+              title: "Sahkan senarai main anda"
+              description: "Sahkan pilihan anda dan terima sebut harga yang diperibadikan. Jika perlu, berunding dengan pakar kami untuk memperhalusi senarai main anda."
+            list_item_4:
+              title: "Penyepaduan"
+              description: "Setelah disahkan, Rise Up menyepadukan senarai main anda terus ke dalam platform anda untuk penggunaan segera."
+          content_logos_list:
+            title: "Rakan kongsi kami"
+            subtitle: "Penyedia kandungan terbaik kami"
+            cta: "Lihat semua rakan kongsi"
+          content_logos_list_2:
+            title: "Pelanggan kami"
+            subtitle: "Dipercayai oleh"
+          feature_key_points:
+            title: "Nilai teras kami"
+            subtitle: "Terokai semua perkhidmatan digital pembentangan kami"
+            list_item_1:
+              title: "Universal dan disasarkan"
+              description: "Tawarkan kandungan yang disesuaikan dengan bahasa, tahap dan kadar pembelajaran pekerja anda."
+            list_item_2:
+              title: "Pasang dan Main"
+              description: "Manfaat daripada kandungan yang disepadukan dengan cepat dan mudah ke dalam Rise Up LMS/LXP anda."
+            list_item_3:
+              title: "Pakar"
+              description: "Manfaat daripada kepakaran pereka bentuk pengajaran dan pencipta kandungan kami."
+          feature_inline_details:
+            title: "Senarai main"
+            subtitle: "Bagaimana senarai main berfungsi?"
+            description: "Tawarkan kandungan yang disesuaikan dengan bahasa, tahap dan kadar pembelajaran pekerja anda.Tawarkan kandungan yang disesuaikan dengan bahasa, tahap dan kadar pembelajaran pekerja anda.Tawarkan kandungan yang disesuaikan dengan bahasa, tahap dan kadar pembelajaran pekerja anda.Tawarkan kandungan yang disesuaikan dengan bahasa, tahap dan kadar pembelajaran pekerja anda.Tawarkan kandungan yang disesuaikan dengan bahasa, tahap dan kadar pembelajaran pekerja anda.Tawarkan kandungan yang disesuaikan dengan bahasa, tahap dan kadar pembelajaran pekerja anda."
+          shop_spotlight_courses:
+            title: "Kursus dalam perhatian"
+            subtitle: "Ketahui lebih lanjut tentang kandungan paling popular pengguna kami pada bulan ini."
+            cta:
+              text: "Lihat semua kursus"
+              href: "#"
+            list_title: "Pematuhan"
+            list_title_2: "Pengurusan & Kepimpinan"
+            list_title_3: "Teknikal"
+          shop_categories:
+            title: "Kategori kami"
+            subtitle: "Kenali semua kategori"
+          feature_featured_course:
+            title: "Tumpuan pada <b>Kursus Teratas</b>"
+            description: "Temui dan amalkan teknik mendengar untuk menambah baik tingkah laku lisan dan bukan lisan anda. Kemahiran ultra-transversal, berguna dalam sebarang situasi komunikasi interpersonal."
+            cta:
+              text: "Baca lagi"
+              href: "#"
+          content_video_and_description:
+            title: "Komunikasi yang lebih baik melalui <b>pendengaran aktif</b>"
+            description: "Temui dan amalkan teknik mendengar untuk meningkatkan tingkah laku lisan dan bukan lisan anda. Kemahiran ultra-transversal, berguna dalam sebarang situasi komunikasi interpersonal."
+            cta:
+              text: "Baca lagi"
+              href: "#"
+          all_products:
+            title: "Akademi Awan"
+            subtitle: "Kami telah melatih anda dalam pengkomputeran awan selama 30 tahun!"
+          testimonial_slider:
+            title: "Testimoni"
+            subtitle: "Perkara yang orang katakan tentang kami"
+          contact_content_image:
+            title: "Cari Kursus yang Sesuai untuk Anda"
+            body: "Cari kursus yang sesuai untuk keperluan anda dengan mudah atau biarkan cadangan pintar kami membimbing anda ke pengalaman pembelajaran yang terbaik."
+            cta_primary:
+              text: "Cuba kandungan kami"
+              href: "#"
+            cta_secondary:
+              text: "Hubungi kami"
+              href: "#"
+            contact_function: "Perunding Insurans"
+            contact_us_title: "Hubungi kami"
+            skill_1:
+              title: "Kemahiran insaniah"
+            skill_2:
+              title: "Kemahiran teknikal"
+            skill_3:
+              title: "Kursus Kawal Selia"
+          navbar_constrained:
+            blocks:
+              product: "Produk"
+              product_1: "Produk 1"
+              product_2: "Produk 2"
+              team: "Pasukan"
+          footer_01:
+            catch_phrase: "Menyediakan pekerja untuk perubahan kerjaya melalui peningkatan kemahiran"
+            blocks:
+              ressources: "Sumber"
+              conditions_generales: "Terma dan Syarat"
+              politique_confidentialite: "Dasar Privasi"
+              compte: "Akaun"
+              deconnexion: "Log Keluar"
+      contact:
+        title: "Hubungi Kami"
+        sections:
+          contact_simple:
+            title: "Hubungi Kami"
+            body: "Lorem ipsum..."
+            form_title: "Hantar mesej"
+      select_account:
+        title: "Pilih akaun"
+        sections:
+          select_account:
+            title: "Sila pilih jenis akaun yang ingin anda cipta"
+            individual_account_title: "Buat akaun individu"
+            individual_account_body: "Akaun individu membolehkan anda merujuk Katalog dan membeli kursus training untuk melatih diri anda."
+            team_account_title: "Buat akaun perniagaan"
+            team_account_body: "<strong>Mengapa membuat akaun perniagaan?</strong>Akaun perniagaan membolehkan anda sebagai Ketua Pasukan membeli beberapa kursus training dan menugaskan setiap satu daripadanya kepada pekerja yang berkenaan. <br> <strong>Bagaimana untuk mendaftarkan pasukan anda?</strong> Semua kursus training yang dibeli disenaraikan pada akaun anda. Sebaik sahaja anda memasukkan maklumat ahli pasukan anda (nama keluarga, nama pertama, alamat e-mel), mereka akan menerima e-mel supaya mereka boleh mengikuti kursus training yang telah anda tugaskan kepada mereka"
+            existing_account_title: "Sudah mempunyai akaun? Daftar masuk"
+            existing_account_body: ""
+          account_01:
+            title: "Sila pilih jenis akaun yang ingin anda buat"
+            individual_account_title: "Buat akaun individu"
+            individual_account_body: ""
+            team_account_title: "Buat akaun perniagaan"
+            team_account_body: ""
+            existing_account_title: "Sudah mempunyai akaun? Log masuk"
+            existing_account_body: ""
+      terms:
+        title: "Terma dan Syarat"
+        sections:
+          text_left:
+            title: "Terma dan Syarat"
+            body: "Lorem ipsum..."
+      privacy_policy:
+        title: "Dasar Privasi"
+        sections:
+          text_left:
+            title: "Dasar Privasi"
+            body: "Lorem ipsum..."
