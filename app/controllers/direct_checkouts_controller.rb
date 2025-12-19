@@ -2,8 +2,9 @@
 #
 class DirectCheckoutsController < ApplicationController
   skip_before_action :reset_direct_checkout_session
+  skip_before_action :authenticate_user!
   include CheckoutSupport
-  include IdentifyUserSupport
+  include IdentifyUserPathSupport
   rescue_from Learning360::ApiResponseError, with: :handle_360_api_error
 
   def create
