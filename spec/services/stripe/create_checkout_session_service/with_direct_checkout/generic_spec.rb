@@ -40,7 +40,7 @@ RSpec.describe Stripe::CreateCheckoutSessionService do
   it 'has a success and a cancel url' do
     expect(Stripe::Checkout::Session).to receive(:create) do |args|
       expect(args[:success_url]).to eq('http://subdomain.lvh.me/fr/thank-you?checkout_session_id={CHECKOUT_SESSION_ID}')
-      expect(args[:cancel_url]).to match(%r{^http://subdomain\.lvh\.me/fr/products/formation-\d+-\w+$})
+      expect(args[:cancel_url]).to match(%r{^http://subdomain\.lvh\.me/fr/products/my-product-slug$})
     end
     subject
   end

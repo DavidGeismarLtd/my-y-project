@@ -33,7 +33,8 @@ RSpec.shared_context 'stripe_create_checkout_session_service_context', shared_co
       price_recurring_interval:,
       default_price_without_tax_cents: 10_000,
       sessions_selection_mode: 'automatic_next_earliest_future_start_date',
-      learning_item: program
+      learning_item: program,
+      slug: "my-product-slug"
     )
   end
 
