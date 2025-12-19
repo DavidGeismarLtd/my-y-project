@@ -96,7 +96,7 @@ class Registration < ApplicationRecord
 
   #   errors.add(:status, 'Only one user learning item can have a status of granted at a time.')
   # end
-  # 
+  #
   def state
     case learning_item_type
     when 'RiseUp::Session', 'RiseUp::TrainingPath', 'RiseUp::Training'
@@ -222,7 +222,7 @@ class Registration < ApplicationRecord
   # this is triggered by the webhook
   def cancel!
     return if access_status_canceled?
-      
+
     ActiveRecord::Base.transaction do
       access_histories.create!(
         account:,
@@ -306,6 +306,8 @@ class Registration < ApplicationRecord
       remove_user_from_rise_up_group
     when 'RiseUp::SessionGroup'
       remove_user_from_rise_up_session_group
+    when 'RiseUp::Session'
+      remove_user_from_rise_up_session
     when 'Moodle::Group'
       remove_user_from_moodle_group
     when 'Moodle::Course'
@@ -335,6 +337,10 @@ class Registration < ApplicationRecord
 
   def remove_user_from_rise_up_session_group
     lms_client.delete_session_group_subscription(lms_id)
+  end
+
+  def remove_user_from_rise_up_session
+    lms_client.delete_classroom_session_registrations(lms_id)
   end
 
   def remove_user_from_rise_up_group
@@ -386,7 +392,7 @@ class Registration < ApplicationRecord
     # raise error if learning item or user has no lms_id
     raise 'Learning item has no LMS ID' unless learning_item.lms_id.present?
     raise 'User has no LMS ID' unless user.lms_id.present?
-    
+
     case learning_item_type
     when 'ThreeSixtyLearning::Group'
       add_user_to_three_sixty_learning_group
@@ -400,6 +406,8 @@ class Registration < ApplicationRecord
       add_user_to_rise_up_group
     when 'RiseUp::SessionGroup'
       add_user_to_rise_up_session_group
+    when 'RiseUp::Session'
+      add_user_to_rise_up_session
     when 'RiseUp::TrainingPath'
       add_user_to_rise_up_training_path
     when 'Moodle::Group'
@@ -508,6 +516,21 @@ class Registration < ApplicationRecord
     response = lms_client.create_session_group_subscription(
       user.lms_id,
       learning_item.lms_id
+    )
+    update(lms_data: response, lms_id: response.id)
+  end
+
+  def add_user_to_rise_up_session
+    response = lms_client.create_course_registration(
+      user.lms_id,
+      learning_item.training.lms_id,
+      rise_up_course_registration_params
+    )
+
+     response = lms_client.create_classroom_session_registrations(
+      user.lms_id,
+      learning_item.lms_id,
+      { sendemail: true }
     )
     update(lms_data: response, lms_id: response.id)
   end
