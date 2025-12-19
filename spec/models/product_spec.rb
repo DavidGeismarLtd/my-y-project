@@ -175,24 +175,4 @@ RSpec.describe Product, type: :model do
       expect(product.tier_for_quantity(21)).to be_nil
     end
   end
-
-  describe 'slug' do
-    let(:product) do
-      create(:product, account:)
-    end
-
-    describe 'slug generation on creation' do
-      it 'if current locale is in french it generates the french slug' do
-        I18n.with_locale(:fr) do
-          expect(product.slug).to match(/^formation-\d+-fr$/)
-        end
-      end
-
-      it 'if current locale is in english it generates the english slug' do
-        I18n.with_locale(:en) do
-          expect(product.slug).to match(/^formation-\d+-en$/)
-        end
-      end
-    end
-  end
 end

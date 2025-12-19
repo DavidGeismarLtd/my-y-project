@@ -14,7 +14,7 @@ RSpec.describe RedirectHelper, type: :helper do
 
       it 'returns the correct URL with selected locale' do
         product = double('Product', slug: 'product-slug')
-        allow(Product).to receive_message_chain(:friendly, :find).and_return(product)
+        allow(Product).to receive_message_chain(:find_by).and_return(product)
 
         url = helper.url_with_selected_locale(path, locale)
 
@@ -43,7 +43,7 @@ RSpec.describe RedirectHelper, type: :helper do
 
       it 'includes additional params in the URL' do
         product = double('Product', slug: 'product-slug')
-        allow(Product).to receive_message_chain(:friendly, :find).and_return(product)
+        allow(Product).to receive_message_chain(:find_by).and_return(product)
 
         url = helper.url_with_selected_locale(path, locale)
 

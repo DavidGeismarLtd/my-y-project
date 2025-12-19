@@ -30,6 +30,7 @@ FactoryBot.define do
     paystack_product_name { FFaker::Lorem.sentences(1).first }
     price_recurring_interval { 'month' }
     stripe_product_name { FFaker::Lorem.sentences(1).join }
+    slug { |n| "slug-#{n}" }
     price_cents_currencies { [] }
     price_tiers { [] }
     allow_online_payment { true }

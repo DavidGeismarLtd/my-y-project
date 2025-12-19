@@ -6,7 +6,7 @@ module RedirectHelper
     if path_infos[:controller] == 'products' && path_infos[:action] == 'show'
       product = I18n.with_locale(path_infos[:locale]) do
         # TODO: We only need to load the slug here, don't need the full model
-        Product.friendly.find(path_infos[:id])
+        Product.find_by(slug: path_infos[:id])
       end
 
       I18n.with_locale(locale) do
