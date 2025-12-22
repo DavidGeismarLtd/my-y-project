@@ -58,6 +58,8 @@ module StripeWebhooks
       render status: 400, json: { error: 'Invalid signature' } and return
     rescue Stripe::UnexpectedEventTypeError
       render status: 200, json: { data: 'unhandled event type' } and return
+    rescue Stripe::MissingAccountIdError
+      render status: 200, json: { info: 'Missing account id - event ignored' } and return
     end
 
     private
@@ -362,8 +364,10 @@ module StripeWebhooks
       id = payload_object[:metadata][:account_id]
       if id.present?
         id
+      elsif billable.account
+        billable.account.id
       else
-        billable&.account&.id
+        raise Stripe::MissingAccountIdError, "No account id found in payload or billable object for event #{current_event.id}"
       end
     end
 
