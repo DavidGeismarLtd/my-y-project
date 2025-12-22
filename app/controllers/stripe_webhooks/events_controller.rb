@@ -46,9 +46,10 @@ module StripeWebhooks
     def create
       return render status: 200, json: { info: 'unsupported_event' } unless SUPPORTED_EVENTS.include?(payload[:type])
 
+      return render status: 200, json: { info: 'event_not_for_us' } unless account_id
+
       return render status: 200, json: { info: 'event_already_processed' } if stripe_event_exists?
 
-      return render status: 200, json: { info: 'event_not_for_us' } unless account_id
 
       handle_event!
       render status: 200, json: {}
@@ -361,6 +362,7 @@ module StripeWebhooks
     end
 
     def account_id
+      Rails.logger.info "Account id: #{payload_object[:metadata][:account_id]}"
       id = payload_object[:metadata][:account_id]
       if id.present?
         id
