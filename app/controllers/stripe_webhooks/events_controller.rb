@@ -196,7 +196,7 @@ module StripeWebhooks
     end
 
     def handle_post_checkout_invoice
-      
+
       Invoices::CreateFromStripePaymentIntentJob.perform_later(
         payload_object['id'],
         payload_object['payment_intent'],
@@ -363,7 +363,7 @@ module StripeWebhooks
       if id.present?
         id
       else
-        billable.account.id
+        billable&.account&.id
       end
     end
 
