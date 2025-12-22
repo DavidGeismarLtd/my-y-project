@@ -37,9 +37,9 @@ ActiveRecord::Schema[7.2].define(version: 2025_12_18_093239) do
     t.string "subdomain"
     t.integer "account_owner_id"
     t.string "email"
-    t.string "domain", default: "lvh.me"
+    t.string "domain", default: "yunoo.io"
     t.string "status", default: "created"
-    t.string "payment_mode", default: "test"
+    t.string "payment_mode", default: "test", null: false
     t.string "stripe_account_mode", default: "live"
     t.string "yunoo_google_analytics_measurement_id"
     t.string "sitemap_url"
@@ -149,7 +149,7 @@ ActiveRecord::Schema[7.2].define(version: 2025_12_18_093239) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.integer "price_cents", default: 0, null: false
-    t.string "price_currency", default: "USD", null: false
+    t.string "price_currency", default: "EUR", null: false
   end
 
   create_table "app_options_subscriptions", force: :cascade do |t|
@@ -397,7 +397,7 @@ ActiveRecord::Schema[7.2].define(version: 2025_12_18_093239) do
     t.string "label", null: false
     t.string "kind", null: false
     t.text "value"
-    t.bigint "page_id"
+    t.bigint "page_id", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.bigint "account_id", null: false
@@ -473,8 +473,8 @@ ActiveRecord::Schema[7.2].define(version: 2025_12_18_093239) do
     t.text "three_sixty_learning_company_id_ciphertext"
     t.text "three_sixty_learning_sso_secret_ciphertext"
     t.string "three_sixty_learning_base_url"
-    t.string "backoffice_language", default: "fr"
     t.boolean "maintenance_mode", default: false, null: false
+    t.string "backoffice_language", default: "fr"
     t.boolean "send_customer_confirmation_email", default: false, null: false
     t.string "google_tag_manager_container_id"
     t.boolean "active_languages_filter", default: false, null: false
@@ -515,19 +515,19 @@ ActiveRecord::Schema[7.2].define(version: 2025_12_18_093239) do
     t.boolean "active_google_login", default: false, null: false
     t.boolean "active_facebook_login", default: false, null: false
     t.text "google_map_api_key_ciphertext"
+    t.string "timezone", default: "UTC", null: false
     t.string "iban"
     t.string "bic"
     t.string "bank_account_name"
-    t.string "timezone", default: "UTC", null: false
     t.string "canvas_instructure_base_url"
     t.string "default_canvas_instructure_account_id"
     t.text "canvas_api_access_token_ciphertext"
     t.boolean "email_notifications_activated", default: false
+    t.string "admin_primary_color", default: "#2E3463"
     t.text "live_paystack_public_key_ciphertext"
     t.text "live_paystack_private_key_ciphertext"
     t.text "test_paystack_public_key_ciphertext"
     t.text "test_paystack_private_key_ciphertext"
-    t.string "admin_primary_color", default: "#2E3463"
     t.string "root_redirect_url"
     t.boolean "enable_contact_page", default: true, null: false
     t.datetime "created_at", default: -> { "CURRENT_TIMESTAMP" }, null: false
@@ -587,7 +587,7 @@ ActiveRecord::Schema[7.2].define(version: 2025_12_18_093239) do
     t.string "from_company_number"
     t.integer "total_discount_cents"
     t.integer "total_with_tax_and_discount_cents", default: 0, null: false
-    t.string "total_with_tax_and_discount_currency", default: "USD", null: false
+    t.string "total_with_tax_and_discount_currency", default: "EUR", null: false
     t.jsonb "stripe_data", default: {}
     t.bigint "quote_id"
     t.string "stripe_invoice_id"
@@ -1022,9 +1022,9 @@ ActiveRecord::Schema[7.2].define(version: 2025_12_18_093239) do
     t.string "stripe_product_name"
     t.string "stripe_product_description"
     t.integer "ranking_percentage"
-    t.string "display_price_kind", default: "price_without_tax"
     t.integer "default_price_without_tax_cents", default: 0
     t.string "payment_mode", default: "test"
+    t.string "display_price_kind", default: "price_without_tax"
     t.string "stripe_test_product_id"
     t.string "stripe_test_price_id"
     t.string "cpf_training_url"
@@ -1033,8 +1033,8 @@ ActiveRecord::Schema[7.2].define(version: 2025_12_18_093239) do
     t.integer "duration_in_minutes", default: 0
     t.bigint "author_id"
     t.boolean "display_image", default: true, null: false
-    t.jsonb "price_cents_currencies"
     t.string "slug"
+    t.jsonb "price_cents_currencies"
     t.jsonb "publication_status"
     t.boolean "is_published", default: false, null: false
     t.jsonb "price_tiers"
@@ -1190,7 +1190,7 @@ ActiveRecord::Schema[7.2].define(version: 2025_12_18_093239) do
     t.datetime "last_granted_at", precision: nil
     t.datetime "last_revoked_at", precision: nil
     t.string "access_status"
-    t.bigint "stripe_revocation_event_id"
+    t.bigint "stripe_revokation_event_id"
     t.bigint "organization_credit_id"
     t.bigint "training_budget_transaction_id"
     t.bigint "organization_id"
@@ -1211,7 +1211,7 @@ ActiveRecord::Schema[7.2].define(version: 2025_12_18_093239) do
     t.index ["payment_transaction_id"], name: "index_registrations_on_payment_transaction_id"
     t.index ["product_id"], name: "index_registrations_on_product_id"
     t.index ["registration_request_id"], name: "index_registrations_on_registration_request_id"
-    t.index ["stripe_revocation_event_id"], name: "index_registrations_on_stripe_revocation_event_id"
+    t.index ["stripe_revokation_event_id"], name: "index_registrations_on_stripe_revokation_event_id"
     t.index ["subscription_id"], name: "index_registrations_on_subscription_id"
     t.index ["training_budget_transaction_id"], name: "index_registrations_on_training_budget_transaction_id"
     t.index ["user_id", "learning_item_type", "learning_item_id"], name: "index_registrations_on_user_and_learning_item"
@@ -1753,7 +1753,7 @@ ActiveRecord::Schema[7.2].define(version: 2025_12_18_093239) do
     t.bigint "organization_id", null: false
     t.bigint "payment_transaction_id"
     t.integer "total_cents", default: 0, null: false
-    t.string "total_currency", default: "USD", null: false
+    t.string "total_currency", default: "EUR", null: false
     t.index ["account_id"], name: "index_training_budget_transactions_on_account_id"
     t.index ["organization_id"], name: "index_training_budget_transactions_on_organization_id"
     t.index ["payment_transaction_id"], name: "index_training_budget_transactions_on_payment_transaction_id"
@@ -1981,7 +1981,6 @@ ActiveRecord::Schema[7.2].define(version: 2025_12_18_093239) do
   add_foreign_key "registrations", "payment_transactions"
   add_foreign_key "registrations", "products"
   add_foreign_key "registrations", "registration_requests"
-  add_foreign_key "registrations", "stripe_events", column: "stripe_revocation_event_id"
   add_foreign_key "registrations", "subscriptions"
   add_foreign_key "registrations", "users"
   add_foreign_key "rise_up_custom_fields", "accounts"

@@ -347,9 +347,9 @@ class AccountCreationService < ApplicationService
   def create_stripe_billing_portal_configuration
     individual_customer_portal_config = Stripe::BillingPortal::Configuration.create(
       INDIVIDUAL_STRIPE_CUSTOMER_PORTAL_CONFIGURATION,
-      stripe_headers(account: @account)
+      stripe_headers(account: efqm, requested_mode: 'live')
     )
-    @account.update(
+    efqm.update(
       individual_stripe_customer_portal_configuration_id: individual_customer_portal_config.id
     )
   end

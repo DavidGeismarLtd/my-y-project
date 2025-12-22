@@ -364,10 +364,8 @@ module StripeWebhooks
       id = payload_object[:metadata][:account_id]
       if id.present?
         id
-      elsif billable&.account
-        billable.account.id
       else
-        raise Stripe::MissingAccountIdError, "No account id found in payload or billable object for event #{current_event.id}"
+        billable&.account&.id
       end
     end
 

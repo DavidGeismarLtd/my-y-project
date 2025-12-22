@@ -9,7 +9,7 @@
 #  catalog_mode                                                              :string           default("single"), not null
 #  default_catalog_entity                                                    :string           default("product"), not null
 #  demo_status                                                               :boolean          default(FALSE), not null
-#  domain                                                                    :string           default("lvh.me")
+#  domain                                                                    :string           default("yunoo.io")
 #  email                                                                     :string
 #  end_free_trial_date                                                       :date
 #  entity_enabled                                                            :boolean          default(FALSE), not null
@@ -20,7 +20,7 @@
 #  lms_type                                                                  :string
 #  moodle_competencies_activated                                             :boolean          default(TRUE)
 #  name                                                                      :string
-#  payment_mode                                                              :string           default("test")
+#  payment_mode                                                              :string           default("test"), not null
 #  payment_processor                                                         :string           default("stripe"), not null
 #  rise_up_hmac_webhook_signature_secret_ciphertext                          :text
 #  rise_up_session_groups_enabled                                            :boolean          default(FALSE)
