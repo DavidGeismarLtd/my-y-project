@@ -1,11 +1,18 @@
+
 <div class="flex items-center justify-center p-10">
-    <!-- Modal content -->
+    <div class="w-full max-w-2xl">
+      <!-- Title -->
+      <div class="text-center mb-6">
+        <h1 class="text-2xl font-bold text-gray-900"><%= I18n.t('views.products.show.select_quantity.label') %></h1>
+      </div>
+
+      <!-- Modal content -->
       <%= render(
-          'organizations/select_quantity/modal', 
-          product: @product, 
-          with_cancel_button: true, 
+          'organizations/select_quantity/modal',
+          product: @product,
+          with_cancel_button: true,
           with_add_to_cart: false,
           with_close_button: false
         ) %>
-
+    </div>
 </div>
