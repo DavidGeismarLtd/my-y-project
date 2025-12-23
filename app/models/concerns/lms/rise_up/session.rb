@@ -11,6 +11,18 @@ module Lms
           .get_session(lms_id)
       end
 
+      def fully_booked_on_lms?
+        session_from_lms = retrieve_from_lms
+        return false unless session_from_lms.seats
+
+        learners_from_lms.count >= session_from_lms.seats
+      end
+
+      def available_seats_on_lms?
+        !fully_booked_on_lms?
+      end
+
+
       def learners_from_lms
         account
           .lms_client
