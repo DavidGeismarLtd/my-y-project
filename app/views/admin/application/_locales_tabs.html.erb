@@ -6,8 +6,8 @@
   </div>
   <div class="field-unit__field !max-w-80 self-baseline">
     <select name="translatable_locale" id="translatable_locale">
-      <% ActsAsTenant.current_tenant.available_languages_codes.each_with_index do |locale, index| %>
-        <option value="<%= locale %>" <%= index == 0 ? 'selected="selected"' : '' %>>
+      <% ActsAsTenant.current_tenant.available_languages_codes.each do |locale| %>
+        <option value="<%= locale %>" <%= locale == ActsAsTenant.current_tenant.default_language_code ? 'selected="selected"' : '' %>>
           <%= I18n.t("languages.#{locale}") %>
         </option>
       <% end %>
