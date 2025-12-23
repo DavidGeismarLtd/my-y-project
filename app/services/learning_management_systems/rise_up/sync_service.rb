@@ -49,7 +49,7 @@ module LearningManagementSystems
 
         false
       end
-      
+
       def ru_synchronizer
         account.name == "riseupcontent" ? RiseUpContentSynchronizer : RiseUpSynchronizer
       end
@@ -185,17 +185,17 @@ module LearningManagementSystems
 
       class RiseUpContentSynchronizer < RiseUpSynchronizer
         include TranslationHelper
-       
+
         def upsert_resource(lms_resource)
           # Extract the syncWithMarketplace attribute.
           # This handles both hash-like objects and objects that might respond to a method.
-          # 
+          #
           sync_value = if lms_resource.respond_to?(:[])
                          lms_resource["syncWithMarketplace"]
                        elsif lms_resource.respond_to?(:syncWithMarketplace)
                          lms_resource.syncWithMarketplace
                        end
-        
+
           # If syncWithMarketplace is explicitly set to "false", skip this resource.
           if sync_value == "false"
             Rails.logger.info "Skipping resource #{lms_resource.respond_to?(:id) ? lms_resource.id : 'unknown'} because syncWithMarketplace is false"
@@ -211,7 +211,8 @@ module LearningManagementSystems
           product = Product.find_or_initialize_by(
             learning_item_id:   ru_object.id,
             learning_item_type: ru_object.class.to_s,
-            account_id:         account.id
+            account_id:         account.id,
+            slug: ru_object.lms_name.parameterize
           )
 
           product.assign_attributes(
@@ -229,7 +230,7 @@ module LearningManagementSystems
           associate_product_to_entity(   product, ru_object) if linked_entities(ru_object)
           associate_product_to_skills(   product, ru_object)
           associate_product_to_categories(product, ru_object)
-        
+
           product
         end
 
@@ -246,7 +247,7 @@ module LearningManagementSystems
                 product: product,
                 entity: entity,
                 account: account
-              ) 
+              )
 
               unless assoc.save
                 Rails.logger.warn("EntitiesProduct failed to save: #{assoc.errors.full_messages}")
@@ -257,7 +258,7 @@ module LearningManagementSystems
         def associate_product_to_skills(product, ru_object)
           skills_ids = ru_object.lms_data['skills']
           return unless skills_ids.present? && skills_ids.any?
-        
+
           skills_ids.each do |skill_id|
             skill = Skill.find_by(lms_id: skill_id)
             unless skill
@@ -272,7 +273,7 @@ module LearningManagementSystems
         def associate_product_to_categories(product, ru_object)
           categories_ids = ru_object.lms_data['categories']
           return unless categories_ids.present? && categories_ids.any?
-        
+
           categories_ids.each do |cat_id|
             category = Category.find_by(lms_id: cat_id)
             unless category
@@ -286,7 +287,7 @@ module LearningManagementSystems
 
         def linked_entities(ru_object)
           scopes = ru_object.lms_data['scopes']
-  
+
           # Filter out only scopes with a 'partner' key and extract the partner id values.
           partner_ids = scopes.select { |scope| scope.key?('partner') }
                               .map { |scope| scope['partner'] }
