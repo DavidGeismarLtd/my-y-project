@@ -45,7 +45,7 @@
               <%= render partial: 'shared/tag', locals: { skill: skill, klasses: 'xxs:px-1 px-2 active-tag text-xs font-semibold whitespace-nowrap transition rounded-lg', index: index } %>
           <% end %>
         </div>
-        <%= render 'components/duration', product: product if product.duration? %>
+        <%= render 'components/duration', product: product if product.duration? && product.duration.positive? %>
       </div>
       <!-- languages -->
       <% if product.languages.present? %>

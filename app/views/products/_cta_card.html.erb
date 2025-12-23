@@ -23,7 +23,7 @@
           <div><i class="fa-fw fa-solid fa-globe mr-2"></i> <%= I18n.t('languages.available_in') %> <%= product.languages_as_text %></div>
         </div>
       <% end %>
-      <% if product.duration? %>
+      <% if product.duration? && product.duration.positive? %>
         <div class="flex items-center text-sm mb-2">
           <div><i class="fa-fw fas fa-clock mr-2"></i> <%=  present_duration(product) %> <%= I18n.t("views.products.show.duration.content") %> </div>
         </div>
@@ -36,7 +36,7 @@
   <% border_klass = product.course_program_pdf.attached? || product.arguments.present? || product.duration? || product.languages.present? || product.ranking_percentage? || !product.acquisition_mode_no_payment? ? "bg-riseup-inputs-border-default" : nil %>
   <div class="pt-3 mt-4 relative">
     <div class="top-0 left-[-16px] h-px w-[calc(100%+32px)] <%= border_klass %> absolute"></div>
-    <%= render 'products/product_ctas', product: product, cart_has_product: cart_has_product, mobile: false %> 
+    <%= render 'products/product_ctas', product: product, cart_has_product: cart_has_product, mobile: false %>
      <% if product.quote_request %>
       <%= link_to new_quote_path(I18n.locale, product_id: product.id), class: "btn btn-secondary icon-left mt-2" do %>
         <i class="fa-solid fa-messages"></i>
