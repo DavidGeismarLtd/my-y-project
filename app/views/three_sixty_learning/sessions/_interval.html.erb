@@ -1,15 +1,15 @@
 <% if session.start_date && session.end_date %>
   <%= I18n.t('views.sessions.from') %>
   <span class="font-semibold">
-    <%= session_formatted_date(session.start_date) %>
+    <%= session_formatted_date_time_browser_tz(session.start_date) %>
   </span>
   <%= I18n.t('views.sessions.to') %>
   <span class="font-semibold">
-    <%= session_formatted_date(session.end_date) %>
+    <%= session_formatted_date_time_browser_tz(session.end_date) %>
   </span>
 <% elsif session.start_date %>
   <%= I18n.t('views.sessions.starting_from') %>
   <span class="font-semibold">
-    <%= session_formatted_date(session.start_date) %>
+    <%= session_formatted_date_time_browser_tz(session.start_date) %>
   </span>
 <% end %>
