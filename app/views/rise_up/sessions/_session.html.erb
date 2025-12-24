@@ -12,7 +12,7 @@
         <%= svg_icon(name: 'session_icon') %>
       </div>
       <div class="ml-4">
-        <div class="font-bold text-base"><%= session.lms_name %></div>
+        <div class="font-bold text-base"><%= session.training.title %></div>
         <div class="text-sm">
           <%= render 'three_sixty_learning/sessions/dates', session: session %>
         </div>
@@ -27,26 +27,6 @@
         <%= available_seats_tag(session) %>
         <i class="ml-2 fa-solid fa-users"></i>
       </span>
-    </div>
-  </div>
-  <div class="mt-6">
-    <div class="p-4 bg-white rounded-lg border border-riseup-inputs-border-default">
-      <div class="training-info">
-        <div class="flex flex-col">
-          <div class="font-bold text-base">
-            <%= session.training.title %>
-          </div>
-          <div class="!font-semibold mt-1"><%= render 'three_sixty_learning/sessions/dates', session: session %></div>
-        </div>
-        
-        <div class="mt-2">
-          <% if session.training.duration_in_minutes.present? %>
-            <div class="flex items-center text-sm">
-              <div><i class="fa-fw fas fa-clock mr-1"></i> <%= present_duration(session.training) %> <%= I18n.t("views.products.show.duration.content") %> </div>
-            </div>
-          <% end %>
-        </div>
-      </div>
     </div>
   </div>
 </div>
